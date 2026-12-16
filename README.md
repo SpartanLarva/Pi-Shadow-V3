@@ -1,0 +1,42 @@
+# Pi Shadow V3
+
+Pi Shadow V3 is a research laboratory project. Its objective is to discover real market edges and carry them through scientific validation, economic evaluation, technical conformance and human review. The goal is economically validated strategies, not document production.
+
+This repository is the **canonical project knowledge base** and the shared handoff channel between the project participants (Owner, ChatGPT, Claude). It is **public**: nothing private, secret or operational may be committed here (see [PISHADOW_V3.md](PISHADOW_V3.md) §6).
+
+> Status of this repository: initialized by task BOOTSTRAP-001 on 2026-12-16. It currently contains structure and governance documents only. Detailed project history is **not yet imported**; see [CURRENT_STATE.md](CURRENT_STATE.md) for what is and is not verified.
+
+## Start here
+
+| Read | Why |
+|---|---|
+| [CURRENT_STATE.md](CURRENT_STATE.md) | Verified current state; unknown or unverified items are marked explicitly |
+| [NEXT_ACTIONS.md](NEXT_ACTIONS.md) | Prioritized tasks, status and dependencies |
+| [DECISION_LOG.md](DECISION_LOG.md) | Architectural decisions, dates, rationale, owner approval status |
+| [PISHADOW_V3.md](PISHADOW_V3.md) | Working philosophy, roles, governance, safety rules |
+| [CLAUDE.md](CLAUDE.md) | Operational instructions for Claude, including the handoff protocol |
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `architecture/` | Architecture descriptions and design documents |
+| `research/` | Research notes and source analyses |
+| `findings/` | Evidence-backed findings |
+| `experiments/` | Experiment definitions and results |
+| `reports/` | Reports on completed work |
+| `reviews/` | Independent reviews of documents and results |
+| `handoffs/chatgpt_to_claude/` | Channel A: tasks from ChatGPT to Claude |
+| `handoffs/claude_to_chatgpt/` | Channel B: completion reports from Claude to ChatGPT |
+| `handoffs/templates/` | Task and report templates ([task](handoffs/templates/TASK_TEMPLATE.md), [report](handoffs/templates/REPORT_TEMPLATE.md)) |
+| `archive/` | Superseded material; kept for lineage, never deleted for tidiness |
+
+Directories that hold no content yet contain a `.gitkeep` placeholder.
+
+## Handoff protocol in one paragraph
+
+ChatGPT writes a task file into `handoffs/chatgpt_to_claude/`; Claude executes it within the stated scope and writes a completion report into `handoffs/claude_to_chatgpt/`; ChatGPT reviews the report and the repository evidence independently. Handoff files are never overwritten; every file has a unique name. Full rules are in [CLAUDE.md](CLAUDE.md) §4 and [PISHADOW_V3.md](PISHADOW_V3.md) §4.
+
+## First handoff
+
+[BOOTSTRAP-001 task](handoffs/chatgpt_to_claude/BOOTSTRAP-001_2026-12-16_repository-initialization.md) and [BOOTSTRAP-001 report](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT.md).

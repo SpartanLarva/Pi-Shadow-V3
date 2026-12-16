@@ -1,0 +1,32 @@
+# DECISION LOG
+
+Records architectural and governance decisions: date, rationale, owner approval status, consequences. Only decisions actually made are listed. A proposal is not a decision; proposals are listed in section B and are not binding. Entries are never deleted or rewritten; a changed decision gets a new entry that references the old one.
+
+**Provenance note.** Entries DL-002 to DL-014 are transcribed by Claude on 2026-12-16 from continuity record R10.25 (Master, SHA-256 `4f730ace03839cbb15ecce0875c310088852e186f926ddd2cee7ba9f8fce9d35`), which is held outside this repository. Wording is condensed; each entry applies only with the scope stated. They were not re-derived from other evidence here. Original identifiers are kept where they exist (HD-E2-…); no new identifiers were invented for the decisions without one.
+
+## A. Decisions
+
+| ID | Date | Decision | Rationale | Owner approval | Consequences / boundaries |
+|---|---|---|---|---|---|
+| DL-001 | 2026-12-16 | This repository is the canonical project knowledge base and the two-way handoff channel between ChatGPT and Claude; roles and governance as in [PISHADOW_V3.md](PISHADOW_V3.md) | Shared, versioned, reviewable source of truth | Instructed by the Owner's side via task BOOTSTRAP-001; the task text records Owner authority and approved scope | Content is public; safety rules in PISHADOW_V3.md §6 apply. Relationship to prior private records is not defined (see NEXT_ACTIONS) |
+| DL-002 | 2026-12-13 | HD-E2-09: each experiment worker uses a per-invocation UID-pool lease and is a direct broker client; no broker proxy; broker authorization principal is `(unit, InvocationID)` | Keeps the worker identity separate from the research control identity and avoids a proxy as an extra authority | OWNER-ACCEPTED | Worker UID selection and broker implementation remain OPEN |
+| DL-003 | 2026-12-13 | HD-E2-D04-RUNNING-01: Ledger state `RUNNING` means durable authorization/lease recorded, not proof the worker started | Separates authorization from process liveness | OWNER-ACCEPTED | Lease time starts at durable append |
+| DL-004 | 2026-12-13 | HD-E2-D04-ABORT-02: one trusted launch coordinator owns orchestration and failure reconciliation | Single responsibility owner | OWNER-ACCEPTED — responsibility boundary only | Does not approve a second Ledger, a UID journal, a proxy or an independent recovery authority |
+| DL-005 | 2026-12-13 | HD-E2-D04-UNIT-IDENTITY-03 Option A: each durable Ledger launch/resume attempt has a distinct, globally non-reused worker unit identity | Per-attempt identity | OWNER-ACCEPTED | Cardinality only; no mechanism selected |
+| DL-006 | 2026-12-13 | HD-E2-D04-ORDER-04 Option A: event order is unit activation → PIDFD/InvocationID attestation with cgroup cross-check → independent E2 read-only gate → durable Ledger append → worker start | Authorization is recorded only after identity and E2 checks | OWNER-ACCEPTED — event ordering only | No systemd directive, helper model or credential mechanism is approved |
+| DL-007 | 2026-12-13 | HD-E2-D04-UNIT-SCOPE-05 Option B: permanent unit-name non-reuse is scoped to durable Ledger launch/resume attempts; a pre-append activation that fails is an aborted preparation, not an authorized launch | Avoids project-level identity history for helper-only activations | OWNER-ACCEPTED | Its final sentence on reuse after release/unload is superseded by DL-013 |
+| DL-008 | 2026-12-13 | OS-level sole-writer requirement for the Access Ledger: one OS-enforced writer principal; workers have no Ledger file or directory mutation authority | Prevents workers from altering authorization records | OWNER-ACCEPTED (requirement) | Effective OS authorization is NOT PROVEN; writer principal OPEN (D-03) |
+| DL-009 | 2026-12-13 | `recover_uncertain()` responsibility belongs to the same trusted Ledger writer identity as append/commit | No separate permanent recovery writer | OWNER-ACCEPTED (responsibility only) | Does not authorize automatic recovery, a trigger or a mutation procedure |
+| DL-010 | 2026-12-14 | UID-pool authority scope: owns UID allocation and lease lifecycle; no Ledger mutation authority and no scientific launch authorization | Keeps authorities separate | OWNER-ACCEPTED — scope only | A durable lease anchor is conditional and NOT PROVEN |
+| DL-011 | 2026-12-15 | Launch Attempt Identity Option A: `launch_attempt_ref = launch_id`; a correlation identifier only, no independent durability | Avoids a new identity abstraction or journal | OWNER-ACCEPTED (semantics only) | Durable pre-append anchor OPEN / NOT PROVEN; uniqueness before append is the generator's responsibility |
+| DL-012 | 2026-12-15 | Unit-name mapping policy, Alternative 1 + Reading X: deterministic, reversible mapping; an already-materialized unit name identifies its originating `launch_id`; the name is an existing host-managed representation, not a new identity abstraction | Allows discovery without a registry | OWNER-ACCEPTED (naming policy only) | No recovery or durability guarantee; unit mechanism, encoding, prefix/suffix, parser and enforcement point OPEN |
+| DL-013 | 2026-12-16 | Variant A: a systemd unit name once materialized for a launch preparation is never reused, even after release/unload and including failed pre-append helper-only activations; a later attempt needs a fresh `launch_id` and a fresh mapped name | Removes ambiguity about reuse after release | OWNER-ACCEPTED | How global non-reuse is guaranteed without permanent project-level history is OPEN / NOT PROVEN; the bounded audit is CLOSED — NOT PROVEN |
+| DL-014 | 2026-12-16 | D-02.A (coordinator lifecycle) and D-01 (configuration-source principle): Option C — KEEP OPEN | Neither persistent nor on-demand is demonstrated as a complete safe lifecycle; no existing configuration authority is evidenced and any path needs the writer-principal and parent-directory evidence (D-03) | OWNER-ACCEPTED as a decision to defer selection | Not a technical acceptance of any architecture; both items remain OPEN; the Owner may reopen either at any time. D-02.B, D-02.C and D-03 remain OPEN and not ready |
+
+## B. Proposals (NOT decisions)
+
+None are recorded in this repository at initialization. Proposals from ChatGPT or Claude enter the log as decisions only after Owner approval.
+
+## C. Reserved to the Owner
+
+Production deployment, risk acceptance, scope changes, and any architecture or policy choice not already recorded above.

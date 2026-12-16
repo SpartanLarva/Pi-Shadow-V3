@@ -1,0 +1,15 @@
+# Safety net for a public repository: never commit secrets or local environment files.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.secret
+.DS_Store
+__pycache__/
+*.pyc
