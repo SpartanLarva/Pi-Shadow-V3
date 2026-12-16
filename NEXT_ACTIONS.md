@@ -5,7 +5,7 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 | # | Priority | Action | Owner of action | Status | Depends on |
 |---|---|---|---|---|---|
 | 1 | P0 | Independent review of the BOOTSTRAP-001 report and the repository contents | ChatGPT | OPEN | [Report](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT.md) |
-| 2 | P0 | Make the BOOTSTRAP-001 commits available to the reviewer: the commits are local until the Claude GitHub App is installed for this repository or the Owner pushes them (see the report §Push status) | Owner | WAITING FOR OWNER | none |
+| 2 | P0 | Make the BOOTSTRAP-001 commits available to the reviewer (published to GitHub on 2026-12-16; see report 3) | Owner | DONE | none |
 | 3 | P1 | Decide the relationship between this repository and the existing private V3 working tree and continuity records (migrate, mirror, or keep separate), and what may be published in a public repository | Owner | WAITING FOR OWNER | none |
 | 4 | P1 | Recommended technical task **REPO-IMPORT-001** (documentation only): import a minimal verified baseline of project state and the accepted-decision records into this repository with a provenance table (source file, SHA-256, import date, redaction notes); no private data | ChatGPT to issue; Claude to execute | OPEN — not issued | #3 |
 | 5 | P2 | Resume the E2-D04 technical/proof thread only when an actual V3 implementation source exists or a separately approved design task exists. D-02.A and D-01 are recorded as KEEP OPEN; D-02.B, D-02.C and D-03 wait for technical evidence | ChatGPT / Owner | OPEN — nothing scheduled | Owner direction in [DECISION_LOG.md](DECISION_LOG.md) DL-014 |

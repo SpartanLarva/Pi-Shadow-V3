@@ -10,7 +10,7 @@
 | Repository | `SpartanLarva/Pi-Shadow-V3`, public | Task BOOTSTRAP-001 (repository visibility as stated by the Owner/ChatGPT; not independently checked by Claude) |
 | Contents before BOOTSTRAP-001 | Empty: a fresh clone had no commits and no files | VERIFIED — `git clone` output and `git log` on 2026-12-16 |
 | Contents now | Directory structure, six root documents, handoff templates, the BOOTSTRAP-001 task copy and report | VERIFIED — see [BOOTSTRAP-001 report](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT.md) |
-| Remote publication of the BOOTSTRAP-001 commits | NOT PUBLISHED — commits exist only in the executor's session workspace. A push was attempted on 2026-12-16 with the Owner's authorization and refused (HTTP 403: the Claude GitHub App has no write access to this repository) | [Report 2](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT-2.md) |
+| Remote publication of the BOOTSTRAP-001 commits | PUBLISHED — branch `main` pushed on 2026-12-16 after the Owner installed the Claude GitHub App; remote ref verified with `git ls-remote` | [Report 3](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT-3.md) |
 | Imported project history | **None.** Prior continuity records, contracts and registers are held outside this repository | VERIFIED (absence) |
 
 ## 2. Project
