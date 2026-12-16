@@ -4,7 +4,7 @@ Pi Shadow V3 is a research laboratory project. Its objective is to discover real
 
 This repository is the **canonical project knowledge base** and the shared handoff channel between the project participants (Owner, ChatGPT, Claude). It is **public**: nothing private, secret or operational may be committed here (see [PISHADOW_V3.md](PISHADOW_V3.md) §6).
 
-> Status of this repository: initialized by task BOOTSTRAP-001 on 2026-12-16. A historical baseline of 403 original V3 project records was imported by task REPO-IMPORT-001 into [`history/`](history/README.md) (published to `main` on 2026-12-16; see [CURRENT_STATE.md](CURRENT_STATE.md) for what is and is not verified). Imported records are historical evidence, not current state.
+> Status of this repository: initialized by task BOOTSTRAP-001 on 2026-12-16. A historical baseline of 403 original V3 project records was imported by task REPO-IMPORT-001 into [`history/`](history/README.md) (published to `main` on 2026-12-16; see [CURRENT_STATE.md](CURRENT_STATE.md) for the verified publication checkpoints and for what is and is not verified; the live HEAD is read from GitHub `main`). Imported records are historical evidence, not current state.
 
 ## Start here
 
