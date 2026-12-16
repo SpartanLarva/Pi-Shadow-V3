@@ -1,0 +1,37 @@
+--- DRAFT_03
++++ DRAFT_04
+@@ -1,7 +1,7 @@
+ # PHASE 1C-0 / E2-D04
+-# Existing Infrastructure Reuse Mapping — Draft 0.3
++# Existing Infrastructure Reuse Mapping — Draft 0.4
+ 
+-**Document:** Reuse Mapping Draft 0.3 — documentary correction of Draft 0.2 (`PHASE_1C_0_E2_D04_EXISTING_INFRASTRUCTURE_REUSE_MAPPING_TO_V3_CONTRACTS_DRAFT_02.md`, SHA-256 `0e52e671864faf3e1ff1015cf52a5fc819b5e4d2b2183a22a333c24693bf5aff`, preserved unchanged). Revision log §14.  
++**Document:** Reuse Mapping Draft 0.4 — documentary correction of Draft 0.3 (`PHASE_1C_0_E2_D04_EXISTING_INFRASTRUCTURE_REUSE_MAPPING_DRAFT_03.md`, 37,010 bytes, SHA-256 `3de03ce0b88dc84aed3dd2dd480c89db509fa19f9efc175cee0a88ad567a43cd`, preserved unchanged). Draft 0.3 was itself a correction of Draft 0.2 (`PHASE_1C_0_E2_D04_EXISTING_INFRASTRUCTURE_REUSE_MAPPING_TO_V3_CONTRACTS_DRAFT_02.md`, SHA-256 `0e52e671864faf3e1ff1015cf52a5fc819b5e4d2b2183a22a333c24693bf5aff`, preserved unchanged). Revision log §14.  
+ **Date:** 2026-12-14  
+ **Status:** ARCHITECTURAL RECOMMENDATION — PROPOSED / NOT APPROVED  
+ **Scope:** Existing Lab / V2 / OS assets evaluated against V3 C1, C2, C3 and Coordinator lifecycle requirements  
+@@ -87,7 +87,7 @@
+ | `[PROPOSED]` | Recommendation of this document; not an owner decision |
+ | `[UNRESOLVED]` | Open question, owner decision or documentary discrepancy preserved, not resolved here |
+ | `[NOT VERIFIED]` | No evidence in the inputs of this draft |
+-| `OWNER-ACCEPTED` | A decision recorded as accepted in an authority document (listed in §8); preserved unchanged |
++| `OWNER-ACCEPTED` | An owner decision explicitly accepted by the owner and recorded as such in a source document. The source document's own approval status remains unchanged; this tag does not elevate a proposed document to an approved authority document. |
+ 
+ ### 3.2 Evidence classes (Assessment labels)
+ 
+@@ -400,6 +400,14 @@
+ | Work order (non-gate) updated to evaluation steps; source basis extended with inputs 8 and 9 | §11, §13 |
+ | Unchanged | Ledger and E2 discrepancy preservation; C1/C2/C3/Coordinator mapping content; accepted decisions; all gate and authorization statuses; no topology, principal, transport or policy selected |
+ 
++### Addendum — Draft 0.3 → Draft 0.4
++
++| Change | Where |
++|---|---|
++| Definition of `OWNER-ACCEPTED` replaced: it now states that the tag does not elevate a proposed source document to an approved authority document. This is the only substantive change. | §3.1 |
++| Document identity updated (title and Document line) and this addendum added, so the file identifies itself and its lineage correctly. No other text changed. | Title, header, §14 |
++| Unchanged | All other content, evidence classes, policy labels, unresolved discrepancies, accepted decisions, source basis (§13) and gate statuses; UID-Pool Draft 0.3 remains `PROPOSED / NOT APPROVED`; this Draft 0.4 is `PROPOSED / NOT APPROVED` and is not promoted |
++
+ ---
+ 
+ **Document status:** PROPOSED / NOT APPROVED — architectural reuse recommendation and contract mapping only.
+\ No newline at end of file

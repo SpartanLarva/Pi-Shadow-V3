@@ -1,0 +1,271 @@
+# PHASE 1C-0 / E2-D04
+## Production V3 Integration Design Proposal
+### Draft 0.1 — DOCUMENTARY PROPOSAL / NOT APPROVED
+
+**Status:** WORKING DESIGN PROPOSAL — NOT APPROVED.  
+**Authority:** Prepared under the owner's explicit agreement to proceed with a document-only Production V3 Integration Design Proposal after R10.3 was owner-reported uploaded to Lab.  
+**Current evidence baseline:** Master Continuity R10.3; Decision & Criteria Register Draft 0.52; Human Decision Sheet Draft 0.36; Access Ledger Launch-Writer Integration Contract Draft 1.7; Claude's bounded Lab report dated 2026-12-13T14:39Z.  
+**Purpose:** Define the minimum logical production integration among the already identified V3 authorities/components, explain their data/control flow and preserve the accepted security boundary.  
+**Non-purpose:** This proposal does not create implementation permission, close E2-D04/G0/G0-VAL-E2, approve D6.6b, select a production path, service/unit name, account, UID/GID, filesystem permission, ACL, capability, systemd mechanism, database/schema, or E2 persistence location.
+
+---
+
+## 1. Executive conclusion
+
+The current Lab evidence establishes that the inspected V3 repository and filtered systemd configuration contain no production Access Ledger path, production Ledger caller, V3 coordinator unit, or V3 worker unit. The only filtered V3 service is the Exchange Info collector and its timer; neither is an E2/Access Ledger launch component. The result is bounded to the search scope and is not a host-wide absence claim.
+
+The production integration must therefore be treated as **not yet deployed and not yet concretely configured**. This proposal defines a logical integration design candidate, not an assertion that the components already exist.
+
+The minimum candidate reuses the existing V3 authority boundaries and existing Access Ledger library:
+- one V3 launch coordinator owns launch orchestration and failure reconciliation;
+- one trusted Ledger-writer capability within that coordinator trust boundary performs Access Ledger mutations, including the accepted recovery responsibility;
+- the V3 UID-pool authority owns UID allocation and lifecycle;
+- independent E2 performs read-only observation and produces evidence;
+- systemd supplies actual unit/invocation identity after activation;
+- the experiment worker runs under its per-invocation lease-owned UID and is not a Ledger writer;
+- the worker remains a direct broker client; the broker derives peer identity from per-message PIDFD and checks both Access Ledger authorization and UID-pool lease.
+
+No second Ledger, parallel UID journal, broker proxy, or general-purpose orchestration layer is proposed.
+
+## 2. Evidence versus design assumptions
+
+### 2.1 Established by the current bounded evidence
+
+1. The inspected source has reusable Access Ledger transition/store code, but the reviewed scope found no production launch writer/caller.
+2. The source-level append/recovery protocol mutates both the Ledger file and its parent directory. Intent markers, quarantine sidecars, marker rename/unlink, `ftruncate`, and `fsync` mean file-only append rights are insufficient.
+3. `recover_uncertain()` is part of the same Ledger mutation surface. The owner accepted that its responsibility belongs to the same trusted writer identity as append/commit.
+4. The owner accepted `RUNNING` as durable authorization/lease recorded, not proof that the worker has started. Lease time begins at durable Ledger append.
+5. The owner accepted one distinct globally non-reused worker systemd unit identity for each recorded Ledger launch/resume attempt.
+6. The owner accepted the event order:
+   `systemd unit activation → short-lived pre-start PIDFD/InvocationID attestation → independent E2 read-only gate → durable Access Ledger append → worker ExecStart=`.
+7. The owner accepted that pre-append failed activation is aborted preparation, not a recorded authorized worker launch; worker `ExecStart=` must not run and broker authorization must remain absent.
+8. The owner accepted an OS-enforced sole-writer requirement: only the trusted V3 coordinator may mutate/replace/rename the Access Ledger; workers, `v3-research`, and other untrusted processes must be denied.
+9. The owner accepted the worker identity model in the project history: the experiment worker runs under the per-invocation UID-pool lease identity; `v3-research` is not the worker identity and may only have a separately justified control/launcher role.
+10. The worker is a direct broker client. The broker identity chain is per-message `SCM_PIDFD` → systemd unit/InvocationID resolution → cgroup cross-check → PIDFD revalidation. No numeric-PID fallback and no broker proxy.
+
+### 2.2 Not established
+
+- A production Ledger path/configuration source.
+- A production coordinator, worker, pre-start helper, or their actual unit definitions.
+- The process-level mapping between the logical coordinator and the pre-start writer step.
+- The concrete service identities, UID/GID, capabilities, sandbox and filesystem authorization.
+- A deployed UID-pool producer or E2 observer/evidence store.
+- A production broker consumer and FD recipient-isolation proof.
+- Runtime-opened Ledger path or effective OS authorization.
+
+No design value may be inferred from Phase 1A `PISHADOW_REGISTRY_DIR`, test/measurement paths, the Exchange Info collector, V2 services, or historical placeholder names.
+
+## 3. Logical component model
+
+The following are **logical responsibilities**, not a commitment to one process per box.
+
+| Logical role | Sole responsibility | Must not do |
+|---|---|---|
+| V3 launch coordinator | Own one launch/resume attempt's orchestration, correlation and failure reconciliation | Become UID allocator, E2 observer, broker, or alternate Ledger authority |
+| Trusted Ledger writer | Perform the existing Access Ledger append/close/recovery mutations under the coordinator's trusted writer boundary | Allocate/release UIDs, run E2, authorize broker requests, or create a second journal |
+| UID-pool authority | Allocate/reserve and manage per-invocation UID lease lifecycle; provide durable lease reference and target UID/namespace facts | Treat UID possession as scientific launch authorization |
+| Independent E2 observer | Perform approved read-only observation and persist its independently identifiable evidence | Mutate target resources, UID-pool state, or Access Ledger |
+| systemd manager | Activate the per-attempt unit and provide actual unit/InvocationID identity | Be replaced by caller-supplied identity strings |
+| Experiment worker | Execute the experiment under the lease-owned UID and call the broker directly | Write/replace/unlink Access Ledger or mutate UID-pool/E2 evidence |
+| Broker | Authenticate each request from actual per-message PIDFD and authorize against Ledger + UID lease | Trust client-supplied unit/InvocationID/UID or rerun E2 |
+
+The coordinator and trusted writer are one accepted trust boundary for authorization purposes. Whether they are the same process, or a tightly bounded pre-start helper acting as part of the coordinator's authority, is **not selected**. No separate permanent recovery writer is permitted by the accepted owner decision.
+
+## 4. Proposed end-to-end logical flow
+
+This flow preserves the owner-accepted ordering and existing source-of-truth boundaries. It is a design sequence only.
+
+### Stage A — prepare attempt and UID lease
+
+1. The launch coordinator validates that the experiment is registered and that the request is within the approved launch contract.
+2. The coordinator creates one opaque `launch_attempt_ref`. It is a correlation key only, not a credential or authorization.
+3. The UID-pool authority durably reserves the per-invocation UID lease and returns a stable `uid_lease_ref`, target UID value, namespace coordinate and lifecycle state.
+4. If reservation is absent, ambiguous, or not durable, do not activate a worker unit. Preserve the evidence and leave UID disposition to the UID-pool lifecycle authority.
+
+**Source of truth:** UID-pool authority for UID lifecycle; coordinator for orchestration/correlation; no Ledger write yet.
+
+### Stage B — activate and attest actual systemd identity
+
+5. The coordinator requests activation of the distinct, globally non-reused worker unit identity associated with this recorded launch/resume attempt.
+6. Systemd activates the unit and assigns its actual InvocationID.
+7. A short-lived pre-start context obtains a real PIDFD for itself. The PIDFD is resolved through the systemd manager to the actual unit and InvocationID; cgroup is cross-checked and PIDFD is revalidated.
+8. Caller-supplied unit names, `INVOCATION_ID` environment values, numeric PIDs, or UID values are not accepted as identity proof.
+9. If the actual identity cannot be attested or any check disagrees, fail closed before E2-to-Ledger authorization; worker `ExecStart=` must not run.
+
+**Important unresolved mapping:** the pre-start step is a candidate location for the attestation and writer gate. Its exact process, credentials and relationship to the logical coordinator remain OPEN. The accepted event order does not itself approve `ExecStartPre=!`, `+`, a transient unit, a static unit, or any other mechanism.
+
+### Stage C — independent E2 observation
+
+10. E2 observes the approved whole-visible `/proc` scope before any experiment worker task under the leased UID exists. It must not reduce the declared scope to a cgroup-only view.
+11. E2 records the exact `launch_attempt_ref`, `uid_lease_ref`, target UID identifier, specification/version, declared scope, actual coverage, per-class results, overall result, timing, and visibility/permission errors under the later approved E2 evidence contract.
+12. The E2 evidence must be durable, uniquely resolvable for the attempt, and terminal/acceptable under the approved E2 gate.
+13. Missing, ambiguous, incomplete, mismatched or unacceptable evidence blocks Ledger append and worker start.
+
+**Source of truth:** E2 evidence for observation facts. The exact evidence schema, persistence store, retention/integrity and reviewer authority remain OPEN under G0. This proposal does not select a table, file, DB, or new journal.
+
+### Stage D — Access Ledger authorization
+
+14. The trusted Ledger writer validates:
+    - the durable UID lease and its binding to the same launch attempt;
+    - the durable terminal E2 observation for that same attempt/lease;
+    - the attested actual systemd unit and InvocationID;
+    - experiment registration and existing `_prep_launch` preconditions;
+    - the existing Ledger's integrity/degraded state and append preconditions.
+15. It appends through the existing `Ledger.append` / transition/store path. The current proposal does not duplicate transition logic or silently expand the Ledger schema.
+16. The existing `launch_id` may carry the shared `launch_attempt_ref` only after source semantics are confirmed. If that join is not compatible, stop for a separate lineage/schema decision; do not smuggle references into unrelated fields.
+17. Durable append records the authorization/lease. Under the accepted owner definition, `RUNNING` now means durable authorization/lease recorded, not worker-start proof. Lease time begins at append and includes remaining pre-start delay.
+18. Only successful, unambiguous durable append allows systemd to proceed to worker `ExecStart=`.
+
+**OS writer boundary:** only the trusted writer may mutate the Ledger file and its parent directory. Workers, `v3-research` and other untrusted principals must be denied. Because the current store creates/removes/renames sidecars in the parent directory, this is broader directory authority, not a narrow append-only file permission. It must be treated as a material security constraint.
+
+### Stage E — worker execution and broker authorization
+
+19. The experiment worker starts under the per-invocation UID-pool lease identity. It is not granted Ledger directory/file mutation authority.
+20. The worker sends broker requests directly; no proxy is introduced.
+21. For each request, the broker obtains the actual sender PIDFD from the message, resolves systemd unit/InvocationID, cross-checks cgroup, revalidates PIDFD, resolves the Access Ledger authorization, and verifies the worker's actual UID against the UID-pool lease.
+22. Any missing, stale, ambiguous or inconsistent binding causes denial. No fallback to caller-supplied identity or numeric PID is permitted.
+
+The broker's authorization principal remains `(unit, InvocationID)`; the UID remains the OS isolation identity. D6.6 FD recipient isolation remains a separate unresolved blocker and is not solved by this proposal.
+
+## 5. Failure and recovery ownership
+
+| Failure | Immediate behavior | Responsibility |
+|---|---|---|
+| UID reservation absent/ambiguous | Do not activate; preserve evidence | UID-pool authority + coordinator |
+| Unit activation fails before durable Ledger append | No worker `ExecStart`; no broker authorization; not a recorded Ledger launch | Coordinator |
+| PIDFD/systemd/cgroup attestation fails | No E2-to-Ledger authorization; no worker start | Pre-start gate within coordinator trust boundary |
+| E2 incomplete/non-terminal/mismatched | No Ledger append; no worker start | E2 reports; coordinator blocks |
+| Ledger append fails before durable intent | No worker start; preserve failure evidence | Trusted Ledger writer |
+| Ledger append outcome uncertain/degraded | No worker start; no blind retry or auto-recovery | Trusted Ledger writer/coordinator boundary; approved recovery procedure required |
+| Durable append succeeds but worker `ExecStart` fails | Do not treat absence/timeout as proof of no authorization or safe UID release | Coordinator reconciliation |
+| Worker broker identity/UID/ledger join fails | Deny request | Broker |
+| UID-pool and Ledger disagree | Deny launch/data access; preserve both records | Relevant source authorities; no silent repair |
+
+### 5.1 Recovery responsibility
+
+Owner decision: `recover_uncertain()` belongs to the same trusted Ledger writer identity as append/commit. There is no separate permanent recovery writer or independent operator process.
+
+This is a responsibility/identity decision, **not** approval to call recovery automatically, on every failure, or from the pre-start helper without a separately approved trigger and procedure.
+
+The current Access Ledger Integration Contract Draft 1.7 contains stale text that conflicts with this owner decision:
+- §4.1 says the writer does not recover uncertain Ledger writes;
+- §7 describes `recover_uncertain()` as an operator recovery action and says the recovery owner remains OPEN for some failure paths;
+- later §17.4 and Master R10.3 record the owner-accepted same-writer responsibility.
+
+Before implementation, a successor contract must reconcile these statements without broadening the recovery trigger. Exact trigger, evidence required, idempotency, coordinator crash recovery, host restart behavior, and resume protocol remain OPEN.
+
+### 5.2 Recovery must preserve liveness and evidence
+
+- No blind retry of an uncertain append.
+- No automatic UID release from worker absence, timeout, or unit failure alone.
+- No evidence deletion or silent Ledger/UID-pool repair.
+- Every reconciliation path must produce measurable progress and distinguish committed, proven-absent, and uncertain/degraded outcomes.
+- The same trusted writer identity owns any authorized `recover_uncertain()` invocation; the exact authorization/trigger remains OPEN.
+
+## 6. OS-level sole-writer security model
+
+The accepted security property is logical and normative:
+
+- trusted coordinator/writer: only permitted principal for Ledger file and parent-directory mutations;
+- experiment worker under leased UID: denied Ledger file and directory mutation;
+- `v3-research`: denied Ledger file and directory mutation unless a future explicit owner decision changes the policy (none exists);
+- E2 observer: read-only to its approved observation inputs and must not mutate Ledger/UID-pool/target resources;
+- broker: no Ledger mutation;
+- other untrusted local processes: denied;
+- root/system administrator: separate trusted administrative boundary, not covered by the ordinary-principal denial claim.
+
+The current Ledger implementation's parent-directory operations mean the trusted writer's capability includes create/unlink/rename of directory entries, not just append. Therefore the design must eventually prove:
+- only the trusted writer can mutate the Ledger directory;
+- worker and other untrusted principals cannot replace, rename or unlink the Ledger file;
+- worker cannot modify the writer executable/configuration or impersonate its control channel;
+- read-only consumers use the read-only `load_state()` API rather than constructing `Ledger()` (which opens `O_RDWR`);
+- actual file, directory, ACL, mount, namespace, supplementary group and capability effects are covered by later effective authorization tests.
+
+This proposal does not select how to enforce these properties.
+
+## 7. Process topology: logical model versus deployment mapping
+
+The logical roles above do not imply one systemd unit per component. The minimum design candidate requires these trust domains:
+
+1. **Coordinator/writer trust domain:** controls attempt orchestration and has the only Ledger mutation authority. Recovery responsibility is within this same writer identity.
+2. **E2 observation trust domain:** independent read-only observer, not granted Ledger or UID-pool mutation.
+3. **Worker trust domain:** per-invocation leased UID, no Ledger mutation, direct broker client.
+4. **Broker trust domain:** validates message-sender identity and authorizes data access; does not mutate Ledger or rerun E2.
+5. **UID-pool authority domain:** owns UID lease lifecycle and is not replaced by Ledger state.
+
+A short-lived pre-start helper may be the execution point for PIDFD attestation/E2 gate/Ledger append, but it is only a candidate. Its credentials must differ from the worker's effective credentials sufficiently to enforce the accepted OS writer boundary, while the actual unit/InvocationID remains bound to the same worker invocation. Whether systemd can provide this combination under an approved, least-privilege mechanism is a feasibility question for a later source/design review; no mechanism is selected here.
+
+The accepted responsibility owner is one coordinator. This proposal does not create a second coordinator, permanent recovery daemon, broker proxy, or general orchestration service.
+
+## 8. Data contracts and source-of-truth lineage
+
+| Data | Producer / authority | Consumers | Must not become |
+|---|---|---|---|
+| `launch_attempt_ref` | Coordinator | UID pool, E2, Ledger join, reconciliation | Credential or authorization |
+| `uid_lease_ref`, target UID, namespace/lifecycle | UID-pool authority | Coordinator, E2 correlation, broker verification | Scientific authorization |
+| E2 observation ID and results | Independent E2 observer/evidence store | Coordinator gate, audit/review | UID lifecycle or Ledger state |
+| Actual unit/InvocationID | systemd manager, attested from PIDFD | Ledger record, broker binding | Caller-supplied claim |
+| Access Ledger launch authorization | Existing Ledger writer/store | Broker and reconciliation | UID allocator or E2 evidence store |
+| Per-message sender identity | Kernel/systemd PIDFD binding path | Broker | Durable launch correlation alone |
+
+No derived status label replaces the underlying authority record. Evidence and lineage remain durable and independently traceable.
+
+## 9. Explicitly unresolved design dependencies
+
+The proposal intentionally does not close these items:
+
+1. **Coordinator implementation mapping:** which existing V3 launch entrypoint owns the accepted coordinator role; none was found in the bounded current scope.
+2. **Pre-start writer feasibility:** exact helper/process/credential relationship to worker, and whether it can satisfy least privilege while binding the same actual unit/InvocationID.
+3. **Production Ledger path:** canonical path and configuration source.
+4. **UID-pool authority:** actual producer, durable lease contract, namespace mapping and lifecycle semantics.
+5. **E2:** approved observer method, evidence schema/store, retention/integrity, reviewer and terminal acceptance criteria.
+6. **Access Ledger library readiness:** tracked/committed source status, exact current API/callers, path construction and production invocation.
+7. **Recovery protocol:** trigger, evidence, idempotency, crash/host-restart recovery, and resume semantics; reconcile stale Contract Draft 1.7 language noted in §5.1.
+8. **Systemd unit lifecycle:** exact unit mechanism, per-attempt non-reuse implementation, pre-start semantics and cleanup after failed pre-append activation.
+9. **OS writer authorization:** effective allow/deny proof for file and parent directory, including replacement/unlink risk and executable/control-channel integrity.
+10. **Broker:** production consumer and per-message PIDFD chain implementation.
+11. **D6.6 FD recipient isolation:** remains independent and OPEN.
+12. **Liveness:** blocking `flock(LOCK_EX)` can be delayed by shared reader locks; no runtime stall is measured and no lock change is proposed.
+13. **G0 / human decisions:** all relevant E2 and cross-cutting approvals remain as recorded in the current Register/Decision Sheet.
+
+## 10. Minimal design review questions before any implementation proposal
+
+A later bounded source/design review must answer, with evidence:
+- Is there an existing V3 launch entrypoint that can own the coordinator role without creating a new orchestration layer?
+- Can the existing Access Ledger library be called through one trusted writer path while workers are OS-denied from Ledger file and directory mutations?
+- Can a pre-start helper perform the required attestation/E2/append sequence under a distinct writer credential context without weakening the worker's `(unit, InvocationID)` binding?
+- Can E2 produce a durable observation before worker `ExecStart` and correlate it without a new parallel source of truth?
+- Can the accepted recovery responsibility be exercised by the same writer identity with an explicit, fail-closed trigger and without blind retry?
+- Can the broker validate the worker directly without proxying and without compromising D6.6 FD recipient isolation?
+
+If the answer requires a new table, journal, proxy, general orchestration layer, or Ledger schema change, stop and present a separate necessity analysis rather than adding it implicitly.
+
+## 11. Acceptance criteria for this proposal
+
+This proposal may be considered technically reviewable only when:
+- every logical role has one clear responsibility and source of truth;
+- every edge in the launch sequence has an explicit input, producer, consumer and fail-closed behavior;
+- no role crosses into E2, UID-pool, Ledger, broker or production authority owned by another layer;
+- the current Ledger directory-mutation constraint is explicit;
+- the same-writer recovery decision is reconciled with the older contract text;
+- all deployment-specific values remain OPEN until supported by evidence and owner review;
+- independent technical review and required human decisions are completed.
+
+This document itself satisfies none of the implementation, G0 or production approval gates.
+
+## 12. Status and authority
+
+- Production path/topology in inspected scope: `NOT FOUND`.
+- Logical production integration candidate: `DOCUMENTED — NOT APPROVED`.
+- OS-enforced sole-writer policy: `OWNER-ACCEPTED REQUIREMENT`.
+- Same-writer `recover_uncertain()` responsibility: `OWNER-ACCEPTED`.
+- Actual OS authorization: `OPEN / NOT PROVEN`.
+- E2-D04: `OPEN`.
+- G0-VAL-E2: `OPEN`.
+- G0: `OPEN`.
+- D6.6b: `NOT APPROVED`.
+- Pre-start Ledger append implementation: `NOT AUTHORIZED`.
+
+No source code, tests, DB/runtime, `/proc`, systemd lifecycle, permissions, production configuration, commit or push are changed or authorized by this proposal.
+
+**End of Draft 0.1.**

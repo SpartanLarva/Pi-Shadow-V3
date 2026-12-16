@@ -1,0 +1,643 @@
+# Phase 1C-0 / E2-D04 --- Access Ledger Launch-Writer Integration Contract (DRAFT 0.5)
+
+**Status:** WORKING DOCUMENTARY INTEGRATION CONTRACT --- NOT APPROVED. Draft 0.3 records owner acceptance of the RUNNING domain meaning and the trusted coordinator responsibility boundary; it does not approve implementation or execution.\
+**Authority:** Owner accepted the plan to define one V3-owned trusted
+pre-start writer that reuses the existing Access Ledger library. This
+acceptance does not approve implementation, schema changes, G0,
+G0-VAL-E2 or D6.6b.\
+**Evidence basis:** owner-provided Claude source-only report dated
+2026-12-13T10:13Z; report SHA-256 recorded below.\
+**Current verdict:** `PARTIAL LIBRARY CAPABILITY ONLY`.\
+**Scope:** define the minimum integration boundary among V3 UID lease
+authority, E2 observation, systemd invocation identity, existing Access
+Ledger library and broker authorization.\
+**Non-scope:** implementation, DB/schema migration, UID pool selection
+details, E2 persistence location selection, runtime verification,
+permission changes, production, commit/push.
+
+## 1. Purpose and design conclusion
+
+The inspected V3 working tree contains reusable Access Ledger library
+capability:
+
+`Ledger.append` → cooperative lock / `flock` → `_append_locked` →
+`ledger_v3.prepare` → `_prep_launch` → envelope / write-ahead marker /
+write + fsync / `apply()` / marker resolution.
+
+The source report found no production launch writer/caller, no actual
+systemd InvocationID acquisition, no UID allocator/pool producer, no E2
+implementation and no broker consumer in the searched scope.
+`ledger_v3.py` and `ledger_store.py` are reported untracked, not
+committed.
+
+**Minimum architecture candidate:** one V3-owned trusted launch-writer
+path composes the existing pure transition layer and append-only store.
+It does not create a second Access Ledger, a second UID journal, a
+broker proxy, or a new general-purpose orchestration layer.
+
+This contract is a boundary and ordering proposal. The owner has accepted the domain meaning of `RUNNING` as durable authorization/lease recorded, not worker-start proof, and accepted one trusted launch coordinator as the abort/recovery responsibility owner. This does not prove that the existing library can already be safely called from `ExecStartPre`, nor resolve the remaining unit-identity, trigger, crash-recovery, writer-authorization or runtime gates.
+
+## 2. Authority and source-of-truth boundaries
+
+  ------------------------------------------------------------------------
+  Concern                 Sole authority / source Writer / consumer rule
+                          of truth                
+  ----------------------- ----------------------- ------------------------
+  OS UID allocation and   V3 UID-pool             Produces durable
+  lifecycle               authority/journal       `uid_lease_ref`,
+                                                  `target_uid_value`,
+                                                  namespace coordinate and
+                                                  lifecycle state. Access
+                                                  Ledger must not
+                                                  allocate/release UIDs.
+
+  Scientific launch       Access Ledger           Existing Ledger
+  authorization and                               transition/store remain
+  exclusivity                                     authoritative. UID-pool
+                                                  state alone never
+                                                  authorizes scientific
+                                                  access.
+
+  Actual unit and         systemd manager,        `unit` and
+  invocation identity     resolved from a real    `InvocationID` must not
+                          PIDFD belonging to a    be trusted from caller
+                          process in the unit     input or an environment
+                                                  variable.
+
+  E2 observation          Independent E2 observer E2 remains read-only
+                          and its evidence record with respect to target
+                                                  resources, Access Ledger
+                                                  and UID-pool lifecycle.
+
+  Launch orchestration    Trusted V3 launcher /   Joins references from
+  and correlation         pre-start gate          the separate
+                                                  authorities; does not
+                                                  become a competing
+                                                  source of truth.
+
+  Broker peer identity    Actual per-message      Broker authorizes
+                          PIDFD, systemd          `(unit, InvocationID)`
+                          unit/InvocationID       through Access Ledger
+                          resolution, cgroup      and checks the worker's
+                          cross-check and PIDFD   UID against the UID-pool
+                          revalidation            lease. No PID-number
+                                                  fallback.
+  ------------------------------------------------------------------------
+
+No layer may infer another layer's authority from a status label. `FREE`
+is not proof of cleanliness; E2 evidence is not a lifecycle transition;
+UID possession is not scientific authorization; Access Ledger
+authorization is not proof that the sender is the authorized process.
+
+## 3. Minimum correlation and lineage contract
+
+### 3.1 Proposed shared launch-attempt key
+
+The trusted launcher creates one opaque, unique `launch_attempt_ref`
+before reserving a UID. The same value is proposed to be used as the
+existing Access Ledger `launch_id`, **only if source review confirms
+that `launch_id` has compatible launch-attempt semantics**.
+
+The key is a correlation identifier only. It is not an authority,
+credential, UID, lease or authorization by itself.
+
+The minimum cross-record joins are:
+
+-   UID-pool record: `launch_attempt_ref` → `uid_lease_ref`,
+    `target_uid_value`, namespace coordinate and pool lifecycle state.
+-   E2 observation evidence: `launch_attempt_ref` + `uid_lease_ref` +
+    target UID identifier + E2 specification/version +
+    time/scope/coverage/results.
+-   Access Ledger launch record: existing `launch_id` (= proposed
+    `launch_attempt_ref`), experiment `id`, actual `unit`, actual
+    `invocation_id`, and `lease_expires_utc`.
+-   systemd: actual unit and InvocationID, independently resolved from
+    the pre-start helper's real PIDFD.
+-   broker request: actual per-message PIDFD → systemd unit/InvocationID
+    → Access Ledger launch; UID checked against the UID-pool lease
+    resolved by the same launch-attempt key.
+
+This keeps each record authoritative for its own concern. The Access
+Ledger does not copy the target UID or own the UID lifecycle. The
+UID-pool journal does not become the scientific authorization source. E2
+does not write either authority.
+
+### 3.2 E2 observation reference and persistence
+
+E2 must produce durable, independently identifiable observation evidence
+before the launch writer appends authorization. The evidence must
+identify the exact `launch_attempt_ref` and `uid_lease_ref`, the target
+UID identifier, E2 spec/version, start/end time, declared and actual
+checked scope, per-class results, overall result, and
+visibility/permission errors.
+
+The G0 design keeps the exact E2 schema, persistence location,
+retention/integrity and owner/reviewer roles OPEN. This contract
+therefore does **not** select a table, file, database or new journal.
+
+The proposed shared `launch_attempt_ref` allows the E2 observation to be
+found without adding an E2-result field to the existing Access Ledger
+record. The E2 evidence must have a stable observation identifier and an
+unambiguous terminal result for that launch attempt. If the evidence
+store cannot uniquely resolve the accepted observation by
+`launch_attempt_ref`, stop and return for explicit schema/lineage
+review. Do not hide an `e2_observation_ref` in an unrelated field or
+create a parallel authority.
+
+### 3.3 No silent Access Ledger schema expansion
+
+The inspected `LAUNCH_KEYS` set is reported as exact and currently
+includes `type`, `id`, `launch_id`, `invocation_id`, `unit`, and
+`lease_expires_utc`. It has no target UID, UID lease reference or E2
+result reference.
+
+Draft 0.1 therefore proposes **no Access Ledger schema change**. The
+writer uses the existing `launch_id` as the shared correlation key,
+conditional on confirming its semantics. If an explicit `uid_lease_ref`
+or `e2_observation_ref` in the Ledger is later shown to be necessary,
+that is a separate schema proposal with migration, compatibility, tests
+and owner review. It must not be smuggled into this integration.
+
+## 4. Trusted launch-writer boundary
+
+### 4.1 Responsibility
+
+The launch writer is the only V3-owned production caller authorized to
+create the launch/resume Access Ledger transition for this launch path.
+It must:
+
+1.  receive a trusted launch-attempt context;
+2.  resolve the UID-pool lease by `launch_attempt_ref`;
+3.  verify the lease is durable, active for this attempt and bound to
+    the target UID and authority namespace;
+4.  verify a durable E2 observation exists for the same attempt and UID
+    lease and has an accepted terminal result under the then-approved E2
+    contract;
+5.  obtain the actual systemd `unit + InvocationID` from the attested
+    pre-start identity path;
+6.  validate the experiment registration and exact existing
+    `_prep_launch` preconditions;
+7.  append through the existing `Ledger.append` / `_append_locked` path;
+8.  fail closed if any source is missing, ambiguous, stale, inconsistent
+    or degraded.
+
+The writer does not allocate/release/quarantine UIDs, perform E2 scans,
+clean residuals, recover uncertain Ledger writes, or authorize
+production deployment.
+
+### 4.2 OS-enforced writer authorization
+
+The source report establishes cooperative serialization (`thread lock` +
+`flock`) but no process/UID authorization. `flock` is not an
+authorization boundary.
+
+Before implementation, the design must identify one permitted OS writer
+principal and prove: - owner and group of the Ledger file and every
+parent directory; - file and directory modes, ACLs and relevant
+mount/namespace exposure; - who can open the Ledger for write and who
+can create/replace the file or parent directory; - how non-writer
+processes, including experiment workers and `v3-research`, are prevented
+from writing; - how the writer's executable and configuration are
+protected from modification by the worker; - how concurrent launch
+attempts are serialized and how non-cooperative writes are
+detected/handled.
+
+The exact writer UID/service identity is **OPEN**. Do not assume that
+`root`, `v3-research`, `pishadow-data`, or a new service account is
+selected merely because it appears in historical documents.
+
+### 4.3 `ExecStartPre=!` is a candidate, not an authorization decision
+
+The pre-start helper may be the bounded writer entry point, but its
+effective UID, GID, supplementary groups, capabilities,
+`NoNewPrivileges`, filesystem namespaces, read/write paths and
+executable integrity must be established from the actual unit and
+runtime. The `!` prefix is not permission to assume unrestricted root or
+to bypass all sandbox controls. Do not substitute `+` to make the helper
+work.
+
+The helper must not be able to access protected research data or the
+broker data path. It is a control/authorization helper only. E2 remains
+an independent read-only observer.
+
+## 5. Actual systemd invocation binding
+
+### 5.1 Required evidence path
+
+The unit's planned name is not proof of its actual identity. The
+`InvocationID` must be obtained from the actual pre-start process
+context:
+
+1.  systemd starts the trusted unit and assigns its invocation identity;
+2.  the pre-start helper obtains a real PIDFD for itself;
+3.  the PIDFD is transferred over a trusted local FD-passing channel to
+    the designated resolver/observer;
+4.  systemd resolves that PIDFD to the actual unit and InvocationID
+    (candidate API: `GetUnitByPIDFD`);
+5.  the result is cross-checked against the expected trusted unit
+    definition and actual cgroup;
+6.  the resulting actual unit/InvocationID is bound to the same
+    `launch_attempt_ref` and UID lease.
+
+The exact PIDFD acquisition/transfer protocol and API availability are
+not implemented in the inspected source. This is a candidate protocol,
+not an assertion that `GetUnitByPIDFD` exists or works on the Lab host.
+
+### 5.2 Forbidden identity shortcuts
+
+-   Do not trust `INVOCATION_ID`, `$INVOCATION_ID`, a client-supplied
+    unit name or InvocationID as authority.
+-   Do not use a numeric PID as a durable identity.
+-   Do not fall back from required PIDFD resolution to
+    `SO_PEERCRED → pidfd_open(pid)`.
+-   Do not treat planned unit identity as actual post-activation
+    evidence.
+-   Do not infer invocation identity from UID or cgroup alone.
+
+If PIDFD resolution, systemd lookup or cgroup cross-check is unavailable
+or inconsistent, preflight fails and no Access Ledger launch
+authorization is appended.
+
+## 6. Conditional sequence and critical Ledger-state gate
+
+The proposed ordering is:
+
+1.  Validate the registered experiment and create `launch_attempt_ref`.
+2.  Reserve the per-invocation UID durably in the V3 UID-pool authority
+    before unit activation.
+3.  Start the exact trusted system unit configured for the leased UID
+    worker.
+4.  In `ExecStartPre=!`, obtain and resolve the helper's actual PIDFD to
+    systemd unit/InvocationID.
+5.  Run independent E2 over the approved whole-visible `/proc` scope
+    before any worker task under the leased UID exists. No cgroup-only
+    filtering.
+6.  Persist the E2 observation evidence and verify it is complete,
+    unambiguous and acceptable.
+7.  Invoke the trusted Access Ledger writer with the same
+    `launch_attempt_ref`, UID lease, E2 evidence and actual
+    unit/InvocationID.
+8.  Only after the writer gate succeeds may systemd proceed to worker
+    `ExecStart`.
+9.  The worker connects directly to the broker. For every request, the
+    broker resolves the actual sender PIDFD, systemd unit/InvocationID
+    and cgroup; revalidates the PIDFD; resolves the Access Ledger
+    launch; and checks the sender UID against the UID-pool lease.
+10. If any gate fails, worker `ExecStart` is not authorized. The UID is
+    not silently released or cleaned; separate D6.6b lifecycle authority
+    determines quarantine/recovery.
+
+### 6.1 Owner-accepted domain meaning of `RUNNING` — implementation still gated
+
+The owner accepted on 2026-12-13 that Access Ledger `RUNNING` means
+**durable authorization/lease recorded**. It means a launch authorization
+has been durably recorded and its lease is active; it does **not** assert
+that the experiment worker has started or is executing.
+
+The owner also accepts the timing consequence: the lease clock begins at
+the durable Ledger append (`ts`) and includes all pre-start delay. The
+writer must not reset or silently extend that clock after `ExecStart`.
+
+This owner decision resolves the domain-definition choice for this
+integration. It does not change the source-only adjudication verdict
+`SEMANTICS UNRESOLVED`: the inspected source/documentation did not itself
+contain this explicit domain definition. The owner decision supplies the
+missing domain contract; it is not source or runtime verification.
+
+No new state, schema or reinterpretation is introduced. The existing
+`RUNNING` state is used with the owner-accepted meaning above. Pre-start
+append is still **NOT APPROVED for implementation** until the remaining
+failure/recovery and identity gates in this contract are closed.
+
+## 7. Failure and recovery contract
+
+  -------------------------------------------------------------------------------------------
+  Failure point                               Required result         Authority
+  ------------------------------------------- ----------------------- -----------------------
+  UID reservation not durable or ambiguous    Do not activate unit;   UID-pool authority /
+                                              preserve evidence       launcher
+
+  InvocationID cannot be resolved or          No E2-to-Ledger         Trusted pre-start gate
+  disagrees with unit/cgroup                  authorization;          
+                                              preflight fails         
+
+  E2 incomplete, failed, non-terminal or      No Ledger append;       E2 reports; launch gate
+  mismatched to UID lease/attempt             worker does not start   blocks
+
+  Ledger append fails before durable intent   No worker start;        Ledger writer/store
+                                              preserve failure        
+                                              evidence                
+
+  Ledger write/fsync uncertain or handle      No worker start; do not Existing operator
+  degraded                                    auto-recover or retry   recovery
+                                              blindly                 (`recover_uncertain`)
+
+  Ledger append succeeds but `ExecStart`      Do not leave an         Recovery owner remains
+  fails before worker starts                  unexamined `RUNNING`    OPEN
+                                              authorization; invoke   
+                                              only an explicitly      
+                                              authorized              
+                                              abort/recovery path     
+
+  Worker starts but broker cannot resolve     Deny broker request; do Broker
+  PIDFD/unit/InvocationID/cgroup/UID/ledger   not weaken identity     
+                                              checks                  
+
+  UID pool and Access Ledger disagree         Deny launch/data        Relevant authority
+                                              access; preserve both   owners; no silent
+                                              records                 repair
+  -------------------------------------------------------------------------------------------
+
+The report found no production caller for `close(outcome=aborted)` and
+no automatic observer of unit failure after append. The owner has now
+accepted **one trusted V3 launch coordinator** as the sole responsibility
+owner for the append → activation/start sequence and for reconciliation
+when activation/start fails or the append outcome is uncertain. This is
+a responsibility-boundary decision, not an implemented caller.
+
+The exact event evidence/trigger for `close(outcome=aborted)`, crash
+recovery after coordinator/process/host interruption, idempotency, and
+resume orchestration remain OPEN and must be specified before
+implementation. In particular, absence of a worker or a timeout alone
+must not be treated as proof that an append is absent or that a UID is
+safe to release. `recover_uncertain()` remains an operator recovery
+action; it must not be called by E2, the broker request path or an
+untrusted helper. The coordinator must distinguish proven absent,
+committed and uncertain/degraded append outcomes using the existing
+store's evidence and approved recovery procedure.
+
+A failed unit is not proof that the UID is clean or releasable. E2
+findings, UID quarantine, unit stop, Access Ledger close and UID release
+remain distinct outcomes and authorities.
+
+## 8. Broker contract remains unchanged
+
+The broker's authorization principal remains `(unit, InvocationID)`. The
+later D6.5/D6.6 design uses per-message `SCM_PIDFD` → systemd
+unit/InvocationID resolution → cgroup cross-check → PIDFD revalidation.
+The worker is a direct broker client. No proxy is introduced.
+
+The broker: - derives identity from the actual message PIDFD, not client
+fields; - resolves the Access Ledger launch by actual
+unit/InvocationID; - resolves the corresponding UID-pool lease by the
+shared launch-attempt key; - checks actual worker credentials against
+the leased target UID and accepted namespace mapping; - denies if any
+binding is missing, stale, ambiguous or inconsistent.
+
+E2 evidence is a precondition and audit lineage, not a second broker
+authorization source. The broker does not rerun E2 or mutate E2,
+UID-pool or Access Ledger state.
+
+## 9. Explicitly unresolved items
+
+1.  Source/domain distinction: owner has accepted `RUNNING` as durable
+    authorization/lease recorded (lease clock starts at append); the
+    source-only report remains `SEMANTICS UNRESOLVED` because the code
+    documentation did not define that domain meaning. This semantic
+    choice is no longer an OPEN owner decision.
+2.  Actual production writer identity and OS-enforced file/directory
+    access boundary.
+3.  Whether existing `launch_id` is semantically suitable as
+    `launch_attempt_ref`.
+4.  E2 evidence persistence location, stable observation ID and unique
+    lookup by launch attempt.
+5.  Exact PIDFD acquisition and FD transfer to the independent
+    resolver/E2 observer.
+6.  Actual `GetUnitByPIDFD` availability and systemd version/behavior on
+    Lab.
+7.  The owner has accepted one trusted V3 launch coordinator as the
+    sole abort/recovery responsibility owner. Exact failure triggers,
+    evidence requirements, idempotency and crash-recovery/resume protocol
+    remain OPEN; no production caller currently exists in the searched
+    source scope.
+8.  Existing library commit/review status; both `ledger_v3.py` and
+    `ledger_store.py` are reported untracked in the inspected working
+    tree.
+9.  Broker implementation and D6.6b FD recipient isolation remain
+    absent/unverified in the searched scope.
+10. Permanent global uniqueness of Ledger `unit` must be reconciled
+    with systemd unit-name reuse/restart semantics before implementation.
+11. UID-pool implementation, E2 mapping/credential semantics and all
+    G0/D6.6b approvals remain OPEN.
+
+## 10. Acceptance criteria for a later technical review
+
+A later review may accept this integration only when it can demonstrate,
+with exact source and tests: - one existing Ledger append path, no
+second Ledger/journal; - a unique shared launch-attempt correlation key
+with unambiguous UID/E2/Ledger lineage; - OS-enforced writer
+authorization, not merely cooperative `flock`; - actual systemd
+unit/InvocationID obtained from a real PIDFD, not caller strings; - E2
+evidence persisted before launch authorization and bound to the same UID
+lease/attempt; - correct semantics for the Ledger state written before
+worker start; - deterministic failure handling for degraded/uncertain
+append and `ExecStart` failure; - broker authorization from actual
+per-message PIDFD and `(unit, InvocationID)`, with UID lease
+cross-check; - no E2 lifecycle authority, no duplicate source of truth,
+no proxy, and no silent fallback.
+
+This document does not authorize tests, implementation or Lab runtime
+work. Any runtime inspection requires a separate explicit owner
+authorization after the documentary contract is reviewed.
+
+## 11. Evidence provenance and status
+
+Source-specific findings derive from the owner-provided Claude report
+dated 2026-12-13T10:13Z, SHA-256:
+
+`446cf55e643c0667102ec9ded1d40506d083ee688eb38b4fdb7c78881ad36084`
+
+The report's scope excludes `protocols/results/`, archives, V2, host
+inventory, DB, `/proc`, systemd runtime and application execution.
+Pattern searches cannot exclude dynamic dispatch or code outside the
+searched scope. ChatGPT has not independently accessed the Lab
+repository or runtime.
+
+-   HD-E2-09: ACCEPTED.
+-   HD-E2-01...08: OPEN.
+-   E2-D04: OPEN.
+-   G0-VAL-E2 / G0: OPEN.
+-   D6.6b: NOT APPROVED.
+-   Per-Class Draft 0.12: unchanged / NOT APPROVED.
+-   No implementation, tests, DB/runtime/host inventory, permissions,
+    production action, commit or push.
+
+
+---
+
+## 11. Draft 0.2 — source adjudication of `RUNNING`, abort/recovery and identity reuse
+
+The bounded Claude read-only source report dated 2026-12-13T10:29Z has now been reviewed and adjudicated in:
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_RUNNING_SEMANTICS_AND_ABORT_RESUME_SOURCE_ADJUDICATION_DRAFT_01.md`
+
+**Verdict: `SEMANTICS UNRESOLVED`.**
+
+The inspected implementation treats `RUNNING` as a recorded launch authorization with an active lease; it does not check that a worker has started. However, the inspected documentation does not define `RUNNING` in that domain sense. The source report also found no production caller for abort compensation or resume after append/worker-start failure. Thus the source result does not prove incompatibility, but it is insufficient to approve pre-start append.
+
+### 11.1 Owner decision at Draft 0.2 — superseded by Draft 0.3 acceptance
+
+At Draft 0.2, the domain meaning of `RUNNING` was awaiting owner
+selection. This was resolved by the owner on 2026-12-13 and is recorded
+in §12: `RUNNING` means durable authorization/lease recorded, not worker
+execution; the lease clock begins at append and includes pre-start delay.
+
+### 11.2 Owner decision at Draft 0.2 — superseded in part by Draft 0.3
+
+At Draft 0.2, the trusted abort/recovery responsibility owner was not
+selected. The owner has now accepted one trusted V3 launch coordinator as
+the sole responsibility owner for append → activation/start and
+coordination of failed/uncertain-outcome reconciliation. The detailed
+evidence trigger, crash recovery, idempotency and resume protocol remain
+OPEN. Every resume requires a new `launch_id`; the source report also
+identifies permanent uniqueness constraints on `unit` and
+`invocation_id`.
+
+This selects a responsibility boundary only; no implementation
+authority or production caller is created.
+
+### 11.3 Additional identity constraint
+
+The source report says `unit` is globally unique across Ledger history. A reusable systemd unit name may therefore collide on a later invocation/restart. The intended systemd unit lifecycle must be reconciled with this identity rule before implementation. Do not silently relax Ledger uniqueness or invent a naming scheme.
+
+### 11.4 Current gate
+
+- Source inspection: completed within Claude's reported repository/search scope only.
+- Semantic verdict: `SEMANTICS UNRESOLVED`.
+- Pre-start Ledger append: **NOT APPROVED**.
+- `ExecStartPre` and PIDFD/systemd binding: candidate only.
+- Abort/recovery responsibility owner: ACCEPTED as one trusted V3 launch coordinator; exact trigger/crash recovery protocol: OPEN.
+- Unit-name reuse vs permanent uniqueness: OPEN.
+- No tests, runtime, DB, `/proc`, systemd runtime, writes, permissions, implementation, production action, commit or push.
+
+
+## 12. Draft 0.3 — owner decisions recorded (2026-12-13)
+
+The owner explicitly accepted the two proposed D04 domain/responsibility
+decisions:
+
+1. **`RUNNING` domain meaning — ACCEPTED:** durable authorization/lease
+   recorded, not worker-start proof. The lease clock begins at the
+   durable Ledger append and includes pre-start delay. No new state or
+   schema is introduced.
+2. **Abort/recovery responsibility — ACCEPTED:** one trusted V3 launch
+   coordinator is the sole responsibility owner for the append →
+   activation/start sequence and reconciliation of failed/uncertain
+   outcomes.
+
+The second decision does not yet define the exact evidence-triggered
+`close(aborted)` condition, crash recovery after coordinator/process/host
+interruption, idempotency, or resume protocol. Those remain OPEN. The
+source-only verdict remains `SEMANTICS UNRESOLVED` as a description of
+what the inspected source/docs established independently; the owner
+decision now supplies the missing domain definition.
+
+**Remaining immediate blocker:** Ledger `unit` is reported globally
+unique across history, while systemd commonly reuses stable unit names.
+This contract does not invent a naming scheme or relax Ledger uniqueness.
+That identity/lifecycle relationship must be resolved from source/design
+evidence before implementation. Writer OS authorization, actual PIDFD /
+systemd identity binding, E2 persistence/lineage, degraded-append
+reconciliation, broker implementation and FD isolation also remain OPEN.
+
+No code, tests, DB/runtime, permissions, production action, commit or
+push is authorized. Pre-start append remains NOT APPROVED.
+
+**Owner upload confirmation:** the owner reports that the updated
+document set has been uploaded to Lab. This is recorded as
+owner-reported only; ChatGPT has not independently verified Lab file
+contents, hashes or runtime state.
+
+
+---
+
+## 13. Draft 0.4 — bounded source review of Ledger `unit` identity vs systemd lifecycle
+
+The owner confirmed upload of the R8.8 set (owner-reported only) and agreed to proceed with the next bounded source-only task. The next task is specified in:
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_READ_ONLY_LEDGER_UNIT_IDENTITY_AND_SYSTEMD_REUSE_INSPECTION_TASK_DRAFT_01.md`
+
+The review must establish the actual V3 unit naming/reuse design from repository source and documentation, not from general systemd capabilities. It must trace Ledger uniqueness across launch, close, lapse and resume; enumerate actual V3 systemd unit definitions and callers; and classify repeat-launch, restart, resume and retry scenarios with `UNKNOWN` where evidence is absent.
+
+No uniqueness relaxation, naming scheme, transient/template-unit policy or new abstraction is selected. The review is read-only and excludes tests execution, application execution, DB, `/proc`, systemd manager/runtime, host inventory, permissions, production, staging, commit and push.
+
+**Current unit-identity gate:** OPEN pending Claude's report. The verdict must be exactly one of `COMPATIBLE — EXISTING PER-ATTEMPT UNIT IDENTITY PROVEN`, `INCOMPATIBLE — STABLE UNIT REUSE REQUIRED`, or `UNRESOLVED — UNIT LIFECYCLE NOT SPECIFIED`. Even a compatible verdict closes only this documentary blocker; pre-start append remains NOT APPROVED pending all other gates.
+
+**Current statuses unchanged:** HD-E2-09 ACCEPTED; HD-E2-D04-RUNNING-01 ACCEPTED; HD-E2-D04-ABORT-02 ACCEPTED at responsibility-boundary level; HD-E2-01...08 OPEN; E2-D04 OPEN; G0/G0-VAL-E2 OPEN; D6.6b NOT APPROVED; Per-Class Draft 0.12 unchanged / NOT APPROVED.
+
+
+---
+
+## 14. Draft 0.5 — adjudication of Ledger `unit` uniqueness/systemd lifecycle report
+
+Claude's owner-provided source-only report dated 2026-12-13T11:41Z returned
+`UNRESOLVED — UNIT LIFECYCLE NOT SPECIFIED`.
+
+### 14.1 Established Ledger behavior (as reported)
+
+- `_UNIT` validates the `pishadow-exp-...service` form; `_prep_launch`
+  applies the same uniqueness checks to both `launch` and `resume`.
+- `launch_id`, `invocation_id` and `unit` are rejected with
+  `DUPLICATE_ID` when already present in their respective state indexes.
+- The report found no deletion of `State.units`, `launch_ids` or
+  `invocations` on close, resume, lease lapse or expiry. Replay rebuilds
+  the indexes from envelopes.
+- Therefore, within the inspected Ledger implementation, each
+  launch/resume record requires a new `unit`, a new `launch_id` and a new
+  `invocation_id`. The report identifies `find_launch` as the only reader
+  of `State.units`, keyed by one unit value.
+
+This is source behavior reported by Claude, not yet an independently
+verified ChatGPT source inspection. The global uniqueness rule is not
+described in the cited Ledger document and remains an implementation
+constraint that must be made explicit in the integration contract.
+
+### 14.2 What the repository review did not establish
+
+The searched V3 scope contained only an unrelated oneshot exchange-info
+collector and its timer. No experiment worker unit, launcher, template or
+transient unit definition, production launch caller, restart policy or
+retry design was found. The report excluded `protocols/results/` and
+`review_archives/`; it did not inspect V2. Accordingly, neither
+per-attempt unit identity nor stable-unit reuse is an established V3
+design decision.
+
+The report's scenario matrix leaves systemd behavior `UNKNOWN`. The
+Ledger rejection of reusing a unit name is established as code behavior;
+it does not by itself prove what systemd requires or what the intended V3
+launcher lifecycle should be.
+
+### 14.3 Adjudication and constraints
+
+- **Source-review verdict:** `UNRESOLVED — UNIT LIFECYCLE NOT SPECIFIED`.
+- Do not relax permanent/global Ledger uniqueness.
+- Do not assume a reusable stable unit name can produce another accepted
+  Ledger launch/resume record.
+- Do not select a template/transient unit strategy by inference.
+- Do not treat test values containing attempt numbers as an accepted
+  production naming contract.
+- No implementation or runtime verification follows from this report.
+
+### 14.4 Next bounded evidence step
+
+The only identified uninspected V3 repository areas explicitly named by
+the report as possible design evidence are `protocols/results/` and
+`review_archives/`. A narrowly scoped read-only handoff has been prepared:
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_READ_ONLY_UNIT_LIFECYCLE_EVIDENCE_GAP_CLOSURE_INSPECTION_TASK_DRAFT_01.md`
+
+It must classify material by authority (accepted, working proposal,
+historical, test/measurement, or mere mention). If no authoritative V3
+unit-lifecycle decision exists in those areas, the remaining issue returns
+to the owner as an explicit design decision. V2 is not searched because
+V3 is a new research lab and V2 is not its architecture/source of truth.
+
+**Current gate:** unit uniqueness vs intended systemd lifecycle remains
+OPEN. Abort/crash-recovery details, writer OS authorization, actual
+PIDFD/systemd binding, E2 persistence/lineage, degraded-append
+reconciliation, broker implementation and FD isolation remain OPEN.
+Pre-start Ledger append remains **NOT APPROVED**.
+
+No code, tests, DB/runtime, `/proc`, systemd runtime, host inventory,
+permissions, production action, commit or push was performed or
+authorized.

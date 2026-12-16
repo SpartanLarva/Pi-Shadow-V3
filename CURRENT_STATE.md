@@ -11,7 +11,7 @@
 | Contents before BOOTSTRAP-001 | Empty: a fresh clone had no commits and no files | VERIFIED — `git clone` output and `git log` on 2026-12-16 |
 | Contents now | Directory structure, six root documents, handoff templates, the BOOTSTRAP-001 task copy and report | VERIFIED — see [BOOTSTRAP-001 report](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT.md) |
 | Remote publication of the BOOTSTRAP-001 commits | PUBLISHED — branch `main` pushed on 2026-12-16 after the Owner installed the Claude GitHub App; remote ref verified with `git ls-remote` | [Report 3](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT-3.md) |
-| Imported project history | **None.** Prior continuity records, contracts and registers are held outside this repository | VERIFIED (absence) |
+| Imported project history | 403 original historical records imported (documentation only) into [`history/v3-baseline/`](history/v3-baseline/) by REPO-IMPORT-001; each has an entry in the [provenance register](history/PROVENANCE_REGISTER.md); SHA-256 of every file recalculated on the source host and in this repository (403/403 equal). Imported on 2026-12-16 in a local commit; **not pushed** (push NOT AUTHORIZED until the Owner says so). Content of the records is NOT VERIFIED against any live system | [Import report](handoffs/claude_to_chatgpt/REPO-IMPORT-001-REPORT.md) |
 
 ## 2. Project
 
@@ -57,4 +57,4 @@ Accepted Owner decisions are listed in [DECISION_LOG.md](DECISION_LOG.md).
 
 ## 6. Where the history lives
 
-Detailed contracts, registers, continuity packages and review records are held outside this repository (the Owner's private storage and Project). They are not mirrored here. Importing any of it into this public repository requires an Owner decision on what may be published.
+The imported records under `history/` are historical evidence as of their own dates. This repository does not re-assert any status inside them. 6 of the 409 examined source files were not imported (see the provenance register). The Master Continuity `R10.25` in the import is the latest authority record found; `CURRENT_STATE.md` sections above remain a separate transcription layer. Runtime and production state: `UNKNOWN`.

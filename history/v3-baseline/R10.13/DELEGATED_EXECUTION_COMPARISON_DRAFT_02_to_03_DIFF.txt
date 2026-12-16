@@ -1,0 +1,264 @@
+--- /dev/fd/63	2026-12-14 14:45:24.337875708 +0000
++++ /dev/fd/62	2026-12-14 14:45:24.337875708 +0000
+@@ -1,14 +1,14 @@
+ # PHASE 1C-0 / E2-D04
+-# Coordinator Lifecycle — Three-Topology Technical Feasibility Comparison
++# Coordinator Lifecycle — Persistent, On-Demand and Delegated-Execution Comparison
+ 
+-**Draft 0.2 — DOCUMENT-ONLY TECHNICAL COMPARISON — PROPOSED / NOT APPROVED**
++**Draft 0.3 — DOCUMENT-ONLY TECHNICAL COMPARISON — PROPOSED / NOT APPROVED**
+ 
+-**Baseline:** Draft 0.1 (SHA-256 `1282fd60b8254ad4ac364d7ac234eee1a46328bfc68ae1ef97528e486dd013a5`, 29,503 B), preserved unchanged. Revision log §16. In this draft the Hybrid model is labelled **H** (it was "C" in Draft 0.1) to avoid collision with Owner Decision Review Draft 0.5 "Option C — Keep D-02.A OPEN" and with capabilities C1–C12.
++**Baseline:** Draft 0.2 (`PHASE_1C_0_E2_D04_COORDINATOR_THREE_TOPOLOGY_FEASIBILITY_COMPARISON_DRAFT_02.md`, SHA-256 `7b68b4ba0e2fda469e6308f887eb7e940def30dd7caf237eb8c72b4f18632687`, 39,389 B), preserved unchanged. Draft 0.1 SHA-256 `1282fd60b8254ad4ac364d7ac234eee1a46328bfc68ae1ef97528e486dd013a5`. Revision log §16. This draft is a terminological and classification correction only. The arrangement labelled "Hybrid" in Draft 0.1 and "H" in Draft 0.2 is renamed "Persistent Coordinator with delegated execution" (label A-D) and is not a separate lifecycle topology or a D-02.A owner option. The classification is documentary and does not approve the delegated-execution architecture.
+ 
+ **Decision domain:** D-02.A — Coordinator lifecycle/deployment model  
+ **Date:** 2026-12-14  
+ **Status:** Technical assessment input — no topology selected  
+-**Purpose:** Compare Persistent, On-Demand and Hybrid Coordinator lifecycle models against the existing C1–C12 and RD capability boundary.
++**Purpose:** Compare the Persistent Coordinator, the On-Demand Coordinator and the Persistent Coordinator with delegated execution against the existing C1–C12 and RD capability boundary.
+ 
+ ---
+ 
+@@ -16,27 +16,27 @@
+ 
+ The existing evidence does not demonstrate a complete, safe V3 launch lifecycle for either the Persistent or On-Demand Coordinator model.
+ 
+-A third model is therefore included:
++Delegated execution is assessed as an execution arrangement of the Persistent Coordinator, not as a separate Coordinator lifecycle topology or a new D-02.A owner option.
+ 
+-**Hybrid — one persistent logical Coordinator responsibility owner, with bounded on-demand control-task execution delegated to short-lived processes.**
++**Persistent Coordinator with delegated execution (A-D)** — one persistent logical Coordinator responsibility owner and a continuously running Coordinator, with bounded control-task execution delegated to short-lived processes.
+ 
+-The Hybrid model is not defined as multiple independent Coordinators. The persistent Coordinator remains the sole logical owner of orchestration and failure-reconciliation decisions under HD-E2-D04-ABORT-02. Short-lived processes may execute bounded delegated tasks, but do not acquire independent lifecycle, reconciliation, Ledger or UID-pool authority.
++The delegated-execution arrangement is not defined as multiple independent Coordinators. The persistent Coordinator remains the sole logical owner of orchestration and failure-reconciliation decisions under HD-E2-D04-ABORT-02. Short-lived processes may execute bounded delegated tasks, but do not acquire independent lifecycle, reconciliation, Ledger or UID-pool authority.
+ 
+-This distinction is essential. If short-lived processes independently accept launch requests, decide recovery, maintain their own durable attempt state or mutate authoritative resources outside the accepted boundaries, the proposed Hybrid model becomes a multi-Coordinator design and is not the model assessed here.
++This distinction is essential. If short-lived processes independently accept launch requests, decide recovery, maintain their own durable attempt state or mutate authoritative resources outside the accepted boundaries, the arrangement becomes a multi-Coordinator design and is not the arrangement assessed here.
+ 
+ **Current technical conclusion:**
+ 
+-- Persistent: NOT DEMONSTRATED.
+-- On-Demand: NOT DEMONSTRATED.
+-- Hybrid: NOT DEMONSTRATED; a candidate architecture requiring additional proof.
++- Persistent Coordinator: NOT DEMONSTRATED.
++- On-Demand Coordinator: NOT DEMONSTRATED.
++- Persistent Coordinator with delegated execution: NOT DEMONSTRATED; an execution arrangement requiring additional proof. No advantage of delegation is demonstrated.
+ 
+-The Hybrid model may provide a useful separation between continuous lifecycle ownership and bounded execution. It also introduces a second process-lifecycle boundary and therefore additional supervision, dispatch, completion, timeout and crash-reconciliation requirements.
++Delegated execution may provide a useful separation between continuous lifecycle ownership and bounded execution. It also introduces a second process-lifecycle boundary and therefore additional supervision, dispatch, completion, timeout and crash-reconciliation requirements.
+ 
+ No topology is selected by this document. D-02.A remains OPEN.
+ 
+ ## 2. Scope and terminology
+ 
+-### 2.1 Three models
++### 2.1 Three execution arrangements
+ 
+ **A — Persistent Coordinator**
+ 
+@@ -48,7 +48,7 @@
+ 
+ A trusted trigger starts a Coordinator process for a bounded launch or reconciliation task. The process performs the relevant work and exits. Durable evidence outside the process must support discovery and resumption.
+ 
+-**H — Hybrid Coordinator**
++**A-D — Persistent Coordinator with delegated execution**
+ 
+ One persistent process remains the single logical Coordinator responsibility owner. It may delegate bounded control tasks to short-lived execution processes.
+ 
+@@ -99,13 +99,13 @@
+ 
+ ### 2.4 Relationship to the D-02.A owner options
+ 
+-Brief Draft 0.2 §4 defines D-02.A as a choice between a persistent V3 control service and an on-demand launch coordinator process. Owner Decision Review Draft 0.5 offers Options A, B and C (keep OPEN). This document does not add an owner option and does not change that option set.
++Brief Draft 0.2 §4 defines D-02.A as a choice between a persistent V3 control service and an on-demand launch coordinator process. These remain the existing owner choices. Owner Decision Review Draft 0.5 offers Options A, B and C (keep OPEN); Option C — Keep OPEN is unchanged. This document adds no owner option.
+ 
+-Hybrid is analysed as a candidate. A Persistent Coordinator that adds delegated short-lived tasks is a Hybrid by this document's definition (Persistent already allows delegation as "optional, not inherent", §8). Hybrid therefore does not change the Coordinator lifecycle, which is persistent; it concerns an execution arrangement for bounded tasks. Delegating pre-start or launch steps overlaps the D-02.B, D-02.C and D-03 domains, which this document does not decide. Whether Hybrid becomes an owner-selectable D-02.A option, or is treated as a variant of the persistent option, requires an explicit owner or Brief scope decision.
++Persistent Coordinator with delegated execution is a possible variant of the Persistent Coordinator (Persistent already allows delegation as "optional, not inherent", §8). It does not change the Coordinator lifecycle, which is persistent; it concerns an execution arrangement for bounded tasks. It requires a separate technical and scope assessment. Delegating pre-start or launch steps overlaps the D-02.B, D-02.C and D-03 domains, which this document does not decide.
+ 
+ ## 3. Authority and safety boundaries to be preserved
+ 
+-All three models must preserve these boundaries, each as classified by its source. Rows whose source classification differs between documents are marked and are not resolved here.
++All three execution arrangements must preserve these boundaries, each as classified by its source. Rows whose source classification differs between documents are marked and are not resolved here.
+ 
+ | Domain | Required boundary |
+ |---|---|
+@@ -133,7 +133,7 @@
+ 
+ The topology does not create or remove the foundational requirements.
+ 
+-| Capability | Current evidence/status | Persistent | On-Demand | Hybrid |
++| Capability | Current evidence/status | Persistent | On-Demand | Persistent with delegated execution |
+ |---|---|---|---|---|
+ | C1 — Trusted launch-request intake | No authenticated V3 intake path demonstrated in searched scope | Required | Required | Required; persistent location is possible, not approved |
+ | C2 — Durable pending-attempt identity | No producer or proven durable anchor | Required | Required | Required; process delegation does not supply durability |
+@@ -144,12 +144,12 @@
+ | RD — Reconciliation decision | Responsibility boundary accepted; procedure OPEN | Coordinator decides | Coordinator decides within bounded invocation | Persistent Coordinator decides; delegate must not independently decide |
+ | C7 — Same-writer uncertain-append recovery | Same-writer responsibility accepted; caller/trigger/procedure OPEN and NOT AUTHORIZED | Same restriction | Same restriction | Same restriction; delegation does not grant another writer identity |
+ | C8 — Actual systemd identity attestation | PIDFD provenance/effective authorization not proven | Required | Required | Required; task delegation cannot replace actual identity evidence |
+-| C9 — Worker exit/crash and safe resume | Detection and process-absence proof not demonstrated | Required | Required | Required for the worker. Parent and delegated-task crash handling are C4/C5 requirements plus the Hybrid-specific requirements below, not C9 |
++| C9 — Worker exit/crash and safe resume | Detection and process-absence proof not demonstrated | Required | Required | Required for the worker. Parent and delegated-task crash handling are C4/C5 requirements plus the delegated-execution-specific requirements below, not C9 |
+ | C10 — Durable pre-append serialization | No durable serialization point demonstrated | Required | Required across invocations | Required across requests and delegated tasks; parent memory/queue is insufficient |
+ | C11 — Evidence preservation/fail-closed behavior | Coordinator-level procedure not demonstrated | Required | Required | Required; task results must not become inferred success |
+-| C12 — Interrupted-allocation invariants | I-1/I-2 OPEN / NOT PROVEN | Required | Required | Required; Hybrid does not resolve allocation ordering |
++| C12 — Interrupted-allocation invariants | I-1/I-2 OPEN / NOT PROVEN | Required | Required | Required; delegated execution does not resolve allocation ordering |
+ 
+-**Hybrid-specific requirements outside C1–C12** (`Inference`; not accepted requirements): task dispatch contract; task identity and correlation; result delivery; task timeout and supervision; privilege containment of delegated processes. None is demonstrated. See §7.4 for the durable-correlation question.
++**Delegated-execution-specific requirements outside C1–C12** (`Inference`; not accepted requirements): task dispatch contract; task identity and correlation; result delivery; task timeout and supervision; privilege containment of delegated processes. None is demonstrated. See §7.4 for the durable-correlation question.
+ 
+ C1–C3 remain foundational gaps. No topology may treat process availability, a trigger or delegation as a substitute for authenticated intake, durable attempt identity or UID-pool authority.
+ 
+@@ -174,7 +174,7 @@
+ - No separate Coordinator invocation for each request.
+ - Natural location for ongoing monitoring and reconciliation scheduling.
+ - Potentially simpler visibility of queues and progress.
+-- Fewer process hand-off boundaries than the Hybrid model.
++- Fewer process hand-off boundaries than the Persistent Coordinator with delegated execution.
+ 
+ ### 5.3 Costs and failure modes
+ 
+@@ -225,7 +225,7 @@
+ 
+ No authenticated invocation path or Coordinator resumption mechanism was demonstrated. This is not a host-wide scheduler absence claim.
+ 
+-## 7. Model H — Hybrid Coordinator
++## 7. Model A-D — Persistent Coordinator with delegated execution
+ 
+ ### 7.1 Operating form
+ 
+@@ -260,7 +260,7 @@
+ 
+ ### 7.3 Additional costs and failure modes
+ 
+-Hybrid has all material lifecycle requirements of the Persistent model and adds delegated-process concerns:
++The Persistent Coordinator with delegated execution has all material lifecycle requirements of the Persistent model and adds delegated-process concerns:
+ 
+ - Parent-service supervision and restart remain necessary.
+ - Dispatch and completion must be correlated to durable attempts.
+@@ -297,15 +297,15 @@
+ 
+ `NOT DEMONSTRATED`.
+ 
+-In the searched V3 source scope, the existing source does not demonstrate the persistent Coordinator, delegated task runner, trusted dispatch, durable task correlation, parent restart discovery or safe task completion protocol. Hybrid is a new candidate design, not an existing V3 capability.
++In the searched V3 source scope, the existing source does not demonstrate the persistent Coordinator, delegated task runner, trusted dispatch, durable task correlation, parent restart discovery or safe task completion protocol. Delegated execution is a new candidate arrangement, not an existing V3 capability.
+ 
+-## 8. Three-model comparison
++## 8. Three-arrangement comparison
+ 
+-| Criterion | Persistent | On-Demand | Hybrid |
++| Criterion | Persistent | On-Demand | Persistent with delegated execution |
+ |---|---|---|---|
+-| Logical Coordinator responsibility owners | One | One responsibility across invocations; no invocation is a separate authority (same requirement as Hybrid) | One persistent logical owner |
++| Logical Coordinator responsibility owners | One | One responsibility across invocations; no invocation is a separate authority (same requirement as for the Persistent Coordinator with delegated execution) | One persistent logical owner |
+ | Always-running control process | Yes | No | Yes |
+-| Short-lived delegated control processes | Optional, not inherent | The Coordinator itself is short-lived | Yes, by definition of this Hybrid candidate |
++| Short-lived delegated control processes | Optional, not inherent | The Coordinator itself is short-lived | Yes, by definition of this arrangement |
+ | Parent/supervisor lifecycle | Required | Trigger lifecycle required | Required |
+ | Durable attempt evidence | Required | Required | Required |
+ | Durable task correlation | Not applicable as a separate delegation layer | Invocation/attempt correlation required | Required for every delegated task |
+@@ -313,14 +313,14 @@
+ | Pre-append serialization | Durable mechanism required | Durable mechanism required across invocations | Durable mechanism required across parent and task processes |
+ | Liveness | Service progress and stall detection | Trigger and invocation progress | Parent progress plus delegated-task progress |
+ | Reconciliation decision owner | Coordinator process | Coordinator invocation | Persistent logical Coordinator only |
+-| Additional process-boundary complexity | Lower | Invocation boundary | Highest of the three candidates |
++| Additional process-boundary complexity | Lower | Invocation boundary | Highest of the three arrangements |
+ | Current V3 feasibility | Not demonstrated | Not demonstrated | Not demonstrated |
+ 
+ This table is qualitative. It does not assign numerical scores or claim that a process boundary is inherently safer.
+ 
+ ## 9. Failure-point comparison
+ 
+-| Failure scenario | Persistent | On-Demand | Hybrid |
++| Failure scenario | Persistent | On-Demand | Persistent with delegated execution |
+ |---|---|---|---|
+ | Request arrives while Coordinator unavailable | Service must recover and rediscover it | Trigger must start a valid invocation | Service must recover and rediscover it |
+ | Coordinator crashes before durable attempt evidence | In-memory state is insufficient | Invocation memory is lost | Parent and task memory are insufficient |
+@@ -336,7 +336,7 @@
+ 
+ No model may infer `PROVEN_ABSENT`, process absence, lease release eligibility or safe UID reuse from a timeout, missing heartbeat or process exit alone.
+ 
+-### 9.1 Hybrid scenario dispositions
++### 9.1 Scenario dispositions for the Persistent Coordinator with delegated execution
+ 
+ For each scenario: the evidence needed to classify it, what may not be inferred, and the disposition within this assessment. These are evidence and fail-closed statements, not recovery procedures; every mechanism and procedure is OPEN or NOT PROVEN. Common fact from the accepted ORDER-04 order: worker `ExecStart` follows the durable Ledger append, so a failure before that append does not by itself mean a worker executed; pre-append UID and unit side effects may still exist.
+ 
+@@ -369,15 +369,15 @@
+ 
+ Primary complexity: trusted trigger, durable invocation correlation, retries and cross-invocation serialization.
+ 
+-### 10.3 Hybrid
++### 10.3 Persistent Coordinator with delegated execution
+ 
+ Primary operational risk: the persistent owner and delegated task processes disagree about whether a task started, completed or may safely be repeated.
+ 
+ Primary complexity: all Persistent requirements plus task dispatch, task identity, task lifecycle, result delivery, parent/task crash handling and privilege containment.
+ 
+-**Inference:** Hybrid is likely to have the highest process-orchestration complexity. It is justified only if bounded execution materially improves isolation, fault containment or operational control enough to offset those additional failure boundaries.
++**Inference:** The Persistent Coordinator with delegated execution is likely to have the highest process-orchestration complexity. It is justified only if bounded execution materially improves isolation, fault containment or operational control enough to offset those additional failure boundaries.
+ 
+-A Hybrid design that adds processes but retains all work in the parent, or that gives child processes independent decision authority, does not demonstrate such a benefit.
++A delegated-execution design that adds processes but retains all work in the parent, or that gives child processes independent decision authority, does not demonstrate such a benefit.
+ 
+ ## 11. Conditional suitability
+ 
+@@ -397,7 +397,7 @@
+ - concurrency is serialized before external side effects;
+ - retries are idempotent and evidence-based.
+ 
+-**Hybrid is a suitable candidate if:**
++**Persistent Coordinator with delegated execution is a suitable arrangement if:**
+ - the persistent parent is demonstrably the single logical Coordinator owner;
+ - delegated tasks have bounded contracts and no independent authority;
+ - parent and task interruption can be reconciled from authoritative evidence whose existence is demonstrated (§7.4 durable-correlation question);
+@@ -410,7 +410,7 @@
+ 
+ ## 12. Recommended technical evaluation
+ 
+-Do not select a topology yet. Evaluate the Hybrid candidate against the same failure scenarios as Persistent and On-Demand.
++Do not select a topology yet. Evaluate the delegated-execution arrangement against the same failure scenarios as Persistent and On-Demand.
+ 
+ The next evidence package should answer:
+ 
+@@ -423,26 +423,28 @@
+ 7. **UID boundary:** Can delegated execution avoid UID-pool mutation and avoid inferring lease release from timeout or missing liveness?
+ 8. **Liveness:** Can the system distinguish a live parent with no progress from a healthy idle parent, and a live task from a stalled task?
+ 9. **Operational benefit:** Which concrete failure or isolation problem is solved by delegation that a Persistent Coordinator alone cannot solve?
+-10. **Complexity:** Does the Hybrid model reduce a measured risk, or merely add a process boundary?
++10. **Complexity:** Does delegated execution reduce a measured risk, or merely add a process boundary?
+ 
+ The evaluation must not choose an implementation mechanism, credential model, UID-pool persistence design, recovery procedure or production path.
+ 
+ ## 13. Recommendation
+ 
+-**Recommendation: treat Hybrid as an analysis candidate for D-02.A and do not select it. Its place among owner-selectable options requires the scope decision in §2.4.**
++**Recommendation: no topology is selected. Delegated execution is assessed as an execution arrangement of the Persistent Coordinator, not as a new D-02.A owner option, and is not an approved architecture. It requires a separate technical and scope assessment.**
+ 
+-The current evidence does not establish a winner among the three models.
++The current evidence does not establish a winner among the three arrangements, and no advantage of delegation is demonstrated.
+ 
+-Whether Hybrid is coherent with the single-owner boundary of ABORT-02 is the open question in §12 item 1. It could be coherent only if the constraints in §7.4 hold: one persistent logical Coordinator owner with short-lived delegated control-task executors that have no independent authority. That is not demonstrated.
++Whether delegated execution is coherent with the single-owner boundary of ABORT-02 is the open question in §12 item 1. It could be coherent only if the constraints in §7.4 hold: one persistent logical Coordinator owner with short-lived delegated control-task executors that have no independent authority. That is not demonstrated.
+ 
+-The most important question is not whether Hybrid is possible. It is whether delegation provides a measurable safety or operational advantage over a single Persistent Coordinator without introducing a second lifecycle authority.
++The most important question is not whether delegation is possible. It is whether delegation provides a measurable safety or operational advantage over a single Persistent Coordinator without introducing a second lifecycle authority.
++
++All technical and operational unknowns remain `OPEN` or `NOT PROVEN`.
+ 
+ D-02.A remains `OPEN`.
+ 
+ ## 14. Explicit non-decisions and non-authorization
+ 
+ This assessment does not decide:
+-- Persistent, On-Demand or Hybrid topology;
++- Persistent or On-Demand Coordinator lifecycle, or the use of delegated execution;
+ - whether the Coordinator and trusted Ledger writer are the same process;
+ - delegated process identity, UID, GID, groups, capabilities or credentials;
+ - intake owner or authentication mechanism;
+@@ -501,6 +503,7 @@
+ |---|---|
+ | Draft 0.1 | Initial three-topology comparison. Hybrid defined as one persistent logical Coordinator owner plus bounded short-lived delegated control-task execution. |
+ | Draft 0.2 | Corrective revision after adversarial review. Hybrid relabelled H; §2.4 added (relationship to D-02.A options, Hybrid versus Persistent, overlap with D-02.B/C and D-03); §3 reclassified "to be preserved, as classified by each source" with Ledger and wider-E2 discrepancies marked; §7.1, §7.3, §7.4 delegated-authority wording tightened (no independent retry, resume, classification, UID release, `recover_uncertain()` or Ledger mutation; Ledger mutation not "evidence only"); durable task-correlation question added; §8 On-Demand owner cell aligned; §9.1 ten-scenario dispositions added; §4 C9 corrected and Hybrid-specific requirements listed; §7.2 benefits qualified; §7.5 scope qualifier; §13 wording; §15 Broker hash corrected to `…52e18d13066c…` and statement classes added. |
++| Draft 0.3 | Terminological and classification correction only. Title changed to "Coordinator Lifecycle — Persistent, On-Demand and Delegated-Execution Comparison". The arrangement formerly called Hybrid (Draft 0.1) and "H" (Draft 0.2) is now "Persistent Coordinator with delegated execution" (label A-D); the "third model" wording is replaced by the statement that delegated execution is an execution arrangement of the Persistent Coordinator, not a separate lifecycle topology or a new D-02.A owner option. §2.4 restates the existing owner choices (Persistent and On-Demand from Brief Draft 0.2; Option C — Keep OPEN from Owner Decision Review Draft 0.5) and that delegated execution needs a separate technical and scope assessment. §13 recommendation restated without topology selection or advantage claim. Table headers and wording of the third column updated. No change to C1–C12, RD, §9.1 dispositions, the durable task-correlation question, source hashes or any authority boundary. |
+ | Unchanged | All accepted decisions, authority boundaries, open items, gates and non-authorization statuses. No topology selected. D-02.A `OPEN`. |
+ 
+ **Document status:** `PROPOSED / NOT APPROVED`. This is technical decision input only, not an owner decision, implementation approval or production authorization.
+\ No newline at end of file

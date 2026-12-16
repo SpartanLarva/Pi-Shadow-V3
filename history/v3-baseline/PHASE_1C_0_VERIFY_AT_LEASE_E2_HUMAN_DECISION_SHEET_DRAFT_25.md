@@ -1,0 +1,705 @@
+# Phase 1C-0 --- VERIFY-AT-LEASE E2 Human Decision Sheet (DRAFT 0.25)
+
+**Статус:** HUMAN DECISION WORKSHEET --- HD-E2-09 AND THE TWO E2-D04
+DECISIONS ACCEPTED; HD-E2-01...08 REMAIN OPEN; NOT A PHASE APPROVAL.\
+**Свързан критерий:** `G0-VAL-E2`.\
+**Основен design source:**
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_G0_DESIGN_SPEC_DRAFT_01.md`.\
+**Current register:**
+`PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_040.md`.\
+**G0:** OPEN. **G0-VAL-E2:** OPEN. **D6.6b:** NOT APPROVED.
+
+## 1. Цел и правила
+
+Този лист събира само въпросите, по които е необходимо изрично човешко
+решение или приемане на остатъчен риск. Той не прехвърля техническия
+дизайн върху човека и не иска човешки избор на конкретни команди,
+библиотеки или enumeration инструменти.
+
+-   Непопълнен ред означава **OPEN**, а не подразбиращо се съгласие.
+-   Не се приема решение само защото е предложено в дизайн документ.
+-   Решенията се записват с точен scope, условие, приет остатъчен риск,
+    acceptance criterion, нужни доказателства и trigger за повторен
+    review.
+-   Когато решението зависи от реални Lab paths/namespaces/visibility,
+    първо е необходима отделно разрешена read-only inventory. Този лист
+    не разрешава такава inventory.
+-   Техническите методи и evidence contracts се подготвят документално;
+    човешкото решение е за scope, policy, authority и приемане на риска.
+
+## 2. Решения за човешко приемане
+
+### HD-E2-01 --- Pending signals / timers (E2-D07)
+
+**Въпрос:** Да бъдат ли pending signals/timers задължителен E2 клас,
+условен клас или изрично изключени от първоначалния declared scope?
+
+-   Източниковата формулировка е „там, където са приложими и проверими".
+-   Не се допуска implementation convenience да реши задължителността.
+-   Ако са задължителни, техните точни subtypes, scope и observability
+    contract трябва да бъдат дефинирани преди приемане на surface.
+-   Ако са условни/изключени, това трябва да бъде изрично записано като
+    scope limitation и остатъчен риск.
+
+**Human decision:** OPEN\
+**Решение / избран scope:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет остатъчен риск:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Acceptance criterion / доказателство:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-02 --- Приемане на точния declared scope след inventory (E2-D01...D03, D11)
+
+**Въпрос:** След като бъде изготвен и независимо прегледан точният
+read-only inventory, приема ли се конкретният списък от paths,
+namespaces, mount views и observer visibility като E2 declared scope?
+
+Това решение не може да бъде взето коректно само от настоящите
+документи. Преди него трябва да има: - изчерпателен списък на principal
+scratch/work roots и shared writable locations; - mount/namespace views
+и ограниченията им; - PID/procfs, IPC/socket и memory-backed
+visibility; - declared scope срещу реално постижима actual coverage; -
+изрично изброени exclusions и непокрити области.
+
+**Human decision:** OPEN --- DEPENDS ON SEPARATELY AUTHORIZED READ-ONLY
+INVENTORY\
+**Приет declared scope / exclusions:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет остатъчен риск от непокрита видимост:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Acceptance criterion:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-03 --- Residual object и attribution risk policy (E2-D10)
+
+**Въпрос:** Приема ли се предложената fail-closed посока за обект, който
+е legitimate/system object, residual object или не може надеждно да бъде
+приписан на target UID?
+
+Техническият дизайн трябва да предложи проверими attribution критерии и
+отделни класове. Човешкото решение е за допустимия residual risk и
+последствията при: - доказано приписан residual; - legitimate/system
+object; - attribution uncertainty; - недостатъчно доказателство за
+разграничаване.
+
+Не се допуска автоматично сливане с D6E/R16 attribution classes.
+
+**Human decision:** OPEN\
+**Приета policy граница:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет остатъчен риск:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Acceptance criterion / evidence threshold:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-04 --- Timeout и operational-cost envelope (E2-D09)
+
+**Въпрос:** Какъв operational cost и максимално време за E2 проверка са
+приемливи, след като design предложи измерим completion contract и
+benchmark plan?
+
+Техническият екип трябва да предложи budget, измерване и последствията
+от превишаването му. Човешкото решение приема или отхвърля предложената
+цена/граница; стойност не се измисля предварително.
+
+**Human decision:** OPEN --- DEPENDS ON DESIGN + MEASUREMENT PROPOSAL\
+**Приет timeout/budget:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет operational cost / trade-off:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Acceptance criterion:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-05 --- Overall-result aggregation / precedence
+
+**Въпрос:** Приема ли се конкретното правило за общ резултат, когато
+различни per-class outcomes възникнат в едно E2 изпълнение?
+
+Първо трябва да бъде представен точен aggregation proposal с всички
+комбинации, включително конфликтни и едновременни резултати. До това
+решение няма приет приоритет, tie-break или silent fallback към CLEAN.
+
+**Human decision:** OPEN --- DEPENDS ON COMPLETE AGGREGATION PROPOSAL\
+**Прието aggregation rule/version:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет остатъчен риск:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Acceptance criterion:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-06 --- Downstream lifecycle authority за non-clean резултати (F-01)
+
+**Въпрос:** Кой вече съществуващ компонент/owner носи отговорност да
+наложи fail-closed disposition след E2 non-clean резултат и да осигури,
+че UID не се предоставя повторно?
+
+E2 остава read-only observer. То не извършва `QUARANTINED`/`FREE`
+transition, не пише Access Ledger и не управлява pool lifecycle. Не се
+създава нов component или паралелен source of truth само за удобство.
+
+**Human decision:** OPEN --- DEPENDS ON AUTHORITY / RESPONSIBILITY
+PROPOSAL\
+**Одобрен съществуващ owner/component:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Доказателство за disposition и връзка с E2 result:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Reviewer:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-07 --- Evidence ownership, persistence и reviewer (F-02)
+
+**Въпрос:** Приема ли се конкретният evidence contract, persistence
+location и отговорностите за observation evidence и отделното downstream
+disposition/action evidence?
+
+Трябва да бъдат предложени: - E2 observation record schema/version; -
+persistence и retention/integrity boundary; - връзка към downstream
+disposition evidence без смесване на двата записа; - owner и независим
+reviewer; - гаранция, че Access Ledger остава единственият exclusivity
+authority.
+
+**Human decision:** OPEN --- DEPENDS ON EVIDENCE CONTRACT PROPOSAL\
+**Одобрена schema/version:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Одобрено persistence/retention:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Evidence owner / independent reviewer:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+### HD-E2-09 --- Process-role reconciliation: `v3-research` versus per-invocation UID lease (E2-D04 / D6.6b)
+
+**Въпрос:** Приема ли се actual experiment worker да работи под
+per-invocation lease-owned UID от V3 UID pool, като `v3-research` се
+запазва само за launcher/control роля, ако такава роля е отделно
+обоснована? Това би стеснило/заменило по-ранното owner-accepted решение
+system unit-ът на експеримента да използва `User=v3-research`.
+
+-   Историческият модел: system unit `User=v3-research`; experiment
+    process tree е broker client.
+-   По-късната D6.6b посока: per-invocation UID lease, `FREE → LEASED`
+    преди unit start и VERIFY-AT-LEASE; static pool е предпочитан, но не
+    окончателно избран.
+-   При текущия E2 whole-visible-`/proc` RUID/EUID/SUID scan
+    shared/stable worker UID не може да бъде приравнен към exclusive
+    per-invocation UID без lifecycle и visibility доказателства.
+-   Не се предполага broker proxy или допълнителен процесен слой.
+
+**Human decision:** ACCEPTED --- OWNER DECISION, 2026-12-13\
+**Решение / избран process-role model:** Actual experiment worker работи
+под per-invocation leased UID от V3 UID pool. По-ранното решение system
+unit-ът на worker-а да използва `User=v3-research` е стеснено/заменено.
+`v3-research` остава само ако има доказана отделна launcher/control
+нужда. Worker-ът се свързва директно с broker-а; proxy/data-forwarding
+process не се одобрява. Broker authorization principal остава
+`(unit, InvocationID)`, а leased UID е OS isolation identity.\
+**Приет остатъчен риск:** Това е process-role архитектурно решение, не
+доказателство за работеща изолация. D6.6b pool/journal/recovery, FD
+recipient isolation, broker PIDFD/systemd support, E2 mapping/credential
+semantics и G0 оставащи условия не са одобрени.\
+**Acceptance criterion / доказателство:**
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_BROKER_PEER_IDENTITY_AND_INVOCATION_BINDING_ADJUDICATION_DRAFT_01.md`
+--- documentary adjudication only; independent technical review and
+required G1/G2 evidence remain outstanding.
+
+### HD-E2-08 --- Root/M2 exclusion и остатъчен риск (E2-D12 / G0-JA)
+
+**Въпрос:** Приема ли се изрично root/M2 да останат извън заявената E2
+защитна граница и да не се твърди GP3 или TD-2 prevention guarantee?
+
+Това е изрично човешко решение за граница на защита и остатъчен риск. Не
+може да се третира като технически доказана защита.
+
+**Human decision:** OPEN\
+**Приемам / не приемам изключването:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Точна формулировка на приетата граница:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\
+**Приет остатъчен риск:**
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+## 3. Извън човешкия избор --- документална/техническа работа
+
+Следните не са въпроси, които човек трябва да решава на ниво
+implementation detail. Те трябва да бъдат подготвени като доказуеми
+предложения и представени за review:
+
+-   E2-D04: process enumeration/snapshot, RUID/EUID/SUID attribution,
+    race и completeness contract.
+-   E2-D05: per-type read-only enumeration/visibility/ownership contract
+    за memfd, IPC, sockets и message queues.
+-   E2-D06: `at`/`cron`/transient systemd subtypes, ownership и
+    „unfinished" semantics.
+-   E2-D08: permission/visibility/race failure taxonomy и non-clean
+    classification.
+-   Per-class evidence fields, completeness boundary и actual coverage
+    reporting.
+-   Конкретният aggregation proposal за HD-E2-05.
+-   Конкретните evidence schema/persistence и authority proposals за
+    HD-E2-06/07.
+
+Технически предложенията трябва да бъдат source-grounded и да посочват
+OPEN факти. Lab-specific факти се събират само след отделно изрично
+разрешение за read-only inventory.
+
+## 4. Зависимости и ред за решаване
+
+1.  Подготвяне на документалните enumeration, attribution, failure и
+    evidence proposals без Lab assumptions.
+2.  Отделно разрешение, ако е необходима read-only Lab inventory; без
+    нея точният scope не се представя като установен.
+3.  Независим review на консолидираната E2 Design Specification и на
+    proposals.
+4.  Човешки решения HD-E2-01...08, с актуализиране на E2-D01...D12 и
+    G0-VAL-E2.
+5.  Само след пълно G0 review и изрично приемане може да се обсъжда
+    отделна техническа фаза. Този лист не разрешава изпълнение.
+
+## 5. Decision record format
+
+За всяко прието решение се записват: - Decision ID; - точен текст на
+решението и declared scope; - дата/версия; - прието условие; - приет
+остатъчен риск; - acceptance criterion; - изисквано G1/G2 evidence и
+verification phase; - owner и reviewer; - re-review trigger; - статус
+според приложимия M2 process.
+
+Празни полета не означават приемане. Няма предварително приети решения в
+Draft 0.1.
+
+## 6. Статус и ограничения
+
+-   Всички HD-E2-01...HD-E2-08 са OPEN.
+-   E2-D01...D12 остават OPEN.
+-   Трите cross-cutting точки остават OPEN.
+-   G0-VAL-E2 остава OPEN; G0 остава OPEN; D6.6b остава NOT APPROVED.
+-   Няма G0 approval, policy acceptance или runtime proof.
+-   Няма разрешение за Claude execution, Lab inventory, sandbox,
+    команди, тестове, DB/ledger/runtime промени,
+    permissions/mount/systemd/root действия, Production, commit/push или
+    Phase 1C-1.
+
+## 7. Draft 0.2 change log --- register pointer synchronization
+
+-   Updated the current register reference from Draft 0.5 to Draft 0.8.
+-   No decision field was populated, removed or reinterpreted.
+    HD-E2-01...HD-E2-08 remain OPEN; this worksheet remains NOT APPROVED
+    / NOT ACCEPTED.
+-   No policy acceptance, residual-risk acceptance, G0 closure or
+    execution permission is implied.
+
+## 8. Draft 0.3 change log --- current register pointer synchronization
+
+-   Updates the current register pointer from Draft 0.8 to Draft 0.10.
+-   No decision field was populated, removed or reinterpreted.
+    HD-E2-01...HD-E2-08 remain OPEN; this worksheet remains NOT APPROVED
+    / NOT ACCEPTED.
+-   No policy acceptance, residual-risk acceptance, G0 closure or
+    execution permission is implied.
+
+## 9. Draft 0.4 change log --- current register pointer synchronization
+
+-   Updates the current register pointer in the header from Register
+    Draft 0.10 to Register Draft 0.17.
+-   No decision field was populated, removed or reinterpreted.
+    HD-E2-01...HD-E2-08 remain OPEN; this worksheet remains NOT APPROVED
+    / NOT ACCEPTED.
+-   Historical Draft 0.2 and Draft 0.3 change-log entries are retained
+    as historical facts.
+-   No policy acceptance, residual-risk acceptance, G0 closure,
+    declared-scope acceptance or execution permission is implied.
+
+## 10. Draft 0.5 change log --- current register pointer only
+
+Draft 0.5 changes only the document title/version and the current
+register pointer in the header, from Register Draft 0.17 to Register
+Draft 0.20. All decision fields remain untouched and OPEN; no
+HD-E2-01...08 decision, policy acceptance, residual-risk acceptance, G0
+approval, technical approval or execution permission is created. G0 and
+G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+**Source/provenance limitation:** this revision was prepared from the
+complete conversation-side text export of Human Decision Sheet Draft
+0.4. The raw source bytes of Draft 0.4 were not available for
+byte-for-byte verification in this working session. Therefore Draft
+0.5's content lineage is text-export-derived; no claim is made that the
+source bytes of Draft 0.4 were independently verified.
+
+## 11. Draft 0.6 change log --- current register pointer only
+
+Draft 0.6 updates only the current register pointer in the header from
+Register Draft 0.20 to Register Draft 0.21. No HD-E2-01...HD-E2-08
+decision field was populated, removed or reinterpreted; all remain OPEN.
+G0 and G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED. This pointer
+update is not technical approval, policy acceptance, residual-risk
+acceptance, G0 closure or execution permission.
+
+## 12. Draft 0.7 change log --- current register pointer only
+
+Draft 0.7 updates only the current register pointer in the header from
+Register Draft 0.21 to Register Draft 0.22. No HD-E2-01...HD-E2-08
+decision field was populated, removed or reinterpreted; all remain OPEN.
+G0 and G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED. This pointer
+update is not technical approval, policy acceptance, residual-risk
+acceptance, G0 closure or execution permission.
+
+## 13. Draft 0.8 change log --- current register pointer only
+
+Draft 0.8 updates only the current register pointer from Register Draft
+0.22 to Register Draft 0.23. The owner decision on the E2-D04 target UID
+authority coordinate is recorded in the supplementary technical decision
+proposal and Register; it is not one of HD-E2-01...HD-E2-08 and does not
+populate or alter any of those decision fields. All HD-E2-01...08 remain
+OPEN. G0/G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+## Draft 0.9 change log
+
+Draft 0.9 updates only the current register pointer from Register Draft
+0.23 to Register Draft 0.24. No HD-E2-01...HD-E2-08 decision field was
+populated, removed or reinterpreted; all remain OPEN. The owner
+separately authorized a bounded read-only Claude source-inspection task;
+that authorization is recorded in Register Draft 0.24 and does not
+populate any Human Decision Sheet field or authorize runtime/DB
+operations. G0/G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+## 14. Draft 0.10 change log --- current register pointer only
+
+Draft 0.10 updates only the current register pointer from Register Draft
+0.24 to Register Draft 0.25. No HD-E2-01...HD-E2-08 decision field was
+populated, removed or reinterpreted; all remain OPEN. The Claude
+source-trace result is recorded in the Register and does not constitute
+a human decision or acceptance. G0/G0-VAL-E2 remain OPEN; D6.6b remains
+NOT APPROVED.
+
+## 15. Draft 0.11 change log --- current register pointer only
+
+Draft 0.11 updates only the current register pointer from Register Draft
+0.25 to Register Draft 0.26. No HD-E2-01...HD-E2-08 decision field was
+populated, removed or reinterpreted; all remain OPEN. The
+owner-confirmed V3-owned UID producer/launcher boundary is recorded in
+the Register and a supplementary working contract proposal; it does not
+populate any Human Decision Sheet decision field or constitute technical
+approval, policy acceptance, G0 closure or execution permission.
+G0/G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+## 8. Draft 0.12 change log --- pointer-only synchronization
+
+-   Updated the current register pointer to Register Draft 0.27.
+-   No human decision field was populated, removed or reinterpreted.
+-   HD-E2-01...HD-E2-08 remain OPEN; this worksheet remains NOT APPROVED
+    / NOT ACCEPTED.
+-   The UID-role/pre-execution review findings are technical design
+    inputs, not owner decisions or acceptance of residual risk.
+
+## 9. Draft 0.13 change log --- process-role decision added
+
+-   Historical Draft 0.13 created HD-E2-09 as an OPEN owner decision and
+    pointed to Register Draft 0.28.
+-   In Draft 0.14, HD-E2-09 is accepted by the owner on 2026-12-13;
+    HD-E2-01...08 remain OPEN. This does not constitute phase or
+    technical approval.
+-   No provisioning mode, broker proxy, process tier, technical
+    approval, G0 closure or execution authority is selected or granted.
+
+## 4. Draft 0.14 decision record
+
+HD-E2-09 is accepted by the owner on 2026-12-13. No other HD-E2 decision
+is changed. The accepted process-role model and its limitations are
+recorded in
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_BROKER_PEER_IDENTITY_AND_INVOCATION_BINDING_ADJUDICATION_DRAFT_01.md`.
+This acceptance does not approve D6.6b, G0, G0-VAL-E2, broker
+implementation, E2 technical semantics, or runtime execution.
+
+## 5. Current status after HD-E2-09
+
+-   HD-E2-09: ACCEPTED --- per-invocation V3 UID-pool worker;
+    `v3-research` only if a separately justified control/launcher role
+    is required; direct worker-to-broker connection; no proxy; broker
+    principal `(unit, InvocationID)`.
+-   HD-E2-01...08: OPEN.
+-   E2-D04/E2-D03/E2-D11, G0-VAL-E2 and G0: OPEN.
+-   D6.6b: NOT APPROVED. Pool-backed worker identity is selected as an
+    architectural direction; pool journal, lifecycle, FD recipient
+    isolation and evidence remain unapproved.
+-   Per-Class Draft 0.12: unchanged / NOT APPROVED.
+
+## 6. Draft 0.15 pointer synchronization
+
+Pointer-only update to Register Draft 0.30. HD-E2-09 remains ACCEPTED;
+HD-E2-01...08 remain OPEN. The systemd `ExecStartPre=!` gate is only a
+technical candidate and creates no new human decision or approval. G0,
+G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+## 7. Draft 0.16 pointer synchronization
+
+Pointer-only update to Register Draft 0.31. HD-E2-09 remains ACCEPTED;
+HD-E2-01...08 remain OPEN. The `ExecStartPre=!` gate and reuse-only
+Ledger writer path are technical candidates, not human decisions or
+approvals. G0/G0-VAL-E2 remain OPEN; D6.6b remains NOT APPROVED.
+
+## 8. Draft 0.17 pointer synchronization
+
+Pointer-only update to Register Draft 0.32. HD-E2-09 remains ACCEPTED;
+HD-E2-01...08 remain OPEN. The Claude source-inspection task is a
+bounded read-only handoff proposal, not executed or approved as runtime
+work. No human decision changed.
+
+## 6. Draft 0.18 --- pointer-only source-report update
+
+Pointer-only update to Register Draft 0.33. Records no new human
+decision. HD-E2-09 remains ACCEPTED; HD-E2-01...08 remain OPEN. The
+Claude source-only report is adjudicated as
+`PARTIAL LIBRARY CAPABILITY ONLY`; this does not approve the Access
+Ledger writer, systemd pre-start gate, broker implementation, E2
+semantics, G0, G0-VAL-E2 or D6.6b. No runtime or implementation
+authority is created.
+
+## 7. Draft 0.19 --- pointer-only integration-contract update
+
+Pointer-only update to Register Draft 0.34 and Access Ledger
+Launch-Writer Integration Contract Draft 0.1. No new human decision is
+recorded. HD-E2-09 remains ACCEPTED; HD-E2-01...08 remain OPEN. The
+pre-start writer and append order remain NOT APPROVED. In particular,
+`_prep_launch` `RUNNING` semantics and the authorized abort/recovery
+caller must be source-adjudicated before the pre-start append can be
+accepted. No implementation/runtime authority is created.
+
+## 8. Draft 0.20 --- pointer-only RUNNING-semantics handoff update
+
+Pointer-only update to Register Draft 0.35. The Claude read-only handoff
+for `_prep_launch` / `RUNNING`, downstream consumers and abort/resume
+lifecycle is prepared but not executed. No new human decision is
+recorded. HD-E2-09 remains ACCEPTED; HD-E2-01...08 remain OPEN.
+Pre-start Ledger append remains NOT APPROVED pending source evidence. No
+implementation/runtime authority is created.
+
+## 9. Draft 0.21 --- E2-D04 Ledger state meaning and abort/recovery authority
+
+This section records two unresolved owner decisions raised by the
+source-only adjudication
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_RUNNING_SEMANTICS_AND_ABORT_RESUME_SOURCE_ADJUDICATION_DRAFT_01.md`.
+It does not imply acceptance.
+
+### HD-E2-D04-RUNNING-01 --- Domain meaning of Access Ledger `RUNNING`
+
+**Status: OPEN --- owner decision required.**
+
+The inspected code treats `RUNNING` as a durable launch authorization
+with an active lease; it does not prove that the worker has started. The
+inspected documentation does not define the domain meaning.
+
+**Decision required:** explicitly select whether `RUNNING` means:
+
+-   **Authorization/lease recorded:** a durable launch authorization
+    exists and its lease is active; the state does not assert worker
+    execution. If selected, explicitly accept that lease time starts at
+    Ledger append and includes pre-start delay.
+-   **Worker started:** the state asserts that the worker has actually
+    begun execution. If selected, the proposed pre-start append is
+    semantically incompatible and must not be used.
+
+No new state or silent reinterpretation is proposed.
+
+### HD-E2-D04-ABORT-02 --- Trusted abort and recovery authority
+
+**Status: OPEN --- owner decision required.**
+
+The source search found no production caller that owns compensation
+after successful Ledger append but failed worker start.
+
+**Decision required:** identify the single trusted component and trigger
+that owns: - `close(outcome="aborted")` after append but before
+successful worker start/activation; - crash recovery in that interval; -
+reconciliation of uncertain append outcomes using evidence, not
+exception type alone; - any subsequent `resume`, with a new `launch_id`
+and the required new invocation identity.
+
+The authority boundary and failure/retry behavior must be documented
+before implementation approval. This worksheet does not select a
+component or authorize it.
+
+**Related technical blocker (not a separate human decision in this
+worksheet):** the source report says `unit` is globally unique across
+Ledger history. The integration contract must reconcile this with
+systemd unit-name reuse/restart behavior before implementation.
+
+No other human decision changes. HD-E2-09 remains ACCEPTED;
+HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b
+remains NOT APPROVED.
+
+## 10. Draft 0.22 --- owner decisions accepted for E2-D04 (2026-12-13)
+
+The owner explicitly accepted both decisions below in the conversation
+on 2026-12-13. Acceptance is limited to the domain meaning and
+responsibility boundary stated; it is not implementation or phase
+approval.
+
+### HD-E2-D04-RUNNING-01 --- Domain meaning of Access Ledger `RUNNING`
+
+**Human decision: ACCEPTED --- OWNER DECISION, 2026-12-13.**
+
+**Selected meaning:** `RUNNING` means durable authorization/lease
+recorded. It means the Ledger launch authorization has been durably
+recorded and its lease is active; it does not assert that the worker has
+started or is executing.
+
+**Accepted timing consequence:** the lease clock begins at the durable
+Ledger append and includes pre-start delay. It must not be silently
+restarted or extended after worker start.
+
+**Boundary:** no new Ledger state/schema is authorized. The source-only
+report's verdict remains `SEMANTICS UNRESOLVED` as a report of what the
+inspected source/docs independently defined; this owner decision
+supplies the domain meaning. Pre-start append remains NOT APPROVED
+pending the remaining technical gates.
+
+### HD-E2-D04-ABORT-02 --- Trusted abort and recovery authority
+
+**Human decision: ACCEPTED --- OWNER DECISION, 2026-12-13
+(responsibility boundary only).**
+
+**Selected responsibility owner:** one trusted V3 launch coordinator is
+the sole component responsible for controlling append → activation/start
+and for coordinating reconciliation when activation or worker start
+fails, or when append outcome is uncertain. No second Ledger, journal,
+proxy or independent recovery authority is created by this decision.
+
+**Still OPEN before implementation:** exact evidence-based trigger for
+`close(outcome="aborted")`; how the coordinator detects and recovers
+from its own/process/host interruption; how uncertain append is resolved
+without blind retry; idempotency; and the subsequent `resume` protocol
+(including fresh per-attempt identities). Absence of a worker or timeout
+alone is not sufficient proof that the append is absent or the UID is
+releasable. `recover_uncertain()` remains an operator recovery action
+unless a separate approved design explicitly changes that boundary.
+
+### Related technical blocker --- permanent `unit` uniqueness
+
+The source report says Ledger `unit` is globally unique across history.
+The relationship between that rule and stable/reused systemd unit names
+remains OPEN. Do not relax uniqueness or invent a unit naming scheme
+without source/design review and explicit owner acceptance.
+
+### Status after Draft 0.22
+
+-   HD-E2-09: ACCEPTED.
+-   HD-E2-D04-RUNNING-01: ACCEPTED.
+-   HD-E2-D04-ABORT-02: ACCEPTED for responsibility boundary only;
+    detailed trigger/crash recovery protocol OPEN.
+-   HD-E2-01...08: OPEN.
+-   E2-D04, G0-VAL-E2 and G0: OPEN.
+-   D6.6b: NOT APPROVED.
+-   Per-Class Draft 0.12: unchanged / NOT APPROVED.
+-   Pre-start Ledger append: NOT APPROVED.
+-   Owner reports updated document upload to Lab; no independent Lab
+    verification is claimed.
+
+## 11. Draft 0.23 --- next bounded technical review (no new owner decision)
+
+The owner agreed to proceed with the source-only review of Ledger
+permanent/global `unit` uniqueness against the actual V3 systemd unit
+lifecycle. The review task is:
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_READ_ONLY_LEDGER_UNIT_IDENTITY_AND_SYSTEMD_REUSE_INSPECTION_TASK_DRAFT_01.md`
+
+This is not a request for an additional human policy decision yet.
+Claude must first establish whether the actual V3 source/design uses
+stable reusable unit names, per-attempt unit names, template instances,
+transient units, or leaves the lifecycle unspecified. General systemd
+capability is not proof of V3 design intent.
+
+No uniqueness relaxation or naming scheme is selected. If the report is
+incompatible or unresolved, return the evidence for owner review; do not
+implement a workaround. A compatible result closes only this one
+documentary blocker. Pre-start append remains NOT APPROVED. All existing
+G0/D6.6b and Per-Class statuses remain unchanged.
+
+## 12. Draft 0.24 --- unit-lifecycle source-review disposition (no new owner decision)
+
+Claude's source-only report dated 2026-12-13T11:41Z returned
+`UNRESOLVED — UNIT LIFECYCLE NOT SPECIFIED`.
+
+The report establishes, within its inspected Ledger source, that each
+launch/resume requires a globally new `unit`, `launch_id` and
+`invocation_id`; those indexes are not cleared by close, lapse, expiry
+or resume. It did not find a V3 experiment worker unit, launcher,
+template/ transient definition, production caller or restart/retry
+design. `protocols/results/` and `review_archives/` were excluded from
+that inspection. The only found service/timer pair is an unrelated
+collector.
+
+**No new human decision is requested or inferred in this worksheet
+revision.** The next step is a bounded read-only search of only those
+two excluded V3 repository areas for authoritative lifecycle evidence.
+If no accepted V3 design is found, the remaining design choice will be
+returned for explicit owner decision. No naming scheme or uniqueness
+relaxation is selected.
+
+**Status unchanged:** HD-E2-09 and the two D04 decisions ACCEPTED;
+HD-E2-01...08 OPEN; E2-D04/G0/G0-VAL-E2 OPEN; D6.6b NOT APPROVED;
+Per-Class Draft 0.12 unchanged / NOT APPROVED; pre-start Ledger append
+NOT APPROVED.
+
+## 13. Draft 0.25 --- owner decision: worker-unit identity per attempt
+
+### Evidence basis
+
+Claude's bounded source-only inspection dated 2026-12-13T11:54Z found no
+authoritative V3 unit-lifecycle design in `protocols/results/` and
+`review_archives/`. The search of `protocols/results/` covered textual
+files only; numeric/binary `parquet`, `npz` and `npy` files were not
+searched. The review archives contained historical copies of Ledger
+source/tests/docs and review diffs, not an accepted worker lifecycle
+decision.
+
+The current Ledger source behavior, as reported in the earlier source
+inspection, requires a globally new `unit`, `launch_id` and
+`invocation_id` for every launch/resume record. The indexes persist
+through close, lapse and expiry and are reconstructed by replay.
+
+### HD-E2-D04-UNIT-IDENTITY-03 --- worker unit identity cardinality
+
+**Decision requested:** What is the identity cardinality of a worker
+systemd unit relative to Access Ledger launch/resume records?
+
+**Recommended choice: A --- one distinct worker-unit identity per
+launch/resume attempt.**
+
+-   **A --- Per-attempt identity (recommended):** every Ledger launch or
+    resume record is associated with a fresh, globally non-reused worker
+    unit name/identity. This preserves current Ledger uniqueness.
+-   **B --- Stable unit reuse:** one worker unit name is reused across
+    multiple launch/resume records. This conflicts with current Ledger
+    uniqueness and would require a separate Ledger identity-contract
+    review before it could be considered.
+-   **C --- Defer / unresolved:** no unit identity cardinality is
+    accepted; the gate remains OPEN and pre-start append remains NOT
+    APPROVED.
+
+**Scope of this decision:** semantic identity cardinality only. It does
+not choose static, template-instance, transient, or another systemd
+creation mechanism. It does not decide how names are generated, prove
+systemd behavior, approve a launcher, or authorize implementation.
+
+**Acceptance evidence required after choice A:** a separate technical
+design must show that every launch/resume attempt receives a fresh unit
+name, that the actual unit and InvocationID are obtained from trusted
+systemd evidence rather than caller-supplied strings, and that retries,
+systemd restarts, concurrent launches and failed activation cannot reuse
+or misbind an identity.
+
+**Residual risk:** a distinct unit name alone is not authentication.
+Broker authorization must continue to rely on the accepted
+unit/InvocationID binding chain and Access Ledger authorization; UID
+lease identity remains a separate OS-isolation identity.
+
+**Current status:** OPEN --- no answer is implied by this worksheet.
+Pre-start Ledger append remains NOT APPROVED.
+
+### Decision record
+
+Owner choice: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Date / reference: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+Conditions or rejected alternatives:
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_

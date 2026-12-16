@@ -1,0 +1,180 @@
+# Phase 1C-0 — VERIFY-AT-LEASE E2 Human Decision Sheet (DRAFT 0.2)
+
+**Статус:** HUMAN DECISION WORKSHEET — NOT APPROVED / NOT ACCEPTED.  
+**Свързан критерий:** `G0-VAL-E2`.  
+**Основен design source:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_G0_DESIGN_SPEC_DRAFT_01.md`.  
+**Current register:** `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_08.md`.  
+**G0:** OPEN. **G0-VAL-E2:** OPEN. **D6.6b:** NOT APPROVED.
+
+## 1. Цел и правила
+
+Този лист събира само въпросите, по които е необходимо изрично човешко решение или приемане на остатъчен риск. Той не прехвърля техническия дизайн върху човека и не иска човешки избор на конкретни команди, библиотеки или enumeration инструменти.
+
+- Непопълнен ред означава **OPEN**, а не подразбиращо се съгласие.
+- Не се приема решение само защото е предложено в дизайн документ.
+- Решенията се записват с точен scope, условие, приет остатъчен риск, acceptance criterion, нужни доказателства и trigger за повторен review.
+- Когато решението зависи от реални Lab paths/namespaces/visibility, първо е необходима отделно разрешена read-only inventory. Този лист не разрешава такава inventory.
+- Техническите методи и evidence contracts се подготвят документално; човешкото решение е за scope, policy, authority и приемане на риска.
+
+## 2. Решения за човешко приемане
+
+### HD-E2-01 — Pending signals / timers (E2-D07)
+
+**Въпрос:** Да бъдат ли pending signals/timers задължителен E2 клас, условен клас или изрично изключени от първоначалния declared scope?
+
+- Източниковата формулировка е „там, където са приложими и проверими“.
+- Не се допуска implementation convenience да реши задължителността.
+- Ако са задължителни, техните точни subtypes, scope и observability contract трябва да бъдат дефинирани преди приемане на surface.
+- Ако са условни/изключени, това трябва да бъде изрично записано като scope limitation и остатъчен риск.
+
+**Human decision:** OPEN  
+**Решение / избран scope:** ______________________________  
+**Приет остатъчен риск:** ______________________________  
+**Acceptance criterion / доказателство:** ______________________________
+
+### HD-E2-02 — Приемане на точния declared scope след inventory (E2-D01…D03, D11)
+
+**Въпрос:** След като бъде изготвен и независимо прегледан точният read-only inventory, приема ли се конкретният списък от paths, namespaces, mount views и observer visibility като E2 declared scope?
+
+Това решение не може да бъде взето коректно само от настоящите документи. Преди него трябва да има:
+- изчерпателен списък на principal scratch/work roots и shared writable locations;
+- mount/namespace views и ограниченията им;
+- PID/procfs, IPC/socket и memory-backed visibility;
+- declared scope срещу реално постижима actual coverage;
+- изрично изброени exclusions и непокрити области.
+
+**Human decision:** OPEN — DEPENDS ON SEPARATELY AUTHORIZED READ-ONLY INVENTORY  
+**Приет declared scope / exclusions:** ______________________________  
+**Приет остатъчен риск от непокрита видимост:** ______________________________  
+**Acceptance criterion:** ______________________________
+
+### HD-E2-03 — Residual object и attribution risk policy (E2-D10)
+
+**Въпрос:** Приема ли се предложената fail-closed посока за обект, който е legitimate/system object, residual object или не може надеждно да бъде приписан на target UID?
+
+Техническият дизайн трябва да предложи проверими attribution критерии и отделни класове. Човешкото решение е за допустимия residual risk и последствията при:
+- доказано приписан residual;
+- legitimate/system object;
+- attribution uncertainty;
+- недостатъчно доказателство за разграничаване.
+
+Не се допуска автоматично сливане с D6E/R16 attribution classes.
+
+**Human decision:** OPEN  
+**Приета policy граница:** ______________________________  
+**Приет остатъчен риск:** ______________________________  
+**Acceptance criterion / evidence threshold:** ______________________________
+
+### HD-E2-04 — Timeout и operational-cost envelope (E2-D09)
+
+**Въпрос:** Какъв operational cost и максимално време за E2 проверка са приемливи, след като design предложи измерим completion contract и benchmark plan?
+
+Техническият екип трябва да предложи budget, измерване и последствията от превишаването му. Човешкото решение приема или отхвърля предложената цена/граница; стойност не се измисля предварително.
+
+**Human decision:** OPEN — DEPENDS ON DESIGN + MEASUREMENT PROPOSAL  
+**Приет timeout/budget:** ______________________________  
+**Приет operational cost / trade-off:** ______________________________  
+**Acceptance criterion:** ______________________________
+
+### HD-E2-05 — Overall-result aggregation / precedence
+
+**Въпрос:** Приема ли се конкретното правило за общ резултат, когато различни per-class outcomes възникнат в едно E2 изпълнение?
+
+Първо трябва да бъде представен точен aggregation proposal с всички комбинации, включително конфликтни и едновременни резултати. До това решение няма приет приоритет, tie-break или silent fallback към CLEAN.
+
+**Human decision:** OPEN — DEPENDS ON COMPLETE AGGREGATION PROPOSAL  
+**Прието aggregation rule/version:** ______________________________  
+**Приет остатъчен риск:** ______________________________  
+**Acceptance criterion:** ______________________________
+
+### HD-E2-06 — Downstream lifecycle authority за non-clean резултати (F-01)
+
+**Въпрос:** Кой вече съществуващ компонент/owner носи отговорност да наложи fail-closed disposition след E2 non-clean резултат и да осигури, че UID не се предоставя повторно?
+
+E2 остава read-only observer. То не извършва `QUARANTINED`/`FREE` transition, не пише Access Ledger и не управлява pool lifecycle. Не се създава нов component или паралелен source of truth само за удобство.
+
+**Human decision:** OPEN — DEPENDS ON AUTHORITY / RESPONSIBILITY PROPOSAL  
+**Одобрен съществуващ owner/component:** ______________________________  
+**Доказателство за disposition и връзка с E2 result:** ______________________________  
+**Reviewer:** ______________________________
+
+### HD-E2-07 — Evidence ownership, persistence и reviewer (F-02)
+
+**Въпрос:** Приема ли се конкретният evidence contract, persistence location и отговорностите за observation evidence и отделното downstream disposition/action evidence?
+
+Трябва да бъдат предложени:
+- E2 observation record schema/version;
+- persistence и retention/integrity boundary;
+- връзка към downstream disposition evidence без смесване на двата записа;
+- owner и независим reviewer;
+- гаранция, че Access Ledger остава единственият exclusivity authority.
+
+**Human decision:** OPEN — DEPENDS ON EVIDENCE CONTRACT PROPOSAL  
+**Одобрена schema/version:** ______________________________  
+**Одобрено persistence/retention:** ______________________________  
+**Evidence owner / independent reviewer:** ______________________________
+
+### HD-E2-08 — Root/M2 exclusion и остатъчен риск (E2-D12 / G0-JA)
+
+**Въпрос:** Приема ли се изрично root/M2 да останат извън заявената E2 защитна граница и да не се твърди GP3 или TD-2 prevention guarantee?
+
+Това е изрично човешко решение за граница на защита и остатъчен риск. Не може да се третира като технически доказана защита.
+
+**Human decision:** OPEN  
+**Приемам / не приемам изключването:** ______________________________  
+**Точна формулировка на приетата граница:** ______________________________  
+**Приет остатъчен риск:** ______________________________
+
+## 3. Извън човешкия избор — документална/техническа работа
+
+Следните не са въпроси, които човек трябва да решава на ниво implementation detail. Те трябва да бъдат подготвени като доказуеми предложения и представени за review:
+
+- E2-D04: process enumeration/snapshot, RUID/EUID/SUID attribution, race и completeness contract.
+- E2-D05: per-type read-only enumeration/visibility/ownership contract за memfd, IPC, sockets и message queues.
+- E2-D06: `at`/`cron`/transient systemd subtypes, ownership и „unfinished“ semantics.
+- E2-D08: permission/visibility/race failure taxonomy и non-clean classification.
+- Per-class evidence fields, completeness boundary и actual coverage reporting.
+- Конкретният aggregation proposal за HD-E2-05.
+- Конкретните evidence schema/persistence и authority proposals за HD-E2-06/07.
+
+Технически предложенията трябва да бъдат source-grounded и да посочват OPEN факти. Lab-specific факти се събират само след отделно изрично разрешение за read-only inventory.
+
+## 4. Зависимости и ред за решаване
+
+1. Подготвяне на документалните enumeration, attribution, failure и evidence proposals без Lab assumptions.
+2. Отделно разрешение, ако е необходима read-only Lab inventory; без нея точният scope не се представя като установен.
+3. Независим review на консолидираната E2 Design Specification и на proposals.
+4. Човешки решения HD-E2-01…08, с актуализиране на E2-D01…D12 и G0-VAL-E2.
+5. Само след пълно G0 review и изрично приемане може да се обсъжда отделна техническа фаза. Този лист не разрешава изпълнение.
+
+## 5. Decision record format
+
+За всяко прието решение се записват:
+- Decision ID;
+- точен текст на решението и declared scope;
+- дата/версия;
+- прието условие;
+- приет остатъчен риск;
+- acceptance criterion;
+- изисквано G1/G2 evidence и verification phase;
+- owner и reviewer;
+- re-review trigger;
+- статус според приложимия M2 process.
+
+Празни полета не означават приемане. Няма предварително приети решения в Draft 0.1.
+
+## 6. Статус и ограничения
+
+- Всички HD-E2-01…HD-E2-08 са OPEN.
+- E2-D01…D12 остават OPEN.
+- Трите cross-cutting точки остават OPEN.
+- G0-VAL-E2 остава OPEN; G0 остава OPEN; D6.6b остава NOT APPROVED.
+- Няма G0 approval, policy acceptance или runtime proof.
+- Няма разрешение за Claude execution, Lab inventory, sandbox, команди, тестове, DB/ledger/runtime промени, permissions/mount/systemd/root действия, Production, commit/push или Phase 1C-1.
+
+
+## 7. Draft 0.2 change log — register pointer synchronization
+
+- Updated the current register reference from Draft 0.5 to Draft 0.8.
+- No decision field was populated, removed or reinterpreted. HD-E2-01…HD-E2-08 remain OPEN; this worksheet remains NOT APPROVED / NOT ACCEPTED.
+- No policy acceptance, residual-risk acceptance, G0 closure or execution permission is implied.

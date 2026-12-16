@@ -1,0 +1,587 @@
+--- PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_23.md	2026-12-13 18:54:48.469484999 +0000
++++ PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md	2026-12-13 19:34:39.651598770 +0000
+@@ -1,11 +1,11 @@
+-# Phase 1C-0 / E2-D04 --- Access Ledger Launch-Writer Integration Contract (DRAFT 2.3)
++# Phase 1C-0 / E2-D04 --- Access Ledger Launch-Writer Integration Contract (DRAFT 2.4)
+ 
+-**Status:** WORKING DOCUMENTARY INTEGRATION CONTRACT --- DRAFT 2.3 / NOT APPROVED.\
+-**Current authority:** §§1--11 are the normative integration contract; §19 is the current normative owner-decision/evidence supplement; §§20--22 are historical revision records; §23 is the current Draft 2.3 revision record. Historical addenda preserve prior evidence and decisions without acting as current normative sections.\
++**Status:** WORKING DOCUMENTARY INTEGRATION CONTRACT --- DRAFT 2.4 / NOT APPROVED.\
++**Current authority:** §§1--11 are the normative integration contract; §19 is the current normative owner-decision/evidence supplement; §§20--23 are historical revision records; §24 is the current Draft 2.4 revision record. Historical addenda preserve prior evidence and decisions without acting as current normative sections.\
+ **Accepted decisions preserved:** `RUNNING` domain meaning, one trusted coordinator responsibility boundary, distinct worker-unit identity per durable Ledger launch/resume, event ordering, Option B, OS-level sole-writer requirement and same-writer `recover_uncertain()` responsibility. None authorizes implementation or execution.\
+ **Evidence basis:** bounded source-only reports and owner-reported Lab facts remain explicitly qualified; no independent Lab verification is claimed by ChatGPT.\
+ **Current evidence verdict:** reusable library capability is partially established; production integration, effective OS authorization, recovery capability and runtime behavior are not proven.\
+-**Current local authority pointers:** Master R10.11; Register Draft 0.59; Human Decision Sheet Draft 0.43 (filename suffix 44); Proposal Draft 0.7.\
++**Current local authority pointers:** Master R10.12; Register Draft 0.60; Human Decision Sheet Draft 0.44 (filename suffix 45); Proposal Draft 0.8; Broker support Contract Draft 0.6 (only §§2 and 4 relied on; §3 NOT ADOPTED).\
+ **Scope:** define the minimum integration boundary among V3 UID lease
+ authority, E2 observation, systemd invocation identity, existing Access
+ Ledger library and broker authorization.\
+@@ -560,7 +560,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-> **Document structure and authority note (Draft 2.3):** §§1--11 are the current normative contract body. §19 is the current normative owner-decision supplement for accepted Option B and the owner-reported Lab systemd capability; it is intentionally outside the numbered body sequence but is an explicit current authority section. §§20--22 are historical revision records. §23 is the current Draft 2.3 revision record. All other entries explicitly titled "Historical addendum" preserve revision history and are not parallel normative sections. Subsection identifiers inside §§1--6 are normative; headings inside historical addenda are descriptive and are not normative cross-reference targets. The earlier Cross-Document Review Drafts 0.1/0.2 are historical review records and do not replace the current review status.
++> **Document structure and authority note (Draft 2.4):** §§1--11 are the current normative contract body. §19 is the current normative owner-decision supplement for accepted Option B and the owner-reported Lab systemd capability; it is intentionally outside the numbered body sequence but is an explicit current authority section. §§20--23 are historical revision records. §24 is the current Draft 2.4 revision record. All other entries explicitly titled "Historical addendum" preserve revision history and are not parallel normative sections. Subsection identifiers inside §§1--6 are normative; headings inside historical addenda are descriptive and are not normative cross-reference targets. The earlier Cross-Document Review Drafts 0.1/0.2 are historical review records and do not replace the current review status.
+ 
+ ## Historical addendum --- Draft 0.2 source adjudication of `RUNNING`, abort/recovery and identity reuse
+ 
+@@ -1868,7 +1868,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## 23. Draft 2.3 --- R10.9 documentary review reconciliation (2026-12-13)
++## 23. Historical revision record --- Draft 2.3 --- R10.9 documentary review reconciliation (2026-12-13)
+ 
+ This revision corrects the internal structure note: §§20--22 are historical
+ revision records and §23 is the current revision record. It also changes the
+@@ -1877,4 +1877,29 @@
+ 
+ All accepted decisions remain ACCEPTED. E2-D04, G0-VAL-E2 and G0 remain OPEN;
+ D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED.
++No implementation, runtime, permission or production authority is created.
++
++
++**Lineage note (added in Draft 2.4):** this §23 records only the R10.9
++reconciliation. The supplied Draft 2.3 candidate file was subsequently changed in
++place under the same filename and semantic version (the independent review
++inventories recorded 99,074 bytes at R10.10 and 99,085 bytes at R10.11). The
++exact edit set between those states is not established by the sources available
++to Draft 2.4 and is not claimed here; later changes are not part of the R10.9
++revision record. Draft 2.4 supersedes that file; Draft 2.3 is preserved unchanged.
++
++------------------------------------------------------------------------
++
++## 24. Draft 2.4 --- R10.11 documentary review reconciliation (current revision record) (2026-12-13)
++
++This revision is a documentary successor created after the independent R10.11 review.
++It updates current companion pointers (Master R10.12, Register Draft 0.60,
++Human Decision Sheet Draft 0.44 with filename suffix 45, Proposal Draft 0.8,
++Broker support Contract Draft 0.6), relabels §23 as a historical record, and
++records the Draft 2.3 lineage limitation stated in §23. Normative contract
++semantics in §§1--11 and §19 are unchanged. Draft 2.3 is preserved unchanged
++as historical evidence.
++
++All accepted decisions remain ACCEPTED. E2-D04, G0-VAL-E2 and G0 remain OPEN;
++D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED.
+ No implementation, runtime, permission or production authority is created.
+--- PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_07.md	2026-12-13 18:54:48.497485447 +0000
++++ PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md	2026-12-13 19:34:39.652251556 +0000
+@@ -2,7 +2,7 @@
+ 
+ ## Production V3 Integration Design Proposal
+ 
+-### Draft 0.7 --- DOCUMENTARY PROPOSAL / NOT APPROVED
++### Draft 0.8 --- DOCUMENTARY PROPOSAL / NOT APPROVED
+ 
+ **Status:** WORKING DESIGN PROPOSAL --- NOT APPROVED.\
+ **Authority:** Continues the owner's explicit agreement to proceed with
+@@ -10,10 +10,10 @@
+ is documentary only and does not imply upload, implementation or runtime
+ permission.\
+ **Current local documentary baseline for this revision:** Master Continuity
+-R10.11; Decision & Criteria Register Draft 0.59; Human Decision Sheet
+-Draft 0.43 (filename suffix 44); Access Ledger Launch-Writer Integration
+-Contract Draft 2.3. These are local candidates; upload status is not
+-asserted and has not been independently verified by ChatGPT.\
++R10.12; Decision & Criteria Register Draft 0.60; Human Decision Sheet
++Draft 0.44 (filename suffix 45); Access Ledger Launch-Writer Integration
++Contract Draft 2.4; Broker support Contract Draft 0.6. These are local
++candidates; upload status is not asserted and has not been independently verified by ChatGPT.\
+ **Purpose:** Define the minimum logical production integration among the
+ already identified V3 authorities/components, explain their data/control
+ flow and preserve the accepted security boundary.\
+@@ -91,7 +91,7 @@
+     the worker identity and may only have a separately justified
+     control/launcher role.
+ 10. The broker identity chain is grounded in the available
+-    `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md`,
++    `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md`,
+     §§2 and 4 only (identity sources and broker peer authentication).
+     Its §3 candidate launch/helper sequence is explicitly NOT ADOPTED and
+     is not relied on. The cited file is a documentary design proposal,
+@@ -366,7 +366,7 @@
+ recovery automatically, on every failure, or from the pre-start helper
+ without a separately approved trigger and procedure.
+ 
+-The Access Ledger Launch-Writer Integration Contract Draft 2.3
++The Access Ledger Launch-Writer Integration Contract Draft 2.4
+ preserves the normative body in §§4.1 and 7 with the accepted
+ same-writer responsibility. The stale statement that the writer does not
+ recover uncertain Ledger writes and the description of
+@@ -515,12 +515,12 @@
+     invocation.
+ 7.  **Recovery protocol:** trigger, evidence, idempotency,
+     crash/host-restart recovery, and resume semantics remain OPEN after
+-    the responsibility-text reconciliation in Contract Draft 2.3 §§4.1 and 7. No automatic recovery invocation is approved.
++    the responsibility-text reconciliation in Contract Draft 2.4 §§4.1 and 7. No automatic recovery invocation is approved.
+ 8.  **Systemd unit lifecycle and attempt identity:** exact unit
+     mechanism; pending correlation/reservation while an activation may
+     still be active or loaded; evidence of systemd release/unload before
+     reuse; crash handling; and cleanup semantics. The historical Draft 0.8
+-    addendum and current §19.1 Option B decision in Contract Draft 2.3
++    addendum and current §19.1 Option B decision in Contract Draft 2.4
+     distinguish pending-attempt reconciliation from permanent
+     project-level history. Option B limits permanent non-reuse to
+     durable Ledger launch/resume attempts.
+@@ -631,7 +631,7 @@
+ contract references. Its snapshot-time baseline was Master R10.8 /
+ Register 0.57 / Human Decision Sheet Draft 0.40 (filename suffix 41) /
+ Access Ledger Integration Contract Draft 2.0. These pointers are historical
+-and superseded by the current Draft 0.6 header baseline.
++and were superseded by later baselines; the current baseline is in the header.
+ 
+ The substantive design remains a documentary proposal. The Contract
+ Draft 2.0 documentary repair at that historical snapshot did not resolve the OPEN recovery trigger,
+@@ -677,7 +677,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## Current revision record --- Draft 0.6 (2026-12-13)
++## Historical revision record --- Draft 0.6 (2026-12-13)
+ 
+ Draft 0.6 reconciles the R10.8 independent documentary review findings:
+ 
+@@ -689,9 +689,9 @@
+     responsibility and lifecycle description.
+ -   Recovery responsibility references point to Contract §§4.1 and 7.
+     Contract §19.1 is cited only for accepted Option B, not recovery.
+--   Earlier Draft 0.4/0.5 pointers remain historical snapshots; the current
+-    baseline is Master R10.9 / Register 0.58 / Sheet 0.42 (suffix 43) /
+-    Contract 2.2.
++-   Earlier Draft 0.4/0.5 pointers remain historical snapshots; the
++    then-current baseline at this historical Draft 0.6 snapshot was Master R10.9
++    / Register 0.58 / Sheet 0.42 (suffix 43) / Contract 2.2 (now superseded).
+ 
+ No owner decision or design selection is changed. E2-D04, G0-VAL-E2 and
+ G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append
+@@ -699,14 +699,33 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## Current revision record --- Draft 0.7 (R10.11 pointer synchronization)
++## Historical revision record --- Draft 0.7 (R10.11 pointer synchronization)
+ 
+ This revision updates the current companion pointers to Master R10.11,
+ Register 0.59, Human Decision Sheet Draft 0.43, Contract Draft 2.3 and
+ Broker support Contract Draft 0.5. It adds a heading to the orphaned
+ historical Draft 0.4 repair-boundary paragraph. No design choice or
+ implementation mechanism is selected.
++These pointers were the then-current baseline at the Draft 0.7 snapshot and are
++now superseded.
+ 
+ E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED;
+ pre-start Ledger append remains NOT AUTHORIZED. No implementation,
+ runtime, permission or production authority is created.
++
++------------------------------------------------------------------------
++
++## Current revision record --- Draft 0.8 (R10.12 documentary reconciliation)
++
++This revision updates the current companion pointers to Master R10.12,
++Register 0.60, Human Decision Sheet Draft 0.44 (filename suffix 45), Contract
++Draft 2.4 and Broker support Contract Draft 0.6 (only §§2 and 4 cited; §3 NOT
++ADOPTED). It relabels the Draft 0.6 and Draft 0.7 revision records as
++historical so that this is the only current revision record, and corrects one
++stale "current" reference in the historical Draft 0.4 addendum. No design
++choice or implementation mechanism is selected. Draft 0.7 is preserved
++unchanged as the prior file.
++
++E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start
++Ledger append remains NOT AUTHORIZED. No implementation, runtime, permission
++or production authority is created.
+--- PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.11.md	2026-12-13 18:54:48.541486151 +0000
++++ PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md	2026-12-13 19:35:22.823343792 +0000
+@@ -1,9 +1,9 @@
+ # PI SHADOW V3 --- MASTER CONTINUITY & CURRENT AUTHORITY
+ 
+ **Snapshot:** 2026-12-13 (document review snapshot)\
+-**Revision:** R10.11\
+-**Document status:** WORKING CONTINUITY RECORD --- R10.11 records the
+-independent documentary review of R10.10 and bounded successor document
++**Revision:** R10.12\
++**Document status:** WORKING CONTINUITY RECORD --- R10.12 records the
++independent documentary review of R10.11 and bounded successor document
+ repairs; NOT AN ARCHITECTURAL OR PHASE APPROVAL\
+ **Replaces for day-to-day continuity after owner acceptance:**
+ R4/R5/R6/R6.1/R6.2/R6.3/R6.4/R6.9 and the older
+@@ -112,14 +112,14 @@
+ (`FAIL — MATERIAL FINDINGS`), then obtain a complete independent review
+ of the repaired candidates. No implementation or runtime work.
+ 
+-**Current local candidate baseline:** R10.11 / Register 0.59 / Human
+-Decision Sheet 0.43 (filename suffix 44) / Contract 2.3 / Proposal 0.7 /
+-Broker support Contract 0.5. R10.11 is a local candidate package; no
++**Current local candidate baseline:** R10.12 / Register 0.60 / Human
++Decision Sheet 0.44 (filename suffix 45) / Contract 2.4 / Proposal 0.8 /
++Broker support Contract 0.6. R10.12 is a local candidate package; no
+ owner-reported upload confirmation exists.
+ 
+ Semantic versions are authoritative as stated in document headers. The
+-Human Decision Sheet filename suffix `44` is an artifact sequence
+-identifier and intentionally differs from semantic Draft 0.43.
++Human Decision Sheet filename suffix `45` is an artifact sequence
++identifier and intentionally differs from semantic Draft 0.44.
+ Per-Class Draft 0.12 remains a working technical proposal, NOT APPROVED.
+ 
+ **Work mode:** documentation and bounded source/document review only.
+@@ -250,7 +250,7 @@
+   `PHASE_1C_0_VERIFY_AT_LEASE_E2_G0_DESIGN_SPEC_DRAFT_01.md`                                                            **Single canonical E2     Working design spec; not approved
+                                                                                                                         G0 design source**        
+ 
+-  `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_20.md` --- historical worksheet snapshot; superseded by current Draft 0.43 (suffix 44).
++  `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_20.md` --- historical worksheet snapshot; superseded by current Draft 0.44 (suffix 45).
+ 
+   `PHASE_1C_0_VERIFY_AT_LEASE_E2_PER_CLASS_ENUMERATION_AND_FAILURE_CONTRACT_DRAFT_12.md`                                Current supplementary     Draft 0.12 preserves Process-only `SEMANTICS_UNRESOLVED`, independent
+                                                                                                                         per-class working         `completeness_result = COMPLETE`, fail-closed gate and no overall
+@@ -276,12 +276,12 @@
+   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_UID_SOURCE_TRACE_ADJUDICATION_DRAFT_01.md`                                         Adjudication of Claude    `LINEAGE NOT ESTABLISHED IN THE SEARCHED V3 SCOPE`; based on
+                                                                                                                         source-trace report       owner-provided report, not independently verified by ChatGPT
+ 
+-  `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md`                Future V3-owned           Owner-confirmed V3 ownership; HD-E2-09 accepted: per-invocation
++  `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md`                Future V3-owned           Owner-confirmed V3 ownership; HD-E2-09 accepted: per-invocation
+                                                                                                                         target-UID producer       UID-pool worker, direct broker client, `(unit, InvocationID)`
+                                                                                                                         and invocation-binding    principal; no proxy; FD recipient isolation and technical details
+                                                                                                                         contract proposal         remain OPEN; NOT APPROVED. SHA-256
+-                                                                                                                                                  `e69a319557e14d7f8c16b57985107c89d768cff9f6b38ccc5ddd50bdd0d843bc`
+-                                                                                                                                                  (13,562 bytes; 126 lines; exact supplied file identity)
++                                                                                                                                                  `b21a380ba8d46c5114c552358a47c843df5d840f2b52e18d13066c79272e1733`
++                                                                                                                                                  (13,975 bytes; 130 lines; exact supplied file identity)
+ 
+   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_RESEARCH_AND_UID_POOL_PROCESS_ROLE_ADJUDICATION_DRAFT_01.md`                    Historical                Superseded as an OPEN recommendation by owner acceptance HD-E2-09;
+                                                                                                                         process-role              retained for decision lineage
+@@ -344,25 +344,22 @@
+                                                                                                                         candidate                 
+ 
+   `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_035.md`                                                     Historical/superseded     Preserved historical pointer candidate; superseded by later Register
+-                                                                                                                        register snapshot v       ersions, including current local Register Draft 0.59; NOT APPROVED
++                                                                                                                        register snapshot v       ersions, including current local Register Draft 0.60; NOT APPROVED
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+ ### 4.2.1 Current E2-D04 documentary authority package --- local candidates
+ 
+-The following seven documents form the current local E2-D04 documentary
+-package, plus this SHA-256 manifest. Semantic versions in document
+-headers are authoritative. The Human Decision Sheet filename suffix
+-`44` is an artifact sequence identifier for semantic Draft 0.43. These
+-files are local candidates only until the owner reports upload.
+-
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_23.md` --- current normative Access Ledger launch-writer integration contract; NOT APPROVED.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_07.md` --- deployment-neutral logical integration proposal; NOT APPROVED.
+--   `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_059.md` --- current local decision/criteria register; G0 OPEN.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_44.md` --- current local human decision worksheet; accepted decisions preserved, HD-E2-01...08 OPEN.
+--   `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.11.md` --- this continuity record.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md` --- supporting documentary proposal; only §§2 and 4 are cited for identity sources/broker authentication; §3 candidate sequence is NOT ADOPTED. Exact supplied file: SHA-256 `e69a319557e14d7f8c16b57985107c89d768cff9f6b38ccc5ddd50bdd0d843bc`, 13,562 bytes, 126 lines.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_INDEPENDENT_DOCUMENTARY_REVIEW_TASK_DRAFT_06.md` --- prepared bounded independent documentary review task for the R10.11 package; not yet issued.
+--   `SHA256SUMS_R10.11_CANDIDATE.txt` --- SHA-256 manifest for the seven package documents (six primary documents plus the review task).
++The following six documents form the current local E2-D04 documentary package, plus a SHA-256 manifest for exactly those six files. Semantic versions in document headers are authoritative. The Human Decision Sheet filename suffix `45` is an artifact sequence identifier for semantic Draft 0.44. These files are local candidates only until the owner reports upload. The predecessor R10.11 files are preserved unchanged as historical evidence and are not part of this package.
++
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md` --- current normative Access Ledger launch-writer integration contract (Draft 2.4); NOT APPROVED.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md` --- deployment-neutral logical integration proposal (Draft 0.8); NOT APPROVED.
++-   `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md` --- current local decision/criteria register (Draft 0.60); G0 OPEN.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_45.md` --- current local human decision worksheet (Draft 0.44); accepted decisions preserved, HD-E2-01...08 OPEN.
++-   `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md` --- this continuity record.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md` --- supporting documentary proposal (Draft 0.6, header metadata change only); only §§2 and 4 are cited for identity sources/broker authentication; §3 candidate sequence is NOT ADOPTED. Exact supplied file: SHA-256 `b21a380ba8d46c5114c552358a47c843df5d840f2b52e18d13066c79272e1733`, 13,975 bytes, 130 lines.
++-   `SHA256SUMS_R10.12_CANDIDATE.txt` --- SHA-256 manifest for the six package documents.
++
++Historical review task (not part of the R10.12 package): `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_INDEPENDENT_DOCUMENTARY_REVIEW_TASK_DRAFT_06.md` was the bounded review task for the R10.11 package; its result is recorded in §37. A successor review task has not been prepared.
+ 
+ ### 4.3 Other Phase 1C-0 design records in the local archive
+ 
+@@ -409,7 +406,7 @@
+ proposal and remains WORKING TECHNICAL DESIGN PROPOSAL --- NOT
+ APPROVED. - D09 Drafts 0.1--0.6 --- superseded by pointer-synchronized
+ Draft 0.7. - G0 Register Drafts 0.2--0.25 --- historical/superseded
+-candidates; the current local register candidate is Draft 0.59 and
++candidates; the current local register candidate is Draft 0.60 and
+ remains NOT APPROVED.
+ 
+ Do not delete the only copy of historical evidence. Keep superseded
+@@ -695,6 +692,8 @@
+     performed in preparing Draft 0.11 or this pointer-sync candidate
+     set.
+ 
++*Numbering note (R10.12): this revision has no §7.3.1 or §7.3.2; the historical Per-Class Draft 0.5 and Draft 0.11 provenance records above are unnumbered archive subsections. Historical references to §7.3.2 point to a section that no longer exists. No section was renumbered.*
++
+ ### 7.3.3 Historical documentary pointer synchronization --- R7.1
+ 
+ The owner previously reported that the R7.0 predecessor candidate set
+@@ -879,7 +878,7 @@
+ ------------------------------------------------------------------------
+ 
+ > **Historical archive boundary:** the closeout entries from the earlier
+-> R3 snapshot through R10.8 are append-only historical snapshots. Their
++> R3 snapshot through R10.11 (§36) are append-only historical snapshots. Their
+ > headings are descriptive archive labels, not current section-number
+ > authorities. Statements such as
+ > "Current status", "Current pointers" and "Next task" inside them describe
+@@ -985,7 +984,7 @@
+ 0.5 has no independent technical review; - recorded Per-Class Draft 0.5
+ provenance (historical subsection reference) without changing any approval or OPEN status; -
+ corrected the snapshot date to 2026-12-12 and aligned the active
+-thread/next task (§3.1, §3.5, §7.4, §9) to E2-D04 / Per-Class Draft 0.5
++thread/next task (§3.1, §3.5, §7.4, §9; §3.5 and §9: section no longer exists) to E2-D04 / Per-Class Draft 0.5
+ per the owner's decision of 2026-12-12; E2-D10 is preserved as OPEN and
+ pending.
+ 
+@@ -1140,7 +1139,7 @@
+ and Master R7.0 as new local candidate files; Register Draft 0.18 and
+ Master R6.9 remain unchanged; - synchronized active Per-Class pointers
+ in the G0-VAL-E2 row, E2-D04 row, Register §5, Master §§3.1, 3.5, 4.2,
+-4.4, 7.3.2, 7.4 and 8; - preserved Human Decision Sheet Draft 0.4
++4.4, 7.3.2, 7.4 and 8 (§3.5 and §7.3.2: section no longer exists); - preserved Human Decision Sheet Draft 0.4
+ unchanged, including its documented header pointer to Register Draft
+ 0.17; - preserved all OPEN / NOT APPROVED statuses and all authority
+ boundaries.
+@@ -1589,7 +1588,7 @@
+ **Historical candidate finding --- superseded and NOT ADOPTED:** the
+ `ExecStartPre=!` mechanism and the statement that the helper belongs to
+ the same principal as the leased-UID worker were not accepted. The current
+-normative helper boundary is Contract Draft 2.3 §§4.3 and 6: the helper
++normative helper boundary is Contract Draft 2.4 §§4.3 and 6: the helper
+ must not be a second OS writer principal and must not run under the leased
+ target UID. No systemd helper mechanism is selected. The historical
+ candidate is retained only for decision lineage.
+@@ -3047,7 +3046,7 @@
+     historical and NOT ADOPTED; current helper constraints are pointed to
+     Contract §§4.3 and 6.
+ -   The exact supplied broker support contract identity is recorded as
+-    SHA-256 `e69a319557e14d7f8c16b57985107c89d768cff9f6b38ccc5ddd50bdd0d843bc`, 13,562 bytes and 126 lines.
++    SHA-256 `e69a319557e14d7f8c16b57985107c89d768cff9f6b38ccc5ddd50bdd0d843bc`, 13,562 bytes and 126 lines (snapshot-time record; not current --- see §4.2.1 for the Broker Draft 0.6 identity).
+     The previously cited broker adjudication artifact is marked as not
+     present in the supplied set and is not used as current evidence.
+ -   Register, Sheet and Proposal histories now distinguish snapshot-time
+@@ -3075,7 +3074,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## 35. R10.10 --- R10.9 documentary review reconciliation (2026-12-13)
++## 35. Historical closeout --- R10.10 --- R10.9 documentary review reconciliation (2026-12-13)
+ 
+ Claude's full-document review of R10.9 returned
+ `FAIL — MATERIAL FINDINGS (narrowed)` and identified 17 documentary findings.
+@@ -3083,7 +3082,7 @@
+ historical labels, revision records, section numbering and the review handoff.
+ It does not change architecture, owner decisions, technical policy or gates.
+ 
+-The current candidate set is Contract Draft 2.3, Proposal Draft 0.7,
++The candidate set at that R10.10 snapshot (superseded; see §§3.1, 4.2.1 and 37) was Contract Draft 2.3, Proposal Draft 0.7,
+ Register Draft 0.59, Human Decision Sheet Draft 0.43 (filename suffix 44),
+ Broker support Contract Draft 0.5, Master R10.10 and Claude review task
+ Draft 0.5, plus the SHA-256 manifest.
+@@ -3097,13 +3096,13 @@
+ 
+ This is a local documentary candidate only. No Lab upload, source inspection,
+ DB/runtime/systemd/permission operation, test, production action, commit or
+-push is claimed. Next action: owner uploads the R10.10 package and reports
++push is claimed. Next action at that snapshot (superseded by §§36 and 37): owner uploads the R10.10 package and reports
+ completion; then issue Task Draft 0.6 for exact-document read-only review.
+ 
+ 
+ ------------------------------------------------------------------------
+ 
+-## 36. R10.11 --- R10.10 documentary review reconciliation (2026-12-13)
++## 36. Historical closeout --- R10.11 --- R10.10 documentary review reconciliation (2026-12-13)
+ 
+ Claude's full-document review of R10.10 returned
+ `FAIL — MATERIAL FINDINGS (narrowed)`: 16 of F-01...F-17 were resolved,
+@@ -3111,7 +3110,7 @@
+ R10.11 applies bounded documentary corrections only. It does not change
+ architecture, accepted decisions, technical policy or gates.
+ 
+-The current candidate set is Contract Draft 2.3, Proposal Draft 0.7,
++The candidate set at that R10.11 snapshot (superseded; see §§3.1, 4.2.1 and 37) was Contract Draft 2.3, Proposal Draft 0.7,
+ Register Draft 0.59, Human Decision Sheet Draft 0.43 (filename suffix 44),
+ Broker support Contract Draft 0.5, Master R10.11 and Claude review task
+ Draft 0.6, plus the SHA-256 manifest.
+@@ -3125,6 +3124,19 @@
+ 
+ This is a local documentary candidate only. No Lab upload, source inspection,
+ DB/runtime/systemd/permission operation, test, production action, commit or
+-push is claimed. Next action: owner uploads the R10.11 candidate package
++push is claimed. Next action at that snapshot (superseded by §37): owner uploads the R10.11 candidate package
+ and reports completion; then Claude performs the bounded read-only review
+ defined in Task Draft 0.6.
++
++
++------------------------------------------------------------------------
++
++## 37. R10.12 --- R10.11 documentary review reconciliation (2026-12-13)
++
++Claude's independent full-document review of the R10.11 package returned `FAIL — MATERIAL FINDINGS` (narrowed to one MAJOR): N-01 remained open because Master recorded a stale identity (SHA-256, size) for the Broker support contract; two MODERATE findings (Master §35 stale "current" claims; two "Current revision record" headings in the Proposal), minor findings NF-4...NF-7 and a partial N-11 (Register historical table row) were also recorded. R10.12 applies bounded documentary corrections only. It does not change architecture, accepted decisions, technical policy or gates.
++
++The current candidate set is Contract Draft 2.4 (new successor; Draft 2.3 preserved unchanged), Proposal Draft 0.8, Register Draft 0.60, Human Decision Sheet Draft 0.44 (filename suffix 45), Broker support Contract Draft 0.6 (header metadata only; Draft 0.5 preserved unchanged) and Master R10.12, plus the SHA-256 manifest `SHA256SUMS_R10.12_CANDIDATE.txt`. Every file whose content changed received a new semantic version and filename; the R10.11 files are preserved unchanged as historical evidence. The exact Broker Draft 0.6 identity is recorded in §4.2.1.
++
++All accepted decisions remain ACCEPTED: HD-E2-09, RUNNING-01, ABORT-02 (responsibility boundary only), UNIT-IDENTITY-03, ORDER-04 Option A, UNIT-SCOPE-05 Option B, OS-level sole-writer and same-writer `recover_uncertain()` responsibility. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED; Per-Class Draft 0.12 remains NOT APPROVED. No implementation, runtime, permission or production authority is created.
++
++This is a local documentary candidate only. No Lab upload, source inspection, DB/runtime/systemd/permission operation, test, production action, commit or push is claimed. Next action: owner uploads the R10.12 candidate package and reports completion; a separate independent read-only review task must then be prepared (none is prepared by this revision).
+--- PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_059.md	2026-12-13 18:54:48.453484743 +0000
++++ PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md	2026-12-13 19:34:39.654372762 +0000
+@@ -1,4 +1,4 @@
+-# Phase 1C-0 D6.6b --- G0 Decision & Criteria Register (DRAFT 0.59)
++# Phase 1C-0 D6.6b --- G0 Decision & Criteria Register (DRAFT 0.60)
+ 
+ **Статус:** WORKING REGISTER --- NOT APPROVED.\
+ **G0:** OPEN. **D6.6b:** NOT APPROVED.\
+@@ -9,14 +9,14 @@
+ criteria. Не представлява приемане на политика/риск, G0 closure или
+ разрешение за техническа работа.\
+ 
+-**Текущи authority pointers (Draft 0.59 local candidate):**
+-- Master Continuity R10.11.
+-- Human Decision Sheet Draft 0.43 (filename suffix 44).
+-- Access Ledger Launch-Writer Integration Contract Draft 2.3.
+-- Production V3 Integration Design Proposal Draft 0.7.
+-- Supporting UID Producer/Broker Invocation-Binding Contract Draft 0.5;
++**Текущи authority pointers (Draft 0.60 local candidate):**
++- Master Continuity R10.12.
++- Human Decision Sheet Draft 0.44 (filename suffix 45).
++- Access Ledger Launch-Writer Integration Contract Draft 2.4.
++- Production V3 Integration Design Proposal Draft 0.8.
++- Supporting UID Producer/Broker Invocation-Binding Contract Draft 0.6;
+ only §§2 and 4 are relied on; §3 candidate sequence is NOT ADOPTED.
+-- Claude Independent Documentary Review Task Draft 0.6.
++- Claude Independent Documentary Review Task Draft 0.6 (historical review task for the R10.11 package; successor review task not prepared in this repair).
+ 
+ Тези файлове са локални кандидати; upload в Lab не е потвърден.
+ 
+@@ -397,7 +397,7 @@
+ recommends no V2 search as the next step because V2 is legacy and the V3
+ trace does not point to it. Not independently verified by ChatGPT. -
+ `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_INVOCATION_BINDING_CONTRACT_DRAFT_02.md`
+---- historical producer/launcher contract snapshot (superseded by Broker Contract Draft 0.5). Draft 0.2 added
++--- historical producer/launcher contract snapshot (superseded by Broker Contract Draft 0.5 and subsequently by Draft 0.6). Draft 0.2 added
+ the pre-execution E2 invariant, separates planned invocation/unit
+ identity from post-start actual unit/cgroup attestation, and records the
+ whole-visible-`/proc` collision constraint for a persistent/shared
+@@ -472,7 +472,8 @@
+                                            principal cgroup; не е заявен                                                                                                                                                                                                                                                                                                                   а namespace scope и изрични
+                                            недоказана host-wide coverage                                                                                                                                                                                                                                                                                                                   exclusions
+ 
+-  E2-D04*   Process enumeration and UID attribution   Historical snapshot only; current disposition is defined in the paragraph above.   —
++  E2-D04*    Process enumeration and UID   Historical snapshot only; current disposition is defined in the paragraph above.                                                                                                                                                                                                                                                                —
++             attribution
+ 
+   E2-D05     memfd, POSIX/SysV IPC,        Категориите са изброени                                                                                                                                                                                                                                                                                                                         Enumeration, visibility и
+              abstract AF_UNIX, message                                                                                                                                                                                                                                                                                                                                                     ownership/attribution
+@@ -2102,7 +2103,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## Current version 0.59 --- R10.11 pointer synchronization (2026-12-13)
++## Historical version 0.59 --- R10.11 pointer synchronization (2026-12-13)
+ 
+ This revision synchronizes current authority pointers after the R10.10
+ documentary review (Task Draft 0.5) and records the bounded R10.11 repair set. It synchronizes
+@@ -2115,3 +2116,16 @@
+ ACCEPTED. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN;
+ D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED.
+ No implementation, runtime, permission or production authority is created.
++
++------------------------------------------------------------------------
++
++## Current version 0.60 --- R10.12 documentary reconciliation (2026-12-13)
++
++This revision synchronizes the current authority pointers to Master R10.12, Human
++Decision Sheet Draft 0.44 (filename suffix 45), Contract Draft 2.4, Proposal
++Draft 0.8 and Broker support Contract Draft 0.6 after the independent R10.11
++review; relabels Version 0.59 as historical; and corrects the table structure of
++the historical E2-D04 snapshot row in §2.2 (cell text now stays inside its column
++boundaries). The current E2-D04 disposition paragraph is unchanged.
++
++All accepted decisions remain ACCEPTED: HD-E2-09, RUNNING-01, ABORT-02 (responsibility boundary only), UNIT-IDENTITY-03, ORDER-04 Option A, UNIT-SCOPE-05 Option B, OS-level sole-writer and same-writer `recover_uncertain()` responsibility. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED; Per-Class Draft 0.12 remains NOT APPROVED. No implementation, runtime, permission or production authority is created.
+--- PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_44.md	2026-12-13 18:54:48.523485863 +0000
++++ PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_45.md	2026-12-13 19:34:39.652598787 +0000
+@@ -1,4 +1,4 @@
+-# Phase 1C-0 --- VERIFY-AT-LEASE E2 Human Decision Sheet (DRAFT 0.43)
++# Phase 1C-0 --- VERIFY-AT-LEASE E2 Human Decision Sheet (DRAFT 0.44)
+ 
+ **Статус:** HUMAN DECISION WORKSHEET --- HD-E2-09 AND THREE PRIOR E2-D04
+ DECISIONS ACCEPTED; HD-E2-D04-ORDER-04 ACCEPTED (OPTION A);
+@@ -9,14 +9,14 @@
+ **Свързан критерий:** `G0-VAL-E2`.\
+ **Основен design source:**
+ `PHASE_1C_0_VERIFY_AT_LEASE_E2_G0_DESIGN_SPEC_DRAFT_01.md`.\
+-**Current continuity:** `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.11.md`.\
+-**Current integration contract:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_23.md`.\
+-**Current integration proposal:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_07.md`.\
++**Current continuity:** `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md`.\
++**Current integration contract:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md`.\
++**Current integration proposal:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md`.\
+ **Current register:**
+-`PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_059.md` (local candidate).\
++`PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md` (local candidate).\
+ **Current supporting broker contract:**
+-`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md` (only §§2 and 4 relied on; §3 NOT ADOPTED).\
+-**Current independent review task:**
++`PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md` (only §§2 and 4 relied on; §3 NOT ADOPTED).\
++**Historical independent review task (R10.11 package; successor review task not prepared in this repair):**
+ `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_INDEPENDENT_DOCUMENTARY_REVIEW_TASK_DRAFT_06.md`.\
+ **G0:** OPEN. **G0-VAL-E2:** OPEN. **D6.6b:** NOT APPROVED.
+ 
+@@ -1295,13 +1295,12 @@
+ This worksheet records documentary status only; it changes no owner
+ decision.
+ 
+-Historical local pointer snapshot recorded in the Draft 0.42 revision record (not current):
+-- Master Continuity R10.10.
+-- Decision & Criteria Register Draft 0.59.
+-- Access Ledger Launch-Writer Integration Contract Draft 2.3.
+-- Production V3 Integration Design Proposal Draft 0.7.
+-- Supporting UID Producer/Broker Invocation-Binding Contract Draft 0.5
+-(only §§2 and 4 relied on; §3 candidate sequence NOT ADOPTED).
++Historical local pointer snapshot recorded in the Draft 0.42 revision record (not current; corrected in Draft 0.44 against the Master R10.9 closeout §34.2):
++- Master Continuity R10.9.
++- Decision & Criteria Register Draft 0.58.
++- Access Ledger Launch-Writer Integration Contract Draft 2.2.
++- Production V3 Integration Design Proposal Draft 0.6.
++- Supporting UID Producer/Broker Invocation-Binding Contract: UNAVAILABLE / UNVERIFIED --- its Draft 0.42-time identity is not established by the sources available to this correction and is not restated.
+ - Claude Independent Documentary Review Task Draft 0.4 (historical task at that snapshot).
+ 
+ HD-E2-09 and accepted E2-D04 decisions remain ACCEPTED, including
+@@ -1313,7 +1312,7 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## Current revision record --- Draft 0.43 (filename suffix 44) --- R10.11 review repair
++## Historical revision record --- Draft 0.43 (filename suffix 44) --- R10.11 review repair
+ 
+ This revision preserves the owner decisions and incorporates the R10.11
+ pointer and historical-label repairs. The header exposes current Master,
+@@ -1325,3 +1324,16 @@
+ remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT
+ APPROVED; pre-start Ledger append remains NOT AUTHORIZED. This worksheet
+ does not authorize implementation, runtime, permissions or production.
++
++------------------------------------------------------------------------
++
++## Current revision record --- Draft 0.44 (filename suffix 45) --- R10.12 review repair
++
++This revision incorporates the independent R10.11 review corrections. The header
++exposes the current Master, Register, Contract, Proposal and supporting broker
++pointers. The Draft 0.43 record is relabelled historical, and the historical
++Draft 0.42 pointer block is reconciled against the Master R10.9 closeout (§34.2):
++only values established there are stated; the supporting broker identity at that
++snapshot is marked unavailable/unverified. No owner decision is added or changed.
++
++All accepted decisions remain ACCEPTED: HD-E2-09, RUNNING-01, ABORT-02 (responsibility boundary only), UNIT-IDENTITY-03, ORDER-04 Option A, UNIT-SCOPE-05 Option B, OS-level sole-writer and same-writer `recover_uncertain()` responsibility. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED; Per-Class Draft 0.12 remains NOT APPROVED. No implementation, runtime, permission or production authority is created.
+--- PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md	2026-12-13 18:54:48.505485575 +0000
++++ PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md	2026-12-13 19:34:39.650598753 +0000
+@@ -1,8 +1,8 @@
+-# Phase 1C-0 --- V3 UID Producer, Trusted Launcher and Broker Invocation-Binding Contract (DRAFT 0.5)
++# Phase 1C-0 --- V3 UID Producer, Trusted Launcher and Broker Invocation-Binding Contract (DRAFT 0.6)
+ 
+ **Status:** WORKING ARCHITECTURAL CONTRACT PROPOSAL --- NOT APPROVED.\
+ **Owner decision:** HD-E2-09 accepted on 2026-12-13.\
+-**New candidate:** systemd `ExecStartPre=!` preflight gate; NOT APPROVED.\
++**Historical candidate (§3):** systemd `ExecStartPre=!` preflight gate; NOT ADOPTED and NOT APPROVED (see §3). It is not a current mechanism and no mechanism is selected.\
+ **Scope:** future V3-owned UID lease producer, trusted launch, E2 pre-execution verification, systemd invocation identity and direct broker-client binding.\
+ **Non-scope:** implementation, DB schema, D6.6b approval, E2 technical approval, Lab/runtime verification, production.
+ 
+@@ -124,3 +124,7 @@
+     result. Method presence is not method invocation or effective authorization.
+     The candidate launch/helper sequence in §3 remains NOT ADOPTED and is not
+     relied on by the current integration proposal.
++
++-   Draft 0.6 is a documentary metadata correction only (R10.12): the header now states that the `ExecStartPre=!` candidate is NOT ADOPTED, consistent with §3.
++    No accepted decision, event ordering, gate or technical content is changed.
++    Draft 0.5 is preserved unchanged as the prior file.

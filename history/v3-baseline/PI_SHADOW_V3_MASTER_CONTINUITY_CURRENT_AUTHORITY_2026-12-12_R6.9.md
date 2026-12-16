@@ -1,0 +1,417 @@
+# PI SHADOW V3 — MASTER CONTINUITY & CURRENT AUTHORITY
+**Snapshot:** 2026-12-12 (document review snapshot)  
+**Revision:** R6.9  
+**Document status:** WORKING CONTINUITY RECORD — R6.9 Per-Class/Register/Sheet pointer-sync candidate; NOT AN ARCHITECTURAL OR PHASE APPROVAL  
+**Replaces for day-to-day continuity after owner acceptance:** R4/R5/R6/R6.1/R6.2/R6.3/R6.4 and the older `00_PI_SHADOW_V3_START_HERE.md`, `03_PI_SHADOW_V3_CURRENT_STATE.md`, and `04_PI_SHADOW_V3_AUTHORITY_INDEX.md`  
+**Does not replace:** `01_PI_SHADOW_V3_PROJECT_INSTRUCTIONS.md`, `02_PI_SHADOW_COLLABORATION_PROTOCOL.md`, or phase-specific source documents.
+
+---
+
+## 0. How a new chat must use this file
+
+This is the single entry point for continuity. A new chat must:
+
+1. Read this Master Continuity file first.
+2. Read `01_PI_SHADOW_V3_PROJECT_INSTRUCTIONS.md` for permanent architecture and safety invariants.
+3. Read `02_PI_SHADOW_COLLABORATION_PROTOCOL.md` for the collaboration and review method.
+4. Recover the single active thread and next action from §3.
+5. Retrieve/open only the exact phase-specific source documents needed for that action; archived phase documents are not required to remain attached to the active Project.
+6. Treat this snapshot as document-derived state only. It is not proof of current Lab, DB, service, repository, or runtime state.
+
+**Authority rule:** this file is the current navigation/status index, not a substitute for the underlying decision/specification/evidence documents. A newer file is not automatically accepted. `ACCEPTED`, `PROPOSED`, `OPEN`, `NOT VERIFIED`, and `NOT APPROVED` must remain distinct.
+
+## 1. Permanent project identity and collaboration model
+
+Pi Shadow V3 is a new research laboratory. V2 is a legacy/shared runtime and source of lessons, not an architecture to copy automatically.
+
+Roles:
+- **Project owner:** makes human/policy decisions, accepts residual risk, authorizes scope changes and risky operations.
+- **ChatGPT:** architectural integrator/reviewer; maintains continuity, chooses the next technical step, prepares Claude handoffs, and checks returned evidence. ChatGPT does not have direct Lab/repository/DB access.
+- **Claude:** technical executor/challenger with direct access to the user's Lab/repository/DB/runtime. A task/handoff is not itself permission beyond the explicitly authorized scope.
+
+Working sequence:
+`DOCUMENTATION → REVIEW → HUMAN APPROVAL → CLAUDE EXECUTION → EVIDENCE → VERIFICATION`
+
+Current phase restriction overrides generic workflow: **the active work is documentation-first. No Claude task or technical execution is authorized by this snapshot.**
+
+## 2. Non-negotiable V3 architecture and safety boundaries
+
+- Pipeline: market data → discovery → hypothesis → scientific validation → strategy research → economic evaluation → Factory compile/package → Conformance → Final Confirmation → Candidate Review → Human Approval → Dry Run.
+- No automatic process approves Production. Human Approval is the only production gate.
+- Discovery identifies phenomena; Hypothesis Lab formalizes testable hypotheses; Scientific Validation tests claims.
+- Calibration & Null Models must be calibrated before a method is eligible for Scientific Validation.
+- Strategy Research creates immutable/versioned `StrategySpec vN`; Economic Evaluator evaluates that exact frozen spec; Factory packages the same spec without modifying it.
+- Factory is not an economic selection engine. Economic selection is downstream.
+- Conformance verifies the exact `StrategySpec` hash + artifact hash and execution semantics. Economic evaluation is not accepted before Conformance PASS.
+- Final Confirmation verifies the same pair on independent data.
+- Observation-aware code must preserve `loaded_symbols ⊆ observation_territory`; `get_observation_territory()` is the only observation-scope source of truth.
+- No look-ahead; preserve `event_time`, `exchange_time`, `received_time`, `availability_time`.
+- Market Research Data and Execution & Cost data are separate contracts. Historical costs without quote/execution evidence are `ASSUMED`, not `MEASURED`.
+- Preserve evidence and lineage. Do not delete historical evidence merely to simplify the current working set.
+- Diagnose before fixing; distinguish imported/called/producer/consumer; prove input → processing → output.
+- Progress must be measurable; no infinite retries or silent stalls.
+- Unknown DSL operators must produce explicit `UNKNOWN_OPERATOR`, never silent semantic substitution.
+
+## 3. Current state and the one active thread
+
+### 3.1 Current phase
+
+**Active thread:** Phase 1C-0 / D6.6b / G0 closure, with the current sub-thread on VERIFY-AT-LEASE E2 design criteria, specifically E2-D04 / Per-Class Contract Draft 0.9 (owner decision of 2026-12-12). E2-D10 remains OPEN and pending but is not the active task.
+
+**Work mode:** documentation and cross-document review only.
+
+**Document-derived status:**
+- G0: `OPEN`.
+- G0-VAL-E2: `OPEN`.
+- D6.6b: `NOT APPROVED`.
+- E2-D01…D12: `OPEN` unless a future explicitly accepted register entry changes a status.
+- HD-E2-01…HD-E2-08: `OPEN`.
+- Three E2 cross-cutting items (overall-result aggregation, evidence contract/persistence, downstream authority): `OPEN`.
+- No G0 closure approval exists in the documents reviewed for this snapshot.
+- No live Lab/DB/runtime verification has been performed by ChatGPT.
+
+### 3.2 Accepted classification decision — G0 variant A
+
+The owner selected variant A on 2026-12-10:
+
+> G0 = decisions plus defined and approved acceptance criteria. Actual system/implementation evidence is obtained in G1–G2.
+
+This is a classification decision only. It is **not** G0 closure approval. A defined criterion is not evidence that runtime meets it.
+
+### 3.3 Critical G0 distinctions
+
+- **AW-4 = TD1-E3(a):** inherited writable-FD tests; separate G1/G2 evidence, not a G0 prerequisite.
+- **VERIFY-AT-LEASE E3(b):** residual objects + negative controls; separate G1/G2 evidence, OPEN / NOT EXECUTED, not a G0 prerequisite.
+- **VERIFY-AT-LEASE E2:** exact surface to inspect; remains a G0 design/acceptance criterion.
+- **TD1-E4 / TD-2:** outside G0; no prevention guarantee may be claimed.
+- **T34–T36:** downstream G2 prerequisites, not G0 closure criteria.
+- Root/M2 exclusion and residual-risk acceptance remain a human decision (G0-JA / HD-E2-08).
+
+### 3.4 E2-D09 status and review history (not the active sub-thread)
+
+The current local working proposal is `PHASE_1C_0_VERIFY_AT_LEASE_E2_D09_COMPLETION_AND_BUDGET_PROPOSAL_DRAFT_07.md`. Draft 0.5 was independently reviewed under `E2-D09-INDEPENDENT-REVIEW-01` against E2 Design Spec Draft 0.1, Per-Class Draft 0.3, Human Decision Sheet Draft 0.2 and Register Draft 0.8. The reviewer returned `FAIL — MATERIAL FINDINGS`, identifying F-01 (MAJOR): Draft 0.5 incorrectly excluded timeout as a cause of `INCOMPLETE`. Draft 0.6 makes the minimal correction: `INCOMPLETE` applies whenever mandatory scope is not fully checked, including timeout; `TIMEOUT` and `INCOMPLETE` facts may coexist; no overall mapping or precedence is selected. F-02…F-06 were reported as non-material and were not included in this minimal correction; F-07 remains optional. Register Draft 0.10 records the review disposition and current pointers; D09 Draft 0.7 is a pointer-only revision of the corrected Draft 0.6. D09 Draft 0.7 remains PROPOSED / NOT APPROVED; E2-D09 and HD-E2-04/05/07 remain OPEN.
+
+The owner clarified that Lab `/tmp` is the designated staging directory where the owner places exact review documents for Claude to read, specifically to avoid repeated transfer of long-chat context. Read-only listing and reading of those exact owner-provided files in that staging directory are within the intended document-handoff workflow; this is not general Lab diagnosis or permission to inspect unrelated Lab state. No file changes were reported.
+
+Draft 0.6 retains the substantive proposal from Draft 0.5:
+- separate run execution completion, per-class terminal accounting, evidence completion, and successful E2 observation completion;
+- no silent omission of mandatory declared-scope classes;
+- successful observation completion requires accepted scope coverage, accepted per-class completeness/race/visibility facts, and evidence finalization;
+- `ATTRIBUTION_UNCERTAIN` is an attribution classification and does not by itself prove incomplete enumeration; it is still not CLEAN;
+- end-to-end wall-clock budget includes evidence finalization; exact start boundary and persistence/durability remain OPEN;
+- any accepted retry must be bounded, auditable, within the same end-to-end budget, and preserve original failure/race evidence;
+- benchmark reporting preserves co-occurring result conditions and does not force a single overall label while aggregation/precedence is OPEN;
+- no numeric timeout/retry value, implementation method, Lab capability, overall precedence, persistence location, downstream owner, or operational policy is selected.
+
+### 3.5 Current sub-thread — E2-D04 / Per-Class Draft 0.9 (E2-D10 pending)
+
+**Active sub-thread (owner decision 2026-12-12):** E2-D04 / `PHASE_1C_0_VERIFY_AT_LEASE_E2_PER_CLASS_ENUMERATION_AND_FAILURE_CONTRACT_DRAFT_09.md`. This is a choice of work sequence and documentary-review continuation only. Per-Class Draft 0.9 remains WORKING TECHNICAL DESIGN PROPOSAL — NOT APPROVED; it does not close E2-D04, G0 or G0-VAL-E2, does not change D6.6b and authorizes no Lab/DB/runtime operation. Draft 0.9 adds the explicit §4.5 completeness/attribution-certainty gate: unresolved UID namespace/mapping or process-versus-thread credential semantics that could change the target-UID finding set preclude `COMPLETE_NO_FINDING` and `CLEAN_WITHIN_DECLARED_SCOPE`. Those dependencies remain OPEN under §4.7 / E2-D03 / E2-D11. ChatGPT source-alignment review returned PASS for technical consistency against the canonical Design Spec Draft 0.1, Human Decision Sheet Draft 0.3 and Register Draft 0.16; the review is not technical approval, independent third-party sign-off or human acceptance. The E2-D10 material below is preserved as the pending (not active) E2-D10 record.
+
+The independent documentary review `E2-D09-INDEPENDENT-REVIEW-01` of D09 Draft 0.5 is complete. Its verdict remains `FAIL — MATERIAL FINDINGS` for Draft 0.5. The material F-01 correction is recorded in D09 Draft 0.6; Register Draft 0.10 records the review and correction without promoting any OPEN status. Draft 0.7 only synchronizes document pointers; the review verdict for Draft 0.5 is not a PASS or independent sign-off for Draft 0.6/0.7.
+
+**Current synchronized proposal:** `PHASE_1C_0_VERIFY_AT_LEASE_E2_D10_ATTRIBUTION_PROPOSAL_DRAFT_05.md` — supplementary document-only technical proposal, PROPOSED / NOT APPROVED. Draft 0.5 retains the prior D10 evidence/classification design and makes the reviewed lineage rule explicit: `parent_per_class_record_ref` is the canonical child→parent edge; Per-Class `finding_refs` is a derived reverse index, rebuildable from child records; mismatches are preserved as integrity/consistency errors without silent repair. The independent documentary review by ChatGPT and the separate colleague review both returned PASS. These are documentary review results, not human policy approval or E2-D10 closure. Draft 0.5 SHA-256 is `89cfd37e94b705cc6a157ec170ff7fdec5d476609525dd3695ae3e4e5602046c` (47,017 bytes; 331 lines; final newline). Its synchronization across Claude Project, Lab `/tmp/Project/`, and ChatGPT Project is reported by the owner/colleague; provenance is recorded in §7.3. Draft 0.4 remains a historical FAIL review version and was not uploaded; Draft 0.1 and Draft 0.3 remain preserved.
+
+**Next single task:** owner review of the local pointer-sync candidate set Per-Class Draft 0.9 + Register Draft 0.18 + Human Decision Sheet Draft 0.4 + this Master R6.9. This review is documentary only and does not approve the technical design. **Pending, not active — E2-D10:** human consideration of D10 Draft 0.5 under HD-E2-03. Do not populate the Human Decision Sheet or change OPEN/NOT APPROVED statuses on the owner's behalf. No Lab/DB/runtime execution, inventory, implementation, tests, permissions, production action, commit or push is authorized.
+
+No Lab/DB/runtime execution, inventory, implementation, tests, permissions, production action, commit or push is authorized by this documentary next step.
+
+## 4. Canonical phase sources and local archive inventory
+
+The following table identifies source roles and versions, not a requirement that every listed document remain attached to the active Project. Phase files are retrieved from the conversation/local archive as needed. Before relying on any source, verify the exact file, version, status and contents.
+
+### 4.1 Core G0 source documents
+
+| Document | Role | Status / use |
+|---|---|---|
+| `PHASE_1C_0_D6_6b_ISOLATION_DESIGN_R30_ERRATUM1.md` | Detailed D6.6b isolation design and unresolved design constraints | Working design draft; not approved |
+| `PHASE_1C_0_D6_6b_G0_3_CN3_TD1(5).md` | Synchronized CN-3 / TD-1 / G0-3 source | Latest identified synchronized source in the 2026-12-10 snapshot; not G0 approval |
+| `PHASE_1C_0_D6_6b_G0_CLOSURE_REVIEW_MATRIX_M2(2).md` | G0 closure matrix and G0 vs G1/G2 classification | Latest identified M2 source in the snapshot |
+| `PHASE_1C_0_D6_6b_G0_DECISION_BRIEF_DB1.md` | Historical decision brief for variants A/B/C | Variant A was subsequently selected; brief is not the decision by itself |
+| `PHASE_1C_0_D6_6b_G0_CLOSURE_ASSESSMENT_A2.md` | G0 closure assessment | Document-only assessment; concludes G0 cannot close on the recorded documents; not approval |
+
+### 4.2 E2 canonical design and decision documents
+
+| Document | Role | Status / use |
+|---|---|---|
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_G0_DESIGN_SPEC_DRAFT_01.md` | **Single canonical E2 G0 design source** | Working design spec; not approved |
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_04.md` | Human decision worksheet | Pointer-only revision to Register Draft 0.17; all HD-E2-01…08 remain OPEN; NOT APPROVED / NOT ACCEPTED |
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_PER_CLASS_ENUMERATION_AND_FAILURE_CONTRACT_DRAFT_09.md` | Current supplementary per-class working proposal for E2-D04…D06 and D08 | Draft 0.9 contains the Process completeness/attribution-certainty gate; unresolved UID namespace/mapping and process-versus-thread credential semantics remain OPEN; ChatGPT source-alignment review PASS for technical consistency only; WORKING TECHNICAL DESIGN PROPOSAL — NOT APPROVED; E2-D04 remains OPEN; must not replace canonical E2 spec. SHA-256 `b74ebd1e03b89f430f922b5dee3ad595115c9fe718c6a3e9e8fbd9c93ef3ccee`; 58,001 bytes; 557 lines |
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_D09_COMPLETION_AND_BUDGET_PROPOSAL_DRAFT_07.md` | Supplementary E2-D09 proposal | Carries the F-01 correction from Draft 0.6; Draft 0.7 only synchronizes document pointers and has not been independently re-reviewed; NOT APPROVED |
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_D10_ATTRIBUTION_PROPOSAL_DRAFT_05.md` | Current synchronized supplementary E2-D10 proposal | Draft 0.5 has PASS documentary reviews (ChatGPT and colleague) and the canonical lineage edge/reverse-index rule; PROPOSED / NOT APPROVED; no human policy acceptance; E2-D10 and HD-E2-03 remain OPEN |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_011.md` | Prior consolidated G0 decision/criteria register baseline | Working register baseline; records D10 Draft 0.1 and is not modified by the current pointer-sync proposal |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_012.md` | Prior pointer-synchronized G0 decision/criteria register candidate | Prior candidate only; updates current D10 references to Draft 0.3; not approved or accepted; superseded as the current register candidate by Draft 0.13 and then Draft 0.14 |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_013.md` | Prior pointer-aligned G0 decision/criteria register candidate | Prior candidate only; §5 points to Master R6.4; retained unchanged as historical candidate; not approved or accepted |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_014.md` | Prior pointer-aligned G0 decision/criteria register candidate | Prior candidate paired with Master R6.5; superseded as a navigation candidate by Draft 0.15 and then Draft 0.16; preserved unchanged |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_015.md` | Prior pointer-aligned G0 decision/criteria register candidate | Prior candidate paired with Master R6.6; superseded as the current navigation candidate by Draft 0.16; preserved unchanged |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_016.md` | Prior G0 decision/criteria register candidate | Preserved unchanged as prior candidate; superseded by Draft 0.17 and then Draft 0.18 |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_017.md` | Prior pointer-aligned G0 decision/criteria register candidate | Local candidate paired with Master R6.8; superseded as current navigation candidate by Draft 0.18; preserved unchanged |
+| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_018.md` | Current proposed pointer-aligned G0 decision/criteria register | Local candidate paired with Master R6.9 and Human Decision Sheet Draft 0.4; NOT APPROVED; all applicable OPEN statuses remain OPEN |
+
+### 4.3 Other Phase 1C-0 design records in the local archive
+
+| Document | Role | Status / use |
+|---|---|---|
+| `PHASE_1C_0_E2_BL_RECOVERY_D6E_ALIGNMENT_DRAFT_01.md` | Cross-layer alignment between E2, BL recovery and D6.6b.e | Working alignment; not approved |
+| `PHASE_1C_0_BL1_BL2_RECOVERY_DECISION_TREE_DRAFT_01.md` | BL-1/BL-2 recovery decision design | Working recovery design; not approved |
+| `PHASE_1C_0_D6_6b_E_STOP_QUARANTINE_POOL_UNSAFE_EVIDENCE_LIFECYCLE_DRAFT_04.md` | D6.6b.e stop/quarantine/pool_unsafe/evidence lifecycle | Working design; not approved |
+| `PHASE_1C_0_D6_6b_E_TRIGGER_AUTHORITY_MATRIX_DRAFT_03.md` | D6.6b trigger/authority matrix | Working matrix; not approved |
+| `PHASE_1C_0_VERIFY_AT_LEASE_E2_DECISION_DISPOSITION_MATRIX_DRAFT_01.md` | Earlier E2 decision/disposition lineage | Historical/supporting input; defer to canonical E2 spec, current register and Human Decision Sheet where superseded |
+
+### 4.4 Historical / superseded E2 design lineage
+
+These are not parallel current specifications:
+- E2 Surface Specification Draft 0.2/0.3 — consolidated into the canonical E2 G0 Design Specification Draft 0.1.
+- E2 G0 Design Contract Draft 0.1 — consolidated into the canonical E2 G0 Design Specification Draft 0.1.
+- E2 Independent Review Draft 0.1 — findings F-01…F-05 were incorporated into the canonical E2 specification; retain as review lineage, not current spec.
+- E2 Consistency Review Draft 0.2 — earlier cross-document consistency checkpoint; does not supersede later per-class/D09 reviews.
+- Per-Class Contract Draft 0.1 — superseded by corrected Draft 0.2; Draft 0.2 is in turn superseded by terminology-refined Draft 0.3; Draft 0.3 is followed by Draft 0.4 (E2-D04 §4 integration), Draft 0.5 (confirmation-wording correction), Drafts 0.6–0.8, and Draft 0.9 (current supplementary working proposal). Drafts 0.1–0.8 are historical lineage; Draft 0.9 remains WORKING TECHNICAL DESIGN PROPOSAL — NOT APPROVED.
+- D09 Drafts 0.1–0.6 — superseded by pointer-synchronized Draft 0.7.
+- G0 Register Drafts 0.2–0.17 — historical/superseded candidates; Draft 0.18 is the current local pointer-sync candidate and remains NOT APPROVED.
+
+Do not delete the only copy of historical evidence. Keep superseded drafts in a local archive or other durable archive; they need not all remain attached to the active Project context.
+
+## 5. E2 design invariants and unresolved decisions
+
+### 5.1 Canonical E2 invariants
+
+- E2 is read-only observation and result production.
+- E2 does not terminate holders, clean objects, perform `recover_uncertain`, close the Access Ledger, or perform UID/pool lifecycle transitions.
+- Access Ledger remains the single exclusivity source of truth.
+- E2 observation/result evidence is separate from downstream disposition/action evidence.
+- Declared scope and actual coverage are recorded separately.
+- Mandatory classes come only from an explicitly approved declared scope.
+- No `CLEAN_WITHIN_DECLARED_SCOPE` when mandatory scope coverage/completeness/visibility/race criteria are not satisfied.
+- Namespace visibility alone is not proof of target-UID ownership/attribution.
+- A process that appears and exits entirely between observations and is never visible to the accepted method is outside any atomic/continuous-time guarantee; do not claim detection of every transient process.
+- E2 `ATTRIBUTION_UNCERTAIN` is not automatically mapped to D6E/R16 attribution classes.
+- E2 `CLEAN_WITHIN_DECLARED_SCOPE` is not proof of BL-1/BL-2 holder termination or recovery.
+- E3(b) and AW-4 remain separate G1/G2 evidence, not G0 prerequisites.
+
+### 5.2 E2 unresolved items
+
+- E2-D01…D03 and D11: exact paths, mount/PID/procfs/IPC/socket/memory namespace inventory, observer visibility and privileges; require separate authorization for any Lab inventory.
+- E2-D04…D06 and D08: corrected per-class proposal exists; independent review/acceptance remains separate from implementation.
+- E2-D07: whether pending signals/timers are mandatory.
+- E2-D09: D09 Draft 0.5 independent review returned FAIL — MATERIAL FINDINGS (F-01 MAJOR); Draft 0.6 corrects F-01 and Draft 0.7 synchronizes current pointers only. Draft 0.7 remains NOT APPROVED. Numeric budget and operational-cost acceptance require evidence and human decision.
+- E2-D10: D10 Attribution Proposal Draft 0.5 is the current synchronized document-only proposal. It preserves the separate observation/relation/role axes, subtype-specific evidence and positive-evidence requirement for `EXCLUDED`; its lineage rule makes `parent_per_class_record_ref` canonical and Per-Class `finding_refs` a derived reverse index. ChatGPT independent documentary review and the separate colleague review both returned PASS. Draft 0.5 remains PROPOSED / NOT APPROVED; these reviews do not constitute human policy acceptance. Evidence thresholds remain subtype-specific and OPEN; no numeric threshold, D6E/R16 mapping, legitimate-object allowlist or downstream consequence is accepted. E2-D10 and HD-E2-03 remain OPEN.
+- E2-D12 / G0-JA: root/M2 exclusion and residual-risk acceptance.
+- Cross-cutting aggregation: no overall-result precedence/tie-break accepted.
+- Cross-cutting evidence: schema, persistence, retention/integrity, owner and reviewer OPEN.
+- Cross-cutting authority: exact existing downstream lifecycle owner OPEN.
+
+### 5.3 Human decisions
+
+HD-E2-01…08 remain OPEN:
+1. pending signals/timers;
+2. acceptance of exact declared scope after inventory;
+3. residual object/attribution risk;
+4. timeout/operational-cost envelope;
+5. overall-result aggregation/precedence;
+6. downstream lifecycle authority for non-clean results;
+7. evidence ownership/persistence/reviewer;
+8. root/M2 exclusion and residual-risk acceptance.
+
+A proposal or blank decision sheet is not acceptance. Conditional G0 decisions must follow M2 §2б requirements; no conditional decision is created by this continuity record.
+
+## 6. Permission boundary for the current phase
+
+Until a separate explicit authorization changes the phase boundary, do not:
+- send Claude an execution task;
+- run Lab/DB/runtime inventory or commands, except read-only listing/reading of the exact owner-provided review files in the designated Lab `/tmp` document-staging directory;
+- run E2, E3(b), AW-4, benchmarks, tests or fault injection;
+- perform sandbox implementation or code changes;
+- change permissions, ACLs, mounts, users, systemd, root settings or services;
+- modify Access Ledger, UID lifecycle, cleanup/recovery behavior or production state;
+- perform Production actions;
+- commit or push;
+- start Phase 1C-1.
+
+Allowed current work: inspect Project documents, perform documentary comparison/review, prepare local draft documents, and update the continuity record. Do not claim live runtime facts.
+
+## 7. Project document consolidation and archive policy
+
+The objective is a small, coherent active Project set while preserving every source, decision, review, diff and evidence item in the user's durable local archive. Active attachment membership is a convenience for current work; it does not determine whether a document is historically important or authoritative.
+
+### 7.1 Rules
+- Keep one active continuity/current-authority document: the latest owner-accepted Master. R6.1 is the prior continuity candidate; R6.2 is the prior pointer-sync candidate; R6.3 is the prior provenance-correction candidate; R6.4 is the prior candidate with an incomplete §4.2 register index; this R6.5 is the register-index correction candidate. R6.5 supersedes earlier Master versions for navigation only after owner acceptance. No Master candidate becomes authority merely by being generated or synchronized.
+- Keep permanent project rules (`01`) and collaboration protocol (`02`) as separate documents because they have distinct roles.
+- Keep phase-specific documents in the local archive unless they are needed for the current review. Attach or reopen only the exact source set needed for the active task; do not restore an entire phase archive.
+- Do not merge distinct authority types merely to reduce attachment count. Design specification, human decision, status register, review record and primary execution evidence must remain distinguishable, with their own provenance and status.
+- A newer draft is not automatically accepted. Supersession applies only to the specific document role/version lineage established by its change log and review evidence.
+- Preserve unique historical evidence, rationale, unresolved decisions and change history. Never delete the only copy because a document is no longer active.
+- The full `New Text Document.md` transcript and historical diffs may remain in the local archive. They are useful for lineage but are not required as active Project attachments for routine continuation.
+
+### 7.2 Historical D10 Draft 0.3 synchronization provenance
+
+At the prior synchronization point, D10 Draft 0.3 was reported present in all three working locations with the same SHA-256 `52db125000b0756dca3ad98ccf454d2cfdc9547c6f42ed9d3f8d907a91c3e8bf` (39,082 bytes; 311 lines; final newline). The verification provenance is:
+
+1. **Claude Project:** Claude-reported as saved and hash-verified by Claude.
+2. **Lab `/tmp/Project/`:** Claude-reported as verified by Claude, 39,082 bytes and 311 lines.
+3. **ChatGPT Project:** colleague-reported as verified, 39,082 bytes, 311 lines and final newline. Claude has not independently inspected this copy. Separately, in the preceding assistant session, the Project-backed copy was materialized on the ChatGPT side and its SHA-256 was directly checked against the same value.
+
+Claude reports that Register Draft 0.11, Master R6.1, D10 Draft 0.1 and D10 Draft 0.2 were not changed during this synchronization. This is Claude's execution report for the owner-authorized synchronization, not a separate direct inspection by ChatGPT. D10 Draft 0.1 remains preserved; Draft 0.2 was not promoted; Draft 0.3 is retained as historical synchronized lineage and is superseded as the current proposal by Draft 0.5.
+
+This is not an exhaustive inventory of all Project attachments and does not assert live Lab/runtime state. Matching hashes establish byte identity only for the copies actually checked by the respective reporting party; they do not imply approval, acceptance, independent review or authority. At the R6.5 snapshot, Register Draft 0.14 and Master R6.5 were local candidates only. This statement is historical and is superseded by the R6.6 pointer-sync candidate described below.
+### 7.3 D10 Draft 0.5 synchronization provenance and current document state
+
+The owner reports that D10 Draft 0.5 was added as a new file (without replacement) to Claude Project and Lab `/tmp/Project/`; the colleague had already confirmed the ChatGPT Project copy. All three are reported to match the original working file:
+
+- SHA-256: `89cfd37e94b705cc6a157ec170ff7fdec5d476609525dd3695ae3e4e5602046c`.
+- Size: 47,017 bytes; 331 lines; final newline.
+- Claude Project: new file, `replaced:false`.
+- Lab `/tmp/Project/`: hash/size/line-ending check reported successful.
+- ChatGPT Project: colleague-confirmed hash match.
+
+The owner reports that D10 Draft 0.1 and Draft 0.3 remain unchanged; Register Draft 0.11 and Master R6.1 remain unchanged. Draft 0.4 was not uploaded and remains only in the chat review history. On Lab, the two transformations from Draft 0.3 through Draft 0.4 to Draft 0.5 were reproduced in a temporary directory; both intermediate and final hashes matched before the final file was copied, and the temporary directory was removed. The first Project write attempt from `/tmp` was rejected; the successful retry from the working directory wrote the same file/hash. No pending operation was reported.
+
+These are owner/colleague-reported synchronization checks, not a fresh direct inspection of the Claude Project or Lab by ChatGPT. The exact conversation-side Draft 0.5 file was separately hash-checked in this session. Matching hashes establish byte identity for the copies reported/checked; they do not imply approval, policy acceptance, G0 closure or runtime evidence.
+
+### 7.3.1 Per-Class Draft 0.5 provenance and current document state
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_PER_CLASS_ENUMERATION_AND_FAILURE_CONTRACT_DRAFT_05.md` is the current supplementary working proposal for E2-D04…D06 and D08. It is WORKING TECHNICAL DESIGN PROPOSAL — NOT APPROVED.
+
+- SHA-256: `cb3a57df6fd0a8ad0adabcacf400cd7f42e242c13eeee2bfe7a44e88b4aee8a4`; 47,001 bytes; 503 lines; final newline.
+- Content lineage: Draft 0.4 integrated the E2-D04 Process Enumeration and UID Attribution Contract into §4; Draft 0.5 only corrects the wording of the confirmation ("user-confirmed for documentary integration" instead of "accepted"), advances the title and adds §17. §§1–3 and §5–15 are unchanged from Draft 0.4.
+- Confirmation: the E2-D04 §4 text was explicitly confirmed by the owner for documentary integration, as reported by the owner/colleague; Claude did not inspect the underlying confirmation. This is not technical approval of E2-D04, not operational policy and not G0 progress. E2-D04 remains OPEN.
+- Review: Draft 0.5 has no independent technical review. Claude's check was a structural comparison against Draft 0.3/0.4 and a status check, not a sign-off.
+- Claude Project: new file, `replaced:false`; written version equals the SHA-256 above (Claude-executed). Lab `/tmp/Project/` and `/tmp/v5work/`: both copies hash-verified and byte-identical by Claude. ChatGPT Project: not reported and not inspected.
+- Draft 0.4 (SHA-256 `dd4fbc13e3ca3d54295a5046a734bae0c11630c1168d8b6a7af6c5cf7760e92d`; 46,021 bytes; 497 lines) is preserved unchanged on Lab only and was not uploaded to Claude Project. Draft 0.3 (`42337818a2caba3c…`) is preserved as historical lineage.
+
+These are owner/colleague/Claude-reported checks of byte identity only; they imply no approval, policy acceptance, G0 closure or runtime evidence.
+
+### 7.3.2 Per-Class Draft 0.9 review and provenance
+
+`PHASE_1C_0_VERIFY_AT_LEASE_E2_PER_CLASS_ENUMERATION_AND_FAILURE_CONTRACT_DRAFT_09.md` is the current supplementary working proposal for E2-D04…D06 and D08. It remains WORKING TECHNICAL DESIGN PROPOSAL — NOT APPROVED.
+
+- SHA-256: `b74ebd1e03b89f430f922b5dee3ad595115c9fe718c6a3e9e8fbd9c93ef3ccee`; 58,001 bytes; 557 lines; final newline.
+- Draft 0.9 makes two minimal documentary corrections to Draft 0.8: §4.5 separates enumeration completeness from attribution certainty and blocks `COMPLETE_NO_FINDING` / CLEAN where unresolved UID mapping or process/thread credential semantics could change the target-UID finding set; §4.6 cross-references the gate; operative status references are corrected to Draft 0.8. Historical Draft 0.7 references in the change log remain historical.
+- UID namespace/mapping, process-versus-thread/task unit and credential semantics remain OPEN; no mapping, enumeration method, result, precedence, aggregation, policy or authority is selected.
+- ChatGPT source-alignment review against canonical Design Spec Draft 0.1, Human Decision Sheet Draft 0.3 and Register Draft 0.16 returned PASS for technical consistency. The resulting documentary pointer-sync findings F-06/F-07 were first addressed in the Register Draft 0.17 / Sheet Draft 0.4 / Master R6.8 candidate set; subsequent findings F-08/F-09 were corrected in the current Register Draft 0.18 / Master R6.9 candidate set. The review basis above remains historical and unchanged. This is not technical approval, third-party independent sign-off or human acceptance.
+- Draft 0.8 is preserved unchanged. No Lab/DB/runtime, code, tests, upload, commit or push was performed.
+
+### 7.4 Phase-document retrieval
+
+The phase-specific source documents referenced in §4 are available in the conversation/local archive as identified in this snapshot; they are not all active Project attachments. For a specific task, retrieve the exact canonical source, current supplementary proposal, relevant human decision sheet, current register and necessary review/evidence record. Do not ask the owner to restore all archived files. Do not rely on a filename alone: verify the exact version, status and source content before use.
+
+For the current E2-D04 task, the supplementary proposal is Per-Class Draft 0.9 (for the pending E2-D10 task, D10 Draft 0.5); the local pointer-aligned candidate set is Register Draft 0.18 + this Master R6.9 + Human Decision Sheet Draft 0.4. The Sheet Draft 0.4 header points to Register Draft 0.17; this is intentional because the worksheet itself is not revised in this pointer-sync step. These are local working candidates only; they are not accepted, uploaded or installed. Prior Register Draft 0.17, Master R6.8 and Sheet Draft 0.3 remain preserved unchanged.
+
+### 7.5 Versioning and replacement
+
+- Maintain one active canonical filename per document role.
+- For a correction, prepare and review a revised local file first; replace the active Project copy only after the owner accepts the replacement.
+- Preserve the prior version in the local archive before replacing the Project attachment.
+- Keep a concise change log inside each revised artifact.
+- Update this Master at session closeout. Update a phase register only when a proposal review or human decision changes its recorded state.
+- Never mark an item closed merely because a draft exists or a consistency review found no contradiction.
+
+## 8. Snapshot provenance and limitations
+
+This snapshot is based on the exact conversation-side source files inspected for this update; the owner/colleague-reported three-location synchronization of D10 Draft 0.5; the local hash check of Per-Class Draft 0.9; and the documentary review/provenance recorded in §7.3.2. §7.3 records the provenance and limits of the reported Claude Project, Lab and ChatGPT Project checks. Per-Class Draft 0.5 remains historical provenance (§7.3.1); Draft 0.9 is the current local source reviewed for this candidate set. Register Draft 0.18 and Master R6.9 are new local pointer-sync candidates; Sheet Draft 0.4 and Per-Class Draft 0.9 remain unchanged. Prior Register Draft 0.17 and Master R6.8 are preserved unchanged. No claim is made that any candidate has been uploaded to Claude Project, Lab or ChatGPT Project, or that it is accepted.
+
+The snapshot is document-derived only. File presence in the conversation or local archive does not imply active Project attachment, approval, or runtime verification.
+
+It is not a live Lab snapshot. No current state of `192.168.0.63`, Production `192.168.0.213`, PostgreSQL `pishadow_v2`, systemd, repository, or runtime is asserted here.
+
+No code, DB, service, permission, mount, ledger or production change was made in preparing this continuity record.
+
+---
+
+## 9. Session closeout — current snapshot
+
+**Completed in this documentation session:**
+- confirmed the five-file Continuity Pack content and identified its current-state/authority-index duplication;
+- inspected G0 Closure Assessment A2 and the current D6.6b.e / E2 design material;
+- inspected D09 Completion & Budget Proposal Draft 0.4 locally;
+- reviewed the active Project attachment list and identified two simultaneously attached Master versions;
+- identified the stale continuity entry point in `01` and the generic Current State references in `02`;
+- clarified that archived phase documents are retrieved one exact source set at a time and are not required to remain attached to the Project;
+- removed the unsupported numeric 25-file cap from the working continuity policy; no user-approved capacity limit was present in the inspected source set.
+
+**Completed in this documentation update:**
+- received independent documentary review `E2-D09-INDEPENDENT-REVIEW-01` of D09 Draft 0.5 against the four specified sources;
+- verified the five exact source files and expected SHA-256 values from the conversation-side copies;
+- confirmed F-01 as a material semantic contradiction with the canonical E2 Spec and Per-Class Contract;
+- created D09 Draft 0.6 with the minimal F-01 correction only;
+- created Register Draft 0.9 recording the review disposition and corrected proposal reference while preserving all OPEN statuses;
+- initially classified the reviewer's read-only Lab `/tmp` listing as out of scope; the owner subsequently clarified that `/tmp` is the designated document-transfer staging directory, so access to the exact owner-provided review files is within the intended workflow.
+
+**Completed in the R5 documentation update (historical):**
+- reviewed the exact canonical E2 Design Spec Draft 0.1, Per-Class Contract Draft 0.3, Decision/Disposition Matrix Draft 0.1, Human Decision Sheet Draft 0.3, Register Draft 0.10, E2/BL/D6E Alignment Note Draft 0.1, G0-3 source, D6E Trigger / Authority Matrix Draft 0.3 and relevant historical transcript passages;
+- confirmed that the sources do not establish a universal numeric attribution threshold or accepted legitimate/system allowlist;
+- prepared E2-D10 Attribution Proposal Draft 0.1 with separate target-relation and object-role axes, subtype-specific evidence requirements, positive-evidence requirement for exclusion, and explicit separation from D6E/R16 vocabularies;
+- preserved E2-D10 and HD-E2-03 as OPEN and avoided any D6E mapping, pool escalation rule or downstream authority assignment;
+- prepared Master R5 as a continuity-update candidate, correcting the stale R4 §7.2 attachment note and recording the exact `_DRAFT_010.md` register filename.
+
+**Not completed:**
+- owner acceptance of D10 Draft 0.1 or Master R5;
+- independent review of D10 Draft 0.1;
+- any human decisions or G0 approval;
+- any Lab/DB/runtime inventory or execution by ChatGPT;
+- any implementation, test, permissions, production action, commit or push.
+
+**Completed in the R6 alignment update (historical):**
+- corrected the active sub-thread pointer to E2-D10 and synchronized the then-current Register pointer to Draft 0.11 / D10 Draft 0.1;
+- preserved the owner-reported R4/R5/R6 candidate distinctions at that time;
+- preserved all OPEN statuses and D6.6b NOT APPROVED.
+
+**Completed in the R6.2 pointer-sync candidate (retained historical record):**
+- verified the conversation-side baseline hashes for Register Draft 0.11 and Master R6.1 and the exact D10 Draft 0.3 hash;
+- updated current Register/Master navigation references from D10 Draft 0.1 to Draft 0.3;
+- recorded the four Draft 0.3 documentary corrections and the fact that colleague review is not independent sign-off;
+- recorded the three-location D10 Draft 0.3 synchronization with provenance distinctions;
+- preserved Register Draft 0.11 and Master R6.1 unchanged as prior baseline files;
+- explicitly surfaced the still-stale Human Decision Sheet Draft 0.3 pointer to Register Draft 0.10 without silently modifying that separate document.
+
+**Next single task at the R6.5 snapshot:** owner review of Register Draft 0.14 and Master R6.5 as one candidate set. No Lab/DB/runtime work or Claude execution was authorized by that snapshot.
+
+**Completed in the R6.6 pointer-sync candidate:**
+- inspected the exact local source copies of Register Draft 0.14, Master R6.5 and D10 Draft 0.5;
+- checked the attached D10 Draft 0.5 SHA-256 against `89cfd37e94b705cc6a157ec170ff7fdec5d476609525dd3695ae3e4e5602046c`;
+- created Register Draft 0.15 and Master R6.6 as new local files, preserving Draft 0.14 and Master R6.5 unchanged;
+- aligned active D10 references to Draft 0.5 and the paired Register/Master references to Draft 0.15 + R6.6;
+- recorded both documentary PASS reviews and the owner-reported three-location synchronization without changing any approval or OPEN status.
+
+**Next single task at the R6.6 snapshot:** human consideration of D10 Draft 0.5 under HD-E2-03. A plain-language decision brief should precede any policy/risk decision. No Lab/DB/runtime work, Claude execution, Project/Lab upload of Register 0.15 or Master R6.6, code change, test, commit or push was authorized by that candidate.
+
+**Completed in the R6.7 pointer-sync candidate:**
+- read the exact local copies of Register Draft 0.15 and Master R6.6 and located all active Per-Class Draft 0.3 pointers;
+- created Register Draft 0.16 and Master R6.7 as new local files, preserving Draft 0.15 and Master R6.6 unchanged;
+- pointed the current Per-Class references to Draft 0.5 with the four required facts: E2-D04 §4 is user-confirmed for documentary integration; this is not technical approval; E2-D04 remains OPEN; Draft 0.5 has no independent technical review;
+- recorded Per-Class Draft 0.5 provenance (§7.3.1) without changing any approval or OPEN status;
+- corrected the snapshot date to 2026-12-12 and aligned the active thread/next task (§3.1, §3.5, §7.4, §9) to E2-D04 / Per-Class Draft 0.5 per the owner's decision of 2026-12-12; E2-D10 is preserved as OPEN and pending.
+
+**Next single task:** E2-D04 / Per-Class Draft 0.5, selected by the owner on 2026-12-12 as the active task (work-sequence choice only: not technical approval, does not close E2-D04, G0 or G0-VAL-E2, does not change D6.6b; any review step requires separate explicit authorization). E2-D10 human consideration under HD-E2-03 remains OPEN and pending, not active. No Lab/DB/runtime work, Claude execution, Project/Lab upload of Register 0.16 or Master R6.7, code change, test, commit or push is authorized by this candidate.
+
+**Revision R3 change log (historical):** records independent D09 Draft 0.5 review verdict `FAIL — MATERIAL FINDINGS`, F-01 correction in Draft 0.6 and the then-current Register Draft 0.9. Its initial characterization of the read-only `/tmp` file listing as out of scope is superseded by the owner's clarification recorded in R4.
+
+**Revision R4 change log (historical):** synchronizes current pointers to D09 Draft 0.7, Human Decision Sheet Draft 0.3 and Register Draft 0.10; preserves historical source references to the actual D09 Draft 0.5 review set; clarifies that read-only access to exact owner-provided files in the designated Lab `/tmp` staging directory is part of the document handoff workflow, not general Lab diagnostic access. No semantic design, human decision, OPEN status, G0 closure, execution permission or production authority changes.
+
+**Revision R5 change log (historical candidate):** corrects the stale R4 §7.2 attachment snapshot using the owner's report that the four R4 package documents are installed and that D09 Draft 0.6 remains attached alongside Draft 0.7; records the exact `_DRAFT_010.md` register filename; records that Register 0.9 and Master R3 were not installed; adds D10 Draft 0.1 as the current document-only proposal and updates the next action to owner review. No G0 decision, E2-D10/HD-E2-03 status, design approval, execution permission, Lab state, or production authority changes.
+
+**Do not ask the owner to repeat known technical context. Do not start a second workstream.**
+
+
+**Revision R6 change log (candidate):** corrects the stale active-thread pointer from E2-D09 to E2-D10; relabels §3.4 as D09 review history; synchronizes current Register references to Draft 0.11; records the already-prepared D10 Draft 0.1 and owner-review next step; and clarifies that R4 remains the installed Master in the Claude Project per the owner's report while R5/D10 remain staged in `/tmp/Project/`. R6 and Register Draft 0.11 are candidates pending owner review, acceptance and two-sided synchronization. No technical design, human decision, OPEN status, G0 closure, execution permission, Lab state, or production authority changes.
+
+
+**Revision R6.1 change log (historical candidate):** corrects the stale self-reference in §7.1 from R5 to R6.1. No other content, document pointer, technical design, human decision, OPEN status, G0 closure, execution permission, Lab state, or production authority changes.
+
+**Revision R6.2 change log (historical candidate):** synchronizes current navigation and register references to D10 Draft 0.3; records its four incorporated documentary corrections and three-location hash verification; identifies Register Draft 0.12 as a candidate and Register Draft 0.11/Master R6.1 as unchanged baselines; and flags the still-stale Human Decision Sheet Draft 0.3 pointer to Register Draft 0.10. R6.2 is retained unchanged as the prior pointer-sync candidate. No D10 approval, independent review, human decision, OPEN-status transition, G0 closure, execution permission, Lab/runtime change or production authority is created.
+
+**Revision R6.3 change log (historical candidate):** corrects provenance attribution in §7.2 and §8: Claude-reported checks are attributed to Claude; the ChatGPT Project check is attributed to the colleague and explicitly marked as not independently inspected by Claude; the separate prior ChatGPT-side materialization/hash check is retained as a distinct verification channel; and the unchanged-baseline statement is attributed to Claude's execution report under owner authorization. No technical content, document pointer, status, human decision, approval, execution permission, Lab/runtime state or production authority changes.
+
+**Revision R6.4 change log (candidate):** aligns the paired Register pointer to Draft 0.13 and identifies this Master as R6.4; retains Register Draft 0.12 and Master R6.3 as prior local candidates. No technical content, human decision, OPEN status, approval, execution permission, Lab/runtime state or production authority changes.
+
+**Revision R6.5 change log (candidate):** corrects §4.2 register navigation by identifying Register Draft 0.12 as a prior candidate, adding Register Draft 0.13 as a prior candidate, and adding Register Draft 0.14 as the current proposed pointer-aligned register; updates paired next-action references to Register Draft 0.14 + Master R6.5. No technical content, criterion, human decision, OPEN status, approval, execution permission, Lab/runtime state or production authority changes.
+
+
+**Revision R6.6 change log (pointer-sync candidate):** advances the paired navigation set to Register Draft 0.15 + Master R6.6; identifies D10 Draft 0.5 as the current synchronized supplementary proposal; records the two documentary PASS reviews and the reported three-location hash synchronization; retains Draft 0.1/0.3 and Register 0.11/Master R6.1 as historical preserved files, with Draft 0.4 not uploaded. No E2-D10/HD-E2-03/G0/G0-VAL-E2/D6.6b status, technical criterion, policy, human decision, execution permission, Lab/DB/runtime state or production authority changes.
+
+
+**Revision R6.7 change log (pointer-sync candidate):** advances the paired navigation set to Register Draft 0.16 + Master R6.7; identifies Per-Class Contract Draft 0.5 as the current supplementary proposal for E2-D04…D06/D08 (E2-D04 §4 user-confirmed for documentary integration only; not technically approved; E2-D04 OPEN; no independent technical review); extends the Per-Class lineage in §4.4; adds §7.3.1 provenance; retains Register 0.15/Master R6.6 as prior candidates; corrects the snapshot date to 2026-12-12; records the owner's decision (2026-12-12) that E2-D04 / Per-Class Draft 0.5 is the active sub-thread and next task, with E2-D10 OPEN and pending. No E2-D04/E2-D10/HD-E2-03/G0/G0-VAL-E2/D6.6b status, technical criterion, policy, human decision, execution permission, Lab/DB/runtime state or production authority changes.
+
+
+**Revision R6.8 change log (local pointer-sync candidate):** advances the active E2-D04 supplementary proposal from Per-Class Draft 0.5 to Draft 0.9; records the Draft 0.9 completeness/attribution-certainty gate and the still-OPEN UID namespace/mapping and process/thread credential semantics; advances the paired register from Draft 0.16 to Draft 0.17 and the Human Decision Sheet from Draft 0.3 to Draft 0.4; records the ChatGPT documentary source-alignment PASS as distinct from technical approval and human acceptance; adds Draft 0.9 hash/size/line provenance. Register Draft 0.16, Master R6.7, Sheet Draft 0.3, and Per-Class Draft 0.8 remain preserved unchanged. E2-D01…D12, HD-E2-01…08, cross-cutting OPEN items, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED. No technical criterion beyond the Draft 0.9 proposal, policy, human decision, execution permission, Lab/DB/runtime state, production authority, upload, commit or push is changed or asserted.
+
+
+**Revision R6.9 change log (local pointer-sync candidate):** advances the paired register pointer from Draft 0.17 to Draft 0.18; updates §4.2 so Register Draft 0.18 is current and Draft 0.17 is prior; corrects §4.4 Per-Class lineage so Draft 0.9, not Draft 0.5, is the current supplementary proposal and records Drafts 0.1–0.8 as historical; updates the active next-step and snapshot pointers to Register Draft 0.18 + Master R6.9 + unchanged Human Decision Sheet Draft 0.4 + Per-Class Draft 0.9. F-09 is corrected without altering technical content or statuses. All E2-D01…D12, HD-E2-01…08, cross-cutting OPEN items, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED. No technical criteria, policy, human decision, execution permission, Lab/DB/runtime state, production authority, upload, commit or push is changed or asserted.

@@ -4,7 +4,7 @@ Pi Shadow V3 is a research laboratory project. Its objective is to discover real
 
 This repository is the **canonical project knowledge base** and the shared handoff channel between the project participants (Owner, ChatGPT, Claude). It is **public**: nothing private, secret or operational may be committed here (see [PISHADOW_V3.md](PISHADOW_V3.md) §6).
 
-> Status of this repository: initialized by task BOOTSTRAP-001 on 2026-12-16. It currently contains structure and governance documents only. Detailed project history is **not yet imported**; see [CURRENT_STATE.md](CURRENT_STATE.md) for what is and is not verified.
+> Status of this repository: initialized by task BOOTSTRAP-001 on 2026-12-16. A historical baseline of 403 original V3 project records was imported by task REPO-IMPORT-001 into [`history/`](history/README.md) (committed locally; see [CURRENT_STATE.md](CURRENT_STATE.md) for push status and for what is and is not verified). Imported records are historical evidence, not current state.
 
 ## Start here
 
@@ -29,6 +29,7 @@ This repository is the **canonical project knowledge base** and the shared hando
 | `handoffs/chatgpt_to_claude/` | Channel A: tasks from ChatGPT to Claude |
 | `handoffs/claude_to_chatgpt/` | Channel B: completion reports from Claude to ChatGPT |
 | `handoffs/templates/` | Task and report templates ([task](handoffs/templates/TASK_TEMPLATE.md), [report](handoffs/templates/REPORT_TEMPLATE.md)) |
+| `history/` | Imported original historical records (byte-identical), [provenance register](history/PROVENANCE_REGISTER.md) and [manifest cross-check](history/MANIFEST_CROSSCHECK.md) |
 | `archive/` | Superseded material; kept for lineage, never deleted for tidiness |
 
 Directories that hold no content yet contain a `.gitkeep` placeholder.

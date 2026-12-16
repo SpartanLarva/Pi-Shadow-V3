@@ -1,0 +1,74 @@
+# Historical manifest cross-check
+
+Method: each hash manifest imported under `v3-baseline/` was parsed (lines of `<sha256>  <name>` form, trailing size annotations ignored); every listed name was resolved in the manifest's own directory (else the import root) and its SHA-256 recomputed from the repository copy. Executed 2026-12-16 by Claude. Findings are **preserved, not resolved**; cause is `UNKNOWN` / `NOT PROVEN`.
+
+Manifests: 44. Fully consistent: 37. With differing entries: 5. Listing a file absent from the import: 2. With no parseable entries: 0.
+
+| Manifest | Entries OK | Differs | Missing |
+|---|---|---|---|
+| `Instruction/PI_SHADOW_V3_CONTINUITY_R10.14_SHA256SUMS.txt` | 3 | 0 | 0 |
+| `R10.12/SHA256SUMS_R10.12_CANDIDATE.txt` | 6 | 0 | 0 |
+| `R10.13/SHA256SUMS_R10.13_CONTINUITY.txt` | 2 | 0 | 0 |
+| `R10.15/PI_SHADOW_V3_CONTINUITY_R10.15_SHA256SUMS.txt` | 2 | 0 | 0 |
+| `R10.16/PI_SHADOW_V3_CONTINUITY_R10.16_SHA256SUMS.txt` | 4 | 0 | 0 |
+| `R10.17/PI_SHADOW_V3_CONTINUITY_R10.17_SHA256SUMS.txt` | 4 | 0 | 0 |
+| `R10.19/PI_SHADOW_V3_R10.19_SHA256SUMS.txt` | 6 | 0 | 0 |
+| `R10.20/PI_SHADOW_V3_R10.19_SHA256SUMS.txt` | 6 | 0 | 0 |
+| `R10.20/PI_SHADOW_V3_R10.20_SHA256SUMS.txt` | 13 | 0 | 0 |
+| `R10.22/PI_SHADOW_V3_R10.22_SHA256SUMS.txt` | 3 | 0 | 0 |
+| `R10.23/PI_SHADOW_V3_R10.22_SHA256SUMS.txt` | 3 | 0 | 0 |
+| `R10.23/PI_SHADOW_V3_R10.23_SHA256SUMS.txt` | 15 | 0 | 0 |
+| `R10.24/PI_SHADOW_V3_R10.24_SHA256SUMS.txt` | 10 | 0 | 0 |
+| `R10.24/PI_SHADOW_V3___Topology_Brief_DRAFT_03_SOURCE_SHA256SUMS.txt` | 16 | 0 | 0 |
+| `R10.25/PI_SHADOW_V3_R10.25_SHA256SUMS.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_POINTER_SYNC_R6.10.txt` | 1 | 1 | 0 |
+| `SHA256SUMS_POINTER_SYNC_R6.11.txt` | 2 | 1 | 0 |
+| `SHA256SUMS_POINTER_SYNC_R6.12.txt` | 1 | 1 | 0 |
+| `SHA256SUMS_POINTER_SYNC_R6.9.txt` | 0 | 2 | 0 |
+| `SHA256SUMS_R10.0.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R10.1.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R10.10_CANDIDATE.txt` | 2 | 5 | 0 |
+| `SHA256SUMS_R10.11_CANDIDATE.txt` | 7 | 0 | 0 |
+| `SHA256SUMS_R10.2.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R10.3.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R10.4.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R10.5_CANDIDATE.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R10.6_CANDIDATE.txt` | 6 | 0 | 0 |
+| `SHA256SUMS_R10.7_CANDIDATE.txt` | 6 | 0 | 0 |
+| `SHA256SUMS_R10.8_CANDIDATE.txt` | 7 | 0 | 0 |
+| `SHA256SUMS_R10.9_CANDIDATE.txt` | 7 | 0 | 0 |
+| `SHA256SUMS_R6.1.txt` | 2 | 0 | 0 |
+| `SHA256SUMS_R6.txt` | 2 | 0 | 0 |
+| `SHA256SUMS_R8.7.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R8.8.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R8.9.txt` | 4 | 0 | 1 |
+| `SHA256SUMS_R9.0.txt` | 5 | 0 | 1 |
+| `SHA256SUMS_R9.1.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R9.2.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R9.5.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R9.6.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R9.7.txt` | 4 | 0 | 0 |
+| `SHA256SUMS_R9.8.txt` | 5 | 0 | 0 |
+| `SHA256SUMS_R9.9.txt` | 4 | 0 | 0 |
+
+## Details of non-consistent entries
+
+- `SHA256SUMS_POINTER_SYNC_R6.10.txt`
+  - DIFFERS: `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_019.md` listed `4784eb6de26984b2cff5738693db4a36ef34c73cd930f12b48c516c058e9ce19`, actual `59c8ec6a41ac437380ee8aa3eda3a1318045c2c91719b3d95a9e6ca61a82b610`
+- `SHA256SUMS_POINTER_SYNC_R6.11.txt`
+  - DIFFERS: `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_020.md` listed `5ab0ed7827147d1544d30b97abb1e4d5987f557c76667cae0de41f2b2e6b9d58`, actual `d82138d96028ed9f5edcfff24c68f8b4f20e7ed3470abe1dff316cfcedb51df6`
+- `SHA256SUMS_POINTER_SYNC_R6.12.txt`
+  - DIFFERS: `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_021.md` listed `30d2f46c9c3d7e7cc13480397ddef9fdee2c32dd4ba2881375826da241a34bb8`, actual `19ea547195e9febdb5b0cae47594d54fb93274bcdf2b2f3a0a2eea4ae8bbfef7`
+- `SHA256SUMS_POINTER_SYNC_R6.9.txt`
+  - DIFFERS: `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_018.md` listed `2fda834844a69f1e1940466c007c013018931158ff6f827a21f355a76c3cf457`, actual `80886efd84b7a2fc07e3a6aa95460f00effd099135bbb629693b71663822c5de`
+  - DIFFERS: `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-12_R6.9.md` listed `cc9597433967b195439246693b4a026c85d84770fde316e63c4e4855195de0df`, actual `0fc214c1c841502b3f9e26e85e0445050b1aabdb1c3f47695be8fa7fa1188baa`
+- `SHA256SUMS_R10.10_CANDIDATE.txt`
+  - DIFFERS: `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_23.md` listed `646dc8f08cbe5777a7a2346eea25b77bd0746835222580f456729c13e714eb2c`, actual `d2703776885ce2c853358dd3db02594df9f81077555e43bc1d076559fbbd9be3`
+  - DIFFERS: `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_07.md` listed `fac34e4bd4cf01dfc5db8f02850a7ab3801a2199a8adf96b9af6ada338265399`, actual `6310bbd23cd8c297233d8a8315ab1fc551a72dd1663c0fecf4b19256a5a58d67`
+  - DIFFERS: `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_059.md` listed `a095eab107f75dea1ba61264f2664a63a65b31f7fe12e6cbfb1e94f6bc99ceb6`, actual `60a3c22dbd6c083be86ad241e5707fa09ae1dd25c14ffe4cdc9d3324896df141`
+  - DIFFERS: `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_44.md` listed `07f296faa8c8ee2fa09b5df7b6ef5cc84616372d8b18d5f51eac69f4af2534cb`, actual `37ee297aae22d7deb8a895f27455266b769919d05b9b22ceb4ee20430a03e7c0`
+  - DIFFERS: `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_05.md` listed `e69a319557e14d7f8c16b57985107c89d768cff9f6b38ccc5ddd50bdd0d843bc`, actual `c30a74c9fddfaa1f3b849338c679f48b46afbaf71b769a3f62e8092333ff98af`
+- `SHA256SUMS_R8.9.txt`
+  - missing in import: `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R8.9.md` (listed `1c0a539560d066a3ac6a7b62d8d384c4b582fe1355f1d5fb967d7cf28864e8e9`)
+- `SHA256SUMS_R9.0.txt`
+  - missing in import: `SOURCE  Pasted markdown(20261213-114214).md` (listed `20a25502e3c520dd5fd5ed8e9e982ce19efbdabcf0794d21a4492fc611e9abc2`)

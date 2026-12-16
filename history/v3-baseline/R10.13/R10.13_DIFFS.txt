@@ -1,0 +1,167 @@
+--- ../R10.12/PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md	2026-12-13 19:35:22.823343792 +0000
++++ PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.13.md	2026-12-13 20:17:16.738114965 +0000
+@@ -1,10 +1,10 @@
+ # PI SHADOW V3 --- MASTER CONTINUITY & CURRENT AUTHORITY
+ 
+ **Snapshot:** 2026-12-13 (document review snapshot)\
+-**Revision:** R10.12\
+-**Document status:** WORKING CONTINUITY RECORD --- R10.12 records the
+-independent documentary review of R10.11 and bounded successor document
+-repairs; NOT AN ARCHITECTURAL OR PHASE APPROVAL\
++**Revision:** R10.13\
++**Document status:** WORKING CONTINUITY RECORD --- R10.13 records the Lab
++file-identity verification of the R10.12 package and the owner-accepted
++two-agent working agreement; NOT AN ARCHITECTURAL OR PHASE APPROVAL\
+ **Replaces for day-to-day continuity after owner acceptance:**
+ R4/R5/R6/R6.1/R6.2/R6.3/R6.4/R6.9 and the older
+ `00_PI_SHADOW_V3_START_HERE.md`, `03_PI_SHADOW_V3_CURRENT_STATE.md`, and
+@@ -107,15 +107,15 @@
+ ### 3.1 Current phase
+ 
+ **Active thread:** Phase 1C-0 / D6.6b / G0 closure, sub-thread E2-D04 /
+-Access Ledger launch-writer integration. Current bounded task: repair the
+-documentary authority package following Claude's independent review
+-(`FAIL — MATERIAL FINDINGS`), then obtain a complete independent review
+-of the repaired candidates. No implementation or runtime work.
++Access Ledger launch-writer integration. Current bounded task: the R10.12
++documentary package is complete as a local candidate after one full review
++cycle and its corrections; it has not been re-reviewed (see §38). The next
++single task is recorded in §38. No implementation or runtime work.
+ 
+-**Current local candidate baseline:** R10.12 / Register 0.60 / Human
++**Current candidate baseline:** Master R10.13 / Register 0.60 / Human
+ Decision Sheet 0.44 (filename suffix 45) / Contract 2.4 / Proposal 0.8 /
+-Broker support Contract 0.6. R10.12 is a local candidate package; no
+-owner-reported upload confirmation exists.
++Broker support Contract 0.6 / Collaboration Protocol 2.1 draft. The owner reports that the
++R10.12 package was uploaded to Lab (owner-reported); Claude verified the file identity of the Lab copy (§38).
+ 
+ Semantic versions are authoritative as stated in document headers. The
+ Human Decision Sheet filename suffix `45` is an artifact sequence
+@@ -170,6 +170,8 @@
+ No implementation, tests, DB/runtime, permissions, production action,
+ commit or push. No independent ChatGPT Lab verification.
+ 
++**Working model (owner-accepted):** two-agent team --- ChatGPT as architectural integrator and evidence reviewer, Claude as technical executor and challenger; one complete review cycle by default; no third independent reviewer by default; internal review is not an external audit. See §38 and Protocol Draft 2.1. No safety or authority boundary is changed.
++
+ ### 3.2 Accepted classification decision --- G0 variant A
+ 
+ The owner selected variant A on 2026-12-10:
+@@ -349,17 +351,18 @@
+ 
+ ### 4.2.1 Current E2-D04 documentary authority package --- local candidates
+ 
+-The following six documents form the current local E2-D04 documentary package, plus a SHA-256 manifest for exactly those six files. Semantic versions in document headers are authoritative. The Human Decision Sheet filename suffix `45` is an artifact sequence identifier for semantic Draft 0.44. These files are local candidates only until the owner reports upload. The predecessor R10.11 files are preserved unchanged as historical evidence and are not part of this package.
++The current package is the R10.12 candidate set with this R10.13 record replacing Master R10.12 as the current continuity file. Contract, Proposal, Register, Sheet and Broker files are unchanged from R10.12 and their identities were verified on Lab (see §38). Semantic versions in document headers are authoritative; the Sheet filename suffix `45` is an artifact sequence identifier for semantic Draft 0.44.
+ 
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md` --- current normative Access Ledger launch-writer integration contract (Draft 2.4); NOT APPROVED.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md` --- deployment-neutral logical integration proposal (Draft 0.8); NOT APPROVED.
+--   `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md` --- current local decision/criteria register (Draft 0.60); G0 OPEN.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_45.md` --- current local human decision worksheet (Draft 0.44); accepted decisions preserved, HD-E2-01...08 OPEN.
+--   `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md` --- this continuity record.
+--   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md` --- supporting documentary proposal (Draft 0.6, header metadata change only); only §§2 and 4 are cited for identity sources/broker authentication; §3 candidate sequence is NOT ADOPTED. Exact supplied file: SHA-256 `b21a380ba8d46c5114c552358a47c843df5d840f2b52e18d13066c79272e1733`, 13,975 bytes, 130 lines.
+--   `SHA256SUMS_R10.12_CANDIDATE.txt` --- SHA-256 manifest for the six package documents.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md` --- current normative Access Ledger launch-writer integration contract (Draft 2.4); NOT APPROVED. SHA-256 `9968f3be6f38dc9fe2aae81d665e692f09dafeefd5b35a470a5f2bf2264fedb3`, 100,649 bytes, 1905 lines.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md` --- deployment-neutral logical integration proposal (Draft 0.8); NOT APPROVED. SHA-256 `afd3024c44c37eb5f389aa7c7802d39b822a6983cd1a4c0c13ba42986950d4cc`, 38,445 bytes, 731 lines.
++-   `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md` --- current local decision/criteria register (Draft 0.60); G0 OPEN. SHA-256 `d0541ac1e7d1075878dcbac57dda537eca8878271e35c3ce96f05f1c719d8051`, 176,697 bytes, 2131 lines.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_45.md` --- current local human decision worksheet (Draft 0.44); accepted decisions preserved, HD-E2-01...08 OPEN. SHA-256 `fe3b75a139f6183328c58f67d844d6fe18402b505ab602fea58b2ba192f1a005`, 71,105 bytes, 1339 lines.
++-   `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md` --- supporting documentary proposal (Draft 0.6); only §§2 and 4 are cited; §3 candidate sequence is NOT ADOPTED. SHA-256 `b21a380ba8d46c5114c552358a47c843df5d840f2b52e18d13066c79272e1733`, 13,975 bytes, 130 lines.
++-   `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.13.md` --- this continuity record (replaces Master R10.12, which is retained unchanged as a historical file).
++-   `02_PI_SHADOW_COLLABORATION_PROTOCOL_2.1_DRAFT.md` --- prepared successor of the Collaboration Protocol (working-model change); not active until the owner installs it.
++-   `SHA256SUMS_R10.12_CANDIDATE.txt` (the six R10.12 documents) and `SHA256SUMS_R10.13_CONTINUITY.txt` (this record and the Protocol draft).
+ 
+-Historical review task (not part of the R10.12 package): `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_INDEPENDENT_DOCUMENTARY_REVIEW_TASK_DRAFT_06.md` was the bounded review task for the R10.11 package; its result is recorded in §37. A successor review task has not been prepared.
++Historical review task (not part of the package): `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_CLAUDE_INDEPENDENT_DOCUMENTARY_REVIEW_TASK_DRAFT_06.md` was the bounded review task for the R10.11 package. No successor review task is prepared; none is required by default under the two-agent agreement.
+ 
+ ### 4.3 Other Phase 1C-0 design records in the local archive
+ 
+@@ -878,7 +881,7 @@
+ ------------------------------------------------------------------------
+ 
+ > **Historical archive boundary:** the closeout entries from the earlier
+-> R3 snapshot through R10.11 (§36) are append-only historical snapshots. Their
++> R3 snapshot through R10.12 (§37) are append-only historical snapshots. Their
+ > headings are descriptive archive labels, not current section-number
+ > authorities. Statements such as
+ > "Current status", "Current pointers" and "Next task" inside them describe
+@@ -3131,12 +3134,42 @@
+ 
+ ------------------------------------------------------------------------
+ 
+-## 37. R10.12 --- R10.11 documentary review reconciliation (2026-12-13)
++## 37. Historical closeout --- R10.12 --- R10.11 documentary review reconciliation (2026-12-13)
+ 
+ Claude's independent full-document review of the R10.11 package returned `FAIL — MATERIAL FINDINGS` (narrowed to one MAJOR): N-01 remained open because Master recorded a stale identity (SHA-256, size) for the Broker support contract; two MODERATE findings (Master §35 stale "current" claims; two "Current revision record" headings in the Proposal), minor findings NF-4...NF-7 and a partial N-11 (Register historical table row) were also recorded. R10.12 applies bounded documentary corrections only. It does not change architecture, accepted decisions, technical policy or gates.
+ 
+-The current candidate set is Contract Draft 2.4 (new successor; Draft 2.3 preserved unchanged), Proposal Draft 0.8, Register Draft 0.60, Human Decision Sheet Draft 0.44 (filename suffix 45), Broker support Contract Draft 0.6 (header metadata only; Draft 0.5 preserved unchanged) and Master R10.12, plus the SHA-256 manifest `SHA256SUMS_R10.12_CANDIDATE.txt`. Every file whose content changed received a new semantic version and filename; the R10.11 files are preserved unchanged as historical evidence. The exact Broker Draft 0.6 identity is recorded in §4.2.1.
++The candidate set at that R10.12 snapshot (superseded; see §§3.1, 4.2.1 and 38) was Contract Draft 2.4 (new successor; Draft 2.3 preserved unchanged), Proposal Draft 0.8, Register Draft 0.60, Human Decision Sheet Draft 0.44 (filename suffix 45), Broker support Contract Draft 0.6 (header metadata only; Draft 0.5 preserved unchanged) and Master R10.12, plus the SHA-256 manifest `SHA256SUMS_R10.12_CANDIDATE.txt`. Every file whose content changed received a new semantic version and filename; the R10.11 files are preserved unchanged as historical evidence. The exact Broker Draft 0.6 identity is recorded in §4.2.1.
+ 
+ All accepted decisions remain ACCEPTED: HD-E2-09, RUNNING-01, ABORT-02 (responsibility boundary only), UNIT-IDENTITY-03, ORDER-04 Option A, UNIT-SCOPE-05 Option B, OS-level sole-writer and same-writer `recover_uncertain()` responsibility. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED; Per-Class Draft 0.12 remains NOT APPROVED. No implementation, runtime, permission or production authority is created.
+ 
+-This is a local documentary candidate only. No Lab upload, source inspection, DB/runtime/systemd/permission operation, test, production action, commit or push is claimed. Next action: owner uploads the R10.12 candidate package and reports completion; a separate independent read-only review task must then be prepared (none is prepared by this revision).
++This is a local documentary candidate only. No Lab upload, source inspection, DB/runtime/systemd/permission operation, test, production action, commit or push is claimed. Next action at that snapshot (superseded by §38): owner uploads the R10.12 candidate package and reports completion; a separate independent read-only review task must then be prepared (none is prepared by this revision).
++
++
++------------------------------------------------------------------------
++
++## 38. R10.13 --- R10.12 Lab file-identity verification and two-agent working agreement (2026-12-13)
++
++**Owner-reported upload:** the owner confirms that the R10.12 package was uploaded to Lab. This is owner-reported provenance.
++
++**Claude-verified file identity (read-only, 2026-12-13):** the only R10.12 copy found at the known destination `/tmp/Project/R10.12/` was checked with `ls`, `wc`, `sha256sum` and `sha256sum -c` (exit 0). This copy was created in that directory by Claude during the R10.12 repair; no other R10.12 copy exists in the `/tmp/Project` root. The verification therefore establishes the identity of the Lab copy against its manifest and against the recorded hashes below. It does not establish the identity of any copy held in the ChatGPT Project or the Claude Project, which were not inspected. No broad filesystem or repository search was performed.
++
++| Файл | Байтове | Редове | SHA-256 |
++|---|---|---|---|
++| `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_ACCESS_LEDGER_LAUNCH_WRITER_INTEGRATION_CONTRACT_DRAFT_24.md` | 100,649 | 1905 | `9968f3be6f38dc9fe2aae81d665e692f09dafeefd5b35a470a5f2bf2264fedb3` |
++| `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_PRODUCTION_V3_INTEGRATION_DESIGN_PROPOSAL_DRAFT_08.md` | 38,445 | 731 | `afd3024c44c37eb5f389aa7c7802d39b822a6983cd1a4c0c13ba42986950d4cc` |
++| `PI_SHADOW_V3_MASTER_CONTINUITY_CURRENT_AUTHORITY_2026-12-13_R10.12.md` | 184,128 | 3142 | `97e7a549b60050588ce0faa219d842c7897a71791ffad6715998351c2ec2cc39` |
++| `PHASE_1C_0_D6_6b_G0_DECISION_AND_CRITERIA_REGISTER_DRAFT_060.md` | 176,697 | 2131 | `d0541ac1e7d1075878dcbac57dda537eca8878271e35c3ce96f05f1c719d8051` |
++| `PHASE_1C_0_VERIFY_AT_LEASE_E2_HUMAN_DECISION_SHEET_DRAFT_45.md` | 71,105 | 1339 | `fe3b75a139f6183328c58f67d844d6fe18402b505ab602fea58b2ba192f1a005` |
++| `PHASE_1C_0_VERIFY_AT_LEASE_E2_D04_V3_UID_PRODUCER_AND_BROKER_INVOCATION_BINDING_CONTRACT_DRAFT_06.md` | 13,975 | 130 | `b21a380ba8d46c5114c552358a47c843df5d840f2b52e18d13066c79272e1733` |
++
++`SHA256SUMS_R10.12_CANDIDATE.txt` (6 lines, 877 bytes) verifies OK for all six files. `R10.12_DIFFS.txt` is 46 801 bytes, 587 lines, SHA-256 `7176f5310a7d2c3879780311fd7001713ae923f042b8574d177492de417f0c2d`. Master R10.12 is complete: §37 is present, the file ends with a newline, and its predecessor R10.11 files still verify OK against `SHA256SUMS_R10.11_CANDIDATE.txt`.
++
++**Two-agent working agreement (owner-accepted):** ChatGPT and Claude are the permanent internal two-agent team; a third independent reviewer is not a default requirement. ChatGPT is the architectural integrator and evidence reviewer; Claude is the technical executor and challenger. One complete review cycle is the default; repeat only for new evidence, a material contradiction or a genuine defect. Prefer minimal corrections; do not re-ask the owner for routine steps inside an authorized scope; an internal two-agent review is never described as an external independent audit. The text is prepared as Collaboration Protocol Draft 2.1 (`02_PI_SHADOW_COLLABORATION_PROTOCOL_2.1_DRAFT.md`), which becomes the active Protocol only when the owner installs it. No safety, approval or evidence boundary is weakened.
++
++**Review status of the R10.12 package:** the R10.12 corrections were produced by Claude in response to its own R10.11 review findings and have not been re-reviewed. Under the two-agent agreement a further full cycle is not required by default; this record states the fact and does not present the package as independently re-reviewed.
++
++All accepted decisions remain ACCEPTED: HD-E2-09, RUNNING-01, ABORT-02 (responsibility boundary only), UNIT-IDENTITY-03, ORDER-04 Option A, UNIT-SCOPE-05 Option B, OS-level sole-writer and same-writer `recover_uncertain()` responsibility. HD-E2-01...08 remain OPEN. E2-D04, G0-VAL-E2 and G0 remain OPEN; D6.6b remains NOT APPROVED; pre-start Ledger append remains NOT AUTHORIZED; Per-Class Draft 0.12 remains NOT APPROVED. No implementation, runtime, permission or production authority is created.
++
++**Next single task (recommended; owner confirmation not recorded):** a document-only Production V3 deployment-topology decision brief prepared by ChatGPT, with one Claude challenge pass. It identifies, without inventing values, the owner decisions needed for: the configuration source and canonical location of the production Ledger; the coordinator and worker unit topology; and the writer-principal model separated from worker and helper identities. This addresses the blocker recorded in the R10.3 and R10.4 closeouts. No implementation, runtime inspection, DB access, permission change, production action, commit or push.
++
++This is a local documentary record. No code, DB, Ledger, runtime, systemd, permission, test, production, commit or push operation is claimed.
+--- ../02_PI_SHADOW_COLLABORATION_PROTOCOL.md	2026-12-13 05:51:04.866096584 +0000
++++ 02_PI_SHADOW_COLLABORATION_PROTOCOL_2.1_DRAFT.md	2026-12-13 20:17:16.735114896 +0000
+@@ -1,6 +1,6 @@
+ # PI SHADOW — COLLABORATION & EXECUTION PROTOCOL
+ 
+-**Version:** 2.0 draft  
++**Version:** 2.1 draft  
+ **Purpose:** да запази ефективния начин на работа между Project owner, ChatGPT и Claude, без загуба на контекст и без излишна бюрокрация.
+ 
+ ## 1. Работен модел
+@@ -12,6 +12,16 @@
+ 
+ Това не дава на Claude или ChatGPT право да заобикалят изрични ограничения или човешки решения.
+ 
++## 1А. Двуагентен работен модел (приет от собственика)
++
++- ChatGPT и Claude са постоянният вътрешен двуагентен екип. Трети независим рецензент не е изискване по подразбиране; включва се само по изрично решение на собственика или по правило на конкретна фаза.
++- ChatGPT е архитектурният интегратор и рецензент на доказателства. Claude е техническият изпълнител и challenger.
++- Един пълен review цикъл е стандартът. Нов цикъл се прави само при ново доказателство, съществено противоречие или реален дефект.
++- Предпочитат се минимални корекции пред повторно преструктуриране на документи.
++- Собственикът не се пита за повторно потвърждение на рутинни стъпки в вече разрешен scope. Това не засяга решенията, които принадлежат на собственика, разширяването на scope и действията от ниво D–F (§4).
++- Вътрешният двуагентен преглед никога не се описва като външен независим одит. Когато агентът е автор на прегледаното или на корекциите, които отговарят на собствените му находки, това се посочва в доклада.
++- Този раздел не отслабва нито една safety, approval или evidence граница: нивата на разрешение (§4), stop conditions (§5), правилото „NOT VERIFIED" при липса на сурови данни (§3F) и Human Approval като единствена production gate остават непроменени.
++
+ ## 2. Източници на истина
+ 
+ За всяка задача се определят конкретните authoritative artifacts. Общ ред:
+@@ -200,3 +210,7 @@
+ - няма неразрешен scope drift;
+ - следващата задача е ясна;
+ - нов чат може да продължи без повторно разпитване и без да приема историята за live state.
++
++## 8. Change log
++
++- 2.1 draft: добавен §1А (двуагентен работен модел, приет от собственика). Останалите раздели са непроменени. Версия 2.0 draft е запазена като предходен файл. Тази версия не е в сила като активен Protocol, докато собственикът не я постави като такъв.

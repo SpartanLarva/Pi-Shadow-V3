@@ -1,0 +1,108 @@
+--- /dev/fd/63	2026-12-14 14:52:02.153837982 +0000
++++ /dev/fd/62	2026-12-14 14:52:02.153837982 +0000
+@@ -1,7 +1,7 @@
+ # PHASE 1C-0 / E2-D04
+ # Owner Decision Review — D-02.A Coordinator Lifecycle
+ 
+-**Document:** Owner Decision Review Draft 0.5 — documentary correction of Draft 0.4 (evidence update after C1–C3 Existing-Capability Audit Draft 0.1). Draft 0.4 preserved unchanged, SHA-256 `f4fbd63199a73adc400cb6990119e7a6337da41d4e12db851284bd5e7027d15f`; Draft 0.3 preserved unchanged, SHA-256 `c18c454a152bf544e58fbb2dcffa43a229885f4042ad36decf31aa14f6342e14`. Revision logs §§9–12.  
++**Document:** Owner Decision Review Draft 0.6 — update after Coordinator Lifecycle Delegated-Execution Comparison Draft 0.3. Draft 0.5 preserved unchanged, SHA-256 `a51da3b15fa1cead0caa9cbf1371660c16ac02145c2ce47af9d1f0fbcc4e26bd`; Draft 0.4 SHA-256 `f4fbd63199a73adc400cb6990119e7a6337da41d4e12db851284bd5e7027d15f`; Draft 0.3 SHA-256 `c18c454a152bf544e58fbb2dcffa43a229885f4042ad36decf31aa14f6342e14`. Revision logs §§9–13.  
+ **Decision:** D-02.A — Persistent versus On-Demand Coordinator  
+ **Date:** 2026-12-14  
+ **Status:** PROPOSED FOR OWNER DECISION — PROPOSED / NOT APPROVED  
+@@ -19,6 +19,8 @@
+ 
+ This decision concerns Coordinator lifecycle only.
+ 
++**Clarification on Option A (not a new option).** The Persistent Coordinator may be considered with or without delegated execution (the "Persistent Coordinator with delegated execution", A-D, assessed in the Delegated-Execution Comparison Draft 0.3). Delegation does not change the persistent lifecycle. Delegated processes would not receive independent Coordinator authority. Delegation itself is not approved. A-D is an execution arrangement of Option A: it is not a fourth owner option and not a separate lifecycle topology.
++
+ It does not decide the worker-unit mechanism, pre-start process/credential mapping, trusted writer OS principal, or production Ledger configuration.
+ 
+ ## 2. Current technical position
+@@ -51,6 +53,14 @@
+ 
+ The new audit confirms the C1–C3 findings; it does not demonstrate a reliable technical winner between A and B.
+ 
++**Delegated-execution comparison** (Coordinator Lifecycle — Persistent, On-Demand and Delegated-Execution Comparison Draft 0.3, `PROPOSED / NOT APPROVED` technical evidence input):
++
++- Persistent Coordinator: `NOT DEMONSTRATED`.
++- On-Demand Coordinator: `NOT DEMONSTRATED`.
++- Persistent Coordinator with delegated execution: `NOT DEMONSTRATED`.
++
++No advantage of delegated execution over a Persistent Coordinator without delegation is demonstrated. Delegated execution is an execution arrangement of the Persistent Coordinator; it does not change the C1–C3 findings or the evidence bound below.
++
+ ### Evidence bound
+ 
+ The C1–C3 audit inspected 151 text-like files in `/home/lab/pishadow_v3`, at HEAD `d0f4d1581f08df5c54cec14849de086327051f23`. The three Ledger-related files were untracked working-tree files; their current hashes were recorded, but no earlier hashes were available for comparison. The audit excluded `review_archives`, `protocols/results`, `__pycache__`, data files and the large access log from full content search. It did not inspect V2, other repositories, host runtime, systemd runtime, DB, permissions or `/proc`. Each protocol script was not traced end to end; the `loader.load*()` classification uses grep-identified call sites and visible month ranges.
+@@ -78,6 +88,10 @@
+ - C1–C3 and the other capabilities listed in §2 remain unresolved under this selection.
+ - The Coordinator/writer process and credential relationship (D-03) remains OPEN.
+ - This selection settles D-02.A only. Under Brief Draft 0.2 §6, a path-specific permissions review may be scheduled only after D-01, D-02 and D-03 are each recorded as accepted owner decisions; D-02.B and D-02.C are not settled by this selection.
++- Selecting Option A determines the persistent lifecycle direction. It does not by itself select delegated execution.
++- If delegated execution is considered later, a separate technical and scope assessment is required, including: task dispatch and durable correlation; parent/task crash handling; task identity and privilege containment; result delivery; and a demonstrable operational or safety benefit.
++- Delegated processes would not receive independent Coordinator authority, and this selection does not approve delegation.
++- No process identity, credential model or writer mapping is selected.
+ - This selection does not prove the lifecycle safe or authorize implementation.
+ 
+ **Decision status if selected:** ARCHITECTURE DIRECTION SELECTED — TECHNICAL FEASIBILITY NOT PROVEN.
+@@ -116,6 +130,8 @@
+ 
+ This does not prevent work on separately authorized technical proposals. It creates no new gate. The existing Brief Draft 0.2 §6 prerequisite is unchanged: D-01, D-02 and D-03 must each be recorded as accepted owner decisions before a path-specific permissions review. Under Option C the D-02 part of that prerequisite remains unmet.
+ 
++The absence of a demonstrated advantage of delegated execution over a Persistent Coordinator without delegation does not resolve the choice between Persistent and On-Demand. The owner may select Option A or Option B despite incomplete technical demonstration; such a selection is an architectural direction only, not evidence of feasibility and not permission to implement.
++
+ **Decision status:** OPEN — NO TOPOLOGY SELECTED.
+ 
+ ## 4. Invariants and constraints to preserve
+@@ -150,6 +166,8 @@
+ - UID-Pool Draft 0.3 §9.1 invariants I-1 and I-2 remain OPEN / NOT PROVEN.
+ - ORDER-04 does not approve a systemd directive, `ExecStartPre=` / `ExecStartPre=!`, a helper process model or a credential mechanism.
+ 
++Delegated execution, as a possible arrangement of Option A, changes none of the boundaries in this section: HD-E2-D04-ABORT-02, HD-E2-09, UNIT-IDENTITY-03 Option A, UNIT-SCOPE-05 Option B, ORDER-04 Option A (event ordering only), the OS-level sole-writer boundary, the same-writer `recover_uncertain()` responsibility and the UID-pool authority scope. The two documentary classification discrepancies (Access Ledger; wider E2 observer/design) remain unresolved.
++
+ ## 5. Explicitly outside this decision
+ 
+ The following remain separate decision/design domains:
+@@ -163,6 +181,11 @@
+ - Recovery trigger and procedure.
+ - Quarantine release policy.
+ - Coordinator/writer process and credential relationship (D-03; Brief Draft 0.2 §5) — OPEN under both Option A and Option B.
++- Delegated process identity and delegated writer permissions.
++- Task persistence and any dispatch journal.
++- Recovery mechanism for delegated tasks.
++- UID release and quarantine.
++- Systemd mechanism for delegated tasks (D-02.B/D-02.C).
+ - Production paths and permissions.
+ 
+ No values or mechanisms are selected by this review.
+@@ -229,8 +252,9 @@
+ | 7 | Master Continuity | R10.13 | `dded0835cc03b1ae3cc53c823ee8b43e8d41d3253db57a153d92c9dfc14cba7c` |
+ | 8 | Coordinator Topology Comparative Decision Assessment | Draft 0.2 | `ff4483b478c16e2024b8510007bf30cf267f9def831d6b09f4a566d9a7d05ae8` |
+ | 9 | C1–C3 Existing-Capability Audit | Draft 0.1 | `3fff1f61813f2a62cfe8c3a2cf6c530ee89c519de136e806f99b972a6c318c56` |
++| 10 | Coordinator Lifecycle — Persistent, On-Demand and Delegated-Execution Comparison | Draft 0.3 | `211ec96e7c5ba6065ea828f914ecb5d42d1162fce312894be90ae1fd1811db57` |
+ 
+-The Assessment (input 8) and the C1–C3 Audit (input 9) are `PROPOSED / NOT APPROVED` technical evidence inputs; neither is an owner decision.
++The Assessment (input 8), the C1–C3 Audit (input 9) and the Delegated-Execution Comparison (input 10) are `PROPOSED / NOT APPROVED` technical evidence inputs; none is an owner decision.
+ 
+ ## 9. Revision log (Draft 0.1 → Draft 0.2)
+ 
+@@ -285,6 +309,19 @@
+ | m-3 Closing statement on non-resolution of the §4 discrepancies restored (dropped in Draft 0.4); Draft 0.4's own log completed by this log | §11 end; this §12 |
+ | Unchanged | Option C recommendation; A/B/C owner choices; owner's ability to reopen D-02.A at any time; §4 accepted decisions and discrepancy records; all gates and statuses |
+ 
++## 13. Revision log (Draft 0.5 → Draft 0.6)
++
++| Item | Where applied |
++|---|---|
++| Delegated execution classified as a possible execution arrangement of the Persistent Coordinator ("Persistent Coordinator with delegated execution", A-D); not a fourth owner option and not a separate lifecycle topology | §1 clarification on Option A |
++| Result of Delegated-Execution Comparison Draft 0.3 included: Persistent, On-Demand and Persistent with delegated execution each `NOT DEMONSTRATED`; no advantage of delegation demonstrated | §2 |
++| Option A: selecting it does not by itself select delegated execution; separate technical and scope assessment listed; no process identity, credential model or writer mapping selected | §3 Option A |
++| Option C: absence of a demonstrated delegation advantage does not resolve the choice between Persistent and On-Demand; owner may choose A or B as an architectural direction only | §3 Option C |
++| Delegated execution changes none of the §4 boundaries; Ledger and wider-E2 discrepancies remain unresolved | §4 closing paragraph |
++| Delegated identity, writer permissions, task persistence, dispatch journal, recovery mechanism, UID release/quarantine and systemd mechanism listed as outside this decision | §5 |
++| Draft 0.3 added as input 10, `PROPOSED / NOT APPROVED` technical evidence | §8 |
++| Unchanged | Option A, B and C owner option set; Option B text; Option C recommendation; owner authority to select A or B; accepted decisions and scope; C1–C3 audit findings; D-02.B/C, D-01, D-03 outside scope; all gates and non-authorization statuses; no new owner option or technical gate |
++
+ ---
+ 
+ **Document status:** PROPOSED FOR OWNER DECISION. This document does not itself constitute an owner decision.
+\ No newline at end of file
