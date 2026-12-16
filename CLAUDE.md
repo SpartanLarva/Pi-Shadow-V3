@@ -21,7 +21,7 @@ Claude is the **technical implementer** of Pi Shadow V3: it executes tasks assig
 - Do not invent project state, metrics, hashes or test results. Report what was actually run and what actually happened, including failures.
 - Preserve existing files and history. Superseded files go to `archive/`, never deleted for tidiness. Do not rewrite git history.
 - Do not mark an OPEN item closed, and do not mark desired behavior as implemented without verification.
-- **Public repository:** never commit secrets, credentials, internal addresses, host or account names, private paths or private data. Review the full diff (`git diff --cached`) before every commit. See [PISHADOW_V3.md](PISHADOW_V3.md) §6.
+- **Public repository:** never commit passwords, API keys, tokens, private keys or other authentication secrets, or private data. New documents and commits must not contain internal addresses, host or account names or private paths; the only exception is the 403 historical records under `history/v3-baseline/`, which the Owner approved to stay byte-for-byte unchanged (DL-015) and which must never be edited. Review the full diff (`git diff --cached`) before every commit. See [PISHADOW_V3.md](PISHADOW_V3.md) §6.
 - Do not push, force-push, open pull requests or change repository settings unless the task authorizes it.
 
 ## 4. Handoff protocol

@@ -63,9 +63,9 @@ Autonomy within approved scope; human control over decisions and risk. Approved 
 
 ## 6. Safety rules for this public repository
 
-- Never commit secrets, API keys, tokens, credentials, private keys, `.env` files, or personal/private data.
-- Never commit internal network addresses, host names, account names, filesystem paths of private machines, or other details that map the operator's infrastructure. Describe such things generically.
-- **Scope note (added by REPO-IMPORT-001, `PROPOSED` — Owner to confirm):** the preceding bullet governs documents written in this repository. Original historical records imported under [`history/`](history/README.md) are kept unchanged and may contain internal host identifiers and private working paths, because the Owner decided on 2026-12-16 that architecture, technical-decision and historical documentation may be published at this stage, with a separate security and publication review before real deployment. That decision does **not** permit publishing credentials, passwords, API keys, private keys, access tokens or other authentication secrets; those must never be committed.
+- **Actual authentication secrets (all content, no exception):** never commit passwords, API keys, access tokens, private keys or other authentication secrets, nor personal/private data, `.env` files or exchange credentials.
+- **Existing imported historical records (Owner decision [DL-015](DECISION_LOG.md), 2026-12-16):** the 403 original records under [`history/v3-baseline/`](history/README.md) are explicitly approved by the Owner to remain byte-for-byte unchanged, including their historical Lab and production LAN addresses and private filesystem paths. They are never edited, redacted or reformatted. This approval covers those imported records only; a separate security review is required before production deployment.
+- **New documents and future commits:** never commit internal network addresses, host names, account names, filesystem paths of private machines, or other details that map the operator's infrastructure. Describe such things generically. Importing further historical records requires a task and an Owner publication decision, and the same review for secrets.
 - Never commit raw market data, trading positions, account balances or exchange credentials.
 - Review all content before every commit; the repository history is public and permanent in practice.
 - Do not modify production code or configuration, and do not run production operations, as part of documentation tasks.
