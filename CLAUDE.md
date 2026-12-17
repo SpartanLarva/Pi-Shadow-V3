@@ -51,6 +51,12 @@ After each task update, in the same or a following commit:
 - [NEXT_ACTIONS.md](NEXT_ACTIONS.md) — prioritized tasks with status and dependencies.
 - [DECISION_LOG.md](DECISION_LOG.md) — only decisions that were actually made; never a proposal presented as a decision.
 
+Publication checkpoints (mandatory; a documentation convention, not an Owner decision):
+- After every successful push, record the publication event (commits, verified remote SHA, authorization, verification) in a **subsequent** documentation commit, as a new historical checkpoint row in `CURRENT_STATE.md`. A commit cannot record its own publication; the next documentation task records it.
+- Never present a historical checkpoint as the live HEAD. GitHub `main` remains authoritative for the live HEAD; read it with `git ls-remote origin refs/heads/main`.
+- Never invent publication timestamps or verification results. If the exact time was not recorded, say so; record only what was actually run and observed.
+- Do not rewrite older checkpoint rows when adding a new one.
+
 ## 6. Status vocabulary
 
 `OWNER-ACCEPTED`, `VERIFIED` (with source), `PROPOSED`, `OPEN`, `NOT PROVEN`, `NOT APPROVED`, `NOT AUTHORIZED`, `NOT VERIFIED`, `UNKNOWN`. Use them literally; do not use softer synonyms for a status.
