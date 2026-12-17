@@ -14,7 +14,7 @@ Import date: 2026-12-16. Importer: Claude (technical implementer). Reviewer: Cha
 
 ## Columns
 
-Source ID; Source filename; Source version/date; SHA-256; Import date; Destination path; Transformation; Category; Changes/notes; Verification status. The machine-readable form is [PROVENANCE_REGISTER.csv](PROVENANCE_REGISTER.csv) (identical rows). Category is a navigation aid assigned by file-name pattern only; it is not a project classification.
+Source ID; Source filename; Source version/date; SHA-256; Import date; Destination path; Transformation; Category; Changes/notes; Verification status. [PROVENANCE_REGISTER.csv](PROVENANCE_REGISTER.csv) is the complete machine-readable register with all ten fields for each of the 403 records; the table below is a concise reader view of the same records and omits the Import date and Changes/notes columns. Category is a navigation aid assigned by file-name pattern only; it is not a project classification.
 
 ## Register (403 imported records)
 
@@ -424,7 +424,7 @@ Source ID; Source filename; Source version/date; SHA-256; Import date; Destinati
 | SRC-0402 | SHA256SUMS_R9.8.txt | not in filename | `dc663928ad42f2b022fd67331f29d63c7a6e96af6b77e4abc4d00ec41932b7b7` | [v3-baseline/SHA256SUMS_R9.8.txt](v3-baseline/SHA256SUMS_R9.8.txt) | original | hash-manifest | verified |
 | SRC-0403 | SHA256SUMS_R9.9.txt | not in filename | `c1e9aca249df1f0103dc11956960714e4c24421f9379374221f9003ee1594711` | [v3-baseline/SHA256SUMS_R9.9.txt](v3-baseline/SHA256SUMS_R9.9.txt) | original | hash-manifest | verified |
 
-Changes/notes for every row: none; the source was `/tmp/Project/<path under v3-baseline>` on the source host. Import date 2026-12-16 for every row.
+Changes/notes for every row: none. The original source-host path is intentionally withheld from this public register (CLAUDE.md §3 / DL-015). Import date 2026-12-16 for every row.
 
 ## Source records examined but NOT imported
 
