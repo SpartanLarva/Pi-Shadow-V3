@@ -42,7 +42,7 @@ Base (branch HEAD before work): `2e86d080fa51209b48e5277e39df264c341a4f07`. Work
 ## Tests and their actual results
 - `git diff --cached --check` on the work commit: clean.
 - Pattern scan of added lines (addresses, home, mount and temp paths, key, token and password patterns, service names): 0 matches.
-- Link check over all Markdown files except `history/v3-baseline/`: run with the report and patch staged: 520 links, 0 broken. \`git diff --check\` flags only blank context lines inside the stored \`.patch\`, as before. Pattern scan of the staged Markdown additions: 0 matches.
+- Link check over all Markdown files except `history/v3-baseline/`: run with the report and patch staged: 520 links, 0 broken. `git diff --check` flags only blank context lines inside the stored `.patch`, as before. Pattern scan of the staged Markdown additions: 0 matches.
 - No change under `history/`; no code, runtime, DB, Ledger, unit, host, E2-D04 or setting change.
 - Not run: any test of code (none exists here); no independent GitHub-side check beyond the read-only calls named.
 
