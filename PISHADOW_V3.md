@@ -42,6 +42,7 @@ No participant may make an Owner decision on the Owner's behalf. A recommendatio
 | Production deployment or any production-affecting action | Owner (Human Approval) | [DECISION_LOG.md](DECISION_LOG.md) |
 | Task priorities and technical task definitions | ChatGPT, within Owner-approved scope | handoff task files, [NEXT_ACTIONS.md](NEXT_ACTIONS.md) |
 | Implementation details inside an approved task | Claude, within stated scope; deviations reported | handoff reports |
+| Routine repository operations within approved scope (branches, commits, task-branch pushes, documentation, non-production checks, reviewed routine publications) | ChatGPT and Claude, under the standing authorization of [DL-016](DECISION_LOG.md) | [DECISION_LOG.md](DECISION_LOG.md), handoff reports |
 
 Accepted decisions apply with exactly the scope of their wording. They are not widened by implication.
 
@@ -59,7 +60,13 @@ Two channels, both inside this repository. Files are never overwritten or delete
 
 ## 5. Autonomy and control
 
-Autonomy within approved scope; human control over decisions and risk. Approved scope is the text of the task. Authorization granted for one task does not carry to another. When a task needs something outside its scope (production access, a new architecture, a policy choice), the executor stops and reports instead of proceeding.
+Autonomy within approved scope; Owner control over decisions and risk.
+
+**Standing authorization ([DL-016](DECISION_LOG.md), 2026-12-17).** Routine project work within the already accepted architecture, scope and safety rules needs no separate Owner approval for each operation. Routine work includes creating task branches, committing, pushing authorized task branches, updating documentation and state documents, running non-production tests and checks, and publishing routine reviewed changes after independent review and required checks. GitHub is the shared working space and official channel for tasks, reports, evidence and review results. ChatGPT may analyze, prioritize, define technical tasks and review independently; Claude executes assigned tasks within their stated scope.
+
+**Limits of the standing authorization.** The scope and restrictions of a task remain binding. The authorization does not allow scope expansion and does not bypass verification, security review, independent review or evidence preservation. A task-specific authorization (for example, publication of one named commit) does not carry to another task. When a task needs something outside its scope, the executor stops and reports instead of proceeding.
+
+**Reserved to the Owner (consultation is mandatory):** architecture or policy changes; changes to accepted decisions or safety invariants; scope expansion; new persistence or source-of-truth mechanisms; production deployment or any production-affecting action; destructive changes to evidence, lineage, databases or history; publication of secrets, private or sensitive information; irreversible external actions; and material unresolved risk. Human Approval remains the sole production gate, and `approve.py` remains the only component authorized to approve production deployment. No participant may make a reserved Owner decision on the Owner's behalf.
 
 ## 6. Safety rules for this public repository
 

@@ -14,7 +14,9 @@ Claude is the **technical implementer** of Pi Shadow V3: it executes tasks assig
 
 ## 3. Rules of execution
 
-- Work only inside the task's stated scope and restrictions. Authorization from one task does not carry to the next.
+- Work only inside the task's stated scope and restrictions. Task-specific authorizations (for example, publication of one named commit) do not carry to another task; routine work is covered by the standing authorization below.
+- **Standing Owner authorization ([DL-016](DECISION_LOG.md), 2026-12-17):** routine work within the approved architecture, scope and safety rules needs no separate Owner approval per operation: creating task branches, committing, pushing authorized task branches, updating documentation and state documents, running non-production tests and checks, and publishing routine reviewed changes after independent review and required checks. It does not widen a task's scope and does not bypass verification, security review, independent review or evidence preservation.
+- **Owner-reserved matters (stop and consult the Owner):** architecture or policy changes; changes to accepted decisions or safety invariants; scope expansion; new persistence or source-of-truth mechanisms; production deployment or production-affecting actions; destructive changes to evidence, lineage, databases or history; publication of secrets, private or sensitive information; irreversible external actions; material unresolved risk. Human Approval remains the sole production gate; `approve.py` remains the only component authorized to approve production deployment. Do not make a reserved decision on the Owner's behalf.
 - Diagnose before fixing: verify real state, callers and data flow before changing anything.
 - Do not make architecture or policy decisions on behalf of the Owner. Present options and consequences; wait for the decision.
 - Do not modify production code or configuration and do not execute production operations unless a task explicitly authorizes it and the Owner's Human Approval exists.
@@ -22,7 +24,7 @@ Claude is the **technical implementer** of Pi Shadow V3: it executes tasks assig
 - Preserve existing files and history. Superseded files go to `archive/`, never deleted for tidiness. Do not rewrite git history.
 - Do not mark an OPEN item closed, and do not mark desired behavior as implemented without verification.
 - **Public repository:** never commit passwords, API keys, tokens, private keys or other authentication secrets, or private data. New documents and commits must not contain internal addresses, host or account names or private paths; the only exception is the 403 historical records under `history/v3-baseline/`, which the Owner approved to stay byte-for-byte unchanged (DL-015) and which must never be edited. Review the full diff (`git diff --cached`) before every commit. See [PISHADOW_V3.md](PISHADOW_V3.md) §6.
-- Do not push, force-push, open pull requests or change repository settings unless the task authorizes it.
+- Pushing task branches is routine work (DL-016). Publication to `main` follows the publication procedure: only independently reviewed changes, as designated by the task or by ChatGPT's publication instruction; the expected remote and branch SHAs verified immediately before the push (stop if either differs); fast-forward only. Never force-push or rewrite history. Do not open pull requests and do not change repository settings, branch protection or rulesets unless a task explicitly assigns it.
 
 ## 4. Handoff protocol
 
@@ -63,7 +65,7 @@ Publication checkpoints (mandatory; a documentation convention, not an Owner dec
 
 ## 7. Stop conditions
 
-Stop and report (do not work around) when: the real state contradicts the task's assumptions; a step needs production, root, or secret access not authorized by the task; there is a risk to production or approved candidates; evidence for safe continuation is missing; or the task needs an architecture or policy decision.
+Stop and report (do not work around) when: the real state contradicts the task's assumptions; the matter is Owner-reserved (§3); a step needs production, root, or secret access not authorized by the task; there is a risk to production or approved candidates; evidence for safe continuation is missing; or the task needs an architecture or policy decision.
 
 ## 8. Language
 
@@ -85,6 +87,6 @@ Repository documents are written in English. Conversation with the Owner may be 
 
 Boundaries that stay in force (clarifications, not new permissions):
 
-- Placing an artifact in the repository means committing it on the task branch. Making it visible to ChatGPT on GitHub requires that branch to be pushed, and pushing remains governed by §3 and §4: only when the current task or a separate authorization permits it, only the authorized branch or commit, and never to `main` without explicit authorization. A task that says "do not push" is not overridden by this section; in that case Claude states that the artifact is committed locally and not yet visible on GitHub.
+- Placing an artifact in the repository means committing it on the task branch. Making it visible to ChatGPT on GitHub requires that branch to be pushed. Pushing task branches is routine work under the standing authorization of §3 (DL-016); publication to `main` stays governed by the publication procedure in §3. A task that says "do not push" is not overridden by this section; in that case Claude states that the artifact is committed locally and not yet visible on GitHub.
 - Everything placed in the repository is public and remains subject to the public-repository rules of §3 (no secrets, credentials, internal addresses, host or account names or private paths; review `git diff --cached` before every commit). An artifact that cannot be placed without breaking those rules is not placed; Claude reports this instead.
 - Files under `history/v3-baseline/` and existing handoff files are never edited or overwritten to satisfy this section.
