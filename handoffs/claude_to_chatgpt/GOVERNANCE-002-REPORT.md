@@ -46,7 +46,7 @@ From the live remote: both WORKFLOW-001 commits (`36240c2`, `abe082f`) are ances
 
 ## Tests and their actual results
 - `git diff --cached --check`: clean.
-- Link check (own script over all Markdown files except `history/v3-baseline/`, code blocks removed): at the work commit 511 links, 2 broken, both to this report (expected, see above); re-run with the report and patch staged: 512 links, 0 broken. \`git diff --check\` on the staged report commit only flags trailing spaces on blank context lines inside the \`.patch\` file, which is normal for a stored diff; the Markdown files are clean.
+- Link check (own script over all Markdown files except `history/v3-baseline/`, code blocks removed): at the work commit 511 links, 2 broken, both to this report (expected, see above); re-run with the report and patch staged: 512 links, 0 broken. `git diff --check` on the staged report commit only flags trailing spaces on blank context lines inside the `.patch` file, which is normal for a stored diff; the Markdown files are clean.
 - Pattern scan of added lines (internal addresses, home, mount and temp paths, private-key, token, password and key patterns, service names): 0 matches. The repository has no scripted link or secret check; these were ad hoc commands.
 - No change under `history/` (0 paths). No code, runtime, database, Ledger, unit, host or E2-D04 artifact or status changed; no setting changed.
 - Not run: any test of code (none exists here); any GitHub-side check beyond the read-only API calls named above.
