@@ -33,7 +33,7 @@ Status words follow [CLAUDE.md](../CLAUDE.md) §6. Where the task asked for the 
 
 **Method.**
 
-1. Verified the live branch HEAD, then read the 13 documents named in the task (README, PISHADOW_V3, DECISION_LOG, CLAUDE, CURRENT_STATE, NEXT_ACTIONS, baseline files 00–04, and the R10.25 Master and Current State). The Master R10.25 is 253 KB; the sections listed in section 11 were read, the remainder was searched by heading and keyword, not read line by line.
+1. Verified the live branch HEAD, then worked through the 13 documents named in the task, to these depths: README and PISHADOW_V3 read in full; DECISION_LOG read with long table cells truncated in the listing (DL-014 and DL-015 read in full); CLAUDE.md taken from the session's loaded instructions, not re-read from disk; CURRENT_STATE and NEXT_ACTIONS read in part during this task (they were written by earlier tasks of this session); baseline 00, 01, 03, 04 and the R10.25 Current State read in full; baseline 02 (Collaboration Protocol) read in lines 1–60 and by headings only; the R10.25 Master (253 KB) read in the sections listed in section 11.1, the remainder searched by heading and keyword, not read line by line.
 2. Full-tree keyword scan of `history/v3-baseline/` for the stage vocabulary and the topics listed in the task. Result in section 11.2.
 3. Read, for the deployment/runtime boundary, the Production V3 Integration Design Proposal Draft 0.8, the Existing Infrastructure Reuse Mapping Draft 0.4 (selected sections), and the Production Deployment-Topology Decision Brief Draft 0.3 (headings and §3 only).
 4. Hashes in section 11 are the SHA-256 values recomputed from the imported bytes and listed in the [provenance register](../history/PROVENANCE_REGISTER.md); they were not copied from any historical manifest. The five historical manifest conflicts are not resolved here (see G-20).
@@ -481,7 +481,7 @@ This document does **not**:
 
 Limitations:
 
-- The Master R10.25 was read in the sections listed in section 11.1; the remainder of its 253 KB (closeouts of earlier revisions) was searched by headings and keywords only.
+- Reading depth is stated in section 2, item 1. In particular the Master R10.25 was read in the sections listed in section 11.1 and the Collaboration Protocol only in part; the remainder was searched by headings and keywords only.
 - The 255 phase documents were not read in full. They were searched for stage vocabulary and read where they were the deployment source (S10, S13, S14).
 - The historical files contain Lab addresses and private paths approved to remain unchanged (DL-015). None are repeated in this document.
 - Hashes confirm the byte identity of the imported copies; they do not confirm the content of any historical statement.
