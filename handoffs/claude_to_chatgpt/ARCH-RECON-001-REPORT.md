@@ -6,7 +6,7 @@
 
 ## Interpretation notes
 - **Deviation (reading depth).** The task lists 13 documents to read. Depth actually reached: README and PISHADOW_V3 in full; DECISION_LOG with long table cells truncated in the listing (DL-014 and DL-015 in full); CLAUDE.md from the session's loaded instructions, not re-read from disk; CURRENT_STATE and NEXT_ACTIONS in part during this task (written by earlier tasks of this session); baseline 00, 01, 03, 04 and the R10.25 Current State in full; baseline 02 (Collaboration Protocol) in lines 1–60 and by headings only; the R10.25 Master (253 KB) in §0, §1, §2, §3.1–§3.3, §4 (inventory), §5, §6 and the closeouts R8.0, R10.3, R10.4, the rest searched by heading and keyword. The draft states this (§2 item 1, §12).
-- **Extra commit.** After the work commit I found that the draft's §2 said all 13 documents were "read" without stating these depths. I corrected the draft in a separate third commit (no amend, no history rewrite). The report commit follows it. The task asked for two commits; there are three.
+- **Extra commit.** After the work commit I found that the draft's §2 said all 13 documents were "read" without stating these depths. I corrected the draft in a separate commit, the second of the three candidate commits (no amend, no history rewrite). The report commit is the third candidate commit and follows it. The task asked for two commits; there are three.
 - Beyond the 13 documents, the deployment boundary was read from Production V3 Integration Design Proposal Draft 0.8 (selected sections), Existing Infrastructure Reuse Mapping Draft 0.4 (§1, §5.1–§5.2) and Topology Brief Draft 0.3 (headings, §3 titles). The 255 `PHASE_1C_0_*` documents were searched, not read.
 - The task's status set `ACCEPTED / PROPOSED / OPEN / NOT VERIFIED / HISTORICAL` was applied; `ACCEPTED` is written as `OWNER-ACCEPTED` and limited to the recorded scope, per CLAUDE.md §6.
 - Hashes in the source register are SHA-256 values recomputed from the imported bytes (provenance register), not copied from any manifest. The five known manifest conflicts were not resolved.
@@ -27,7 +27,7 @@ A handoffs/claude_to_chatgpt/ARCH-RECON-001-REPORT.md (separate report commit)
 Not touched: `DECISION_LOG.md`, `PISHADOW_V3.md`, `CLAUDE.md`, `README.md`, `history/`.
 
 ## Commit SHA
-Work commit: `5d59bf094a46d632fff496ba383d2eb9e5f1e9b0`. Correction commit: `96ec79f2c9301ca98cbde3e5fa5387d2481cad3c` (follows the work commit, precedes this report). This report is committed last and does not contain its own commit SHA (CLAUDE.md §4). Nothing was pushed.
+Candidate commit 1 (work): `5d59bf094a46d632fff496ba383d2eb9e5f1e9b0`. Candidate commit 2 (correction): `96ec79f2c9301ca98cbde3e5fa5387d2481cad3c` (follows the work commit, precedes this report). This report is candidate commit 3 and is committed last and does not contain its own commit SHA (CLAUDE.md §4). Nothing was pushed.
 
 ## Tests and their actual results
 | Check | Method | Result |
