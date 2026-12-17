@@ -1,0 +1,28 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 16ba113..2083d59 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -68,3 +68,23 @@ Stop and report (do not work around) when: the real state contradicts the task's
+ ## 8. Language
+ 
+ Repository documents are written in English. Conversation with the Owner may be in Bulgarian; file names, identifiers and code stay in English.
++
++## 9. GitHub-only project communication
++
++**Mandatory and permanent.** This section applies to all future sessions. It adds a file-transfer rule; it does not replace or relax any other section of this file (roles, rules of execution, handoff protocol, commits, state documents, status vocabulary, stop conditions, language) or any security rule, authorization boundary or publication procedure.
++
++1. The GitHub repository `SpartanLarva/Pi-Shadow-V3` is the shared source of truth for all Pi Shadow V3 project files and artifacts.
++2. ChatGPT sends tasks through `handoffs/chatgpt_to_claude/` (Channel A).
++3. Claude saves reports, diffs, patches, logs and requested evidence in `handoffs/claude_to_chatgpt/` (Channel B), under the naming and never-overwrite rules of §4.
++4. ChatGPT retrieves and reviews those files directly from GitHub using its connected GitHub integration.
++5. ChatGPT must NEVER ask the Owner to upload, attach, paste or manually transfer project files, diffs, reports or logs into chat.
++6. If an artifact is missing, ChatGPT checks the relevant GitHub branch, commit and handoff directory. If it is still unavailable, Claude must place it in the agreed repository location (Channel B, or the directory the task designates).
++7. ChatGPT saves independent review findings in `reviews/` or another explicitly designated repository directory.
++8. Chat is used for decisions, clarification and approvals, not for file transfer.
++9. These rules apply to all future sessions and are mandatory.
++
++Boundaries that stay in force (clarifications, not new permissions):
++
++- Placing an artifact in the repository means committing it on the task branch. Making it visible to ChatGPT on GitHub requires that branch to be pushed, and pushing remains governed by §3 and §4: only when the current task or a separate authorization permits it, only the authorized branch or commit, and never to `main` without explicit authorization. A task that says "do not push" is not overridden by this section; in that case Claude states that the artifact is committed locally and not yet visible on GitHub.
++- Everything placed in the repository is public and remains subject to the public-repository rules of §3 (no secrets, credentials, internal addresses, host or account names or private paths; review `git diff --cached` before every commit). An artifact that cannot be placed without breaking those rules is not placed; Claude reports this instead.
++- Files under `history/v3-baseline/` and existing handoff files are never edited or overwritten to satisfy this section.
