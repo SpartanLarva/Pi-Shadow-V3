@@ -11,7 +11,7 @@ This repository is the **canonical project knowledge base** and the shared hando
 | Read | Why |
 |---|---|
 | [PROJECT_ENTRY.md](PROJECT_ENTRY.md) | Minimal session-start reading order and scope-limited recovery procedure |
-| [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md) | Stable operating rules; proposed mirror of the ChatGPT Project Instructions |
+| [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md) | Stable operating rules; repository mirror of the active ChatGPT Project Instructions |
 | [NEXT_ACTIONS.md](NEXT_ACTIONS.md) | Prioritized tasks, status and dependencies |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Derived snapshot of verified state; consult only relevant sections |
 | [DECISION_LOG.md](DECISION_LOG.md) | Architectural decisions, dates, rationale, owner approval status |
