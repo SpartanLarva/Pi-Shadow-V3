@@ -4,6 +4,7 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 
 | # | Priority | Action | Owner of action | Status | Depends on |
 |---|---|---|---|---|---|
+| 16 | P0 | **PROJECT-CONTINUITY-001**: establish the minimal session-continuity mechanism and stable Project Instructions. Drafts are on `docs/PROJECT-CONTINUITY-001`: [entry guide](PROJECT_ENTRY.md), [instruction mirror](PROJECT_INSTRUCTIONS.md). Review the wording, then install the approved text in ChatGPT Project Instructions and synchronize the repository mirror. No new state ledgers or session-log infrastructure. | Owner (final approval/install); ChatGPT (draft and verification) | WAITING FOR OWNER — draft prepared on branch | none |
 | 1 | P0 | Independent review of the BOOTSTRAP-001 report and the repository contents | ChatGPT | OPEN | [Report](handoffs/claude_to_chatgpt/BOOTSTRAP-001-REPORT.md) |
 | 2 | P0 | Make the BOOTSTRAP-001 commits available to the reviewer (published to GitHub on 2026-12-16; see report 3) | Owner | DONE | none |
 | 3 | P1 | Decide the relationship between this repository and the existing private V3 working tree and continuity records (migrate, mirror, or keep separate), and what may be published in a public repository | Owner | WAITING FOR OWNER (publication scope answered by the REPO-IMPORT-001 task text; migrate/mirror/separate not answered) | none |
@@ -20,9 +21,9 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 | 5 | P2 | Resume the E2-D04 technical/proof thread only when an actual V3 implementation source exists or a separately approved design task exists. D-02.A and D-01 are recorded as KEEP OPEN; D-02.B, D-02.C and D-03 wait for technical evidence | ChatGPT / Owner | OPEN — nothing scheduled | Owner direction in [DECISION_LOG.md](DECISION_LOG.md) DL-014 |
 | 6 | P2 | Add a lightweight repository check (link and secret-pattern scan) to be run before commits; infrastructure only, to be approved as a task | ChatGPT to define | OPEN — not issued | #1 |
 
-## Recommended next highest-priority technical task
+## Recommended next highest-priority task
 
-ARCH-RECON-001 (item 11) and GOVERNANCE-002 / R1 (item 12) are DONE and published; the architecture draft remains `DOCUMENTARY RECONSTRUCTION / DRAFT / NOT APPROVED`. This document does not select a next technical task. The next step in the repository is ChatGPT's independent review of GOVERNANCE-003 (item 15). Its 30 listed architecture gaps remain unresolved; they are not decisions and not implementation tasks. Still open and not closed by any of this: the independent reviews of BOOTSTRAP-001 (item 1) and REPO-IMPORT-001 (item 4), the missing `main` checkpoint for `77548dc` (item 13, whose candidate branch content is not adopted), and the Owner points in items 3, 7 and 14. Item 6 (lightweight link and secret-pattern check) remains the existing infrastructure candidate; it is not started.
+Complete Owner review and adoption of PROJECT-CONTINUITY-001. The draft establishes the session entry path and stable operating instructions without adding duplicate state infrastructure. Once adopted, resume the next unblocked project task from this list; the next repository work item previously recommended was the independent review of GOVERNANCE-003 (item 15). The independent reviews of BOOTSTRAP-001 (item 1) and REPO-IMPORT-001 (item 4), the missing `main` checkpoint for `77548dc` (item 13), and Owner points in items 3, 7 and 14 remain open. Item 6 (lightweight link and secret-pattern check) remains an unstarted infrastructure candidate.
 
 ## Not scheduled
 
