@@ -23,7 +23,7 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 
 ## Recommended next highest-priority task
 
-Owner review and adoption of PROJECT-CONTINUITY-001 are complete. Publish the reviewed documentation branch, then perform a genuine cold-start continuation test. Once that test passes, close item 16 and resume the next unblocked project task; the next repository work item previously recommended was the independent review of GOVERNANCE-003 (item 15). The independent reviews of BOOTSTRAP-001 (item 1) and REPO-IMPORT-001 (item 4), the missing `main` checkpoint for `77548dc` (item 13), and Owner points in items 3, 7 and 14 remain open. Item 6 (lightweight link and secret-pattern check) remains an unstarted infrastructure candidate.
+Owner review, adoption and publication of PROJECT-CONTINUITY-001 are complete. The remaining step is a genuine cold-start continuation test. Once it passes, close item 16. Before selecting the next task, reconcile the priority ordering: item 1 is marked P0, while this section previously recommended item 15 (P1). Do not silently override that discrepancy. The independent reviews of BOOTSTRAP-001 (item 1) and REPO-IMPORT-001 (item 4), the missing `main` checkpoint for `77548dc` (item 13), and Owner points in items 3, 7 and 14 remain open. Item 6 (lightweight link and secret-pattern check) remains an unstarted infrastructure candidate.
 
 ## Not scheduled
 
