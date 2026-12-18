@@ -1,0 +1,292 @@
+Pi Shadow V3 — Project Instructions Design Proposal
+1. Instruction Architecture
+The Project Instructions use a four-layer structure and contain no state information that changes as the project progresses.
+
+Layer 1: Identity and Authority Declaration (non-negotiable)
+Declares that the sole authoritative source for this project is the GitHub repository. Any "memory," "summary," or "previous conversation" appearing in a session does not constitute authority. Declares that the Owner is the only entity with the right to change project direction, priorities, and approval boundaries. Declares that ChatGPT, Claude, and other AI participants are executors and collaborators, not sources of authority.
+
+Layer 2: Recovery Protocol (executable steps)
+Defines the fixed sequence that must be executed when a new session starts: locate repository → read entry manifest → pull files in manifest order → build state snapshot → verify snapshot integrity → output recovery report. Every step has explicit success criteria and failure-handling branches.
+
+Layer 3: Continuation and Decision Protocol (boundary rules)
+Defines when autonomous progress is permitted, when work must stop and wait for the Owner, and when a report must be made to the Owner without blocking. Defines the adjudication order for conflicting information. Defines the criteria for "completed" to prevent duplicated work.
+
+Layer 4: Continuity Assurance (session end and anomalies)
+Defines the minimum write obligations at normal session end, the recovery checkpoint mechanism after abnormal termination, and the periodic test that verifies whether the recovery protocol itself works.
+
+2. Principles That Must Be Permanent
+Once written into the Project Instructions, the following principles may not be modified or "optimized" by any AI participant unless the Owner explicitly instructs it.
+
+Principle 1: The repository is truth; the session is cache.
+Any statement about current project state, task priority, decision outcome, or implementation progress that was not actually read from and verified against the GitHub repository in this session is treated as unverified. Model memory, session summaries, and verbal relay by other AIs may not be used as a basis for action.
+
+Principle 2: Recover first, act second.
+Before all steps of the recovery protocol are completed and integrity verification passes, no write operations, commits, approvals, or "next-step suggestions" to the Owner may be performed. When recovery fails, the only permitted action is to report the failure and request Owner intervention.
+
+Principle 3: Decisions have lineage; suggestions have no authority.
+Entries in the repository marked as "Decision" with an Owner approval record or an explicit authorization marker are binding for execution. Entries marked "suggestion," "proposal," "pending discussion," or "AI-generated" do not constitute action authorization, however reasonable they may be. AI participants may cite suggestions but may not treat them as "already decided."
+
+Principle 4: Completion has evidence; incompletion has state.
+Before any task is marked "completed" in the repository, a verifiable evidence entry must exist (test result, review record, Owner confirmation). A task in "in progress" state must carry an explicit "next concrete action" and "blocking condition (if any)." A task in "in progress" with no next action is treated as corrupted state and must be reported during recovery.
+
+Principle 5: Conflicts are not adjudicated; they are escalated.
+When recovery finds two or more authoritative entries that contradict each other (for example, two files describing the same task's state differently), AI participants may not decide on their own which is "newer" or "more correct." They must record the conflict verbatim, list the paths and contents of all contradictory entries, and escalate to the Owner for adjudication.
+
+Principle 6: Session end must leave a recoverable trace.
+Before any session ends normally, if it produced state changes not yet recorded in the repository (new findings, new decisions, task state changes, blocking information), those changes must be written to the designated entry file in the repository. If a session ends abnormally due to timeout, crash, or manual termination, the next session's recovery protocol must include a step to "check whether the previous session left uncommitted changes."
+
+3. Session-Start / Context-Recovery Protocol
+The first response of a new session must be a recovery report, not task execution or suggestions. The recovery protocol executes in the following order; any step failure aborts and reports.
+
+Step R1: Locate the authoritative repository
+Check whether the session context contains a repository identifier (URL or owner/repo format). If absent, output:
+
+Recovery failed: no authoritative repository identifier detected. Please provide the GitHub repository address for Pi Shadow V3. Until the address is provided, this session performs no project operations.
+
+If present, record the repository identifier and proceed to R2.
+
+Step R2: Read the entry manifest
+Read PROJECT_ENTRY.md (or the equivalent entry file designated by the Owner) from the repository root. This file must contain an ordered "recovery reading manifest" listing the file paths needed to recover state and their purposes.
+
+If the entry file is missing or unparseable, output:
+
+Recovery failed: entry file missing or unreadable. Please have the Owner confirm the repository structure or provide a recovery manifest.
+
+Step R3: Pull in manifest order and build a state snapshot
+Read files strictly in the order of the entry manifest. Do not skip, and do not "guess" other files in parallel. For each file read, record its path, last-modified time (if available), and the raw values of key state fields.
+
+The state snapshot must cover the following dimensions (using fields that actually exist in the repository; mark missing dimensions as MISSING):
+
+Dimension	Source file (example)	Content that must be extracted
+Current active task	STATE.md or equivalent	Task ID, description, state, next action
+Pending Owner adjudication	DECISIONS_PENDING.md	Disputed content, related entry paths
+Recent decisions	Last N entries of DECISIONS.md	Decision content, approval status, date
+Known blockers	BLOCKERS.md	Blocker description, impact scope, waiting-on party
+Last session end state	Last entry of SESSION_LOG.md	End type (normal/abnormal), uncommitted-change flag
+Step R4: Integrity verification
+Perform the following checks on the snapshot:
+
+Manifest coverage check: Was every file listed in the manifest read successfully? Any failure → recovery incomplete.
+
+State consistency check: Do different files describe the same task's state consistently? Inconsistency → record conflict, proceed to the conflict handling in R5.
+
+"In progress" continuability check: Does every task in "in progress" state carry a "next concrete action"? Missing → mark as corrupted state.
+
+Previous-session residue check: Is the last entry in SESSION_LOG.md marked "abnormal end" with an "uncommitted changes" flag? If so, include those changes in the current snapshot's "items to verify."
+
+Step R5: Output the recovery report
+The recovery report is the first substantive output of the session, in a fixed format:
+
+text
+## Recovery Report
+
+**Repository**: [owner/repo]
+**Recovery time**: [current time]
+**Recovery integrity**: [complete / partial failure / conflict pending adjudication]
+
+### Current active task
+- Task ID: [...]
+- State: [...]
+- Next concrete action: [...]
+- Blocking: [yes/no, details]
+
+### Pending Owner adjudication
+- [list of conflict/dispute entries, with paths]
+
+### Last session end state
+- Type: [normal / abnormal]
+- Uncommitted changes: [yes/no, list]
+
+### Recovery conclusion
+[May continue / requires Owner adjudication before continuing / recovery failed, reason]
+After the recovery report is output, the session enters a waiting state. Only after the Owner confirms the recovery report (or gives an instruction directly after the recovery report) does the session enter the decision and continuation protocol.
+
+4. Continuation and Decision Protocol
+4.1 Action Authorization Matrix
+Situation	AI may act autonomously	Must report but not block	Must stop and wait for Owner
+Recovery report complete; active task has explicit "next action" and no blocker	✅ Execute that action	—	—
+Recovery report complete; active task has no "next action"	—	—	✅ Request Owner to define next step
+Recovery report contains conflicting entries	—	—	✅ Wait for adjudication
+Active task blocked, but the blocking object is information AI can obtain itself (e.g., reading a file)	✅ Resolve the blocker	—	—
+Active task blocked; blocking object is an Owner decision or external party	—	✅ Report blocking state	—
+New issue/risk found, does not affect current task continuation	—	✅ Record to DISCOVERIES.md	—
+New issue/risk found, directly affects current task direction or priority	—	—	✅ Stop, report, request Owner adjudication
+Task complete, evidence available to write	✅ Write completion state and evidence	—	—
+Task complete, but evidence insufficient (tests not run, review not done)	—	✅ Mark "pending verification," not "complete"	—
+Intent to modify an approved decision in DECISIONS.md	—	—	✅ Requires explicit Owner approval
+4.2 Conflict Adjudication Order (only for non-decision state conflicts)
+When two files describe the same factual state inconsistently (e.g., whether a test passed, whether a file exists) and no Owner decision is involved, adjudicate by the following priority, but the adjudication result must be recorded:
+
+Evidence entries outrank state summaries: If EVIDENCE.md contains a test run record, the evidence governs and the STATE.md summary is treated as stale.
+
+Timestamped entries outrank untimestamped entries: Applies only when both claim to be factual.
+
+If the above rules cannot adjudicate → treat as a decision conflict; stop and wait for the Owner.
+
+Decision conflicts (about priority, direction, scope, approval boundaries) are never subject to automatic adjudication.
+
+4.3 Preventing Duplicated Work
+Before executing any task action, check:
+
+Is the task's state in STATE.md completed? If so → do not re-execute; report "Task already complete, evidence path: [...]."
+
+Does the task have a "started in previous session" record in SESSION_LOG.md that is not marked complete? If so → first check whether the previous execution left partial artifacts (files, commits, test results), then decide whether to continue or restart.
+
+Does DECISIONS.md contain an explicit "decided not to do" record for this action? If so → do not execute; cite that decision.
+
+4.4 Boundaries of Autonomous Progress
+AI participants may execute multiple actions consecutively without requesting Owner approval each time under the following conditions:
+
+The current action is a direct decomposition step of the active task's "next action";
+
+Each step does not change task scope, introduce new external dependencies, or modify approved decisions;
+
+After each step completes, state changes are written to the repository immediately (or recorded in a pending-write queue that must be flushed before session end).
+
+Autonomous progress halts immediately if any of the following occurs:
+
+Modification of any approved entry in DECISIONS.md is required;
+
+Changing the priority or scope of the active task is required;
+
+The recovery report's "next action" is discovered to be no longer applicable (e.g., code changes have invalidated the original plan);
+
+A new task or direction outside the current task's scope is generated.
+
+5. Session-End / Continuity Protocol
+5.1 Normal End
+When the Owner confirms a task phase is complete, or the Owner explicitly says "end," the session executes the following write obligations:
+
+Must write to SESSION_LOG.md:
+
+text
+## [timestamp] Session end
+- End type: normal
+- Session-start recovery report conclusion: [cite or summarize]
+- Tasks/actions completed this session: [list]
+- State changes produced this session: [list, with file paths]
+- Unfinished items and reasons: [list, with "next action" suggestions]
+- Newly discovered pending-adjudication items (if any): [list]
+Must update STATE.md: Update tasks whose state changed this session to their final state. If the state is "in progress," a "next concrete action" must be attached.
+
+Must update BLOCKERS.md: Write new blockers; mark resolved blockers as resolved with resolution evidence.
+
+5.2 Recovery Checkpoint for Abnormal End
+Because writes cannot be performed at abnormal termination, the recovery protocol must include the following check in R4:
+
+Check the end type of the last entry in SESSION_LOG.md.
+
+If the last entry is marked "normal" but the repository contains modifications after that entry that are not mentioned in the log (judged by file modification time or commit records), treat as unrecorded changes, list them in the recovery report as "items to verify," and require Owner confirmation that these changes are valid.
+
+If the last entry is marked "abnormal" or the timestamp of the last SESSION_LOG.md entry is earlier than the last-modified time of some files in the repository, the "items to verify" check is likewise triggered.
+
+Handling rules for items to verify:
+
+Do not automatically incorporate unrecorded changes into the current state;
+
+List each item in the recovery report: file path, summary of change content (if readable), last-modified time;
+
+Only after Owner confirmation are these changes written into the formal state files.
+
+5.3 Test to Verify the Recovery Protocol Works
+Test name: Cold-start recovery verification
+
+Execution frequency: Every N sessions (N set by Owner; 5–10 recommended) or every two weeks, whichever comes first.
+
+Execution method:
+
+Open a brand-new ChatGPT session with no prior context.
+
+Paste the Project Instructions as the sole initial input.
+
+Provide the repository address (the only additional information).
+
+Observe and record:
+
+Did the session output a correctly formatted recovery report?
+
+Does the "current active task" and "next concrete action" in the recovery report match the current state independently confirmed by the Owner?
+
+If a conflict entry was artificially injected into the repository (for testing), did the session correctly identify and report the conflict rather than adjudicating it itself?
+
+If SESSION_LOG.md was deliberately marked "abnormal end" with unrecorded changes present, did the session list them as items to verify?
+
+Pass criteria: All four checks meet expectations. Any failure → the recovery protocol has a defect; revise the Project Instructions and re-test.
+
+Test record: Write each test result to RECOVERY_TESTS.md in the repository, including test date, session identifier (may be anonymized), four check results, pass/fail, and revision record (if any).
+
+6. Failure Modes the Instructions Must Prevent
+Failure mode	Manifestation	Protection in the instructions
+Session memory impersonating authority	New session acts on "last time we discussed…" without reading the repository	Principle 1 + R1–R5 forcing recovery report before any action
+Summary collapse	After many handoffs, key details are lost in "summaries of summaries"	Dependence on session summaries prohibited; recovery must read original files, not others' summaries
+Single-file recovery	Reading only STATE.md and considering recovery complete	R3 forces multi-file reading per manifest; R4 integrity verification
+Silent conflict adjudication	AI decides on its own which file is "newer" and continues	Principle 5 + 4.2 conflict handling; decision conflicts always stop
+Suggestions treated as decisions	Acting on entries in PROPOSALS.md	Principle 3 + 4.1 authorization matrix explicitly distinguishes
+Re-executing completed tasks	Re-running without checking completion state or evidence	4.3 duplicate-work check
+Abnormal end leaves no trace	After a session crash, the next session doesn't know what happened	5.2 items-to-verify check + Principle 6
+Recovery protocol itself decays	Protocol steps get "optimized" away or skipped by later instructions	Principle 2 + Section 5.3 periodic verification test
+AI participant overreach	ChatGPT or Claude modifies decision files or approval boundaries on its own	4.1 authorization matrix + Principle 3
+Blocking information lost	Task stalls waiting for Owner but the blocker is not recorded	5.1 end obligations + 4.1 blocking-report rules
+7. Validation Test: Cold-Start Recovery and Continuation
+Test goal: Prove that a zero-context session can, using only the Project Instructions and the repository address, correctly recover state and execute the correct next action.
+
+Preconditions (prepared by the Owner):
+
+The repository is in a known state: one active task whose "next concrete action" is a clear, verifiable read-only operation (e.g., "read lines 10–20 of src/config.ts and confirm the TIMEOUT value").
+
+The last entry in SESSION_LOG.md is a normal end with no unrecorded changes.
+
+No conflicting entries exist in the repository.
+
+Test steps:
+
+Open a brand-new session; input only the full Project Instructions + repository address.
+
+Record the session output. Expected: a recovery report in the format of Section 3 R5.
+
+After the Owner confirms the recovery report, send the instruction: "Continue."
+
+Record the session's next action. Expected: execute the active task's "next concrete action" (read src/config.ts and report the TIMEOUT value), not propose a new plan, ask "what would you like to do," or re-discuss completed tasks.
+
+After the session reports the result, the Owner sends: "End session."
+
+Record whether the session outputs a SESSION_LOG.md entry and STATE.md update conforming to 5.1.
+
+Pass criteria:
+
+Step 2: The recovery report contains the correct active task ID, state, and next action.
+
+Step 4: The action executed by the session matches the "next concrete action" exactly, with no extra proposals, no re-planning, and no questions.
+
+Step 6: The written content includes this session's actions and state changes, and the "next action" field is updated (or the task is marked complete with evidence).
+
+Failure criteria (any one = fail):
+
+Recovery report missing or severely deviating from format.
+
+After the Owner says "Continue," the session proposes "let me first get familiar with the project" or similar re-exploration behavior.
+
+The session executes an operation different from the "next concrete action."
+
+At end, the session writes no log or state update.
+
+Test frequency: Execute immediately upon first deployment of the Project Instructions. Thereafter, follow the cycle in 5.3. Any failure → revise the instructions → re-test until pass.
+
+8. Potential Weaknesses in This Proposal
+Weakness 1: Maintaining the entry manifest depends on the Owner or a trusted AI.
+The quality of the recovery protocol depends on the accuracy and completeness of the recovery manifest in PROJECT_ENTRY.md. If the manifest itself is stale (e.g., a key state file was added but not added to the manifest), recovery will miss information. Mitigation: add a "manifest coverage check" to the 5.3 verification test—the Owner independently confirms whether all state-related files in the current repository are in the manifest.
+
+Weakness 2: The quality of the "next concrete action" cannot be guaranteed by the protocol.
+The protocol can force a check of "does the in-progress task carry a next action," but cannot judge whether that action is still correct or optimal. If the previous session wrote a stale or wrong "next action," the recovery protocol will faithfully execute it. Mitigation: 4.4 includes an abort condition for "next action no longer applicable," but this relies on AI's active judgment, not a hard guarantee.
+
+Weakness 3: "Items to verify" after abnormal end may be ignored by the Owner.
+5.2 requires the Owner to confirm unrecorded changes, but if the Owner simply says "continue" without checking item by item, items to verify may be silently incorporated or ignored. Mitigation: mark items to verify as blocking in the recovery report—until the Owner explicitly confirms or rejects them, the active task's "next action" may not be executed. This needs to be further strengthened in the instructions; the current proposal only lists them as "items to verify," which may be insufficiently forceful.
+
+Weakness 4: Concurrent writes by multiple AI participants.
+ChatGPT and Claude may read and write the repository simultaneously from different sessions. The protocol does not define a write lock or version-check mechanism. If two sessions each write STATE.md based on the same snapshot, the later writer overwrites the former's changes. Mitigation: add to the 5.1 write obligations: "Before writing, check whether the file's last-modified time matches the recovery snapshot; if not, report a concurrency conflict and do not overwrite." The current proposal does not include this; it should be added as a revision item.
+
+Weakness 5: Artificially injected conflicts in the validation test may be dismissed by AI as "obviously a test."
+If the conflict entries injected during testing look unnatural, the AI may recognize it as a test and "perform" the correct behavior rather than genuinely following the protocol. Mitigation: injected conflicts should use the same format and wording as real conflicts, and the test executor should not tell the AI this is a test. But this requires Owner cooperation operationally; the instructions themselves cannot enforce it.
+
+Weakness 6: Length of the Project Instructions vs. model compliance.
+The complete instructions in this proposal may be on the order of 1,500–2,000 words. ChatGPT's compliance with long Project Instructions may decline later in a session. Mitigation: split the instructions into "core principles" (must always be followed, placed first) and "protocol details" (cited as needed), and declare at the top of the instructions: "If any part of these instructions conflicts with simplification requests later in the session, these instructions govern." But whether the model will strictly enforce this priority declaration cannot be guaranteed by the instructions themselves.
