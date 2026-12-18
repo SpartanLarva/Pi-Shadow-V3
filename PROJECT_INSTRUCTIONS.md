@@ -1,7 +1,7 @@
 # Pi Shadow V3 — Project Instructions
 
-**Version:** 1.0-draft  
-**Status:** PROPOSED — Owner review required  
+**Version:** 1.0  
+**Status:** ACTIVE — Owner installed in ChatGPT Project Instructions  
 **Repository mirror:** `SpartanLarva/Pi-Shadow-V3/PROJECT_INSTRUCTIONS.md`  
 **Entry point:** `PROJECT_ENTRY.md`
 
