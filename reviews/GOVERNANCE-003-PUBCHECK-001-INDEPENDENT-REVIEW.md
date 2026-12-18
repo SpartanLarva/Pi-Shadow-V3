@@ -31,3 +31,28 @@ Create and complete a narrow documentation-only R1 task to correct the stale `CU
 ## Disposition
 
 **The ancestry and publication-checkpoint work is substantively correct, but task acceptance remains pending the single metadata correction above.** Track the correction explicitly; do not silently mark the task fully accepted. No architecture, policy, decision, production gate, or production authorization is changed by this review.
+
+
+## R1 remediation review — 2026-12-18
+
+**Review status:** ACCEPTED  
+**Reviewed R1 commit:** `036537b5c68a99c1e57e155e826f2a0693362606`
+
+### Verified findings
+
+1. **Remote branch — PASS.** GitHub's branch ref resolves to `036537b5c68a99c1e57e155e826f2a0693362606`.
+2. **Main isolation — PASS.** The observed `main` HEAD remains `affc7c1268dbfc30466ddf64bbcec0813d775284`. GitHub compare reports the task branch 7 commits ahead and 0 behind, with `main` as merge base.
+3. **R1 diff — PASS.** The R1 commit parent is `01e7399c09e596ae17211ac249c6e7fee128d419`. Its complete diff contains exactly two paths: `CURRENT_STATE.md` and `handoffs/claude_to_chatgpt/GOVERNANCE-003-PUBCHECK-001-R1-REPORT.md`. In `CURRENT_STATE.md`, only the document-level date changes from `2026-12-17` to `2026-12-18`; the explanatory text is unchanged.
+4. **Preservation — PASS.** The historical checkpoint rows and GOVERNANCE-003 ancestry row are unchanged by the R1 commit. `NEXT_ACTIONS.md` still has item 13 OPEN; the unaccepted candidate branch was not included in the R1 commit or adopted.
+5. **Executor checks — REPORTED PASS, NOT RERUN BY CHATGPT.** Claude's completion response reports `git diff --check` clean, 549 relative links with 0 broken, 0 secret/path scan hits, and no changed paths under `history/`. The Channel B report points to the task response for the detailed command results. These local checks are accepted as executor-reported evidence, not represented as independently rerun.
+6. **Scope — PASS.** No code, runtime, database, Ledger, systemd, host, permission, repository-setting, production, or historical-evidence changes appear in the R1 commit.
+
+### Limitations
+
+- The exact push time is not recorded. The GitHub commit timestamp is a commit timestamp, not proof of the push time.
+- No build or code tests were appropriate for this documentation-only correction.
+- The publication checkpoint for the R1 task-branch push remains to be recorded in a subsequent documentation commit under `CLAUDE.md` §5.
+
+### Disposition
+
+**R1 ACCEPTED.** The required As-of correction satisfies the prior independent review. Parent task item 17 and remediation item 18 may be marked DONE. This acceptance does not publish anything to `main` and does not close item 13.
