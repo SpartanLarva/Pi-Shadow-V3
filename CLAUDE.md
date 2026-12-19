@@ -53,11 +53,14 @@ After each task update, in the same or a following commit:
 - [NEXT_ACTIONS.md](NEXT_ACTIONS.md) — prioritized tasks with status and dependencies.
 - [DECISION_LOG.md](DECISION_LOG.md) — only decisions that were actually made; never a proposal presented as a decision.
 
-Publication checkpoints (mandatory; a documentation convention, not an Owner decision):
-- After every successful push, record the publication event (commits, verified remote SHA, authorization, verification) in a **subsequent** documentation commit, as a new historical checkpoint row in `CURRENT_STATE.md`. A commit cannot record its own publication; the next documentation task records it.
-- Never present a historical checkpoint as the live HEAD. GitHub `main` remains authoritative for the live HEAD; read it with `git ls-remote origin refs/heads/main`.
-- Never invent publication timestamps or verification results. If the exact time was not recorded, say so; record only what was actually run and observed.
-- Do not rewrite older checkpoint rows when adding a new one.
+Publication checkpoints (mandatory; bounded convention approved by the Owner and recorded as [DL-017](DECISION_LOG.md)):
+
+- **Substantive task-branch publication:** After a successful push that publishes substantive task execution or deliverables to an authorized task branch, record the published commit range, verified remote branch SHA, authorization basis, verification source/date, and any unknown push time or actor in a subsequent documentation commit as a new historical checkpoint row in `CURRENT_STATE.md`. A commit cannot record its own publication.
+- **Administrative exclusions (non-recursive):** A push consisting only of task-issuance or task-clarification commits, independent-review records, or checkpoint-only documentation commits creates no further task-branch checkpoint obligation. These are administrative records, not substantive task execution. If a push combines substantive execution with any such administrative commits, record the substantive publication range and identify the excluded administrative commits separately; do not create a recursive checkpoint obligation for the excluded commits.
+- **Terminal `main` checkpoint:** After an independently reviewed and authorized fast-forward publication to `main`, record that publication in exactly one subsequent checkpoint-only documentation commit on `main`. That checkpoint-only commit is terminal and is exempt from any further checkpoint obligation, including for its own push.
+- **Evidence discipline:** Never infer push timestamps, pushing actors, or publication-time SHAs. Distinguish commit timestamps from push timestamps; if a push time or actor was not recorded, state `NOT RECORDED`. Record only what was actually verified.
+- **Historical preservation:** Do not rewrite older checkpoint rows. Never present a historical checkpoint as the live HEAD. GitHub `main` remains authoritative for the live HEAD; read it with `git ls-remote origin refs/heads/main`.
+- **Scope:** This convention does not relax independent review, required checks, DL-016 scope limits, the main fast-forward publication procedure, public-repository restrictions, Owner-reserved decisions, or any production/Human Approval gate. It applies prospectively; existing historical checkpoint rows remain unchanged.
 
 ## 6. Status vocabulary
 
