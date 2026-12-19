@@ -1,0 +1,12 @@
+[Unit]
+Description=Pi Shadow V3 - daily raw snapshot of Binance USD-M exchangeInfo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=<SERVICE_ACCOUNT>
+WorkingDirectory=<V3_REPO>
+ExecStart=/usr/bin/python3 <V3_REPO>/collectors/exchange_info_snapshot.py
+StandardOutput=journal
+StandardError=journal
