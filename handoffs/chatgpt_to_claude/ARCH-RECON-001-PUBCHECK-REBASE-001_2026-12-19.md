@@ -16,7 +16,7 @@ Complete NEXT_ACTIONS item 13 by reconstructing the missing historical checkpoin
 
 Read [the candidate review](../../reviews/ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT-CANDIDATE-REVIEW.md) before editing.
 
-The old candidate branch `docs/ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT-RECORD` at `4c0da9143dd26f9e2ce2418c8a564610939f0f54` is stale (1 ahead / 32 behind current `main`) and its row overstates evidence. Do not merge it, cherry-pick it, or reuse its wording.
+The old candidate branch `docs/ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT-RECORD` at `4c0da9143dd26f9e2ce2418c0a564610939f0f54` is stale (1 ahead / 32 behind current `main`) and its row overstates evidence. Do not merge it, cherry-pick it, or reuse its wording.
 
 Verified facts:
 - `77548dc…` is the commit titled `ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT: record ARCH-RECON-001 publication and close item 11`.
