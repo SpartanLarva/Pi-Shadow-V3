@@ -33,8 +33,8 @@ The Owner explicitly approved the limited amendment to `CLAUDE.md` §5 in the Ch
 - Substantive policy commit: `9060d71dca4972c2c80cf5e8ec0e69b2ad1d2c30`, parent `87d1de1…`; GitHub compare confirms exactly one commit and exactly one changed path, `CLAUDE.md`.
 - Subsequent administrative commits: DL-017 `cd12f9a2121ca95dfa0cf26270e156ccc2aa55c0`; R4 review `b8873431cb3c19d490ce1d2b89c49472629bb91d`; task tracking `bb44af5d357ac711c71ff38e7a2435de03df547d`. These are decision/review/tracking records, not substantive task execution.
 - The substantive commit was published to the task branch by the GitHub file-update operation; the returned commit SHA was `9060d71…`. Its GitHub commit timestamp is `2026-12-19T06:49:45Z` (commit time only); exact push time NOT RECORDED.
-- Before the terminal checkpoint update, GitHub compare showed the task branch 19 commits ahead / 0 behind `main`, with merge base `affc7c1268dbfc30466ddf64bbcec0813d775284`. No `main` change was made.
-- The subsequent CURRENT_STATE-only checkpoint commit is terminal and exempt from recursive checkpointing under DL-017.
+- Immediately before the checkpoint-only `CURRENT_STATE.md` update, GitHub compare showed the task branch 21 commits ahead / 0 behind `main`, with merge base `affc7c1268dbfc30466ddf64bbcec0813d775284`. No `main` change was made.
+- The subsequent `CURRENT_STATE.md`-only checkpoint commit is an administrative/checkpoint-only task-branch update and creates no further task-branch checkpoint obligation under DL-017. The separate terminal rule applies only to the single checkpoint-only commit made on `main` after an authorized fast-forward publication to `main`.
 
 ## Verification
 
