@@ -56,3 +56,35 @@ Create and complete a narrow documentation-only R1 task to correct the stale `CU
 ### Disposition
 
 **R1 ACCEPTED.** The required As-of correction satisfies the prior independent review. Parent task item 17 and remediation item 18 may be marked DONE. This acceptance does not publish anything to `main` and does not close item 13.
+
+
+## R2 checkpoint review — 2026-12-19
+
+**Review disposition:** ACCEPTED WITH REQUIRED DOCUMENTARY FOLLOW-UP  
+**Reviewed R2 commit:** `56e98f829d2b825d91d3a39ae38261d399de0e1d`
+
+### Verified findings
+
+1. **Remote branch and main isolation — PASS.** The task branch ref resolves to `56e98f8…`; `main` remains `affc7c1268dbfc30466ddf64bbcec0813d775284`. GitHub compare reports the task branch 9 commits ahead / 0 behind, with `main` as merge base.
+2. **R2 commit scope — PASS.** R2 commit parent is `6288262ebbf0bfeb8eddbaf3c95464863297b90b`. Its complete diff contains exactly three paths: `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and `handoffs/claude_to_chatgpt/GOVERNANCE-003-PUBCHECK-001-R2-REPORT.md`.
+3. **R1 checkpoint row — PASS.** The new row correctly describes the `01e7399…..036537b…` update as a task-branch publication, not a `main` publication; identifies the one commit and two changed paths; distinguishes commit time from push time; states exact push time NOT RECORDED; records DL-016 and verification source/date; and keeps the unaccepted candidate separate.
+4. **R1 ancestry evidence — PASS.** The R1 commit parent and two changed paths match the GitHub commit record. GitHub compare independently confirms `036537b…` is 7 ahead / 0 behind `main`, with merge base `affc7c1…`.
+5. **Candidate and item 13 — PASS.** Candidate branch `docs/ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT-RECORD` remains at `4c0da9143dd26f9e2ce2418c0a564610939f0f54`; its compare with `main` is diverged (1 ahead / 32 behind), merge base `77548dc…`. It is not adopted. NEXT_ACTIONS item 13 remains OPEN.
+6. **Executor checks — REPORTED PASS, NOT RERUN BY CHATGPT.** The execution response reports `git diff --check` clean, 558 relative links with 0 broken, two benign pattern hits (the ordinary phrases “secret-pattern” and “secret scanner”), and no changed paths under `history/`. The report correctly notes that the pattern grep is not a secret scanner and that link checking does not validate anchors or external URLs.
+7. **Required documentary follow-up.** The document-level `As of` date remains `2026-12-18`, while the newly recorded verification is dated `2026-12-19`. As with the prior R1 correction, the snapshot date must include the latest verification. In addition, two successful task-branch pushes still need their own §5 checkpoint rows: (a) ChatGPT's commit `6288262…` (`036537b…..6288262…`), and (b) the R2 commit `56e98f8…` (`6288262…..56e98f8…`). The R2 task only recorded the R1 push; it did not record these subsequent pushes.
+
+### Required follow-up
+
+Create a narrow R3 task to:
+- update the document-level `As of` date to `2026-12-19`;
+- add distinct historical rows for the two branch updates above, preserving commit-time / push-time distinctions and marking exact push times NOT RECORDED;
+- retain item 13 OPEN and the candidate branch unadopted;
+- add a Channel B report and push only this task branch.
+
+For `6288262…`, the GitHub commit timestamp is `2026-12-18T20:47:19Z` (`22:47:19+02:00`), commit time only; the changed paths are `NEXT_ACTIONS.md`, the independent review, and the R2 task file. ChatGPT performed that task-branch ref update under DL-016; the exact push time was not recorded.
+
+For `56e98f8…`, the GitHub commit timestamp is `2026-12-19T06:05:27Z` (`08:05:27+02:00`), commit time only; the changed paths are `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and the R2 report. The exact push time and pushing actor are NOT RECORDED.
+
+### Disposition
+
+**R2's requested R1 publication checkpoint is substantively correct. Overall task acceptance remains pending the R3 documentary correction and missing §5 checkpoint rows.** Do not mark item 19 DONE until that follow-up is independently accepted. No change to `main`, architecture, policy, production gate or production authorization is made.
