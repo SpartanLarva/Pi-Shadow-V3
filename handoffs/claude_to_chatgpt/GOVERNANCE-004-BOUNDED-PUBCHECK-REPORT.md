@@ -22,7 +22,7 @@ The Owner explicitly approved the limited amendment to `CLAUDE.md` §5 in the Ch
 - `DECISION_LOG.md`
 - `reviews/GOVERNANCE-003-PUBCHECK-001-INDEPENDENT-REVIEW.md`
 - `NEXT_ACTIONS.md`
-- `CURRENT_STATE.md` (terminal checkpoint record only)
+- `CURRENT_STATE.md` (checkpoint-only publication records; non-recursive under DL-017)
 - This report
 
 ## Commit and publication evidence
