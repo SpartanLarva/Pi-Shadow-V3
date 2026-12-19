@@ -113,7 +113,7 @@ For `56e98f8…`, the GitHub commit timestamp is `2026-12-19T06:05:27Z` (`08:05:
 
 The following two task-branch publication events remain to be recorded in a subsequent documentation task:
 
-- ChatGPT task-issuance commit `f9a23ac509c670831520b41a03f33f731fe00dbc`, parent `56e98f829d2b825d91d3a39ae38261d399de0e1d), one commit, paths `NEXT_ACTIONS.md`, `handoffs/chatgpt_to_claude/GOVERNANCE-003-PUBCHECK-001-R3_2026-12-19_checkpoint-reconciliation.md`, and this review file. ChatGPT performed the task-branch ref update under DL-016. Commit time `2026-12-19T08:12:11+02:00` only; exact push time NOT RECORDED.
+- ChatGPT task-issuance commit `f9a23ac509c670831520b41a03f33f731fe00dbc`, parent `56e98f829d2b825d91d3a39ae38261d399de0e1d`, one commit, paths `NEXT_ACTIONS.md`, `handoffs/chatgpt_to_claude/GOVERNANCE-003-PUBCHECK-001-R3_2026-12-19_checkpoint-reconciliation.md`, and this review file. ChatGPT performed the task-branch ref update under DL-016. Commit time `2026-12-19T08:12:11+02:00` only; exact push time NOT RECORDED.
 - R3 execution commit `78c1b34cf21618988c94a8500a9bb0135048b265`, parent `f9a23ac…`, one commit, paths `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and the R3 Channel B report. GitHub commit author/committer is Claude; exact push time and pushing actor are NOT RECORDED.
 
 Both are task-branch publications, NOT `main`. The next task must verify current refs and record them as distinct §5 checkpoints. The task-issuance and execution pushes for that next task will themselves require a later checkpoint.

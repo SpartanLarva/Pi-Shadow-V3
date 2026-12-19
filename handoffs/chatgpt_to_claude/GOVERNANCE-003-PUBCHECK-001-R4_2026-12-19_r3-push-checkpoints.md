@@ -13,7 +13,7 @@ Record the two task-branch publication events that remain after independent acce
 
 - Repository: `SpartanLarva/Pi-Shadow-V3`.
 - Task branch: `docs/GOVERNANCE-003-PUBCHECK-001`.
-- Expected starting HEAD: `78c1b34cf21618988c94a8500a9bb0135048b265`.
+- Pre-issuance base: `78c1b34cf21618988c94a8500a9bb0135048b265`. ChatGPT then issued this R4 task in commit `37bb200ad4f130fa4314cb0a64fe5e8068c9a661` (parent `78c1b34…`; exact changed paths: `NEXT_ACTIONS.md`, this R4 task file, and the independent review file). A single subsequent ChatGPT clarification commit is also expected: it must have parent `37bb200…` and change exactly this R4 task file plus the independent review file. At execution, verify that exact ancestry and path set; treat only those task-issuance commits as expected, not as concurrent work. Stop if the branch contains any other commit or changed path beyond that known chain.
 - Observed `main`: `affc7c1268dbfc30466ddf64bbcec0813d775284`.
 - R3 is independently ACCEPTED WITH DOCUMENTED PROCEDURAL DEVIATION; see [review](../../reviews/GOVERNANCE-003-PUBCHECK-001-INDEPENDENT-REVIEW.md).
 - `CURRENT_STATE.md` As-of is `2026-12-19`; its last explanatory clause says the R3 push is pending a subsequent checkpoint.
@@ -38,7 +38,7 @@ For both events, explicitly state task-branch publication, NOT `main`; record DL
 
 ## Scope and restrictions
 
-- Re-read the remote task branch and `main` immediately before editing. **Stop without writing if the task branch is not exactly at the expected HEAD `78c1b34…` or if `main` differs from the stated starting SHA; report the actual refs and await direction.**
+- Re-read the remote task branch and `main` immediately before editing. **Stop without writing if the task branch is not exactly the known R4 task-issuance chain described above, or if `main` differs from the stated starting SHA; report the actual refs and await direction.**
 - Add two separate historical rows to `CURRENT_STATE.md` before “Live branch HEAD”; update the As-of explanatory clause only as needed to state that these two events are recorded and that the R4 task's own publication remains pending.
 - Preserve all prior historical rows; do not rewrite or duplicate them.
 - Update `NEXT_ACTIONS.md`: mark #19 and #20 DONE as already accepted; add item #21 for this R4 checkpoint task as DONE only after execution checks and report are complete. Keep item 13 OPEN and the candidate branch unadopted.
