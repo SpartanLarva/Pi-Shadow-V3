@@ -41,6 +41,15 @@
 
 **Rule for this document (introduced by REPO-STATE-003 and made mandatory for Claude tasks in [CLAUDE.md](CLAUDE.md) §5 by REPO-STATE-004; a documentation convention, not an Owner decision and not a `DECISION_LOG.md` entry).** GitHub `main` is authoritative for the live HEAD. State documents record verified publication events only: what was pushed, which commits, the commit verified at that moment, and when it was authorized or verified. Each such row is a historical checkpoint; a checkpoint SHA is never to be read as the current HEAD. A task that publishes commits records a new checkpoint in a following documentation commit and does not rewrite an older one. Consequence: a state document committed in a given commit cannot contain that commit's own publication point; it is recorded by the next documentation task.
 
+## 1A. V3 implementation authorization and active thread
+
+- **Owner authorization:** non-production V3 implementation in `development/v3-build` is OWNER-ACCEPTED under [DL-017](DECISION_LOG.md), 2026-12-19. This is not architecture approval and grants no Production or production-affecting authority.
+- **Development branch checkpoint:** `c81bcf488cd99482b6c0a2ec85e192f326185131`, verified from GitHub immediately before this state update on 2026-12-19; this checkpoint is not a claim about the live HEAD after this update.
+- **Main HEAD:** `33539df3df07e23677f595a26a7f7ab9a1d2b0b7`, verified from GitHub on 2026-12-19; unchanged by this work.
+- **V3-FOUNDATION-003:** report [V3-FOUNDATION-003-REPORT.md](handoffs/claude_to_chatgpt/V3-FOUNDATION-003-REPORT.md) records 88 sanitized source copies transferred. Its execution status is COMPLETE WITH DEVIATIONS; independent review and acceptance are pending. Published copies contain path placeholders and are not generally runnable as-is. The report records 79 Python files parsed and a loader import check; the relevant behaviour tests and end-to-end data path were not verified.
+- **Active task:** [V3-VERTICAL-001](handoffs/chatgpt_to_claude/V3-VERTICAL-001_2026-12-19_territory-safe-data-access.md) — establish the actual data-access call path and verify the sole `get_observation_territory()` authority; implement the smallest in-scope enforcement only if that existing authority is present. If absent or ambiguous, stop and report rather than creating a replacement.
+- **Data/runtime limitation:** raw market-data availability and live Lab/runtime state are NOT VERIFIED by this GitHub review. No raw market data, holdout data, Lab, Production, services, timers or databases were accessed or changed in this session.
+
 ## 2. Project
 
 Pi Shadow V3 is a documentation-stage research laboratory project. The Owner has stated that V3 has no implementation beyond documentation (OWNER-REPORTED; recorded in the continuity records of 2026-12-14). Earlier research-code files exist outside this repository; they are not accepted implementation.
