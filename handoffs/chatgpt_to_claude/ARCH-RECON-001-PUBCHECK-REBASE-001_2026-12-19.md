@@ -29,7 +29,9 @@ Unknowns:
 - Exact push time: NOT RECORDED.
 - Pushing actor: NOT RECORDED.
 - Exact publication-time `main` SHA: NOT RECORDED.
-- Whether inclusion happened by a direct fast-forward push or another mechanism: NOT VERIFIED.
+- Fast-forward description: supported by the existing CURRENT_STATE placeholder row, which states that `77548dc…` was observed on `origin/main` after previous HEAD `669f719…` as one fast-forward commit. WORKFLOW-001-REPORT.md independently states that `main` was `77548dc…` at that task's start; WORKFLOW-001-RECONCILIATION-NOTE.md records the later two-commit linear range `77548dc..abe082f`.
+- Exact push time: NOT RECORDED.
+- Pushing actor: NOT RECORDED.
 - Specific authorization for publishing `77548dc…`: NOT VERIFIED. No corresponding task/authorization artifact was located in the inspected repository paths. Do not assert the candidate's unsupported 10:32 authorization claim.
 
 ## Scope
@@ -43,14 +45,14 @@ Unknowns:
 
 ## Required checkpoint wording
 
-The row must say that `77548dc…` is verified as an ancestor of current `main`, and state the current main SHA used for the ancestry check as a verification-time reference only. It must not present `affc7c1…` as the publication-time main SHA.
+The existing placeholder row in `CURRENT_STATE.md` already records the historical event as observed on `origin/main`, with previous HEAD `669f719…`, one commit and fast-forward. Convert that placeholder row into the completed historical checkpoint; do not add a duplicate row.
 
-Record the `669f719…..77548dc…` one-commit range, the two changed paths, the commit timestamp separately, and the unknowns above. Use `NOT RECORDED` or `NOT VERIFIED` literally.
+The completed row must preserve the supported fast-forward description, record the `669f719…..77548dc…` one-commit range and the two changed paths, distinguish the commit timestamp from the push timestamp, and explicitly state that exact push time and pushing actor are NOT RECORDED and the specific authorization basis is NOT VERIFIED. Also state that current GitHub ancestry verification on 2026-12-19 shows `77548dc…` is an ancestor of current `main` (`affc7c1…` at verification); do not present `affc7c1…` as the publication-time main SHA.
 
 ## Acceptance criteria
 
-1. The row is added to the current `CURRENT_STATE.md` in the correct historical position without deleting or rewriting existing rows.
-2. It distinguishes verified main ancestry from unknown push mechanics, push time, pushing actor, publication-time SHA and specific authorization.
+1. The existing `NOT YET RECORDED` placeholder row is converted into the historical checkpoint in place; no duplicate row is added and no unrelated historical row is rewritten.
+2. It preserves the fast-forward publication description already supported by existing state/report records; it distinguishes current ancestry verification from the historical event and marks exact push time and actor NOT RECORDED and specific authorization NOT VERIFIED.
 3. The current As-of line and DL-017 rule remain accurate.
 4. NEXT_ACTIONS item 13 is marked executor-complete only after the row and report are committed; independent review remains pending until ChatGPT accepts it.
 5. The report lists exact changed paths, commit SHA, actual checks run and not run, evidence, limitations and remaining risks.
