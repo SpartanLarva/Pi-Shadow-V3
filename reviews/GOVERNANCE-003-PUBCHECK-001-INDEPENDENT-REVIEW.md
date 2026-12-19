@@ -117,3 +117,30 @@ The following two task-branch publication events remain to be recorded in a subs
 - R3 execution commit `78c1b34cf21618988c94a8500a9bb0135048b265`, parent `f9a23ac…`, one commit, paths `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and the R3 Channel B report. GitHub commit author/committer is Claude; exact push time and pushing actor are NOT RECORDED.
 
 Both are task-branch publications, NOT `main`. The next task must verify current refs and record them as distinct §5 checkpoints. The task-issuance and execution pushes for that next task will themselves require a later checkpoint.
+
+
+## R4 checkpoint review — 2026-12-19
+
+**Review disposition: ACCEPTED.**  
+**Reviewed execution commit:** `8d2050c9fd9e7e6589e7e72a9580e6701841b63b`  
+**Parent:** `c8ab852de091fcb32e7499339d7011d60e289781`
+
+### Independently verified findings
+
+1. **Remote branch and main isolation — PASS.** The task branch `docs/GOVERNANCE-003-PUBCHECK-001` was verified at `8d2050c…` in the prior independent ref check; GitHub compare reported 14 commits ahead / 0 behind `main`, with `main` (`affc7c1268dbfc30466ddf64bbcec0813d775284`) as merge base. No `main` publication occurred in R4.
+2. **Commit lineage and scope — PASS.** The R4 execution commit's parent is `c8ab852…`. Its complete GitHub diff contains exactly three paths: `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and `handoffs/claude_to_chatgpt/GOVERNANCE-003-PUBCHECK-001-R4-REPORT.md`. No `history/`, code, runtime, database, Ledger, systemd, host, repository-setting or production path changed.
+3. **R3 task-issuance checkpoint — PASS.** The separate row records `56e98f8..f9a23ac`, the three changed paths, the task-branch (not `main`) nature of the publication, DL-016, and commit time separately from the exact push time, which remains NOT RECORDED. The ChatGPT ref updater is attributed to the R4 task text rather than represented as independently observed by Claude.
+4. **R3 execution checkpoint — PASS.** The separate row records `f9a23ac..78c1b34`, the three changed paths, and the task-branch nature of the publication. It does not equate Claude's commit author/committer identity with the pushing actor; both the pushing actor and exact push time remain NOT RECORDED.
+5. **State and candidate preservation — PASS.** The document-level date remains 2026-12-19. Existing checkpoint rows are preserved. The unaccepted ARCH-RECON candidate remains unadopted; NEXT_ACTIONS item 13 remains OPEN.
+6. **Task tracking and report — PASS.** The R4 report distinguishes executor completion from independent review and identifies the remaining unknowns. Item 21 was marked executor-complete with independent review pending, not prematurely represented as independently accepted.
+7. **Executor checks — REPORTED PASS, NOT RERUN BY CHATGPT.** The R4 report identifies the reported `git diff --check`, relative-link, pattern and `history/` checks. I did not independently rerun those local checks; their results remain executor-reported. No build or code tests were appropriate for this documentation-only task.
+
+### Limitations
+
+- Exact push times for the two recorded publications and the pushing actor for the R3 execution publication remain NOT RECORDED.
+- The executor's local checks were not rerun by this reviewer.
+- No build or code tests were run or required.
+
+### Disposition
+
+**R4 ACCEPTED.** The two publication events are recorded separately and accurately with the stated evidence limitations. NEXT_ACTIONS item 21 may be marked DONE. This acceptance does not publish to `main`, adopt the ARCH-RECON candidate, close item 13, or change architecture, production gates or production authorization.
