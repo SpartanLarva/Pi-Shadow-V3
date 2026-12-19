@@ -25,14 +25,11 @@ Verified facts:
 - Compare `77548dc…..main` confirms current `main` contains `77548dc…` as an ancestor. At the review check, current `main` was `affc7c1268dbfc30466ddf64bbcec0813d775284`, 32 commits ahead / zero behind.
 - The commit timestamp is `2026-12-17T08:27:46Z`; it is not a push timestamp.
 
-Unknowns:
-- Exact push time: NOT RECORDED.
-- Pushing actor: NOT RECORDED.
-- Exact publication-time `main` SHA: NOT RECORDED.
-- Fast-forward description: supported by the existing CURRENT_STATE placeholder row, which states that `77548dc…` was observed on `origin/main` after previous HEAD `669f719…` as one fast-forward commit. WORKFLOW-001-REPORT.md independently states that `main` was `77548dc…` at that task's start; WORKFLOW-001-RECONCILIATION-NOTE.md records the later two-commit linear range `77548dc..abe082f`.
+Unknowns and evidence limits:
 - Exact push time: NOT RECORDED.
 - Pushing actor: NOT RECORDED.
 - Specific authorization for publishing `77548dc…`: NOT VERIFIED. No corresponding task/authorization artifact was located in the inspected repository paths. Do not assert the candidate's unsupported 10:32 authorization claim.
+- The existing CURRENT_STATE placeholder records `77548dc…` as the publication point on `origin/main`, after previous HEAD `669f719…`, as one fast-forward commit. WORKFLOW-001-REPORT.md states that `main` was `77548dc…` at that task's start; WORKFLOW-001-RECONCILIATION-NOTE.md records the later two-commit linear range `77548dc..abe082f`. Preserve these existing records, but do not claim a raw contemporaneous `ls-remote` result or infer the push time/actor.
 
 ## Scope
 
