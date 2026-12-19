@@ -99,4 +99,4 @@ The command in section 8 recomputes S1, S2, S5, S5f and S4a. It does not reprodu
 
 **Not accepted as a final membership decision or implementation-ready enforcement design.** Before manifest creation or code changes, the Owner must resolve D1 and D6. The follow-up design must also close MAJOR-02/03 and treat D5 as already governed by DL-018. Preserve all existing historical scripts and result artefacts unless a separately authorized task defines a versioned successor.
 
-No code, tests, configuration, manifest or Production action is authorized by this review.
+This review makes no code, test, configuration or manifest changes and grants no Production authorization. DL-017's existing non-production authorization remains bounded by its stated scope.
