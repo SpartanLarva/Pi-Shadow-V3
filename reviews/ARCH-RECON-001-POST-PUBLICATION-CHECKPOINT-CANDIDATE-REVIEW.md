@@ -4,7 +4,7 @@
 **Repository:** `SpartanLarva/Pi-Shadow-V3`  
 **Candidate branch:** `docs/ARCH-RECON-001-POST-PUBLICATION-CHECKPOINT-RECORD`  
 **Candidate commit:** `4c0da9143dd26f9e2ce2418c0a564610939f0f54`  
-**Disposition:** **NOT ACCEPTED AS-IS — event is independently verifiable, but the candidate overstates the evidence.**
+**Disposition:** **NOT ACCEPTED AS-IS — the publication event and fast-forward description are supported, but the candidate's specific authorization claim is not verified.**
 
 ## Scope
 
@@ -21,7 +21,7 @@ Reviewed only the candidate's single-commit change to `CURRENT_STATE.md`, the re
 ## Findings and limitations
 
 - **Publication/inclusion:** Current ancestry verifies that `77548dc…` is included in `main`. This does not independently establish the original push time, pushing actor, exact publication-time `main` SHA, or whether the inclusion occurred by a direct fast-forward push rather than another mechanism. Those details must not be inferred.
-- **Authorization:** The candidate row says a specific publication authorization existed in a task text at 2026-12-17 10:32 Europe/Sofia. No corresponding task/authorization artifact was located in the inspected repository paths. The commit and ancestry alone do not prove that specific authorization. Record the authorization basis as **NOT VERIFIED** unless the executor can identify a direct repository source. Do not convert a general standing preference into a specific historical authorization.
+- **Authorization:** The candidate row says a specific publication authorization existed in a task text at 2026-12-17 10:32 Europe/Sofia. No corresponding task/authorization artifact was located in the inspected repository paths. The commit and ancestry alone do not prove that specific authorization. Record the specific authorization basis as **NOT VERIFIED**. Do not convert a general standing preference or later DL-016 wording into a specific historical authorization.
 - **Candidate wording:** The claim “pushed to `origin/main` as a normal fast-forward” is stronger than the independently available evidence. Replace it with a precise statement that `77548dc…` is verified as an ancestor of current `main`, and list the unknown publication details explicitly.
 - **As-of line:** The candidate's As-of line is dated 2026-12-17 and conflicts with the current working branch's 2026-12-19 state. Do not transplant it.
 - **Historical preservation:** Do not merge the stale candidate branch or rewrite its history. Reconstruct only the supported checkpoint entry on a fresh task branch based on the current accepted working branch.
