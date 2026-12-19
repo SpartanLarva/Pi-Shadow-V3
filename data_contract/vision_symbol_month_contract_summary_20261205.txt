@@ -1,0 +1,16 @@
+rows 8364 symbols 910
+verification_level  flagged  internally_consistent  two_sources_exact
+month                                                                
+2026-01                   0                    259                370
+2026-02                   0                    268                373
+2026-03                   0                    279                377
+2026-04                   0                    295                377
+2026-05                   0                    327                377
+2026-06                   0                    384                377
+2026-07                   0                    424                377
+2026-08                   0                    456                377
+2026-09                   0                    486                383
+2026-10                   1                    885                  6
+2026-11                   0                    906                  0
+active_gaps>0 symbol-months: 0 (candles missing inside trading period: 0)
+1d volume mismatch symbol-months: 0 ; 1d count mismatch: 0 ; 1d missing file: 0

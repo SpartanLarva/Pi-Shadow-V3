@@ -1,0 +1,6 @@
+symbols with data 910; symbol-days 85390; symbols with >=1 day 672
+G=3: symbol-days 80960, symbols 670, symbol-months(>=5d) 2789, p90 share(range<=2 ticks)=0.2240, median 0.0075
+G=5: symbol-days 71351, symbols 653, symbol-months(>=5d) 2537, p90 share(range<=2 ticks)=0.1216, median 0.0040
+G=10: symbol-days 54524, symbols 575, symbol-months(>=5d) 1996, p90 share(range<=2 ticks)=0.0242, median 0.0012
+G=20: symbol-days 32733, symbols 452, symbol-months(>=5d) 1301, p90 share(range<=2 ticks)=0.0104, median 0.0001
+CHOSEN G by registered rule: 10

@@ -1,0 +1,8 @@
+D2 symbols 32 | in funding-signal population 29 | missing there ['PAXGUSDT', 'USDCUSDT', 'XAUTUSDT'] | population symbols 565
+baseline share of symbol-days in D2 (funding population): 0.0547 (4367 of 79805 symbol-days)
+F1 extreme-funding symbol-days: 15995 | in D2 644 (0.0403) | ratio to baseline 0.74 | D2 symbols with >=1 such day 27 of 29
+VOLPKG k= 2 episodes  279307 | in D2  22457 (0.0804) | ratio to baseline 1.47 | D2 symbols with >=1 episode 29 | symbols with >=1 episode 521
+VOLPKG k= 4 episodes  259542 | in D2  20035 (0.0772) | ratio to baseline 1.41 | D2 symbols with >=1 episode 29 | symbols with >=1 episode 521
+VOLPKG k= 8 episodes  149198 | in D2   9788 (0.0656) | ratio to baseline 1.20 | D2 symbols with >=1 episode 29 | symbols with >=1 episode 521
+VOLPKG k=16 episodes   68390 | in D2   3148 (0.0460) | ratio to baseline 0.84 | D2 symbols with >=1 episode 29 | symbols with >=1 episode 520
+k=16 episodes per symbol-day: D2 0.7209 vs others 0.8648 (ratio 0.83)

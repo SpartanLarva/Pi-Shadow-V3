@@ -1,0 +1,27 @@
+load_peak 3.9; symbols 565; NO forward returns read. Baseline (2% sample of eligible candles): median volume/med30d 0.935, median trades/med30d 0.908
+
+== Def A q=0.95: events 119110; buy share 0.507
+  volume/med30d: p10 0.12 p50 0.47 p90 1.81; share <1: 0.769; trades/med30d p10 0.16 p50 0.42 p90 0.98; share <1: 0.904
+  event-days (≥1 event) 151 of 151; top-5 days share 0.066; symbols >=30 event-days 472; symbols with events 524
+  simultaneity: share of events in slots where >=10 symbols have an event: 0.100; >=30: 0.000; max symbols in one slot 23
+  overlap with EXP-0001 by variant (W,q): 2016_0.05: 0.082; 2016_0.1: 0.092; 2016_0.2: 0.095; 8640_0.05: 0.068; 8640_0.1: 0.077; 8640_0.2: 0.081; any: 0.205
+
+== Def A q=0.99: events 24546; buy share 0.531
+  volume/med30d: p10 0.07 p50 0.35 p90 1.57; share <1: 0.825; trades/med30d p10 0.11 p50 0.31 p90 0.75; share <1: 0.951
+  event-days (≥1 event) 151 of 151; top-5 days share 0.090; symbols >=30 event-days 278; symbols with events 521
+  simultaneity: share of events in slots where >=10 symbols have an event: 0.002; >=30: 0.000; max symbols in one slot 17
+  overlap with EXP-0001 by variant (W,q): 2016_0.05: 0.105; 2016_0.1: 0.110; 2016_0.2: 0.102; 8640_0.05: 0.089; 8640_0.1: 0.095; 8640_0.2: 0.089; any: 0.233
+
+== Def B q=0.95: events 87671; buy share 0.432
+  volume/med30d: p10 3.41 p50 8.10 p90 40.76; share <1: 0.000; trades/med30d p10 1.22 p50 3.54 p90 21.84; share <1: 0.060
+  event-days (≥1 event) 151 of 151; top-5 days share 0.058; symbols >=30 event-days 435; symbols with events 524
+  simultaneity: share of events in slots where >=10 symbols have an event: 0.068; >=30: 0.007; max symbols in one slot 55
+  overlap with EXP-0001 by variant (W,q): 2016_0.05: 0.057; 2016_0.1: 0.069; 2016_0.2: 0.074; 8640_0.05: 0.050; 8640_0.1: 0.059; 8640_0.2: 0.066; any: 0.162
+
+== Def B q=0.99: events 16471; buy share 0.443
+  volume/med30d: p10 7.17 p50 20.49 p90 127.12; share <1: 0.000; trades/med30d p10 1.78 p50 7.24 p90 61.12; share <1: 0.021
+  event-days (≥1 event) 151 of 151; top-5 days share 0.062; symbols >=30 event-days 118; symbols with events 511
+  simultaneity: share of events in slots where >=10 symbols have an event: 0.008; >=30: 0.000; max symbols in one slot 26
+  overlap with EXP-0001 by variant (W,q): 2016_0.05: 0.069; 2016_0.1: 0.076; 2016_0.2: 0.080; 8640_0.05: 0.061; 8640_0.1: 0.068; 8640_0.2: 0.071; any: 0.176
+
+Overlap of Def A and Def B events at q=0.95: 7003 common; share of A in B 0.059; share of B in A 0.080

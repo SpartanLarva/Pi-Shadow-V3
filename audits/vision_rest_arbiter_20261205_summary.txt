@@ -1,0 +1,12 @@
+class           month    arbiter         
+control_match   2026-02  all_equal            12
+                2026-05  all_equal            12
+                2026-08  all_equal            12
+                2026-09  all_equal            11
+                2026-11  all_equal             9
+ours_lower_vol  2026-10  vision_ok           150
+                2026-11  vision_ok            21
+ours_missing    2026-08  vision_ok            40
+                2026-10  vision_ok            40
+                2026-11  vision_ok            40
+phantom_flat    2026-10  rest_unavailable     20

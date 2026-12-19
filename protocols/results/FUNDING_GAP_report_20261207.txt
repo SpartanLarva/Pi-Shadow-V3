@@ -1,0 +1,11 @@
+1. no-funding symbol-months (has 5m, Jan-Jun): 544; group a (68 symbols never funding): 407 symbol-months / 68 symbols; group b (other symbols, some months missing): 137 / 46 symbols
+   group a_never: symbol-months 407; with active_rows>0 0; with >=1 candle volume>0 inside trading window 0; total candles vol>0 in window 0; family_v1 True 407
+   group b_other: symbol-months 137; with active_rows>0 0; with >=1 candle volume>0 inside trading window 0; total candles vol>0 in window 0; family_v1 True 137
+
+2. gate-day universe (GD, 2026-01-31..06-30): symbol-days 85390 over 672 symbols
+   symbol-days in symbol-months WITHOUT funding file: 0 (0.0000); of them group a (never): 0; group b: 0
+   symbols with >=1 such day: 0 (group a: 0; group b: 0)
+   by month: 2026-01: 0/540 (0.000); 2026-02: 0/15336 (0.000); 2026-03: 0/17064 (0.000); 2026-04: 0/16754 (0.000); 2026-05: 0/17487 (0.000); 2026-06: 0/18209 (0.000)
+
+3. family_v1 symbols 655; group a symbols in family_v1: 68; group a symbols with any gate-day: 0
+4. Check of the join (added after the run, same data): all 544 no-funding symbol-months matched a contract row (544/544); their 5m files hold 4 731 264 rows in total, of which active (inside trading_start..trading_end) 0; active_expected 0. trading_end of these symbols by month: 2026-01 45, 2026-02 28, 2026-03 24, 2026-04 36, 2026-05 4 (symbol-month rows after the end of trading).

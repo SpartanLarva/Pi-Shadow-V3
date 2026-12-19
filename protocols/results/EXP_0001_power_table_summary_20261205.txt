@@ -1,0 +1,7 @@
+W=2016 q=0.05: events 438454, event-days 49668, symbols with events 567, symbols with >=30 event-days 439, <30 136, excl entry_vol0 1253, sign0 54, no_exit 397, floor r=1 8244, symbol-days eligible 51514, insufficient-fit days 3010
+W=2016 q=0.1: events 620721, event-days 50762, symbols with events 567, symbols with >=30 event-days 440, <30 135, excl entry_vol0 1708, sign0 63, no_exit 661, floor r=1 8457, symbol-days eligible 51514, insufficient-fit days 3010
+W=2016 q=0.2: events 827675, event-days 51214, symbols with events 567, symbols with >=30 event-days 440, <30 135, excl entry_vol0 2272, sign0 72, no_exit 1032, floor r=1 7952, symbol-days eligible 51514, insufficient-fit days 3010
+W=8640 q=0.05: events 343427, event-days 39616, symbols with events 514, symbols with >=30 event-days 393, <30 182, excl entry_vol0 634, sign0 36, no_exit 476, floor r=1 5513, symbol-days eligible 44156, insufficient-fit days 10368
+W=8640 q=0.1: events 495393, event-days 41663, symbols with events 515, symbols with >=30 event-days 395, <30 180, excl entry_vol0 853, sign0 46, no_exit 762, floor r=1 5284, symbol-days eligible 44156, insufficient-fit days 10368
+W=8640 q=0.2: events 672518, event-days 42904, symbols with events 515, symbols with >=30 event-days 395, <30 180, excl entry_vol0 1054, sign0 67, no_exit 1133, floor r=1 4677, symbol-days eligible 44156, insufficient-fit days 10368
+events by month (W=2016,q=0.10): {'2026-01': 0, '2026-02': 104551, '2026-03': 128928, '2026-04': 106104, '2026-05': 131275, '2026-06': 149863}

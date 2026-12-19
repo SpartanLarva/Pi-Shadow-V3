@@ -1,0 +1,12 @@
+EXT-1 (counting only; Jan31-Jun29; symbol-days with valid entry 79283; symbols 565; days 150; time 22s)
+symbol-days in the last 30d before deliveryDate: 1172 (0.0148 of all)
+RELATIVE |y-m| > 20%: events 1371 freq 0.0173; days with event 149/150, symbols with event 299/565; top-5 days 0.085, top-5 symbols 0.094; events/day median 9 p90 14 max 28; share of events on days with >=10 events 0.617; in last 30d before delivery 0.0496; D two-way 9.1 (symbol-only 7.9, day-only 2.2)
+RELATIVE |y-m| > 10%: events 5069 freq 0.0639; days with event 150/150, symbols with event 490/565; top-5 days 0.064, top-5 symbols 0.054; events/day median 33 p90 45 max 74; share of events on days with >=10 events 1.000; in last 30d before delivery 0.0339; D two-way 17.5 (symbol-only 15.2, day-only 3.3)
+RELATIVE |y-m| > 30%: events 609 freq 0.0077; days with event 148/150, symbols with event 203/565; top-5 days 0.087, top-5 symbols 0.122; events/day median 4 p90 7 max 14; share of events on days with >=10 events 0.072; in last 30d before delivery 0.0673; D two-way 5.3 (symbol-only 4.9, day-only 1.4)
+RAW |y| > 20%: events 1487 freq 0.0188; days with event 149/150, symbols with event 339/565; top-5 days 0.124, top-5 symbols 0.086; events/day median 9 p90 16 max 75; share of events on days with >=10 events 0.650; in last 30d before delivery 0.0484; D two-way 11.8 (symbol-only 7.4, day-only 5.4)
+RAW |y| > 10%: events 6717 freq 0.0847; days with event 150/150, symbols with event 561/565; top-5 days 0.205, top-5 symbols 0.041; events/day median 34 p90 55 max 477; share of events on days with >=10 events 1.000; in last 30d before delivery 0.0277; D two-way 71.2 (symbol-only 10.8, day-only 61.4)
+RAW |y| > 30%: events 616 freq 0.0078; days with event 147/150, symbols with event 216/565; top-5 days 0.089, top-5 symbols 0.117; events/day median 4 p90 7 max 15; share of events on days with >=10 events 0.106; in last 30d before delivery 0.0666; D two-way 5.3 (symbol-only 4.7, day-only 1.6)
+
+MDE80 for the raw RR of a hypothetical top-quintile feature vs the rest, 122 days (N_122 = 64484 symbol-days), z-based 3.08 (alpha=0.025 two-sided, power 80%); optimistic: ignores the baseline model
+  relative 20%: base freq 0.0173; measured D 9.1: MDE80 RR 1.74; D=1: 1.23; expected events in top quintile at base freq 223
+  raw 20%: base freq 0.0188; measured D 11.8: MDE80 RR 1.82; D=1: 1.22; expected events in top quintile at base freq 242

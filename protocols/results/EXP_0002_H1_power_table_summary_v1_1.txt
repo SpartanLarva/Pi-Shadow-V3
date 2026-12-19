@@ -1,0 +1,11 @@
+eligibility: symbol-days considered 105560, eligible 70283, symbols with >=1 eligible day 543 (family N_d for discovery)
+BTC events q=0.95: independent BTC event slots 2684, unique days with >=1 event 173 of 182 days, max in a day 114, top-5 days share 0.183
+BTC events q=0.99: independent BTC event slots 597, unique days with >=1 event 132 of 182 days, max in a day 46, top-5 days share 0.295
+   kind  q_B  H  events  event_days  symbols  symbols_ge30_event_days  median_events_per_day  low_activity_horizon_share
+  event 0.95  3  144728         173      535                      470                  552.0                    0.000017
+  event 0.95 12  144728         173      535                      470                  552.0                    0.000022
+  event 0.99  3   50698         132      533                      404                  190.5                    0.000005
+  event 0.99 12   50698         132      533                      404                  190.5                    0.000005
+placebo 0.00  3  492620         182      535                      493                 2714.0                    0.000060
+placebo 0.00 12  492567         182      535                      493                 2714.0                    0.000086
+variants kept by rule (>=40 unique BTC-event days): {0.95: np.True_, 0.99: np.True_}

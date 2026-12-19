@@ -1,0 +1,20 @@
+
+q=0.95 H=3: all events 85218
+  ALL       n= 85218 | T(event-placebo)   +0.89 | event label yE   -0.05 | placebo label yD   -0.94 || unsigned (coin - market, bps): event   -2.10, placebo   -1.62; donor mean imb-sign -0.066
+  buy flow  n= 36758 | T(event-placebo)   +4.03 | event label yE   +3.03 | placebo label yD   -1.00 || unsigned (coin - market, bps): event   -3.03, placebo   -2.01; donor mean imb-sign -0.049
+  sell flow n= 48460 | T(event-placebo)   -0.53 | event label yE   -1.32 | placebo label yD   -0.79 || unsigned (coin - market, bps): event   -1.32, placebo   -1.64; donor mean imb-sign -0.079
+
+q=0.95 H=12: all events 85218
+  ALL       n= 85218 | T(event-placebo)   +0.64 | event label yE   -0.48 | placebo label yD   -1.12 || unsigned (coin - market, bps): event   -7.63, placebo   -6.24; donor mean imb-sign -0.066
+  buy flow  n= 36758 | T(event-placebo)   +9.63 | event label yE   +8.41 | placebo label yD   -1.22 || unsigned (coin - market, bps): event   -8.41, placebo   -7.58; donor mean imb-sign -0.049
+  sell flow n= 48460 | T(event-placebo)   -4.52 | event label yE   -5.27 | placebo label yD   -0.75 || unsigned (coin - market, bps): event   -5.27, placebo   -6.25; donor mean imb-sign -0.079
+
+q=0.99 H=3: all events 15867
+  ALL       n= 15867 | T(event-placebo)   -1.44 | event label yE   -0.92 | placebo label yD   +0.52 || unsigned (coin - market, bps): event   -5.42, placebo   -3.88; donor mean imb-sign -0.087
+  buy flow  n=  7037 | T(event-placebo)   +6.43 | event label yE   +6.55 | placebo label yD   +0.12 || unsigned (coin - market, bps): event   -6.55, placebo   -4.13; donor mean imb-sign -0.074
+  sell flow n=  8830 | T(event-placebo)   -4.65 | event label yE   -2.81 | placebo label yD   +1.85 || unsigned (coin - market, bps): event   -2.81, placebo   -3.54; donor mean imb-sign -0.097
+
+q=0.99 H=12: all events 15867
+  ALL       n= 15867 | T(event-placebo)   -3.06 | event label yE   -3.38 | placebo label yD   -0.32 || unsigned (coin - market, bps): event  -15.73, placebo  -16.42; donor mean imb-sign -0.087
+  buy flow  n=  7037 | T(event-placebo)  +12.52 | event label yE  +15.49 | placebo label yD   +2.97 || unsigned (coin - market, bps): event  -15.49, placebo  -16.83; donor mean imb-sign -0.074
+  sell flow n=  8830 | T(event-placebo)  -10.23 | event label yE  -10.61 | placebo label yD   -0.37 || unsigned (coin - market, bps): event  -10.61, placebo  -16.22; donor mean imb-sign -0.097

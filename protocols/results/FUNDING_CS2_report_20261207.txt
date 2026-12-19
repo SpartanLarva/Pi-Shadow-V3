@@ -1,0 +1,7 @@
+FUNDING-CS-2 (variance only; days 150; universe symbols 646; time 20s)
+1. var(D) 42562 (sd 206.3); var(dbeta*m) 9280 (sd 96.3); var(resid) 41723 (sd 204.3); shares: sys 0.218, resid 0.980, 2cov -0.198
+   sd(m) 290.7 bps; mean |dbeta| 0.288; sd(dbeta) 0.222; sd lower leg 296.9; sd upper leg 284.0; corr(legs) 0.749; corr(D, m) +0.235
+2. concentration: top-1 share of sum c^2 per day median 0.243 p90 0.515; top-3 median 0.467 p90 0.680; top-1 coin in lower leg on 0.187 of days, upper leg 0.813
+   |y| of top-1 coin: median 5047 bps, p90 10750; days with |c_top1|>50 bps: 117 of 150
+   sd of D without top-1 coin contribution 176.1; without top-3 157.1 (sd of D 206.3)
+3. beta coverage in legs: 0.987 of symbol-days

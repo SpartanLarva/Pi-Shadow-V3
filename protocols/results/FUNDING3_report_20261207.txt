@@ -1,0 +1,50 @@
+FUNDING-3 REPORT (Jan31-Jun30 discovery; 4h/8h symbols only; bps; symbol-day weighting; CI = symbol-cluster bootstrap B=2000, descriptive)
+
+A1. Signed offset of the settlement time relative to the START of its 5m slot (ms), all 524572 settlement rows
+   share t>=slot start: 1.0000; median 1 ms; p90 8; p99 14; max 24; share with offset >60 s from slot grid: 0.0000
+A2. FUNDING-2 code: y_post = open[s]->open[s+12]; net = +-(y_post - rate_s) i.e. entry at open[s] (the first trade of the slot, median 1 ms BEFORE settlement) and funding rate_s paid.
+
+A3. Decomposition of the post-settlement hour (entry at slot s open) and economics with realistic entry AFTER settlement
+   group        rows  r_s mean | y_first(0-5m) sdw            | y_late(5-60m) sdw             | y_post(0-60m) sdw
+   <-2         37926   -6.39 |   -5.37 [  -6.4,  -4.5] c=13715 s=473 |   -2.61 [  -4.7,  -0.6] c=13715 s=473 |   -7.98 [ -10.2,  -5.8] c=13715 s=473
+   [1.5,5)     11457   +1.76 |   +3.42 [  +1.8,  +5.1] c= 5802 s=172 |   +5.77 [  +1.6, +10.0] c= 5802 s=172 |   +9.19 [  +4.6, +14.0] c= 5802 s=172
+   [5,10)       7657   +2.89 |   +5.82 [  +3.9,  +7.8] c= 4022 s=143 |   +6.38 [  +1.3, +11.3] c= 4022 s=143 |  +12.20 [  +6.9, +17.7] c= 4022 s=143
+   [1.5,10)    19114   +2.21 |   +4.31 [  +2.8,  +5.8] c= 6770 s=176 |   +4.97 [  +1.3,  +8.8] c= 6770 s=176 |   +9.29 [  +5.0, +13.5] c= 6770 s=176
+   direction "with the crowd": long if r8prev>=1.5, short if r8prev<-2 (sign = +1/-1 on y); fee 10 bps round trip
+   group        rows | A: entry open[s+1], no funding paid: gross [CI]      after fee | B: entry open[s] no funding (upper bound) after fee | C: entry open[s] funding paid (FUNDING-2) after fee
+   <-2         37926 |   +2.61 [  +0.7,  +4.6] c=13715 s=473    -7.39 |   -2.02 |   -6.17
+   [1.5,5)     11457 |   +5.77 [  +1.6, +10.1] c= 5802 s=172    -4.23 |   -0.81 |   -2.55
+   [5,10)       7657 |   +6.38 [  +1.5, +11.7] c= 4022 s=143    -3.62 |   +2.20 |   -0.44
+   [1.5,10)    19114 |   +4.97 [  +1.1,  +8.6] c= 6770 s=176    -5.03 |   -0.71 |   -2.66
+
+B. Hour BEFORE settlement, y_pre = open[s-12]->open[s] (market-adjusted). Mechanism prediction: sign opposite to y_post (high rate: y_pre<0; rate<-2: y_pre>0)
+   group        rows | y_pre sdw                     | y_post sdw                    | y_mid sdw (4h/8h)             | y_pre - y_mid sdw (paired)
+   <-2         37926 |   +0.61 [  -1.4,  +2.6] c=13715 s=473 |   -7.98 [ -10.4,  -5.9] c=13715 s=473 |   -0.12 [  -2.2,  +1.9] c=13705 s=472 |   +0.75 [  -1.8,  +3.5] c=13705 s=472
+   [1.5,5)     11457 |   -2.19 [  -7.9,  +2.9] c= 5802 s=172 |   +9.19 [  +4.5, +14.0] c= 5802 s=172 |   +1.30 [  -4.3,  +6.8] c= 5795 s=172 |   -3.34 [ -11.9,  +5.4] c= 5795 s=172
+   [5,10)       7657 |   -5.79 [ -12.2,  +1.6] c= 4022 s=143 |  +12.20 [  +6.5, +17.6] c= 4022 s=143 |   -8.58 [ -16.7,  +0.0] c= 4015 s=143 |   +2.66 [  -8.9, +14.8] c= 4015 s=143
+   [1.5,10)    19114 |   -5.04 [  -9.1,  -0.9] c= 6770 s=176 |   +9.29 [  +5.0, +13.6] c= 6770 s=176 |   -4.48 [  -9.6,  +0.4] c= 6761 s=176 |   -0.53 [  -7.1,  +6.4] c= 6761 s=176
+   by interval (4h / 8h):
+   <-2        4h  33940 | y_pre   +0.20 [  -2.2,  +2.6] c=11301 s=374 | y_post   -8.25 [ -11.0,  -5.7] c=11301 s=374
+   <-2        8h   3986 | y_pre   +2.83 [  -1.4,  +7.5] c= 2436 s=131 | y_post   -6.78 [ -10.7,  -2.8] c= 2436 s=131
+   [1.5,5)    4h  11301 | y_pre   -2.32 [  -8.2,  +2.9] c= 5689 s=162 | y_post   +9.19 [  +4.4, +13.9] c= 5689 s=162
+   [1.5,5)    8h    156 | y_pre  +13.55 [  -8.3, +40.5] c=  124 s= 23 | y_post   +7.04 [ -20.6, +28.9] c=  124 s= 23
+   [5,10)     4h   7590 | y_pre   -5.92 [ -12.9,  +0.8] c= 3969 s=136 | y_post  +12.46 [  +6.9, +18.3] c= 3969 s=136
+   [5,10)     8h     67 | y_pre   +1.52 [ -25.6, +26.0] c=   58 s= 15 | y_post  -11.24 [ -37.9,  +8.1] c=   58 s= 15
+   [1.5,10)   4h  18891 | y_pre   -5.23 [  -9.7,  -1.0] c= 6630 s=166 | y_post   +9.41 [  +5.6, +13.9] c= 6630 s=166
+   [1.5,10)   8h    223 | y_pre  +10.29 [  -8.5, +33.6] c=  158 s= 31 | y_post   +1.23 [ -25.8, +17.0] c=  158 s= 31
+
+C. Two-way clustered SE and MDE80 for contrast d = y_post - y_mid (paired rows, symbol-day weights), and d2 = y_late - y_mid (approx.)
+
+  d = y_post - y_mid
+   group        rows  syms  moments days |  mean  | SE sym  SE mom  SE day  SE symxmom  SE symxday | MDE80(122d) from SE: sym / symxmom / symxday / max
+   <-2         37801  472    905  151 |  -7.86 |   1.48    1.40    1.49       1.51        1.60 |   5.1 /   5.2 /   5.5 /   5.5
+   [1.5,5)     11432  172    905  151 |  +7.91 |   3.80    3.91    4.05       3.96        4.09 |  13.0 /  13.6 /  14.0 /  14.0
+   [5,10)       7640  143    898  151 | +20.75 |   5.12    5.35    5.36       5.49        5.47 |  17.6 /  18.8 /  18.8 /  18.8
+   [1.5,10)    19072  176    905  151 | +13.78 |   3.45    3.46    3.51       3.62        3.66 |  11.8 /  12.4 /  12.5 /  12.5
+
+  d2 = y_late - y_mid
+   group        rows  syms  moments days |  mean  | SE sym  SE mom  SE day  SE symxmom  SE symxday | MDE80(122d) from SE: sym / symxmom / symxday / max
+   <-2         37801  472    905  151 |  -2.49 |   1.31    1.32    1.40       1.32        1.41 |   4.5 /   4.5 /   4.8 /   4.8
+   [1.5,5)     11432  172    905  151 |  +4.41 |   3.66    3.82    3.88       3.84        3.89 |  12.5 /  13.1 /  13.3 /  13.3
+   [5,10)       7640  143    898  151 | +14.91 |   5.14    5.34    5.33       5.53        5.50 |  17.6 /  18.9 /  18.9 /  18.9
+   [1.5,10)    19072  176    905  151 |  +9.41 |   3.31    3.46    3.47       3.53        3.53 |  11.4 /  12.1 /  12.1 /  12.1

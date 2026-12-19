@@ -1,0 +1,9 @@
+SCREENING 2026-07-25..2026-11-06; PRIMARY = proxy-eligible (rank<=35)
+PRIMARY proxy top35: blocks valid 10/26 | events 2874 | X_mean -0.234% sd 0.578% t -1.28 p1 0.884 | equal-coin mean 0.162% t 0.61 | approx net (minus 0.40%) -0.634% | half1 -0.084% half2 -0.385% | top coin share of |sum| 0.069 | SCREENING STOP (rejected)
+--- secondary / exploratory (not decision-bearing)
+proxy top100: blocks valid 10/26 | events 6685 | X_mean 0.103% sd 0.833% t 0.39 p1 0.353 | equal-coin mean 0.696% t 2.34 | approx net (minus 0.40%) -0.297% | half1 0.441% half2 -0.236% | top coin share of |sum| 0.038 | SCREENING STOP (rejected)
+ALL coins (no eligibility): blocks valid 26/26 | events 58490 | X_mean 0.162% sd 0.822% t 1.01 p1 0.162 | equal-coin mean 0.558% t 3.37 | approx net (minus 0.40%) -0.238% | half1 0.127% half2 0.198% | top coin share of |sum| 0.021 | SCREENING PASS -> go to confirmation
+rank 1-10: blocks valid 10/26 | events 1295 | X_mean -0.367% sd 0.555% t -2.09 p1 0.967 | equal-coin mean 0.200% t 0.70 | approx net (minus 0.40%) -0.767% | half1 -0.272% half2 -0.462% | top coin share of |sum| 0.155 | SCREENING STOP (rejected)
+rank 11-20: blocks valid 9/10 | events 628 | X_mean -0.150% sd 1.011% t -0.45 p1 0.666 | equal-coin mean 0.025% t 0.05 | approx net (minus 0.40%) -0.550% | half1 0.110% half2 -0.358% | top coin share of |sum| 0.079 | SCREENING STOP (rejected)
+rank 21-35: blocks valid 9/10 | events 951 | X_mean -0.298% sd 0.678% t -1.32 p1 0.888 | equal-coin mean 0.083% t 0.26 | approx net (minus 0.40%) -0.698% | half1 -0.257% half2 -0.330% | top coin share of |sum| 0.082 | SCREENING STOP (rejected)
+RESULT: STOP

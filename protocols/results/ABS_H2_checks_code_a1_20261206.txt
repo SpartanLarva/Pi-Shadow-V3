@@ -1,0 +1,20 @@
+q=0.95 H=3: null/real valid events 0.982 (rule +-25%: True); null mean T -0.061 bps, sd 0.442; |mean|<1sd: True
+   (b1) recovery of planted +5 bps: 5.00 bps PASS=True; (info) rank p of that single run vs 999 other nulls 0.0010
+   MDE80 at level 0.00625 (Holm first step): 1.70 bps (threshold |T|>1.18 bps); vs 10 bps round-trip cost: below
+   MDE80 at level 0.025: 1.50 bps (threshold |T|>0.99 bps); vs 10 bps round-trip cost: below
+   null self-check: runs 1..100 with p<0.05 vs the other 999: 5/100
+q=0.95 H=12: null/real valid events 0.982 (rule +-25%: True); null mean T -0.228 bps, sd 0.842; |mean|<1sd: True
+   (b1) recovery of planted +5 bps: 5.00 bps PASS=True; (info) rank p of that single run vs 999 other nulls 0.0010
+   MDE80 at level 0.00625 (Holm first step): 3.30 bps (threshold |T|>2.36 bps); vs 10 bps round-trip cost: below
+   MDE80 at level 0.025: 2.90 bps (threshold |T|>1.98 bps); vs 10 bps round-trip cost: below
+   null self-check: runs 1..100 with p<0.05 vs the other 999: 6/100
+q=0.99 H=3: null/real valid events 0.977 (rule +-25%: True); null mean T +0.109 bps, sd 0.911; |mean|<1sd: True
+   (b1) recovery of planted +5 bps: 5.00 bps PASS=True; (info) rank p of that single run vs 999 other nulls 0.0020
+   MDE80 at level 0.00625 (Holm first step): 3.20 bps (threshold |T|>2.54 bps); vs 10 bps round-trip cost: below
+   MDE80 at level 0.025: 2.70 bps (threshold |T|>2.00 bps); vs 10 bps round-trip cost: below
+   null self-check: runs 1..100 with p<0.05 vs the other 999: 2/100
+q=0.99 H=12: null/real valid events 0.977 (rule +-25%: True); null mean T -0.131 bps, sd 1.751; |mean|<1sd: True
+   (b1) recovery of planted +5 bps: 5.00 bps PASS=True; (info) rank p of that single run vs 999 other nulls 0.0680
+   MDE80 at level 0.00625 (Holm first step): 6.50 bps (threshold |T|>4.82 bps); vs 10 bps round-trip cost: below
+   MDE80 at level 0.025: 5.60 bps (threshold |T|>3.89 bps); vs 10 bps round-trip cost: below
+   null self-check: runs 1..100 with p<0.05 vs the other 999: 4/100

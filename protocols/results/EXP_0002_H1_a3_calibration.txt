@@ -1,0 +1,8 @@
+ q_B  H  null_runs  rej_at_5pct   FPR  FPR_upper95  null_D_mean_bps  null_D_sd_bps  null_D_abs_q95_bps  min_days
+0.95  3        200           11 0.055     0.089396         0.014776       0.838078            1.713852       172
+0.95 12        200            8 0.040     0.071014        -0.129606       1.609492            3.406155       172
+0.99  3        200           11 0.055     0.089396        -0.116568       1.551339            3.072462       131
+0.99 12        200           10 0.050     0.083335        -0.325334       2.743566            5.479966       131
+null/real event-count ratio per key: [0.98  0.98  0.981 0.98  0.978 0.978]  within +-25%: True
+null mean D within 1 sd of 0 per variant: [True, True, True, True]
+events per key shift mean (null): [141840. 141819.  49713.  49704. 481836. 481724.]  real: [144728 144728  50698  50698 492620 492567]

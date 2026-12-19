@@ -1,0 +1,17 @@
+placements 733486 mean spread at placement 5.26 bps (median 4.59), mean maker-taker price gap = full spread
+(A) mechanical identity: maker_net - taker_net on the same filled path = (A0-B)/B*1e4 + (5-fee) = spread + 3 bps at fee 2 -> spec rule 3-bps threshold is met by construction whenever spread>0
+
+(B) signed drift t0->t0+15m, by outcome of the 30m TOUCH limit order (eq-weight by symbol, side-pooled)
+  buy: filled -12.91  not filled +58.47  gap(not filled - filled) +71.38 bps  | share unfilled 0.106
+  sell: filled -8.57  not filled +61.72  gap(not filled - filled) +70.30 bps  | share unfilled 0.128
+
+(B) signed drift t0->t0+30m, by outcome of the 30m TOUCH limit order (eq-weight by symbol, side-pooled)
+  buy: filled -16.30  not filled +69.26  gap(not filled - filled) +85.55 bps  | share unfilled 0.106
+  sell: filled -8.79  not filled +78.49  gap(not filled - filled) +87.29 bps  | share unfilled 0.128
+
+(C) post-fill drift (mid[f+h]-mid[f], signed for the side) vs unconditional signed drift over same h (taker from t0):
+  h=5: post-fill drift buy +0.61 sell +0.59 | unconditional buy -3.57 sell -1.72 | pooled-sides post-fill +0.60 vs unconditional -2.65
+  h=15: post-fill drift buy -0.73 sell +2.38 | unconditional buy -5.52 sell +0.23 | pooled-sides post-fill +0.82 vs unconditional -2.65
+  h=30: post-fill drift buy -2.35 sell +3.89 | unconditional buy -7.41 sell +2.12 | pooled-sides post-fill +0.77 vs unconditional -2.64
+
+(D) regime: mean mid return over 30m from t0 (bps, unsigned): buy-side tk30 + sell-side tk30 ~ spread cost; individual sides show trend: buy -7.41 sell +2.12

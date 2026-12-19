@@ -1,0 +1,5 @@
+EXP-0002/H1 v1.1 code checks (before any real result)
+independent recompute: 500 events 0 mismatches (max abs diff 0.0); beta recompute 40 events 0 mismatches
+plant +5bps on random signs (events only): D recovered 5.4-6.9 bps, Holm p<=0.011 (4/4)
+null random signs seeds 201-205: min Holm p = 0.906,0.720,0.209,0.151,1.0 -> 0/5 rejections
+PASS

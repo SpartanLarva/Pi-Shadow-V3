@@ -1,0 +1,5 @@
+symbols (family_v1 ∩ EXP-0001 gate) 565, with data 565; load_peak 2.3; window 2026-01-31..06-30; NO forward returns read
+eligible candles (gate day, 30d median trades>=91, trades>=5, imbalance!=0): 17174532; of them EXP-0001 event candles (any of 6 variants): 1367890 = 0.0796 (base rate)
+q=0.95: events 119110; buy-imbalance events 60426 (0.507); symbols with events 524, with >=30 event-days 472; overlap with EXP-0001 events (same symbol,slot): 24396 = 0.2048 of H2 events; enrichment vs base rate 2.57x; share of EXP-0001-union candles that are H2 events: 0.0178
+q=0.99: events 24546; buy-imbalance events 13039 (0.531); symbols with events 521, with >=30 event-days 278; overlap with EXP-0001 events (same symbol,slot): 5707 = 0.2325 of H2 events; enrichment vs base rate 2.92x; share of EXP-0001-union candles that are H2 events: 0.0042
+placebo candidates (|imb|<own median, signed ret<=0, same filters, cooldown 12): 1089473

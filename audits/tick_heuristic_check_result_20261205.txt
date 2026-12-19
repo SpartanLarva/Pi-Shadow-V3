@@ -1,0 +1,23 @@
+snapshot exchangeInfo_20261205T075741Z.json.gz | all 961 | TRADING USDT PERPETUAL 522
+(a) tickSize of form {1,2,5}x10^k: 522 / 522 | not of that form: []
+(b) symbols evaluated 350 (no 5m file: 172)
+    exact match            : 343 (98.0%)
+    estimate = k x true tick (over-estimate, k>1): 5 [('ARKMUSDT', 1e-05, 0.0001, 249), ('BERAUSDT', 1e-05, 0.0001, 272), ('OPENUSDT', 1e-05, 0.0001, 199), ('BARDUSDT', 1e-05, 0.0001, 486), ('ATUSDT', 1e-05, 0.0001, 508)]
+    estimate not a multiple / below true         : 2 [('TSTUSDT', 1e-05, 1e-06), ('币安人生USDT', 0.0001, 1e-05)]
+    no estimate (too few distinct prices / no candidate): 0 []
+(c) 1000x-type contracts in the snapshot (prefix 1000/1000000/1M)
+  1000000BOBUSDT   SETTLING  onb 2025-06-05 deliv 2026-10-05 | our 5m - | plain "BOB" in snapshot: SETTLING deliv 2026-04-28
+  1000000MOGUSDT   TRADING   onb 2024-11-07 deliv - | our 5m - | plain "MOG" in snapshot: not present
+  1000BONKUSDT     TRADING   onb 2023-11-22 deliv - | our 5m 2026-08-03..2026-12-05 | plain "BONK" in snapshot: not present
+  1000CATUSDT      TRADING   onb 2024-10-21 deliv - | our 5m 2026-01-01..2026-12-05 | plain "CAT" in snapshot: not present
+  1000CHEEMSUSDT   TRADING   onb 2024-11-25 deliv - | our 5m 2026-01-01..2026-12-05 | plain "CHEEMS" in snapshot: not present
+  1000FLOKIUSDT    TRADING   onb 2023-05-06 deliv - | our 5m 2026-08-03..2026-12-05 | plain "FLOKI" in snapshot: not present
+  1000LUNCUSDT     TRADING   onb 2022-09-08 deliv - | our 5m 2026-08-03..2026-12-05 | plain "LUNC" in snapshot: not present
+  1000PEPEUSDT     TRADING   onb 2023-05-05 deliv - | our 5m 2026-08-03..2026-12-05 | plain "PEPE" in snapshot: not present
+  1000RATSUSDT     TRADING   onb 2023-12-15 deliv - | our 5m - | plain "RATS" in snapshot: not present
+  1000SATSUSDT     TRADING   onb 2023-12-12 deliv - | our 5m 2026-01-01..2026-12-05 | plain "SATS" in snapshot: not present
+  1000SHIBUSDT     TRADING   onb 2021-05-10 deliv - | our 5m 2026-08-03..2026-12-05 | plain "SHIB" in snapshot: not present
+  1000WHYUSDT      SETTLING  onb 2024-11-25 deliv 2026-03-17 | our 5m - | plain "WHY" in snapshot: not present
+  1000XUSDT        SETTLING  onb 2024-11-13 deliv 2025-11-14 | our 5m - | plain "X" in snapshot: not present
+  1000XECUSDT      TRADING   onb 2021-09-16 deliv - | our 5m 2026-08-03..2026-12-05 | plain "XEC" in snapshot: not present
+  1MBABYDOGEUSDT   TRADING   onb 2024-09-16 deliv - | our 5m 2026-01-01..2026-12-05 | plain "BABYDOGE" in snapshot: not present

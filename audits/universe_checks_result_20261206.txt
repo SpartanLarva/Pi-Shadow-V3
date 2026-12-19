@@ -1,0 +1,23 @@
+(1) symbols 910
+quote_asset  has_date_suffix  contract_type            
+USDT         False            PERPETUAL                    658
+                              TRADIFI_PERPETUAL            248
+                              not_in_today_exchangeInfo      4
+status counts (today): {'TRADING': 769, 'SETTLING': 137, '': 4}
+underlyingType: {'COIN': 654, 'EQUITY': 208, 'HK_EQUITY': 17, 'COMMODITY': 8, 'KR_EQUITY': 8, 'PREMARKET': 5, '': 4, 'INDEX': 3, 'CN_EQUITY': 2, 'FX': 1}
+months in vision: {'count': 910.0, 'mean': 9.2, 'std': 3.0, 'min': 1.0, '25%': 7.0, '50%': 11.0, '75%': 11.0, 'max': 11.0}
+
+(2) trading_end classification:
+class
+trading_to_end_of_data            769
+flat_zero_tail_to_end_of_data     137
+rows_end_early_after_flat_tail      3
+rows_end_early_no_flat_tail         1
+rows end before 2026-11-30 23:55: 4 symbols; of them in today exchangeInfo: 0 (status {})
+
+(3) Jan-Jul only, inside trading period; symbols 734. Distribution ACROSS symbols (p10/p25/p50/p75/p90):
+  zero_vol [0.     0.     0.     0.     0.0505]
+  le2      [0.     0.     0.     0.0004 0.101 ]
+  le5      [0.     0.     0.0003 0.0031 0.1565]
+  p50      [ 38.6   75.   131.5  289.75 682.8 ]
+symbols with zero-volume share >10%: 55, >25%: 13; with <=2-trade share >10%: 75, >25%: 47; median trade_count <50: 91, <200: 475

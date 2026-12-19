@@ -1,0 +1,16 @@
+snapshot exchangeInfo_20261205T075741Z.json.gz | USDT perpetual in snapshot 659 | TRADING 522
+manifest 2026-10-13: 436 | manifest now (2026-11-01): 436 | symbols with any 5m file: 383
+manifest source (PROVENANCE): stems of historical/*-15m.feather at 2026-10-13; "remaining ~309 TRADING symbols NOT covered"
+
+TRADING now, NO 5m file at all: 172 of 522
+  of which listed BEFORE 2026-06-30 (coverage hole for the discovery period): 162
+  of which listed on/after 2026-06-30 (new listings never added): 10
+  by onboard month: {'2020-02': 1, '2021-06': 1, '2022-09': 1, '2023-08': 1, '2023-10': 1, '2023-11': 2, '2023-12': 1, '2024-02': 1, '2024-06': 1, '2024-08': 2, '2024-10': 3, '2024-11': 5, '2024-12': 6, '2025-01': 10, '2025-03': 5, '2025-04': 4, '2025-05': 8, '2025-06': 4, '2025-07': 14, '2025-08': 8, '2025-09': 17, '2025-10': 14, '2025-11': 9, '2025-12': 9, '2026-01': 12, '2026-02': 2, '2026-03': 4, '2026-04': 5, '2026-05': 4, '2026-06': 7, '2026-07': 3, '2026-08': 2, '2026-09': 3, '2026-10': 2}
+  examples listed before 2026-06-30: ['1000000MOG_USDT', '1000RATS_USDT', '4_USDT', 'ACU_USDT', 'AERO_USDT', 'AGT_USDT', 'AIA_USDT', 'AIGENSYN_USDT', 'AIN_USDT', 'AIOT_USDT', 'AIO_USDT', 'AKE_USDT', 'AKT_USDT', 'ALCH_USDT', 'ALL_USDT', 'APR_USDT', 'ARC_USDT', 'ARIA_USDT', 'ARX_USDT', 'ATH_USDT', 'AVAAI_USDT', 'AZTEC_USDT', 'B2_USDT', 'BAN_USDT', 'BASED_USDT']
+
+in manifest but not TRADING now (delisted/settling/absent): 86
+manifest symbols whose onboardDate is AFTER their first 15m candle (meta) -> backfilled before listing?: []
+
+symbols whose first 5m candle (vol>0) is >31 days after onboardDate and after 2026-01-05 (history starts late): 6
+  by first-5m month: {'2026-08': 6}
+  5m first-candle month distribution (all 5m symbols): {'2026-01': 361, '2026-02': 3, '2026-03': 4, '2026-08': 6}

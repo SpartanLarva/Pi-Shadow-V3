@@ -1,0 +1,17 @@
+NO forward returns read; k=3 nearest other-day donors, same symbol, same volume and return bin, segment 2026-01-31..06-30
+
+== q=0.95: events 87244; with >=1 donor 0.977; with 3 donors 0.915; no donor 0.0232; median mean donor distance 5.7 d (p90 38.0)
+  vol bin 0 (<2x): events 717; no donor 0.0000; median mean-distance 1.0 d
+  vol bin 1 (2-4x): events 13299; no donor 0.0002; median mean-distance 2.0 d
+  vol bin 2 (4-8x): events 29146; no donor 0.0013; median mean-distance 5.0 d
+  vol bin 3 (8-16x): events 21250; no donor 0.0175; median mean-distance 14.0 d
+  vol bin 4 (>=16x): events 22832; no donor 0.0707; median mean-distance 11.0 d
+  donor-sharing event pairs (per shared donor): 513734; of them <=7 days apart: 235194 = 0.458; donors used by >1 event 50942 of 91628; max uses 34
+
+== q=0.99: events 16348; with >=1 donor 0.971; with 3 donors 0.891; no donor 0.0294; median mean donor distance 10.3 d (p90 49.7)
+  vol bin 0 (<2x): events 4; no donor 0.0000; median mean-distance 1.0 d
+  vol bin 1 (2-4x): events 136; no donor 0.0000; median mean-distance 1.3 d
+  vol bin 2 (4-8x): events 2054; no donor 0.0010; median mean-distance 5.7 d
+  vol bin 3 (8-16x): events 4419; no donor 0.0088; median mean-distance 15.7 d
+  vol bin 4 (>=16x): events 9735; no donor 0.0452; median mean-distance 10.0 d
+  donor-sharing event pairs (per shared donor): 45565; of them <=7 days apart: 20030 = 0.440; donors used by >1 event 10471 of 24161; max uses 19

@@ -1,0 +1,9 @@
+FUNDING-SIGNAL (family_v1 ∩ gate days, Jan31-Jun30): symbol-days 79805, symbols 565, rows with no settlement in window 0 (0.0000)
+(2) coverage n/expected: share ==1 0.9931; <1 0.0065; >1 0.0004; interval median hours by row: 1.0:541, 4.0:61483, 8.0:17778
+(3) share at interest threshold 3 bps: exactly 0.3221; above 0.1191; below 0.5587
+    percentiles of S (bps/24h): p1=-143.84  p5=-20.58  p10=-7.29  p20=-1.50  p50=+2.55  p80=+3.00  p90=+4.03  p95=+10.16  p99=+29.40
+(1) symbols per day: min 520 median 530 max 538; days 151
+(4) daily share of symbols at 3 bps: min 0.042 median 0.316 max 0.520
+    q20 == 3 bps on 0.000 of days; q80 == 3 bps on 0.980; q20 median -1.15 q80 median +3.00
+    strict groups (S<q20, S>q80): lower size min/median/max 104/106/108; upper 31/62/105; days with a leg <10 symbols: 0 of 151 (0.000); days upper leg empty 0; lower leg empty 0
+(5) universe: symbols in GD 672, in family_v1 655, intersection 565; GD not in family_v1: 107; family_v1 without any gate day: 90

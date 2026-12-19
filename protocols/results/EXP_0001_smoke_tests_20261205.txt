@@ -1,0 +1,4 @@
+independent check: 500 events, 0 mismatches, max abs diff 0.0
+plant +5bps on random signs: all 6 variants recovered 4.4-5.4 bps, Holm p<=0.0006
+null (random signs) seeds 101-105: min Holm p = 0.178, 0.193, 1.0, 0.693, 0.463 -> 0/5 rejections
+PASS (amend-1 12.5)

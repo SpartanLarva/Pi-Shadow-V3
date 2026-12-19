@@ -1,0 +1,911 @@
+symbol,contract_type,underlying_type,underlying_class,class_source,family_v1,exclusion_reason,status_today,exchangeinfo_snapshot,classified_utc
+0GUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000000BOBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000000MOGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000BONKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000CATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000CHEEMSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000FLOKIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000LUNCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000PEPEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000RATSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000SATSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000SHIBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000WHYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000XECUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1000XUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1INCHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+1MBABYDOGEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+2ZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+42USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+4USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+A2ZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AAOIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AAPLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AAVEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ABBVUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACUUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ACXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ADAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ADBEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AERGOUSDT,not_in_today_exchangeInfo,,crypto,manual,True,,,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AEROUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AEVOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AGIXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AGLDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AGPUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AGTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AI16ZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIGENSYNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIOTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AIXBTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AKAMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AKEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AKTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALABUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALCHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALGOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALICEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALLOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALLUSDT,PERPETUAL,INDEX,index,exchangeInfo,False,derived index product,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALPACAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALPHAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALPINEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ALTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMATUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMDLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMGNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AMZNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ANETUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ANIMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ANKRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ANTHROPICUSDT,TRADIFI_PERPETUAL,PREMARKET,premarket,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ANTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+APEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+API3USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+APLDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+APPUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+APRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+APTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARKMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARPAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARTYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ARXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ASMLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ASRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ASTERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ASTRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ASTSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ATAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ATHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ATOMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AUCTIONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AVAAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AVAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AVAXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AVGOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AVNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AWEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AXLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AXSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AXTIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+AZTECUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+B2USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+B3USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BABAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BABYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BACUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BADGERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BAKEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BANANAS31USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BANANAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BANDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BANKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BANUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BARDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BASEDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BASUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BBXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BCHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BDXNUSDT,not_in_today_exchangeInfo,,crypto,manual,True,,,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BEAMXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BEATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BELUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BERAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BICOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BIDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BIGTIMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BILLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BIOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BIRBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BITOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BLESSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BLUAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BLURUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BLZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BMNRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BMTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BNBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BNCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BNXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BOBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BOMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BONDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BOTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BRETTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BREVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BRKBUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BROCCOLI714USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BROCCOLIF3BUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BSBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BSPUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BSVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BSWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BTCDOMUSDT,PERPETUAL,INDEX,index,exchangeInfo,False,derived index product,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BTCSTUSDT,not_in_today_exchangeInfo,,crypto,manual,True,,,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BTCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BTRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BTWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BULLAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BWETUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BYDUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+BZUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+C98USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CAKEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CAPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CARVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CATIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CATUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CBRSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CCJUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CEGUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CELOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CELRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CETUSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CFGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CFXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CGPTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CHESSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CHILLGUYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CHIPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CHRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CHZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CIENUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CKBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CLANKERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CLOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CLUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COHRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COINUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COLLECTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COMBOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COMMONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COMPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COOKIEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COPPERUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COSTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COTIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+COWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRCLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRDOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRMLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CROSSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRWDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CRWVUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CSCOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CSOPSAMSUNG2LUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CSOPSKHYNIX2LUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CTKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CTRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CTSIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CUDISUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CVCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CVNAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CVXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CXMTUSDT,TRADIFI_PERPETUAL,CN_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CYBERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CYPHUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+CYSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DAMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DARUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DASHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DATAIPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DDOGUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DEEPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DEFIUSDT,PERPETUAL,INDEX,index,exchangeInfo,False,derived index product,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DEGENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DEGOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DELLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DENTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DEXEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DGBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DISUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DJTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DKNGUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DMCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DODOXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOGEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOGSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOLOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOODUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DOTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DRAMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DRIFTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DUSKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DYDXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+DYMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EBAYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EDENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EDGEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EDUUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EGLDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EIDOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EIGENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ELSAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ENAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ENJUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ENSOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ENSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EPICUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EPTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EQTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ERAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ESPORTSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ESPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ETCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ETHFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ETHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ETHWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ETNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EULUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EVAAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EWJUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EWTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EWYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EWZSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+EWZUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FARTCOINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FETUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FHEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FIDAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FIGHTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FILUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FIOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FISUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLEXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLNCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLOCKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLOWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLUIDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FLUXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FOGOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FOLKSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FORMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FORTHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FRAXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FRHCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FTMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FTTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FUNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FWDIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+FXSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GALAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GASUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GDXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GENIUSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GEVUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GHSTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GIGADEVUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GIGGLEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GLMRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GLMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GLWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GMEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GMTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GMXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GOATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GOOGLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GPROUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GPSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GRAMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GRASSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GRIFFAINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GRTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GRVTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GTCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GTLBUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GUAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GUNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+GWEIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HAEDALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HANAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HANMIUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HBARUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HEIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HEMIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HFTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HIFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HIGHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HIMSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HIPPOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HIVEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HK0625USDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HK0700USDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HK0992USDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HK1810USDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HK1888USDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HMSTRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HOLOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HOMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HOODUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HOOKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HOTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HPEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HUMAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HUTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HYPERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HYPEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+HYUNDAIUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IBITUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IBKRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IBMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ICNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ICPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ICXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IDEXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IDOLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IGVUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ILVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IMXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INITUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INJUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INTCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INTWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+INXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IONQUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IOSTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IOTAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IOTXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IRENUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IRYSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+IWMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JASMYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JCTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JELLYJELLYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JNJUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JOEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JPMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JSTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JTOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+JUPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KAIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KAITOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KASUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KAVAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KDAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KERNELUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KEYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KGENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KITEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KLACUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KLAYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KMNOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KNCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KODEX200USDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KOMAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KORUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KSMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KSTRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+KUAISHOUUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LABUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LAYERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LDOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LEVERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LGELECTRONICSUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LIGHTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LINAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LINEAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LINKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LISTAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LITEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LITUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LLYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LOKAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LOOMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LPTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LQTYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LRCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LRCXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LSKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LTCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LUMIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LUNA2USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LYNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+LYTEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MAGICUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MAGMAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MANAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MANTAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MANTRAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MARAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MARSCOINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MASKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MAVIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MAVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MBOXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MCDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MDBUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MDTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEGAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEITUANUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MELANIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MELIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEMEFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MERLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+METAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+METISUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+METUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MEWUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MILKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MINAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MINIMAXUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MIRAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MITOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MKRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MLNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MMTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MOCAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MOODENGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MOONSHOTUSDT,TRADIFI_PERPETUAL,PREMARKET,premarket,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MORPHOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MOVEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MOVRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MPUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MRKUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MRNAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MRVLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MSFTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MSTRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MSTUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MTLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MUBARAKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MUUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MVLLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MYROUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+MYXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NAORISUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NATGASUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NAVERUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NBISUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NEARUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NEIROETHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NEIROUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NEOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NETUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NEWTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NFLXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NFPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NIGHTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NILUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NIOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NKEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NKNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NMRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NOKUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NOMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NOTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NOWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NTRNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NULSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NVDAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NVDLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NVOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+NXPCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OBOLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OCEANUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OGNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OKLOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OMGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OMNIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONDOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONDSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OPENAIUSDT,TRADIFI_PERPETUAL,PREMARKET,premarket,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OPENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OPGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OPNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ORBSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ORCAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ORCLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ORDERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ORDIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OURAUSDT,TRADIFI_PERPETUAL,PREMARKET,premarket,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OXTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+OXYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PANWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PARTIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PATHUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PAXGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,False,gold-pegged asset,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PAYPUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PDDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PENDLEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PENGUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PENGUUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PEOPLEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PERPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PFEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PHAROSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PHAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PHBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PIEVERSEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PIPPINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PIXELUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PLAYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PLTRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PLUMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PNUTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POLYXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PONKEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PONSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POPCATUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POPMARTUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PORT3USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PORTALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POWERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+POWRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PREDICTUSDT,PERPETUAL,PREMARKET,premarket,exchangeInfo,False,pre-market contract,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PRLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PROMPTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PROMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PROVEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PTBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PUFFERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PUMPBTCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PUMPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PUNDIXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PYPLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+PYTHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QCOMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QNTXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QQQUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QTUMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QUICKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+QUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RADUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RAMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RAREUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RAVEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RAYSOLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RAYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RDDTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RDNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RDWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RECALLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+REDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+REEFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+REIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RENDERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RESOLVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+REUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+REZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RIFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RIVERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RIVNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RKLBUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RLCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RLSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ROBOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RONINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ROSEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RPLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RSRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RUMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RUNEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RVNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+RVVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAFEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAGAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAHARAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAMSUNGEMUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAMSUNGUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SANDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SANTOSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SAPIENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SCRTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SCRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SECZUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SEIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SENTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SFPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SHAZUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SHELLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SHOPUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SIGNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SIRENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKATEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKDDUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKHYNIXUSDT,TRADIFI_PERPETUAL,KR_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKHYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKUUUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKYAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SKYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SLERFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SLPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SLXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SMCIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SMHUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SMRUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNDKUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNOWUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNPSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SNXXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOFIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOLVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOMIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SONICUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SONYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOPHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOXLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOXSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SOXXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPACEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPCXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPELLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPORTFUNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SPYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SQDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SQQQUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SSVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STABLEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STARUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STBLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STEEMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STMXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STORJUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STPTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STRAXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STRCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STRKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+STXXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SUIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SUNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SUPERUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SUSHIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SWARMSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SWELLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SXPUSDT,not_in_today_exchangeInfo,,crypto,manual,True,,,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SXTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SYNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SYRUPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+SYSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TACUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TAGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TAIKOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TAKEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TANSSIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TAOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TBTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TEAMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TEMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TENCENTUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TERUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+THETAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+THEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TLMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TMFUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TNSRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TOKENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TONUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TOSHIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TOWNSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TQQQUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRADOORUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TREEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRIAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TROYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRUMPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRUSTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRUTHUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRUUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TRXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TSLAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TSLLUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TSMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TSTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TTWOUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TURBOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TURTLEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TUTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TWSTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TWTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TXNUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+TZAUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UBERUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UMAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UNFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UNHUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UNITREEUSDT,TRADIFI_PERPETUAL,CN_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UNIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+URNMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USARUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USDBRLUSDT,TRADIFI_PERPETUAL,FX,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USDCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,False,stablecoin,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USDEXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USELESSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USTCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USUALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+USUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UVXYUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+UXLINKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VANAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VANRYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VELODROMEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VELVETUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VETUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VFYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VICUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VIDTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VINEUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VIRTUALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VKTXUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VOXELUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VRTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VSTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VTHOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+VVVUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WALUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WAVESUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WAXPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WCTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WDCUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WENUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WETUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WIFUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WLDUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WLFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WMTUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WOOUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+WUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XAGUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XAIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XANUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XAUTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,False,gold-pegged asset,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XAUUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XBIUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XCNUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XEMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XIAOMIUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XLEUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XLMUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XMRUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XNYUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XOMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XPDUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XPINUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XPLUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XPTUSDT,TRADIFI_PERPETUAL,COMMODITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XRPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XTZUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XVGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+XVSUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+YALAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+YBUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+YFIUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+YGGUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZAMAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZBTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZCSHUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZECUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZENUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZEREBROUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZESTUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZETAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZHIPUUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZHONGJIUSDT,TRADIFI_PERPETUAL,HK_EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZILUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZKCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZKJUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZKPUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZKUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZMUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZORAUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZRCUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,SETTLING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZROUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZRXUSDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+ZSUSDT,TRADIFI_PERPETUAL,EQUITY,tradfi,exchangeInfo,False,TradFi/closed-market underlying (flat candles likely outside market hours; not 24/7 crypto),TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+哈基米USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+币安人生USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+我踏马来了USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+牛来USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06
+龙虾USDT,PERPETUAL,COIN,crypto,exchangeInfo,True,,TRADING,exchangeInfo_20261206T001030Z.json.gz,2026-12-06

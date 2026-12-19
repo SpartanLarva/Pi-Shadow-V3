@@ -1,0 +1,27 @@
+EXT-3 (Jan31-Jun29; analysis window rows 63996, days 122; exposed F1 12828, F2 9679; time 25s)
+
+PART 1 (no outcome): mean p_base of exposed vs unexposed by baseline decile, relative difference
+  F1: d1:+0.028 d2:+0.000 d3:+0.002 d4:+0.002 d5:-0.003 d6:+0.005 d7:+0.002 d8:+0.000 d9:+0.033 d10:+0.651 | top decile relative difference +0.651 (> 10% -> MH frequency RR biased; O/E is primary)
+  F2: d1:+0.037 d2:+0.003 d3:+0.009 d4:+0.009 d5:+0.007 d6:+0.003 d7:+0.001 d8:+0.000 d9:+0.014 d10:+0.184 | top decile relative difference +0.184 (> 10% -> MH frequency RR biased; O/E is primary)
+
+PART 1b: MDE80 of the O/E Mantel-Haenszel rate ratio (Holm step 1, z-total 3.34; kappa 1.078), RR scale
+  all rows, F1: D_exp 1.40; MDE80 1.277
+  all rows, F2: D_exp 1.31; MDE80 1.273
+  excluding last 30d before deliveryDate, F1: D_exp 1.37; MDE80 1.278
+  excluding last 30d before deliveryDate, F2: D_exp 1.29; MDE80 1.274
+
+PART 2 (ONE look; expanding-window p_base; go/no-go: point estimate RR_OE >= 1.40 on all rows)
+
+  ALL ROWS (primary): rows 63996
+   F1: RR_OE 1.290 [95% symbol-bootstrap 1.134, 1.490]; exposed rows 12828; O/E exposed 1.276 (O 594, E 465.7); O/E unexposed 0.921 (O 538, E 584.4); events in exposed 0.525 of all events vs exposed share of symbol-days 0.200
+   F2: RR_OE 1.192 [95% symbol-bootstrap 1.037, 1.365]; exposed rows 9679; O/E exposed 1.272 (O 352, E 276.8); O/E unexposed 1.009 (O 780, E 773.2); events in exposed 0.311 of all events vs exposed share of symbol-days 0.151
+
+  excluding last 30d before deliveryDate: rows 62951
+   F1: RR_OE 1.269 [95% symbol-bootstrap 1.093, 1.455]; exposed rows 12503; O/E exposed 1.249 (O 567, E 454.1); O/E unexposed 0.892 (O 511, E 573.1); events in exposed 0.526 of all events vs exposed share of symbol-days 0.199
+   F2: RR_OE 1.190 [95% symbol-bootstrap 1.042, 1.376]; exposed rows 9509; O/E exposed 1.247 (O 338, E 271.0); O/E unexposed 0.979 (O 740, E 756.2); events in exposed 0.314 of all events vs exposed share of symbol-days 0.151
+
+  calendar blocks (descriptive): RR_OE by block
+   F1: Feb28-Mar 1.14; Apr 1.42; May 1.62; Jun 1.03
+   F2: Feb28-Mar 1.25; Apr 1.01; May 1.66; Jun 1.07
+
+GO/NO-GO (>=1.40 on all rows): F1: NO-GO (1.290); F2: NO-GO (1.192)

@@ -1,0 +1,25 @@
+symbols 565; unsigned u = coin log-return - equal-weight mean of other family_v1 symbols; all eligible candles (gate day, 30d median trades>=91, volume>0, trades>=5); no imbalance/return conditions
+H=3: market panel slots with >=500 symbols: 0.999; mean number of symbols 532
+H=12: market panel slots with >=500 symbols: 0.999; mean number of symbols 532
+
+H=3:
+  bin          candles      pooled mean (bps)  symbol-equal-weight mean (bps)  share symbols mean<0   median candle (bps)
+  <0.5x           4761204      +0.15       +0.09    0.454      -0.89
+  0.5-1x          4257452      +0.14       +0.11    0.439      -0.98
+  1-2x            3768989      +0.19       +0.13    0.429      -1.00
+  2-4x            2301793      +0.17       -0.03    0.468      -1.05
+  4-8x            1134776      +0.04       -0.50    0.521      -0.87
+  8-16x            513284      -0.79       -1.92    0.639      -1.59
+  >=16x            435762      -5.22       -8.26    0.778      -2.87
+  ALL candles    17173260      -0.01       -0.09    0.563      -1.01
+
+H=12:
+  bin          candles      pooled mean (bps)  symbol-equal-weight mean (bps)  share symbols mean<0   median candle (bps)
+  <0.5x           4759256      +0.69       +0.31    0.443      -2.91
+  0.5-1x          4256698      +0.61       +0.55    0.414      -3.09
+  1-2x            3768537      +0.58       +0.30    0.427      -3.25
+  2-4x            2301557      +0.63       -0.15    0.498      -3.61
+  4-8x            1134667      -0.15       -1.51    0.567      -4.57
+  8-16x            513223      -3.56       -6.18    0.672      -6.71
+  >=16x            435725     -18.49      -25.11    0.789     -15.93
+  ALL candles    17169663      -0.03       -0.36    0.563      -3.38

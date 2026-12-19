@@ -1,0 +1,27 @@
+class      match  no_vision_file  ours_lower_vol  ours_missing  phantom_flat
+month                                                                       
+2026-01  3294060               0               0             0             0
+2026-02  2991649               0               0             0             0
+2026-03  3352704               0               0             0             0
+2026-04  3257280               0               0             0             0
+2026-05  3365856               0               0             0             0
+2026-06  3257280               0               0             0             0
+2026-07  3365856               0               0             0             0
+2026-08  3414570               0               0          4854             0
+2026-09  3309120               0               0             0             0
+2026-10  3213932               0          195759          7317            49
+2026-11  3034344               0              21        266115             0
+2026-12        0          448700               0             0             0
+
+symbols with ours_lower_vol by month (count of symbols):
+month
+2026-10    346
+2026-11      3
+
+symbols per class overall:
+class
+match             383
+no_vision_file    350
+ours_lower_vol    347
+ours_missing      383
+phantom_flat        1

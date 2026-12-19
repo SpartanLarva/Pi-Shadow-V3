@@ -1,0 +1,42 @@
+WINDOW: entry >= 2026-11-18 08:00:00+00:00, exit <= 2026-11-26 00:00:00+00:00 | raw signals 4112 (single denominator for everything below)
+
+=== (a) RECONCILIATION  N_raw = N_invalid + N_capacity_rejected + N_no_quote_at_fill + N_executed ;  N_executed = N_completed + N_open + N_other ===
+$100  : raw 4112 = invalid 3114 + capacity 898 (same-coin 180, >20 concurrent 718) + no-quote-at-fill 6 + executed 94 | executed = completed 94 + open 0 + other 0 | eligible-before-cap 998
+$1000 : raw 4112 = invalid 3934 + capacity 103 (same-coin 86, >20 concurrent 17) + no-quote-at-fill 2 + executed 73 | executed = completed 73 + open 0 + other 0 | eligible-before-cap 178
+$5000 : raw 4112 = invalid 4050 + capacity 32 (same-coin 32, >20 concurrent 0) + no-quote-at-fill 0 + executed 30 | executed = completed 30 + open 0 + other 0 | eligible-before-cap 62
+
+=== (b) FEE SENSITIVITY (net, bps per event; same executed set; spread measured; slippage 0; funding actual) — actual account fee UNKNOWN ===
+fee/fill | size | coin cost | BTC hedge cost | funding | gross | NET pooled (day-SE) | NET equal-coin
+  5 bps | $100  |    14.55 |    10.02 |    -2.75 |     7.13 |   -14.69 (48.21) |     5.94
+  5 bps | $1000 |    13.74 |    10.02 |    -2.06 |    46.20 |    24.50 (42.18) |    21.37
+  5 bps | $5000 |    12.58 |    10.02 |    -2.63 |    29.10 |     9.13 (35.49) |    -1.24
+  4 bps | $100  |    12.55 |     8.02 |    -2.75 |     7.13 |   -10.69 (48.21) |     9.94
+  4 bps | $1000 |    11.74 |     8.02 |    -2.06 |    46.20 |    28.50 (42.18) |    25.37
+  4 bps | $5000 |    10.58 |     8.02 |    -2.63 |    29.10 |    13.13 (35.49) |     2.76
+  3 bps | $100  |    10.55 |     6.02 |    -2.75 |     7.13 |    -6.69 (48.21) |    13.94
+  3 bps | $1000 |     9.74 |     6.02 |    -2.06 |    46.20 |    32.50 (42.18) |    29.37
+  3 bps | $5000 |     8.58 |     6.02 |    -2.63 |    29.10 |    17.13 (35.49) |     6.76
+  2 bps | $100  |     8.55 |     4.02 |    -2.75 |     7.13 |    -2.69 (48.21) |    17.94
+  2 bps | $1000 |     7.74 |     4.02 |    -2.06 |    46.20 |    36.50 (42.18) |    33.37
+  2 bps | $5000 |     6.58 |     4.02 |    -2.63 |    29.10 |    21.13 (35.49) |    10.76
+fee/fill = actual account fee: needs Emo (VIP tier, taker/maker, BNB discount). Taker assumed because the strategy trades at the open/close of a bar.
+
+=== (c) CAPACITY SELECTION AUDIT — executed (first-come) vs rejected by the 20-position / same-coin limit (eligible signals only) ===
+
+--- S=$100: eligible 998 | executed 100 | rejected same-coin 180 | rejected >20 concurrent 718
+  exec            n  100 coins  75 | gross     2.18 bps (day-SE 44.66) | median   -46.48 | BTC ret    43.62 | strength(z-th)  -0.33 | entry spread   4.5 bps | same-hour cluster size  15.2 | est.net   -21.82
+  cap_same_coin   n  180 coins  60 | gross    94.32 bps (day-SE 35.02) | median    41.01 | BTC ret   -11.13 | strength(z-th)  -0.31 | entry spread   5.3 bps | same-hour cluster size  23.6 | est.net    70.32
+  cap_concurrent  n  718 coins 151 | gross    29.02 bps (day-SE 25.83) | median    -6.97 | BTC ret    -2.24 | strength(z-th)  -0.28 | entry spread   5.3 bps | same-hour cluster size  28.6 | est.net     5.02
+  executed minus rejected gross:   -39.93 bps (day-cluster SE 52.49; |z| 0.76)  | all-eligible (no cap) gross    38.10 vs executed     2.18
+  signals in hours with >=20 eligible signals: 536 (54%); executed share there 4%
+  by time of day UTC (executed share / mean gross): 00h 0%/112, 06h 24%/-11, 12h 9%/46, 18h 0%/52
+
+--- S=$1000: eligible 178 | executed 75 | rejected same-coin 86 | rejected >20 concurrent 17
+  exec            n   75 coins  31 | gross    46.25 bps (day-SE 40.91) | median   -12.80 | BTC ret   -11.19 | strength(z-th)  -0.44 | entry spread   3.8 bps | same-hour cluster size   6.3 | est.net    22.25
+  cap_same_coin   n   86 coins  29 | gross   112.51 bps (day-SE 33.43) | median    84.47 | BTC ret    -3.11 | strength(z-th)  -0.26 | entry spread   3.8 bps | same-hour cluster size   5.1 | est.net    88.51
+  cap_concurrent  n   17 coins  15 | gross    -6.58 bps (day-SE 12.47) | median    32.09 | BTC ret   -74.24 | strength(z-th)  -0.12 | entry spread   3.8 bps | same-hour cluster size   6.0 | est.net   -30.58
+  executed minus rejected gross:   -46.60 bps (day-cluster SE 53.14; |z| 0.88)  | all-eligible (no cap) gross    73.22 vs executed    46.25
+  signals in hours with >=20 eligible signals: 0 (0%); executed share there nan%
+  by time of day UTC (executed share / mean gross): 00h 0%/171, 06h 63%/23, 12h 48%/64, 18h 29%/99
+
+CAVEAT: one week, one regime, strongly clustered signals — exploratory; the cap is part of A1.2 and is NOT changed.

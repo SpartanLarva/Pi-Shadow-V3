@@ -1,0 +1,21 @@
+*** DEMO on historical retrospective window (exploratory, NOT a measurement, no result file, no decision authority) ***
+raw signals (prospective): 3828
+S=$100: raw 3828 ineligible 2947 skipped(coin 159, conc 642) executed 80
+         sym                     entry                      exit     gross    fee    spread   funding  slip       net  hedge_cost    net_s0    net_s2    net_s5   net_s10
+0   TUT_USDT 2026-11-21 06:00:00+00:00 2026-11-22 06:00:00+00:00 -0.022374  0.002  0.000870  0.000202   0.0 -0.025447    0.001002 -0.025447 -0.026247 -0.027447 -0.029447
+1   ARB_USDT 2026-11-21 06:15:00+00:00 2026-11-22 06:15:00+00:00 -0.001040  0.002  0.000094 -0.000207   0.0 -0.002927    0.001002 -0.002927 -0.003727 -0.004927 -0.006927
+2   ENA_USDT 2026-11-21 06:15:00+00:00 2026-11-22 06:15:00+00:00  0.020925  0.002  0.000108  0.000174   0.0  0.018642    0.001002  0.018642  0.017842  0.016642  0.014642
+3  ATOM_USDT 2026-11-21 06:30:00+00:00 2026-11-22 06:30:00+00:00 -0.044369  0.002  0.000876 -0.000812   0.0 -0.046433    0.001002 -0.046433 -0.047233 -0.048433 -0.050433
+4   FIL_USDT 2026-11-21 06:30:00+00:00 2026-11-22 06:30:00+00:00 -0.005837  0.002  0.000201 -0.000023   0.0 -0.008015    0.001002 -0.008015 -0.008815 -0.010015 -0.012015
+5   LTC_USDT 2026-11-21 06:30:00+00:00 2026-11-22 06:30:00+00:00 -0.019238  0.002  0.000262 -0.000171   0.0 -0.021329    0.001002 -0.021329 -0.022129 -0.023329 -0.025329
+  decomposition (mean/event): gross -4.80bps, fee 20.00bps, spread 4.87bps, funding -2.06bps, hedge_cost 10.02bps, net -27.60bps
+S=$100: raw 3828 ineligible 2947 skipped(coin 159, conc 642) executed 80 | blocks valid 0/1 | VERDICT CONTINUE
+  slippage sensitivity net (mean/event, complete blocks only): 0bps -53.72bps, 2bps -61.72bps, 5bps -73.72bps, 10bps -93.72bps
+S=$1000: raw 3828 ineligible 3668 skipped(coin 80, conc 15) executed 65
+  decomposition (mean/event): gross 37.50bps, fee 20.00bps, spread 3.91bps, funding -2.22bps, hedge_cost 10.02bps, net 15.81bps
+S=$1000: raw 3828 ineligible 3668 skipped(coin 80, conc 15) executed 65 | blocks valid 0/1 | VERDICT CONTINUE
+  slippage sensitivity net (mean/event, complete blocks only): 0bps -2.84bps, 2bps -10.84bps, 5bps -22.84bps, 10bps -42.84bps
+S=$5000: raw 3828 ineligible 3770 skipped(coin 31, conc 0) executed 27
+  decomposition (mean/event): gross 12.86bps, fee 20.00bps, spread 2.69bps, funding -2.83bps, hedge_cost 10.02bps, net -7.00bps
+S=$5000: raw 3828 ineligible 3770 skipped(coin 31, conc 0) executed 27 | blocks valid 0/1 | VERDICT CONTINUE
+  slippage sensitivity net (mean/event, complete blocks only): 0bps -79.19bps, 2bps -87.19bps, 5bps -99.19bps, 10bps -119.19bps

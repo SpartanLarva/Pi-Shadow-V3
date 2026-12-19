@@ -1,0 +1,55 @@
+PREM-1 CHECK (Jan-Jun). symbols with both sources 574, settlement rows 520707, skipped for gaps 7429 (0.0143), time 15s
+rows by interval (hours, 0=other): 0h:60, 1h:15938, 4h:431917, 8h:65363
+
+1. FULL-INTERVAL formula, all four variants (F_hat in bps vs realized F)
+  Pw/S  ALL  n= 513278 corr 0.7741 spearman 0.8711 slope 0.151 MAE   4.901 medAE  0.490 within0.5 0.502 within1 0.560
+  Pw/S  1h   n=  15938 corr 0.9421 spearman 0.9903 slope 0.107 MAE  88.718 medAE 37.666 within0.5 0.014 within1 0.019
+  Pw/S  4h   n= 431917 corr 0.9154 spearman 0.8706 slope 0.360 MAE   2.506 medAE  0.803 within0.5 0.470 within1 0.520
+  Pw/S  8h   n=  65363 corr 0.9361 spearman 0.9101 slope 0.757 MAE   0.288 medAE  0.105 within0.5 0.832 within1 0.960
+  Pw/U  ALL  n= 513278 corr 0.7708 spearman 0.8146 slope 0.152 MAE   4.125 medAE  0.500 within0.5 0.620 within1 0.800
+  Pw/U  1h   n=  15938 corr 0.9418 spearman 0.9902 slope 0.107 MAE  84.550 medAE 33.291 within0.5 0.015 within1 0.068
+  Pw/U  4h   n= 431917 corr 0.9127 spearman 0.8510 slope 0.367 MAE   1.738 medAE  0.500 within0.5 0.611 within1 0.803
+  Pw/U  8h   n=  65363 corr 0.9361 spearman 0.9101 slope 0.757 MAE   0.288 medAE  0.105 within0.5 0.832 within1 0.960
+  Pw/V  ALL  n= 513278 corr 0.9231 spearman 0.8817 slope 0.771 MAE   0.245 medAE  0.000 within0.5 0.882 within1 0.963
+  Pw/V  1h   n=  15938 corr 0.9418 spearman 0.9902 slope 0.855 MAE   1.428 medAE  0.439 within0.5 0.539 within1 0.736
+  Pw/V  4h   n= 431917 corr 0.9127 spearman 0.8510 slope 0.734 MAE   0.195 medAE  0.000 within0.5 0.902 within1 0.972
+  Pw/V  8h   n=  65363 corr 0.9361 spearman 0.9101 slope 0.757 MAE   0.288 medAE  0.105 within0.5 0.832 within1 0.960
+  Pe/S  ALL  n= 513278 corr 0.7753 spearman 0.8535 slope 0.149 MAE   5.047 medAE  0.602 within0.5 0.485 within1 0.551
+  Pe/S  1h   n=  15938 corr 0.9596 spearman 0.9962 slope 0.107 MAE  90.532 medAE 38.005 within0.5 0.011 within1 0.017
+  Pe/S  4h   n= 431917 corr 0.9203 spearman 0.8613 slope 0.370 MAE   2.579 medAE  0.827 within0.5 0.465 within1 0.519
+  Pe/S  8h   n=  65363 corr 0.9330 spearman 0.8619 slope 0.776 MAE   0.508 medAE  0.170 within0.5 0.731 within1 0.892
+  Pe/U  ALL  n= 513278 corr 0.7721 spearman 0.7973 slope 0.150 MAE   4.281 medAE  0.500 within0.5 0.604 within1 0.785
+  Pe/U  1h   n=  15938 corr 0.9592 spearman 0.9962 slope 0.107 MAE  86.338 medAE 33.630 within0.5 0.013 within1 0.066
+  Pe/U  4h   n= 431917 corr 0.9186 spearman 0.8355 slope 0.378 MAE   1.824 medAE  0.500 within0.5 0.607 within1 0.795
+  Pe/U  8h   n=  65363 corr 0.9330 spearman 0.8619 slope 0.776 MAE   0.508 medAE  0.170 within0.5 0.731 within1 0.892
+  Pe/V  ALL  n= 513278 corr 0.9316 spearman 0.8555 slope 0.788 MAE   0.397 medAE  0.000 within0.5 0.818 within1 0.920
+  Pe/V  1h   n=  15938 corr 0.9592 spearman 0.9962 slope 0.855 MAE   0.705 medAE  0.241 within0.5 0.729 within1 0.883
+  Pe/V  4h   n= 431917 corr 0.9186 spearman 0.8355 slope 0.756 MAE   0.369 medAE  0.000 within0.5 0.834 within1 0.926
+  Pe/V  8h   n=  65363 corr 0.9330 spearman 0.8619 slope 0.776 MAE   0.508 medAE  0.170 within0.5 0.731 within1 0.892
+
+BEST by MAE over all rows: Pw/V
+
+2. Best variant by realized r8 bin (realized rate bin), MAE / median error / share within 1 bps; share at symbol cap
+  <-2        4h n= 50598 MAE   0.797 bias  +0.182 within1 0.890 atcap 0.007
+  <-2        8h n=  6138 MAE   1.017 bias  +0.212 within1 0.822 atcap 0.020
+  [-2,0.5)   4h n= 61515 MAE   0.284 bias  -0.047 within1 0.986 atcap 0.000
+  [-2,0.5)   8h n= 25802 MAE   0.368 bias  -0.094 within1 0.955 atcap 0.000
+  [0.5,1.5)  4h n=285916 MAE   0.024 bias  +0.004 within1 0.998 atcap 0.004
+  [0.5,1.5)  8h n= 32991 MAE   0.079 bias  +0.020 within1 0.994 atcap 0.000
+  [1.5,5)    4h n= 16003 MAE   0.437 bias  -0.005 within1 0.921 atcap 0.000
+  [1.5,5)    8h n=   281 MAE   0.911 bias  -0.181 within1 0.690 atcap 0.007
+  [5,10)     4h n= 10924 MAE   0.564 bias  +0.051 within1 0.844 atcap 0.000
+  [5,10)     8h n=    95 MAE   1.160 bias  +0.047 within1 0.653 atcap 0.011
+  >=10       4h n=  6961 MAE   0.871 bias  +0.105 within1 0.735 atcap 0.010
+  >=10       8h n=    56 MAE   2.089 bias  +0.446 within1 0.446 atcap 0.054
+
+3. CAUSAL partial formula (only 4h and 8h), same variant; L = lead before settlement
+  lead 1h    n= 497280 corr 0.8927 spearman 0.8138 slope 0.667 MAE   0.510 medAE  0.000 within0.5 0.774 within1 0.885  [metrics on F_hat_L vs realized F; formula uses P_w only]
+     F_hat_L<-2    rows in bin by F_hat_L  59640  of which same bin by realized 0.805 (precision); realized-bin rows  56736 caught 0.847 (recall)
+     F_hat_L>=1.5  rows in bin by F_hat_L  33895  of which same bin by realized 0.854 (precision); realized-bin rows  34320 caught 0.843 (recall)
+  lead 15m   n= 497280 corr 0.9158 spearman 0.8642 slope 0.723 MAE   0.250 medAE  0.000 within0.5 0.867 within1 0.957  [metrics on F_hat_L vs realized F; formula uses P_w only]
+     F_hat_L<-2    rows in bin by F_hat_L  57294  of which same bin by realized 0.896 (precision); realized-bin rows  56736 caught 0.904 (recall)
+     F_hat_L>=1.5  rows in bin by F_hat_L  34101  of which same bin by realized 0.918 (precision); realized-bin rows  34320 caught 0.912 (recall)
+  lead half  n= 497280 corr 0.8253 spearman 0.7056 slope 0.597 MAE   0.884 medAE  0.000 within0.5 0.695 within1 0.808  [metrics on F_hat_L vs realized F; formula uses P_w only]
+     F_hat_L<-2    rows in bin by F_hat_L  64486  of which same bin by realized 0.673 (precision); realized-bin rows  56736 caught 0.764 (recall)
+     F_hat_L>=1.5  rows in bin by F_hat_L  33964  of which same bin by realized 0.766 (precision); realized-bin rows  34320 caught 0.758 (recall)

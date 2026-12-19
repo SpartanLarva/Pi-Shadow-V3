@@ -1,0 +1,16 @@
+Pearson null mean offdiag 0.0007 | sd offdiag 0.0324 | corr(row mean, share of exact-zero raw returns) -0.082 | row-mean range [-0.018,0.010]
+Spearman null mean offdiag 0.0220 | sd offdiag 0.1387 | corr(row mean, share of exact-zero raw returns) 0.969 | row-mean range [-0.019,0.133]
+symbols with >=20% exact-zero hourly returns: 107 of 624; median zero share 0.022
+median share of tied residual values per symbol 0.000, max 0.999
+2026-02 P K8 n_groups 6 top5 sizes [248, 192, 63, 52, 35] groups of size<=3: 0 | share in largest 0.401
+2026-02 P K20 n_groups 6 top5 sizes [248, 192, 63, 52, 35] groups of size<=3: 0 | share in largest 0.401
+2026-02 P SIL n_groups 4 top5 sizes [248, 192, 126, 52] groups of size<=3: 0 | share in largest 0.401
+2026-02 S K8 n_groups 4 top5 sizes [327, 179, 71, 41] groups of size<=3: 0 | share in largest 0.529
+2026-02 S K20 n_groups 4 top5 sizes [327, 179, 71, 41] groups of size<=3: 0 | share in largest 0.529
+2026-02 S SIL n_groups 4 top5 sizes [327, 179, 71, 41] groups of size<=3: 0 | share in largest 0.529
+2026-04 P K8 n_groups 5 top5 sizes [295, 164, 110, 50, 11] groups of size<=3: 0 | share in largest 0.468
+2026-04 P K20 n_groups 5 top5 sizes [295, 164, 110, 50, 11] groups of size<=3: 0 | share in largest 0.468
+2026-04 P SIL n_groups 4 top5 sizes [295, 175, 110, 50] groups of size<=3: 0 | share in largest 0.468
+2026-04 S K8 n_groups 4 top5 sizes [294, 179, 126, 31] groups of size<=3: 0 | share in largest 0.467
+2026-04 S K20 n_groups 4 top5 sizes [294, 179, 126, 31] groups of size<=3: 0 | share in largest 0.467
+2026-04 S SIL n_groups 4 top5 sizes [294, 179, 126, 31] groups of size<=3: 0 | share in largest 0.467

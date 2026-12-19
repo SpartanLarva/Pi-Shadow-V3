@@ -1,0 +1,46 @@
+
+=================== VALIDATION: coins 348 events 58404
+--- decomposition (equal-coin, per block): gross_ex 4.09t
+gross_ex 0.677% -> after fees(0.20%) 0.477% -> after spread 0.425% (mean coin spread cost 0.052%)
+--- aggregation robustness (net_ex, i.e. after costs):
+equal-coin mean                    mean   0.425%  t  2.57  blocks 26
+event-pooled per block             mean   0.050%  t  0.31  blocks 26
+median across coins                mean   0.141%  t  0.86  blocks 26
+trimmed mean 10% across coins      mean   0.227%  t  1.38  blocks 26
+winsor 1/99 events, equal-coin     mean   0.351%  t  2.18  blocks 26
+weights capped at 3 events/coin-blk mean   0.344%  t  2.10  blocks 26
+--- contribution / concentration (equal-coin, net_ex)
+total 0.425% | top1 0.02 top5 0.08 top10 0.13 top20 0.23 of total | coins with positive contribution 0.81
+top5 coins: [('MMT_USDT', 0.008), ('ZAMA_USDT', 0.007), ('EDEN_USDT', 0.006), ('GRASS_USDT', 0.006), ('IO_USDT', 0.005)] | bottom3: [('RIF_USDT', -0.003), ('TLM_USDT', -0.006), ('PORTAL_USDT', -0.009)]
+events/coin median 166, coins with <=3 events 0, <=10 0
+leave-one-coin-out: mean range 0.419%..0.436% (full 0.425%), t range 2.53..2.62; most influential: [('MMT_USDT', 0.419), ('ZAMA_USDT', 0.42), ('EDEN_USDT', 0.42)]
+--- position-size-aware universe (coins with median top-of-book >= size), net_ex / net_raw, equal-coin
+size   100: coins 181 | net_ex  0.331% (t  1.89) | net_raw  0.386% (t  2.19) | break-even slippage   8.3 bps/fill
+size   250: coins 108 | net_ex  0.272% (t  1.51) | net_raw  0.380% (t  2.11) | break-even slippage   6.8 bps/fill
+size   500: coins  73 | net_ex  0.263% (t  1.47) | net_raw  0.292% (t  1.63) | break-even slippage   6.6 bps/fill
+size  1000: coins  38 | net_ex  0.155% (t  0.82) | net_raw  0.194% (t  1.03) | break-even slippage   3.9 bps/fill
+size  2500: coins  30 | net_ex  0.155% (t  0.85) | net_raw  0.154% (t  0.83) | break-even slippage   3.9 bps/fill
+size  5000: coins  14 | net_ex  0.150% (t  0.86) | net_raw  0.164% (t  0.94) | break-even slippage   3.7 bps/fill
+
+=================== SCREEN: coins 348 events 57859
+--- decomposition (equal-coin, per block): gross_ex 3.62t
+gross_ex 0.582% -> after fees(0.20%) 0.382% -> after spread 0.332% (mean coin spread cost 0.051%)
+--- aggregation robustness (net_ex, i.e. after costs):
+equal-coin mean                    mean   0.332%  t  2.06  blocks 27
+event-pooled per block             mean  -0.045%  t -0.28  blocks 27
+median across coins                mean   0.029%  t  0.18  blocks 27
+trimmed mean 10% across coins      mean   0.107%  t  0.67  blocks 27
+winsor 1/99 events, equal-coin     mean   0.228%  t  1.46  blocks 27
+weights capped at 3 events/coin-blk mean   0.247%  t  1.56  blocks 27
+--- contribution / concentration (equal-coin, net_ex)
+total 0.332% | top1 0.12 top5 0.20 top10 0.27 top20 0.39 of total | coins with positive contribution 0.74
+top5 coins: [('NIL_USDT', 0.04), ('PROM_USDT', 0.009), ('DIA_USDT', 0.007), ('RLC_USDT', 0.006), ('ONE_USDT', 0.005)] | bottom3: [('STRK_USDT', -0.004), ('BICO_USDT', -0.004), ('LSK_USDT', -0.005)]
+events/coin median 167, coins with <=3 events 0, <=10 0
+leave-one-coin-out: mean range 0.304%..0.339% (full 0.332%), t range 1.86..2.10; most influential: [('NIL_USDT', 0.304), ('PROM_USDT', 0.324), ('DIA_USDT', 0.326)]
+--- position-size-aware universe (coins with median top-of-book >= size), net_ex / net_raw, equal-coin
+size   100: coins 181 | net_ex  0.277% (t  1.58) | net_raw  0.287% (t  1.64) | break-even slippage   6.9 bps/fill
+size   250: coins 108 | net_ex  0.219% (t  1.27) | net_raw  0.174% (t  1.01) | break-even slippage   5.5 bps/fill
+size   500: coins  73 | net_ex  0.236% (t  1.28) | net_raw  0.223% (t  1.21) | break-even slippage   5.9 bps/fill
+size  1000: coins  38 | net_ex  0.166% (t  0.88) | net_raw  0.177% (t  0.95) | break-even slippage   4.1 bps/fill
+size  2500: coins  30 | net_ex  0.152% (t  0.80) | net_raw  0.128% (t  0.68) | break-even slippage   3.8 bps/fill
+size  5000: coins  14 | net_ex  0.026% (t  0.14) | net_raw  0.036% (t  0.20) | break-even slippage   0.6 bps/fill

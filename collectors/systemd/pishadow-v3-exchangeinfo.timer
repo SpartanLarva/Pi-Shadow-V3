@@ -1,0 +1,11 @@
+[Unit]
+Description=Pi Shadow V3 - daily exchangeInfo snapshot (00:10 UTC)
+
+[Timer]
+OnCalendar=*-*-* 00:10:00 UTC
+Persistent=true
+RandomizedDelaySec=60
+Unit=pishadow-v3-exchangeinfo.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+q=0.95 H=3: null/real valid events 0.982 (rule +-25%: True); null mean T -0.027 bps, sd 0.422; |mean|<1sd: True
+   plant: T(run201)-T(run1) = 5.00 bps (expect 5.00); rank p vs 199 other nulls 0.0050; detected at 0.025/4: True
+   null self-check: runs 1..20 with p<0.05 vs other 199: 0/20
+q=0.95 H=12: null/real valid events 0.982 (rule +-25%: True); null mean T -0.165 bps, sd 0.830; |mean|<1sd: True
+   plant: T(run201)-T(run1) = 5.00 bps (expect 5.00); rank p vs 199 other nulls 0.0050; detected at 0.025/4: True
+   null self-check: runs 1..20 with p<0.05 vs other 199: 3/20
+q=0.99 H=3: null/real valid events 0.977 (rule +-25%: True); null mean T +0.205 bps, sd 0.878; |mean|<1sd: True
+   plant: T(run201)-T(run1) = 5.00 bps (expect 5.00); rank p vs 199 other nulls 0.0050; detected at 0.025/4: True
+   null self-check: runs 1..20 with p<0.05 vs other 199: 0/20
+q=0.99 H=12: null/real valid events 0.977 (rule +-25%: True); null mean T +0.057 bps, sd 1.657; |mean|<1sd: True
+   plant: T(run201)-T(run1) = 5.00 bps (expect 5.00); rank p vs 199 other nulls 0.0600; detected at 0.025/4: False
+   null self-check: runs 1..20 with p<0.05 vs other 199: 0/20

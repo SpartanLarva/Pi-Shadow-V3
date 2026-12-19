@@ -1,0 +1,19 @@
+load_peak 3.9; NO forward returns read; def B; bins fixed in docstring
+
+== q=0.95: events 87244; placebo candidates 1035915 (11.9 per event overall)
+  share of events with NO placebo: same symbol+day+vol bin+ret bin 0.714; same symbol (whole period) 0.021; pool of all symbols same day 0.000
+  median placebo per event: same symbol+day 0; same symbol whole period 19; pool same day 54
+  vol bin 0 (<2x): events 717; no placebo same symbol+day 0.025; same symbol 0.000; pool-day 0.000
+  vol bin 1 (2-4x): events 13299; no placebo same symbol+day 0.582; same symbol 0.000; pool-day 0.000
+  vol bin 2 (4-8x): events 29146; no placebo same symbol+day 0.755; same symbol 0.001; pool-day 0.000
+  vol bin 3 (8-16x): events 21250; no placebo same symbol+day 0.823; same symbol 0.016; pool-day 0.000
+  vol bin 4 (>=16x): events 22832; no placebo same symbol+day 0.661; same symbol 0.063; pool-day 0.000
+
+== q=0.99: events 16348; placebo candidates 1075865 (65.8 per event overall)
+  share of events with NO placebo: same symbol+day+vol bin+ret bin 0.699; same symbol (whole period) 0.026; pool of all symbols same day 0.000
+  median placebo per event: same symbol+day 0; same symbol whole period 12; pool same day 38
+  vol bin 0 (<2x): events 4; no placebo same symbol+day 0.000; same symbol 0.000; pool-day 0.000
+  vol bin 1 (2-4x): events 136; no placebo same symbol+day 0.485; same symbol 0.000; pool-day 0.000
+  vol bin 2 (4-8x): events 2054; no placebo same symbol+day 0.806; same symbol 0.001; pool-day 0.000
+  vol bin 3 (8-16x): events 4419; no placebo same symbol+day 0.859; same symbol 0.008; pool-day 0.000
+  vol bin 4 (>=16x): events 9735; no placebo same symbol+day 0.607; same symbol 0.040; pool-day 0.000

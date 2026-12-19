@@ -1,0 +1,27 @@
+EXT-2 (Jan31-Jun29; rows with valid baseline covariates 78821; symbols 564; time 22s)
+baseline: full-fit coefficients (Jan31-Jun29, to be frozen; natural units) intercept -13.150, log(vol30 bps) +1.375, |rel_t-1|/1000 +0.558
+analysis window days 122 (Feb28-Jun29), rows 63996; baseline quality: AUC 0.862; observed events 1132 vs expected 1050.1 (ratio 1.078)
+F2 distribution: share symbol-days with >=1 k=16 episode in the previous 24h: 0.396; n16 percentiles p50/p75/p90/p99/max: 0/1/3/6/10
+F2 definition chosen by the rule: n16 strictly above daily q80 (share>30%)
+symbol-days in the last 30d before delivery within the analysis window: 1045 (0.0163)
+
+== all analysis rows: rows 63996; residual D two-way 2.88 (symbol-only 2.02, day-only 1.97); m_all 115 k_all 525; rho_sym 0.0089 rho_day 0.00186
+  F1 funding extremity (top quintile of |S24-3bps|): exposed 12828 (0.200); distinct symbols 529; m 24.2; top-5 symbols share of exposed 0.042; k 105; D_exp 1.40
+     exposed share by baseline decile: 0.10 0.11 0.12 0.14 0.14 0.16 0.20 0.23 0.31 0.50; flagged deciles (<5% or >95%): []
+     expected events by baseline model, exposed / unexposed per decile: 1.1/10.0 1.8/14.8 2.7/19.0 3.8/24.1 5.1/31.1 7.6/39.7 12.5/50.9 21.8/71.3 47.4/106.4 289.8/289.2
+     MDE80 (Holm step 1, z-total 3.34) over baseline, MH RR: at D_exp 1.27; at D=1 1.23; stop rule RR>2: continue
+  F2 volume episode: exposed 9679 (0.151); distinct symbols 495; m 19.6; top-5 symbols share of exposed 0.028; k 79; D_exp 1.31
+     exposed share by baseline decile: 0.05 0.08 0.09 0.10 0.13 0.15 0.18 0.21 0.23 0.30; flagged deciles (<5% or >95%): []
+     expected events by baseline model, exposed / unexposed per decile: 0.6/10.5 1.3/15.3 1.9/19.8 2.8/25.1 4.6/31.6 7.3/39.9 11.3/52.1 19.5/73.6 35.1/118.7 170.9/408.1
+     MDE80 (Holm step 1, z-total 3.34) over baseline, MH RR: at D_exp 1.28; at D=1 1.24; stop rule RR>2: continue
+
+== excluding the last 30d before deliveryDate: rows 62951; residual D two-way 2.77 (symbol-only 1.99, day-only 1.85); m_all 115 k_all 516; rho_sym 0.0088 rho_day 0.00165
+  F1 funding extremity (top quintile of |S24-3bps|): exposed 12503 (0.199); distinct symbols 513; m 24.4; top-5 symbols share of exposed 0.043; k 102; D_exp 1.37
+     exposed share by baseline decile: 0.10 0.11 0.12 0.13 0.14 0.16 0.20 0.23 0.30 0.50; flagged deciles (<5% or >95%): []
+     expected events by baseline model, exposed / unexposed per decile: 1.1/9.9 1.8/14.8 2.6/18.8 3.7/23.7 5.0/30.5 7.4/39.1 12.3/50.4 21.0/69.6 45.4/104.6 282.5/283.0
+     MDE80 (Holm step 1, z-total 3.34) over baseline, MH RR: at D_exp 1.27; at D=1 1.23; stop rule RR>2: continue
+  F2 volume episode: exposed 9509 (0.151); distinct symbols 486; m 19.6; top-5 symbols share of exposed 0.029; k 78; D_exp 1.29
+     exposed share by baseline decile: 0.05 0.08 0.09 0.10 0.13 0.16 0.18 0.21 0.23 0.30; flagged deciles (<5% or >95%): []
+     expected events by baseline model, exposed / unexposed per decile: 0.6/10.4 1.3/15.2 1.9/19.6 2.7/24.6 4.5/31.0 7.2/39.3 11.2/51.5 19.1/71.5 34.2/115.8 167.0/398.5
+     MDE80 (Holm step 1, z-total 3.34) over baseline, MH RR: at D_exp 1.28; at D=1 1.24; stop rule RR>2: continue
+Notes (added after the run, same data): (1) The first run diverged numerically (IRLS Newton without step control, coefficients ~1e9, AUC 0.496, all D/MDE inf); this was a code defect, not a spec change: the fit was replaced by standardised covariates with step-halving; no result of the first run is used. (2) F2 counts episodes only where the VOLPKG-1 table has them (gate days): in the analysis window only 31 of 64 282 gate days (0.05%) have a previous day that is not a gate day, so the omission is negligible.

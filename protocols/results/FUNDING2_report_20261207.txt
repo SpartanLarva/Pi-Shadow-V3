@@ -1,0 +1,111 @@
+FUNDING-2 REPORT (Jan31-Jun30 discovery). rows eligible with prior rate: 322694; bps; CI = symbol-cluster bootstrap B=2000 (descriptive); weighting = symbol-day cells; c=cells, s=symbols
+
+1. y_post (1h after settlement vs market) by prior-rate bin: row-weighted vs symbol-day weighted, by interval
+
+  interval ALL
+   bin        rows   row-mean   symbol-day mean [CI symbol]
+   <-2          45978   -13.13     -8.58 [ -10.8,  -6.3] c=14062 s=473
+   [-2,0.5)     64157    -0.71     -0.38 [  -1.6,  +0.8] c=29056 s=491
+   [0.5,1.5)   187814    +1.36     +1.67 [  +0.9,  +2.5] c=47453 s=520
+   [1.5,5)      11545    +8.70     +9.82 [  +5.1, +15.0] c= 5843 s=173
+   [5,10)        7808   +13.18    +12.11 [  +6.2, +17.9] c= 4069 s=143
+   >=10          5392   +12.07    +10.62 [  -0.5, +22.8] c= 2185 s=120
+
+  interval 1h
+   bin        rows   row-mean   symbol-day mean [CI symbol]
+   <-2           8029   -23.02    -41.77 [ -70.3, -21.1] c=  424 s= 56
+   [-2,0.5)       163    -6.01    -17.92 [ -76.5, +45.0] c=   72 s= 38
+   [0.5,1.5)      321   -28.93    -41.49 [-117.1, +28.6] c=   92 s= 37
+   [1.5,5)         88   +79.25    +95.47 [ -24.1,+205.3] c=   45 s= 15
+   [5,10)         150   -36.95     +3.14 [-141.4,+146.2] c=   50 s= 14
+   >=10           763   -22.94     -3.16 [-123.1,+116.1] c=   73 s= 16
+
+  interval 4h
+   bin        rows   row-mean   symbol-day mean [CI symbol]
+   <-2          33940   -11.21     -8.25 [ -11.0,  -5.8] c=11301 s=374
+   [-2,0.5)     44753    +0.31     +1.14 [  -0.6,  +2.8] c=19022 s=384
+   [0.5,1.5)   171268    +1.75     +2.56 [  +1.6,  +3.5] c=38781 s=412
+   [1.5,5)      11301    +8.17     +9.19 [  +4.5, +14.2] c= 5689 s=162
+   [5,10)        7590   +14.39    +12.46 [  +6.4, +17.7] c= 3969 s=136
+   >=10          4592   +17.46    +11.06 [  +0.7, +23.5] c= 2095 s=116
+
+  interval 8h
+   bin        rows   row-mean   symbol-day mean [CI symbol]
+   <-2           3986    -9.70     -6.78 [ -10.8,  -2.8] c= 2436 s=131
+   [-2,0.5)     19238    -3.03     -3.17 [  -4.1,  -2.2] c= 9998 s=150
+   [0.5,1.5)    16218    -2.18     -1.93 [  -3.4,  -0.5] c= 8804 s=333
+   [1.5,5)        156    +6.68     +7.04 [ -22.1, +28.7] c=  124 s= 23
+   [5,10)          67   -13.35    -11.24 [ -39.7,  +6.8] c=   58 s= 15
+   >=10            33   +80.74    +54.64 [  -4.5,+251.4] c=   24 s=  5
+
+2. Paired placebo mid-interval (4h and 8h rows only): y_post(settlement) vs y_mid(same symbol, same prior rate, window in the middle of the interval)
+ bin        rows  y_post sdw             y_mid sdw              DIFF (settlement - mid) sdw [CI symbol]
+ <-2         37801   -7.97 [ -10.3,  -5.7] c=13705 s    -0.12 [  -2.1,  +1.9] c=13705 s    -7.86 [ -10.8,  -5.0] c=13705 s=472
+ [-2,0.5)    63815   -0.34 [  -1.6,  +0.8] c=28957 s    +0.72 [  -0.4,  +1.7] c=28957 s    -1.06 [  -2.7,  +0.5] c=28957 s=491
+ [0.5,1.5)  187050   +1.74 [  +0.9,  +2.6] c=47352 s    +1.10 [  +0.3,  +1.9] c=47352 s    +0.64 [  -0.6,  +1.8] c=47352 s=520
+ [1.5,5)     11432   +9.21 [  +4.6, +14.0] c= 5795 s    +1.30 [  -4.5,  +6.7] c= 5795 s    +7.91 [  +0.9, +15.3] c= 5795 s=172
+ [5,10)       7640  +12.17 [  +6.9, +17.6] c= 4015 s    -8.58 [ -17.0,  -0.1] c= 4015 s   +20.75 [ +10.2, +31.4] c= 4015 s=143
+ >=10         4614  +11.66 [  +1.1, +23.5] c= 2114 s   -14.07 [ -27.7,  -0.7] c= 2114 s   +25.73 [  +9.7, +44.3] c= 2114 s=120
+ ALL        312352   -0.07 [  -0.7,  +0.5] c=58875 s    +0.52 [  +0.0,  +1.0] c=58875 s    -0.58 [  -1.4,  +0.2] c=58875 s=521
+
+3. Prior 8h move vs market (bps) x prior-rate group: y_post / y_mid symbol-day means, cells
+
+  prior-rate group low(<-2)
+   move8h       rows    y_post sdw                 y_mid sdw (4h/8h only)
+   <-50         20780     -1.41 [  -5.0,  +1.9] c= 9143 s    -28.53 [ -34.2, -24.2] c= 8767 s
+   [-50,-10)     4037     +0.41 [  -2.8,  +3.7] c= 3332 s     -5.84 [  -8.4,  -3.4] c= 3134 s
+   [-10,10)      1940     -0.83 [  -6.2,  +4.8] c= 1751 s     -0.22 [  -3.5,  +2.9] c= 1630 s
+   [10,50)       3544     -5.40 [ -11.8,  -0.3] c= 3001 s     +2.74 [  +0.0,  +5.4] c= 2821 s
+   >=50         15677    -25.96 [ -30.3, -21.8] c= 8125 s    +33.89 [ +30.2, +38.0] c= 7777 s
+
+  prior-rate group normal
+   move8h       rows    y_post sdw                 y_mid sdw (4h/8h only)
+   <-50        102752     +8.40 [  +7.2,  +9.5] c=45269 s    -25.08 [ -26.5, -23.7] c=45137 s
+   [-50,-10)    28357     +1.07 [  +0.0,  +2.2] c=21290 s     -3.97 [  -4.7,  -3.1] c=21232 s
+   [-10,10)     13669     -0.26 [  -1.6,  +1.1] c=11836 s     -0.67 [  -2.0,  +0.6] c=11800 s
+   [10,50)      24132     +1.20 [  +0.0,  +2.5] c=19158 s     +2.12 [  +1.2,  +3.1] c=19102 s
+   >=50         83061     -8.55 [  -9.6,  -7.5] c=40316 s    +33.58 [ +31.8, +35.3] c=40196 s
+
+  prior-rate group high(>=1.5)
+   move8h       rows    y_post sdw                 y_mid sdw (4h/8h only)
+   <-50         10404    +24.60 [ +17.9, +31.5] c= 5037 s    -66.01 [ -73.3, -58.9] c= 4961 s
+   [-50,-10)     1181    +10.71 [  +1.2, +19.8] c= 1060 s    -15.72 [ -25.0,  -6.9] c= 1046 s
+   [-10,10)       597    +13.87 [  +2.2, +26.8] c=  568 s     -9.88 [ -22.7,  +0.9] c=  561 s
+   [10,50)       1126     +9.35 [  -3.6, +20.5] c= 1028 s     -3.54 [ -10.6,  +3.5] c= 1017 s
+   >=50         11437     -7.67 [ -12.4,  -2.7] c= 5330 s    +48.58 [ +43.5, +53.9] c= 5261 s
+
+4. Economics, direction "with the crowd" (long if prior r8>=1.5, short if prior r8<-2), bps. net_before_fee = y_post - rate_s (long) / -y_post + rate_s (short), already includes the funding paid at settlement s; fee 10 bps round trip per coin
+
+  interval ALL
+   bin        rows  rate_s mean   net_before_fee sdw [CI symbol]            after 10bps fee
+   <-2         45978    -7.89     +4.43 [  +2.3,  +6.6] c=14062 s=473     -5.57
+   [1.5,5)     11545    +1.75     +8.08 [  +3.2, +12.9] c= 5843 s=173     -1.92
+   [5,10)       7808    +2.86     +9.48 [  +3.3, +15.4] c= 4069 s=143     -0.52
+   >=10         5392    +6.37     +5.76 [  -5.4, +17.7] c= 2185 s=120     -4.24
+
+  interval 4h+8h
+   bin        rows  rate_s mean   net_before_fee sdw [CI symbol]            after 10bps fee
+   <-2         37926    -6.39     +3.83 [  +1.9,  +5.9] c=13715 s=473     -6.17
+   [1.5,5)     11457    +1.76     +7.45 [  +2.9, +12.2] c= 5802 s=172     -2.55
+   [5,10)       7657    +2.89     +9.56 [  +4.3, +15.0] c= 4022 s=143     -0.44
+   >=10         4625    +6.74     +6.61 [  -4.2, +17.9] c= 2119 s=120     -3.39
+
+  interval 1h
+   bin        rows  rate_s mean   net_before_fee sdw [CI symbol]            after 10bps fee
+   <-2          8029   -14.99    +25.78 [  +6.7, +50.3] c=  424 s= 56    +15.78
+   [1.5,5)        88    +0.50    +95.07 [ -32.5,+207.7] c=   45 s= 15    +85.07
+   [5,10)        150    +1.23     +1.86 [-151.4,+147.8] c=   50 s= 14     -8.14
+   >=10          763    +4.12     -7.03 [-127.1,+114.1] c=   73 s= 16    -17.03
+
+5. Concentration, aligned value a = net_before_fee (row level), by bin (all intervals)
+ bin        rows symbols top5 share rows  top5 share of sum(a)  share symbols with mean(a)>0  mean a  mean a w/o top5 contributors  CI symbol (row-weighted)   CI moment
+ <-2         45978    473   0.015            0.348                0.571                +5.24    +3.47                       [  +2.7,  +7.8]       [  +2.7,  +7.6]
+ [1.5,5)     11545    173   0.059            0.321                0.590                +6.95    +5.01                       [  +3.2, +10.8]       [  +2.8, +11.2]
+ [5,10)       7808    143   0.082            0.382                0.580               +10.33    +6.95                       [  +5.1, +15.5]       [  +4.7, +16.0]
+ >=10         5392    120   0.177            1.711                0.508                +5.70    -4.92                       [  -7.8, +19.0]       [  -7.2, +19.8]
+
+MDE80 for 122 days on the symbol-day weighted aligned net (SE from symbol bootstrap, 151 discovery days): 3.08*SE*sqrt(151/122)
+ <-2        mean  +4.43 SE 1.03 MDE80 3.5  symbols 473
+ [1.5,5)    mean  +8.08 SE 2.41 MDE80 8.3  symbols 173
+ [5,10)     mean  +9.48 SE 3.16 MDE80 10.8  symbols 143
+ >=10       mean  +5.76 SE 5.99 MDE80 20.5  symbols 120

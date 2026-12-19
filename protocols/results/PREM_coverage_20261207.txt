@@ -1,0 +1,4 @@
+symbol-months with 5m: 3787 with premium file: 3287 checksum mismatches: 0 (3287 match)
+symbols with NO funding file anywhere: 68 ; of them with premium file in >=1 month: 0 ; symbol-months 407 with premium 0
+premium files: full month rows (rows>=expected-1): 2650 of 3287 ; files with gaps>0: 551 ; total gap breaks 658
+symbol-months with both premium and funding: 3220 ; funding but no premium: 23 ; premium but no funding: 67

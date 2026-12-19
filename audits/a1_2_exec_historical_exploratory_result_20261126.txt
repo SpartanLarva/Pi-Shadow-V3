@@ -1,0 +1,61 @@
+window: signals with entry >= 2026-11-11 08:00 and exit <= 2026-11-26 00:00 UTC (prospective data NOT used): 8083 | quotes start 2026-11-11 07:56:00
+
+=== (1) ineligibility breakdown, by scenario (each signal counted once; reasons listed in order checked; "multiple" = >1 distinct reason) ===
+S=$100: ineligible 7012/8083 (86.7%)
+   single-reason: {'coin: top-book < size': np.int64(1263), 'coin: spread >10bps': np.int64(190), 'feed gap >=60min': np.int64(107)}
+   multiple-reason signals: 5452 | any-mention counts: {'coin: top-book < size': np.int64(4073), 'coin: 7-day history unavailable (feed started inside window)': np.int64(3804), 'BTC: 7-day history unavailable (feed started inside window)': np.int64(3804), 'coin: coverage <90% (gaps)': np.int64(1449), 'BTC: coverage <90% (gaps)': np.int64(1431), 'feed gap >=60min': np.int64(619), 'coin: spread >10bps': np.int64(463)}
+S=$1000: ineligible 7893/8083 (97.6%)
+   single-reason: {'coin: top-book < size': np.int64(2144), 'coin: spread >10bps': np.int64(47), 'feed gap >=60min': np.int64(11)}
+   multiple-reason signals: 5691 | any-mention counts: {'coin: top-book < size': np.int64(7323), 'coin: 7-day history unavailable (feed started inside window)': np.int64(3804), 'BTC: 7-day history unavailable (feed started inside window)': np.int64(3804), 'coin: coverage <90% (gaps)': np.int64(1449), 'BTC: coverage <90% (gaps)': np.int64(1431), 'feed gap >=60min': np.int64(619), 'coin: spread >10bps': np.int64(463)}
+S=$5000: ineligible 8018/8083 (99.2%)
+   single-reason: {'coin: top-book < size': np.int64(2269), 'coin: spread >10bps': np.int64(4), 'feed gap >=60min': np.int64(2)}
+   multiple-reason signals: 5743 | any-mention counts: {'coin: top-book < size': np.int64(7822), 'coin: 7-day history unavailable (feed started inside window)': np.int64(3804), 'BTC: 7-day history unavailable (feed started inside window)': np.int64(3804), 'coin: coverage <90% (gaps)': np.int64(1449), 'BTC: coverage <90% (gaps)': np.int64(1431), 'feed gap >=60min': np.int64(619), 'coin: spread >10bps': np.int64(463)}
+
+=== eligibility rate by entry day, $100 (data-maturity vs structural) ===
+            signals  eligible   rate
+entry                               
+2026-11-11      629         0  0.000
+2026-11-12      300         0  0.000
+2026-11-13      167         0  0.000
+2026-11-14     1709         0  0.000
+2026-11-15      176         0  0.000
+2026-11-16      544         0  0.000
+2026-11-17      290         6  0.021
+2026-11-18      305       136  0.446
+2026-11-19      659         0  0.000
+2026-11-20     1027         0  0.000
+2026-11-21      553       228  0.412
+2026-11-22      729       280  0.384
+2026-11-23      532       212  0.398
+2026-11-24      462       208  0.450
+2026-11-25        1         1  1.000
+
+=== (2)+(4) net economics by size (bps of notional per event; coin leg and BTC hedge leg split; fee ASSUMED 5 bps/fill; extra slippage 0) ===
+(restricted to entries >= 2026-11-18 08:00 so that the 7-day lookback can exist; signals 4112 )
+S=$100: signals 4112 eligible 998 (24.3%) capacity-rejected: same-coin 180, >20 concurrent 718 | no quote at fill 6 | executed 94 on 71 coins
+   gross     7.13 | coin cost    14.55 (fees    10.00, spread     4.55) | hedge cost    10.02 (fees    10.00, BTC spread     0.02) | funding    -2.75 | NET pooled   -14.69 (day-clustered SE    48.21) | equal-coin     5.94 | median   -69.68
+S=$1000: signals 4112 eligible 178 (4.3%) capacity-rejected: same-coin 86, >20 concurrent 17 | no quote at fill 2 | executed 73 on 31 coins
+   gross    46.20 | coin cost    13.74 (fees    10.00, spread     3.74) | hedge cost    10.02 (fees    10.00, BTC spread     0.02) | funding    -2.06 | NET pooled    24.50 (day-clustered SE    42.18) | equal-coin    21.37 | median   -36.08
+S=$5000: signals 4112 eligible 62 (1.5%) capacity-rejected: same-coin 32, >20 concurrent 0 | no quote at fill 0 | executed 30 on 12 coins
+   gross    29.10 | coin cost    12.58 (fees    10.00, spread     2.58) | hedge cost    10.02 (fees    10.00, BTC spread     0.02) | funding    -2.63 | NET pooled     9.13 (day-clustered SE    35.49) | equal-coin    -1.24 | median     6.16
+
+=== (3) break-even additional slippage per fill (4 fills; = net/4) and break-even fee per fill (4 fills; fee ASSUMED 5 bps) ===
+size | net before extra slippage (pooled / equal-coin, bps) | break-even slippage per fill (pooled / equal-coin, bps) | break-even fee per fill (pooled, bps)
+$100  |   -14.69 /     5.94 |  -3.67 /   1.49 |   1.33
+$1000 |    24.50 /    21.37 |   6.13 /   5.34 |  11.13
+$5000 |     9.13 /    -1.24 |   2.28 /  -0.31 |   7.28
+
+=== hedge cost note: hedge cost = ASSUMED fee (2 x 5 bps = 10 bps) + MEASURED BTC half-spreads; the ~10 bps is almost entirely the fee assumption, not a measured execution cost ===
+
+=== (5) capacity curve (same frozen rules; per-size eligibility, execution, net; daily notional = executed/day x size) ===
+ size | eligible% | executed | rejected(cap) | net pooled bps | equal-coin bps | notional/day USD | expected net USD/day (mean x notional; NOT a forecast)
+    50 |    39.7% |       90 |   1534       |   -17.60       |   -17.97       |       1174       |    -1.03
+   100 |    24.3% |       94 |    898       |   -14.69       |     5.94       |       2452       |    -1.80
+   250 |    13.4% |       96 |    451       |   -16.15       |     5.55       |       6261       |    -5.06
+   500 |     8.7% |       92 |    264       |    -7.96       |     1.24       |      12000       |    -4.77
+  1000 |     4.3% |       73 |    103       |    24.50       |    21.37       |      19043       |    23.33
+  2000 |     3.5% |       67 |     78       |    25.60       |    20.92       |      34957       |    44.75
+  5000 |     1.5% |       30 |     32       |     9.13       |    -1.24       |      39130       |    17.87
+ 10000 |     0.9% |       18 |     19       |    12.42       |    -1.39       |      46957       |    29.16
+
+CAVEATS: ~8 days of quotes-qualified signals, clustered at a few market-stress times; one regime; no statistical power; exploratory; fees assumed; slippage beyond half-spread unmeasured; a confirmation requires the prospective blocks of A1.2.

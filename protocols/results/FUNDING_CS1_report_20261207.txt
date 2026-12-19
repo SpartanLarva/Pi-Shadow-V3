@@ -1,0 +1,7 @@
+FUNDING-CS-1 (variance-only; Jan31-Jun29; universe family_v1 ∩ gate days: symbols 565; time 21s)
+days total 150, valid (both legs >=10 with valid label) 150, dropped 0; leg sizes with valid labels: lower min/median/max 104/106/108, upper 31/61/105
+sd of daily spread 206.3 bps; SE of the mean: iid 16.84, weekly clusters 15.62 (22 clusters, n=150); lag-1 autocorr of the centred series -0.048
+SE_122 (weekly clusters) 17.32 bps; MDE80 with t(df=16) factor 3.34: 57.8 bps/day; with z factor 3.08: 53.4 bps/day; iid-SE version t: 62.3
+turnover (membership, signal-based; mean per day): lower leg entered 0.343 exited 0.343; upper leg entered 0.224 exited 0.221
+fee estimate: 5 bps x (entered+exited) per leg, both legs notional 1: 5.66 bps/day; full daily rebalance would be 20 bps/day
+median daily turnover (entered) lower 0.343 upper 0.221; p90 0.419 / 0.345

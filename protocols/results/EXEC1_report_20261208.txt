@@ -1,0 +1,109 @@
+files 2142 D2 symbols 32 of 351
+
+=== ALL: placements 733486, symbols 351, days 24
+buy  TOUCH  : P(fill<=1m)=0.499 P(fill<=5m)=0.738 P(fill<=15m)=0.843 P(fill<=30m)=0.894 | median minute-to-fill among filled(<=30) 0
+buy  THROUGH: P(fill<=1m)=0.363 P(fill<=5m)=0.641 P(fill<=15m)=0.781 P(fill<=30m)=0.851 | median minute-to-fill among filled(<=30) 1
+sell TOUCH  : P(fill<=1m)=0.440 P(fill<=5m)=0.716 P(fill<=15m)=0.823 P(fill<=30m)=0.872 | median minute-to-fill among filled(<=30) 0
+sell THROUGH: P(fill<=1m)=0.289 P(fill<=5m)=0.589 P(fill<=15m)=0.731 P(fill<=30m)=0.803 | median minute-to-fill among filled(<=30) 1
+buy maker markout from limit price (bps, +=good) h=0: -8.54  h=5: -7.93  h=15: -9.27  h=30: -10.89
+buy taker markout from t0 unconditional (bps, gross) h=5: -3.57  h=15: -5.52  h=30: -7.41
+sell maker markout from limit price (bps, +=good) h=0: -7.50  h=5: -6.91  h=15: -5.12  h=30: -3.62
+sell taker markout from t0 unconditional (bps, gross) h=5: -1.72  h=15: +0.23  h=30: +2.12
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +10.28 bps  95% symbol [+9.94,+10.59] day [+10.12,+10.44]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +8.28 bps  95% symbol [+7.96,+8.59] day [+8.13,+8.44]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +6.28 bps  95% symbol [+5.97,+6.58] day [+6.13,+6.43]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +10.27 bps  95% symbol [+9.95,+10.58] day [+10.13,+10.43]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +8.27 bps  95% symbol [+7.98,+8.60] day [+8.13,+8.43]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +6.27 bps  95% symbol [+5.96,+6.60] day [+6.13,+6.43]
+  raw h=15 pooled-sides: maker_net(fee2) -9.27; taker_net same fills -17.49
+  P_TOUCH(fill<=30) buy 0.894 sell 0.872
+
+=== D2: placements 67639, symbols 32, days 24
+buy  TOUCH  : P(fill<=1m)=0.490 P(fill<=5m)=0.716 P(fill<=15m)=0.823 P(fill<=30m)=0.872 | median minute-to-fill among filled(<=30) 0
+buy  THROUGH: P(fill<=1m)=0.417 P(fill<=5m)=0.670 P(fill<=15m)=0.795 P(fill<=30m)=0.853 | median minute-to-fill among filled(<=30) 1
+sell TOUCH  : P(fill<=1m)=0.439 P(fill<=5m)=0.697 P(fill<=15m)=0.805 P(fill<=30m)=0.854 | median minute-to-fill among filled(<=30) 0
+sell THROUGH: P(fill<=1m)=0.345 P(fill<=5m)=0.617 P(fill<=15m)=0.749 P(fill<=30m)=0.811 | median minute-to-fill among filled(<=30) 1
+buy maker markout from limit price (bps, +=good) h=0: -8.15  h=5: -7.47  h=15: -8.66  h=30: -10.40
+buy taker markout from t0 unconditional (bps, gross) h=5: -2.37  h=15: -4.33  h=30: -6.15
+sell maker markout from limit price (bps, +=good) h=0: -7.11  h=5: -6.59  h=15: -4.47  h=30: -3.21
+sell taker markout from t0 unconditional (bps, gross) h=5: -0.77  h=15: +1.18  h=30: +3.01
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +8.14 bps  95% symbol [+7.21,+9.13] day [+8.04,+8.23]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +6.14 bps  95% symbol [+5.21,+7.12] day [+6.05,+6.23]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +4.14 bps  95% symbol [+3.18,+5.16] day [+4.05,+4.23]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +8.14 bps  95% symbol [+7.19,+9.07] day [+8.04,+8.23]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +6.14 bps  95% symbol [+5.22,+7.12] day [+6.04,+6.23]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +4.14 bps  95% symbol [+3.19,+5.11] day [+4.04,+4.23]
+  raw h=15 pooled-sides: maker_net(fee2) -8.75; taker_net same fills -14.97
+  P_TOUCH(fill<=30) buy 0.872 sell 0.854
+
+=== spr<3: placements 224555, symbols 213, days 24
+buy  TOUCH  : P(fill<=1m)=0.531 P(fill<=5m)=0.760 P(fill<=15m)=0.863 P(fill<=30m)=0.907 | median minute-to-fill among filled(<=30) 0
+buy  THROUGH: P(fill<=1m)=0.419 P(fill<=5m)=0.691 P(fill<=15m)=0.820 P(fill<=30m)=0.877 | median minute-to-fill among filled(<=30) 0
+sell TOUCH  : P(fill<=1m)=0.482 P(fill<=5m)=0.740 P(fill<=15m)=0.834 P(fill<=30m)=0.883 | median minute-to-fill among filled(<=30) 0
+sell THROUGH: P(fill<=1m)=0.366 P(fill<=5m)=0.655 P(fill<=15m)=0.775 P(fill<=30m)=0.842 | median minute-to-fill among filled(<=30) 1
+buy maker markout from limit price (bps, +=good) h=0: -9.64  h=5: -10.11  h=15: -10.98  h=30: -16.77
+buy taker markout from t0 unconditional (bps, gross) h=5: -1.77  h=15: -4.38  h=30: -9.36
+sell maker markout from limit price (bps, +=good) h=0: -8.73  h=5: -7.90  h=15: -4.88  h=30: -0.84
+sell taker markout from t0 unconditional (bps, gross) h=5: -0.30  h=15: +2.32  h=30: +7.30
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +7.07 bps  95% symbol [+6.97,+7.16] day [+7.03,+7.08]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +5.07 bps  95% symbol [+4.97,+5.15] day [+5.03,+5.08]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +3.07 bps  95% symbol [+2.98,+3.15] day [+3.03,+3.08]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +7.06 bps  95% symbol [+6.97,+7.16] day [+7.03,+7.08]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +5.06 bps  95% symbol [+4.97,+5.15] day [+5.03,+5.08]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +3.06 bps  95% symbol [+2.97,+3.15] day [+3.03,+3.08]
+  raw h=15 pooled-sides: maker_net(fee2) -9.74; taker_net same fills -14.48
+  P_TOUCH(fill<=30) buy 0.907 sell 0.883
+
+=== spr3-6: placements 241983, symbols 270, days 24
+buy  TOUCH  : P(fill<=1m)=0.516 P(fill<=5m)=0.757 P(fill<=15m)=0.854 P(fill<=30m)=0.900 | median minute-to-fill among filled(<=30) 0
+buy  THROUGH: P(fill<=1m)=0.372 P(fill<=5m)=0.660 P(fill<=15m)=0.795 P(fill<=30m)=0.860 | median minute-to-fill among filled(<=30) 1
+sell TOUCH  : P(fill<=1m)=0.464 P(fill<=5m)=0.729 P(fill<=15m)=0.828 P(fill<=30m)=0.873 | median minute-to-fill among filled(<=30) 0
+sell THROUGH: P(fill<=1m)=0.308 P(fill<=5m)=0.607 P(fill<=15m)=0.739 P(fill<=30m)=0.807 | median minute-to-fill among filled(<=30) 1
+buy maker markout from limit price (bps, +=good) h=0: -13.22  h=5: -18.94  h=15: -20.41  h=30: -24.92
+buy taker markout from t0 unconditional (bps, gross) h=5: -11.90  h=15: -12.22  h=30: -17.62
+sell maker markout from limit price (bps, +=good) h=0: -10.14  h=5: -8.73  h=15: -7.58  h=30: -3.35
+sell taker markout from t0 unconditional (bps, gross) h=5: +7.49  h=15: +7.81  h=30: +13.21
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +9.41 bps  95% symbol [+9.32,+9.49] day [+9.37,+9.44]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +7.41 bps  95% symbol [+7.33,+7.50] day [+7.37,+7.44]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +5.41 bps  95% symbol [+5.33,+5.49] day [+5.37,+5.44]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +9.41 bps  95% symbol [+9.32,+9.49] day [+9.37,+9.43]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +7.41 bps  95% symbol [+7.32,+7.49] day [+7.36,+7.43]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +5.41 bps  95% symbol [+5.32,+5.49] day [+5.37,+5.43]
+  raw h=15 pooled-sides: maker_net(fee2) -9.43; taker_net same fills -16.81
+  P_TOUCH(fill<=30) buy 0.900 sell 0.873
+
+=== spr6-10: placements 191023, symbols 283, days 24
+buy  TOUCH  : P(fill<=1m)=0.486 P(fill<=5m)=0.733 P(fill<=15m)=0.839 P(fill<=30m)=0.891 | median minute-to-fill among filled(<=30) 0
+buy  THROUGH: P(fill<=1m)=0.322 P(fill<=5m)=0.619 P(fill<=15m)=0.763 P(fill<=30m)=0.840 | median minute-to-fill among filled(<=30) 1
+sell TOUCH  : P(fill<=1m)=0.426 P(fill<=5m)=0.707 P(fill<=15m)=0.808 P(fill<=30m)=0.859 | median minute-to-fill among filled(<=30) 1
+sell THROUGH: P(fill<=1m)=0.256 P(fill<=5m)=0.565 P(fill<=15m)=0.705 P(fill<=30m)=0.780 | median minute-to-fill among filled(<=30) 2
+buy maker markout from limit price (bps, +=good) h=0: -11.64  h=5: -17.77  h=15: -20.36  h=30: -25.60
+buy taker markout from t0 unconditional (bps, gross) h=5: -12.46  h=15: -15.54  h=30: -21.08
+sell maker markout from limit price (bps, +=good) h=0: -9.55  h=5: -9.13  h=15: -5.88  h=30: -2.72
+sell taker markout from t0 unconditional (bps, gross) h=5: +4.98  h=15: +8.06  h=30: +13.60
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +12.48 bps  95% symbol [+12.38,+12.57] day [+12.44,+12.53]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +10.48 bps  95% symbol [+10.38,+10.57] day [+10.44,+10.53]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +8.48 bps  95% symbol [+8.38,+8.57] day [+8.44,+8.53]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +12.47 bps  95% symbol [+12.38,+12.57] day [+12.44,+12.53]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +10.47 bps  95% symbol [+10.38,+10.57] day [+10.44,+10.53]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +8.47 bps  95% symbol [+8.37,+8.57] day [+8.44,+8.53]
+  raw h=15 pooled-sides: maker_net(fee2) -8.67; taker_net same fills -19.34
+  P_TOUCH(fill<=30) buy 0.891 sell 0.859
+
+=== spr>10: placements 75925, symbols 226, days 24
+buy  TOUCH  : P(fill<=1m)=0.464 P(fill<=5m)=0.719 P(fill<=15m)=0.830 P(fill<=30m)=0.886 | median minute-to-fill among filled(<=30) 1
+buy  THROUGH: P(fill<=1m)=0.279 P(fill<=5m)=0.574 P(fill<=15m)=0.728 P(fill<=30m)=0.814 | median minute-to-fill among filled(<=30) 2
+sell TOUCH  : P(fill<=1m)=0.370 P(fill<=5m)=0.659 P(fill<=15m)=0.784 P(fill<=30m)=0.835 | median minute-to-fill among filled(<=30) 1
+sell THROUGH: P(fill<=1m)=0.190 P(fill<=5m)=0.489 P(fill<=15m)=0.654 P(fill<=30m)=0.732 | median minute-to-fill among filled(<=30) 3
+buy maker markout from limit price (bps, +=good) h=0: -13.76  h=5: -23.75  h=15: -24.54  h=30: -29.27
+buy taker markout from t0 unconditional (bps, gross) h=5: -20.84  h=15: -24.29  h=30: -30.59
+sell maker markout from limit price (bps, +=good) h=0: -10.57  h=5: -12.86  h=15: -8.49  h=30: -8.07
+sell taker markout from t0 unconditional (bps, gross) h=5: +8.87  h=15: +12.32  h=30: +18.63
+  maker_net - taker_net per FILLED order h=15 fee_maker=0: +16.96 bps  95% symbol [+16.79,+17.15] day [+16.90,+17.09]
+  maker_net - taker_net per FILLED order h=15 fee_maker=2: +14.96 bps  95% symbol [+14.78,+15.15] day [+14.90,+15.09]
+  maker_net - taker_net per FILLED order h=15 fee_maker=4: +12.96 bps  95% symbol [+12.78,+13.15] day [+12.90,+13.09]
+  maker_net - taker_net per FILLED order h=30 fee_maker=0: +16.96 bps  95% symbol [+16.78,+17.15] day [+16.89,+17.09]
+  maker_net - taker_net per FILLED order h=30 fee_maker=2: +14.96 bps  95% symbol [+14.77,+15.15] day [+14.89,+15.09]
+  maker_net - taker_net per FILLED order h=30 fee_maker=4: +12.96 bps  95% symbol [+12.78,+13.15] day [+12.89,+13.08]
+  raw h=15 pooled-sides: maker_net(fee2) -8.80; taker_net same fills -24.17
+  P_TOUCH(fill<=30) buy 0.886 sell 0.835

@@ -1,0 +1,19 @@
+blocks total 218 | first T with >=30 candidates: 2025-04-04 | first T with 40-coin universe: 2025-04-04
+--- TRAIN: blocks 191, universe size median 5 min 0
+  mom_L7    valid(>=30 ranked)   92/191  ranked median 5 min 0
+  vol_L7    valid(>=30 ranked)   92/191  ranked median 5 min 0
+  beta_L7   valid(>=30 ranked)   92/191  ranked median 5 min 0
+  fund_L7   valid(>=30 ranked)   92/191  ranked median 5 min 0
+  mom_L28   valid(>=30 ranked)   92/191  ranked median 5 min 0
+  vol_L28   valid(>=30 ranked)   92/191  ranked median 5 min 0
+  beta_L28  valid(>=30 ranked)   92/191  ranked median 5 min 0
+  fund_L28  valid(>=30 ranked)   92/191  ranked median 5 min 0
+--- VALID: blocks 26, universe size median 40 min 40
+  mom_L7    valid(>=30 ranked)   26/26  ranked median 40 min 40
+  vol_L7    valid(>=30 ranked)   26/26  ranked median 40 min 40
+  beta_L7   valid(>=30 ranked)   26/26  ranked median 40 min 40
+  fund_L7   valid(>=30 ranked)   26/26  ranked median 40 min 40
+  mom_L28   valid(>=30 ranked)   26/26  ranked median 40 min 40
+  vol_L28   valid(>=30 ranked)   26/26  ranked median 40 min 40
+  beta_L28  valid(>=30 ranked)   26/26  ranked median 40 min 40
+  fund_L28  valid(>=30 ranked)   26/26  ranked median 40 min 40

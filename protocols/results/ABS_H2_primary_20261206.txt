@@ -1,0 +1,47 @@
+   q  H  events  with_donor  cells  symbols   T_bps    CI_lo  CI_hi  p_nominal  p_cal  p_cal_holm  reject_alpha_0.025
+0.95  3   87244       85218  35086      519  0.8879  -1.2271 3.0060     0.4132 0.0460      0.1838               False
+0.95 12   87244       85218  35086      519  0.6371  -3.2634 4.3938     0.7447 0.4496      0.4496               False
+0.99  3   16348       15867  10218      503 -1.4354  -7.9393 5.0669     0.6590 0.1209      0.2418               False
+0.99 12   16348       15867  10218      503 -3.0643 -13.8371 7.1433     0.5710 0.0719      0.2158               False
+
+SECONDARY (descriptive, cell-mean T in bps; nominal only):
+  q=0.95 H=3; d: +0.89 (cells 35086); d_raw: +0.86 (cells 35086); d_btc: +1.04 (cells 35086); d30: +0.86 (cells 34142)
+     in_exp0001: T +1.41 bps, events 13883
+     not_in_exp0001: T +0.89 bps, events 71335
+     buy_imb: T +4.03 bps, events 36758
+     sell_imb: T -0.53 bps, events 48460
+     vol bin 0: events 717, no donor 0.0000, T -1.36 bps
+     vol bin 1: events 13299, no donor 0.0002, T +0.68 bps
+     vol bin 2: events 29146, no donor 0.0013, T +1.04 bps
+     vol bin 3: events 21250, no donor 0.0175, T +2.72 bps
+     vol bin 4: events 22832, no donor 0.0707, T -2.29 bps
+  q=0.95 H=12; d: +0.64 (cells 35086); d_raw: +0.55 (cells 35086); d_btc: +0.59 (cells 35086); d30: +0.25 (cells 34142)
+     in_exp0001: T +0.38 bps, events 13883
+     not_in_exp0001: T +0.46 bps, events 71335
+     buy_imb: T +9.63 bps, events 36758
+     sell_imb: T -4.52 bps, events 48460
+     vol bin 0: events 717, no donor 0.0000, T -3.89 bps
+     vol bin 1: events 13299, no donor 0.0002, T +1.30 bps
+     vol bin 2: events 29146, no donor 0.0013, T +2.83 bps
+     vol bin 3: events 21250, no donor 0.0175, T +3.82 bps
+     vol bin 4: events 22832, no donor 0.0707, T -7.66 bps
+  q=0.99 H=3; d: -1.44 (cells 10218); d_raw: -0.90 (cells 10218); d_btc: -1.15 (cells 10218); d30: -0.68 (cells 9301)
+     in_exp0001: T +3.60 bps, events 2825
+     not_in_exp0001: T -2.05 bps, events 13042
+     buy_imb: T +6.43 bps, events 7037
+     sell_imb: T -4.65 bps, events 8830
+     vol bin 0: events 4, no donor 0.0000, T +11.08 bps
+     vol bin 1: events 136, no donor 0.0000, T +4.64 bps
+     vol bin 2: events 2054, no donor 0.0010, T -0.48 bps
+     vol bin 3: events 4419, no donor 0.0088, T +0.36 bps
+     vol bin 4: events 9735, no donor 0.0452, T -2.84 bps
+  q=0.99 H=12; d: -3.06 (cells 10218); d_raw: -2.77 (cells 10218); d_btc: -2.57 (cells 10218); d30: -4.73 (cells 9301)
+     in_exp0001: T +2.30 bps, events 2825
+     not_in_exp0001: T -3.70 bps, events 13042
+     buy_imb: T +12.52 bps, events 7037
+     sell_imb: T -10.23 bps, events 8830
+     vol bin 0: events 4, no donor 0.0000, T -27.88 bps
+     vol bin 1: events 136, no donor 0.0000, T +4.98 bps
+     vol bin 2: events 2054, no donor 0.0010, T +1.39 bps
+     vol bin 3: events 4419, no donor 0.0088, T +0.72 bps
+     vol bin 4: events 9735, no donor 0.0452, T -7.11 bps

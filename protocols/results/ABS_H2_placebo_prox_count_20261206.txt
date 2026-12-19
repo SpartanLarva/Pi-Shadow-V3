@@ -1,0 +1,21 @@
+load_peak 2.8; NO forward returns read; donors: same symbol, same volume bin and return bin, segment 2026-01-31..06-30
+
+== q=0.95: events 87244
+  coverage (>=1 donor): +-30 days incl. same day 0.923; +-30 days, other day only 0.913; whole segment 0.979
+  median donors per event (+-30 d, other day): 7; median distance to nearest other-day donor (days): 2.0; p90 20.0
+  nearest-donor reuse: events with a donor 79676; distinct donor candles 45613; donors used by >1 event 17533 (0.384); max uses 22; share of events whose donor is used by >1 event 0.648
+  vol bin 0 (<2x): events 717; coverage +-30d other-day 1.000; whole segment 1.000; median donors 311
+  vol bin 1 (2-4x): events 13299; coverage +-30d other-day 0.999; whole segment 1.000; median donors 28
+  vol bin 2 (4-8x): events 29146; coverage +-30d other-day 0.993; whole segment 0.999; median donors 10
+  vol bin 3 (8-16x): events 21250; coverage +-30d other-day 0.881; whole segment 0.984; median donors 3
+  vol bin 4 (>=16x): events 22832; coverage +-30d other-day 0.788; whole segment 0.937; median donors 3
+
+== q=0.99: events 16348
+  coverage (>=1 donor): +-30 days incl. same day 0.887; +-30 days, other day only 0.869; whole segment 0.974
+  median donors per event (+-30 d, other day): 4; median distance to nearest other-day donor (days): 4.0; p90 31.0
+  nearest-donor reuse: events with a donor 14214; distinct donor candles 9949; donors used by >1 event 2746 (0.276); max uses 10; share of events whose donor is used by >1 event 0.493
+  vol bin 0 (<2x): events 4; coverage +-30d other-day 1.000; whole segment 1.000; median donors 406
+  vol bin 1 (2-4x): events 136; coverage +-30d other-day 1.000; whole segment 1.000; median donors 43
+  vol bin 2 (4-8x): events 2054; coverage +-30d other-day 0.990; whole segment 0.999; median donors 9
+  vol bin 3 (8-16x): events 4419; coverage +-30d other-day 0.888; whole segment 0.992; median donors 3
+  vol bin 4 (>=16x): events 9735; coverage +-30d other-day 0.834; whole segment 0.960; median donors 4
