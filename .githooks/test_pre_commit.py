@@ -95,7 +95,8 @@ class LinkTests(Fixture):
         self.git('add', 'src.md')
         r = self.hook()
         self.assertEqual(r.returncode, 1)
-        self.assertIn('LINK001 src.md:1 target=t.md', r.stderr)
+        self.assertIn('LINK001 src.md:1', r.stderr)
+        self.assertNotIn('target=', r.stderr)
 
     def test_target_added_in_same_commit_passes_AC04(self):
         self.stage('new/target.md', 't\n')
@@ -126,7 +127,8 @@ class LinkTests(Fixture):
         self.stage('r.md', '[a][1]\n\n[1]: absent.md\n[o](../../outside.md)\n')
         r = self.hook()
         self.assertEqual(r.returncode, 1)
-        self.assertIn('LINK001 r.md:3 target=absent.md', r.stderr)
+        self.assertIn('LINK001 r.md:3', r.stderr)
+        self.assertNotIn('target=', r.stderr)
         self.assertIn('LINK002 r.md:4', r.stderr)
 
     def test_spaces_and_non_ascii_paths_AC10(self):
@@ -136,7 +138,9 @@ class LinkTests(Fixture):
         self.stage('док/писмо номер 1.md', '[a](<липсва файл.md>)\n')
         r = self.hook()
         self.assertEqual(r.returncode, 1)
-        self.assertIn('LINK001 док/писмо номер 1.md:1 target=док/липсва файл.md', r.stderr)
+        self.assertIn('LINK001 док/писмо номер 1.md:1', r.stderr)
+        self.assertNotIn('target=', r.stderr)
+        self.assertNotIn('липсва файл.md', r.stderr)
 
 
 class StagedOnlyTests(Fixture):
