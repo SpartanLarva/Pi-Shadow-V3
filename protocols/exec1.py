@@ -1,13 +1,13 @@
 """EXEC-1: maker execution measurement on raw/quotes_1m (spec protocols/EXEC_1_spec.md). Descriptive, no signal."""
-import glob,os,numpy as np,pandas as pd,sys
-R='<DATA_ROOT>/raw/quotes_1m/'
-fs=[f for f in sorted(glob.glob(R+'20*/20*/*.parquet')) if '2026-11-11'<=os.path.basename(os.path.dirname(f))<='2026-12-04']
-assert all(os.path.basename(os.path.dirname(f))<'2026-12-05' for f in fs)
-Q=pd.concat([pd.read_parquet(f,columns=['timestamp','symbol','spr_bps_med','bid_usd_med','ask_usd_med','mid_last']) for f in fs],ignore_index=True)
+import numpy as np,pandas as pd,sys
+sys.path.insert(0,'<V3_REPO>/data_contract'); import loader
+days=[str(d.date()) for d in pd.date_range('2026-11-11','2026-12-04')]
+Q=loader.load_quotes(days,purpose='EXEC-1 maker execution friction (spread, placement fill) and post-fill mid-price markout measurement; descriptive, no signal',columns=['timestamp','symbol','spr_bps_med','bid_usd_med','ask_usd_med','mid_last'])
+assert days[-1]<'2026-12-05'
 Q['timestamp']=Q.timestamp.dt.tz_convert('UTC').dt.tz_localize(None)
 Q=Q.drop_duplicates(['timestamp','symbol'])
 t_min=Q.timestamp.min().ceil('15min'); t_max=Q.timestamp.max()
-print('files',len(fs),'rows',len(Q),'symbols',Q.symbol.nunique(),'span',Q.timestamp.min(),Q.timestamp.max())
+print('days',len(days),'rows',len(Q),'symbols',Q.symbol.nunique(),'span',Q.timestamp.min(),Q.timestamp.max())
 grid=pd.date_range(Q.timestamp.min().floor('min'),t_max,freq='min'); NG=len(grid)
 H=[0,5,15,30]; NL=[1,5,15,30]; W=30
 rows=[]  # per placement

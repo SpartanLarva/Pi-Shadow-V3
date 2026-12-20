@@ -1,13 +1,14 @@
 """EXEC-1 analysis from the single placements pass (EXEC1_placements parquet). Equal weight per symbol; bootstrap 2000 by symbol and by day via per-group sums (efficient equivalent of resampling)."""
-import numpy as np,pandas as pd,glob,os
+import numpy as np,pandas as pd,sys
 P=pd.read_parquet('protocols/results/EXEC1_placements_20261208.parquet')
-R='<DATA_ROOT>/raw/quotes_1m/'
+sys.path.insert(0,'<V3_REPO>/data_contract'); import loader
+days=[str(d.date()) for d in pd.date_range('2026-11-11','2026-12-04')]
+assert days[-1]<'2026-12-05'
 # D2 set: median spread <=10 and median top-book >=1000 over the sample (descriptive)
-fs=[f for f in sorted(glob.glob(R+'20*/20*/*.parquet')) if '2026-11-11'<=os.path.basename(os.path.dirname(f))<='2026-12-04']
-Q=pd.concat([pd.read_parquet(f,columns=['symbol','spr_bps_med','bid_usd_med','ask_usd_med']) for f in fs])
+Q=loader.load_quotes(days,purpose='EXEC-1 report: D2 set from per-symbol median spread and top-book depth for the execution-friction analysis (spread and depth columns only, no price direction)',columns=['symbol','spr_bps_med','bid_usd_med','ask_usd_med'])
 Q['top']=Q[['bid_usd_med','ask_usd_med']].min(axis=1)
 m=Q.groupby('symbol').agg(s=('spr_bps_med','median'),t=('top','median'))
-d2=set(m[(m.s<=10)&(m.t>=1000)].index); print('files',len(fs),'D2 symbols',len(d2),'of',len(m))
+d2=set(m[(m.s<=10)&(m.t>=1000)].index); print('days',len(days),'D2 symbols',len(d2),'of',len(m))
 P['d2']=P.sym.isin(d2); P['str']=pd.cut(P.spr0,[-1,3,6,10,1e9],labels=['<3','3-6','6-10','>10']).astype(str)
 rng=np.random.default_rng(20261208); NB=2000; H=[0,5,15,30]; NL=[1,5,15,30]
 def eqw_mean(df,x):          # equal weight per symbol of the mean of x (nan ignored)
