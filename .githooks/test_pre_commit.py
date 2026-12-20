@@ -81,7 +81,9 @@ class LinkTests(Fixture):
         self.stage('docs/b.md', 'intro\n[x](nope/gone.md)\n')
         r = self.hook()
         self.assertEqual(r.returncode, 1)
-        self.assertIn('LINK001 docs/b.md:2 target=docs/nope/gone.md', r.stderr)
+        self.assertIn('LINK001 docs/b.md:2', r.stderr)
+        self.assertNotIn('target=', r.stderr)
+        self.assertNotIn('nope/gone.md', r.stderr)
         self.assertNotIn('intro', self.out(r))
 
     def test_target_deleted_in_same_staged_change_fails_AC03(self):
