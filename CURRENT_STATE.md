@@ -141,3 +141,15 @@ The imported records under `history/` are historical evidence as of their own da
 ## 4E. Publication-safety correction (2026-12-20)
 
 A documentation update briefly included the exact Owner-provided local Windows archive path in the public development branch, contrary to `PISHADOW_V3.md` §6. The exact path has been removed from the current contents of the recovery review and this state document; the location is now described generically. The earlier commit remains in public Git history and may persist in clones/caches. No history rewrite was performed. This is a confirmed accidental disclosure of a local filesystem path, not an authentication secret. Further remediation is reserved for the Owner; see the DL-024 review.
+
+
+## 4F. DL-024 bounded security and publication review (2026-12-20)
+
+- Review: [REPO-IMPORT-001-SECURITY-PUBLICATION-REVIEW.md](reviews/REPO-IMPORT-001-SECURITY-PUBLICATION-REVIEW.md), completed on `development/v3-build` at `46f3acc36e954731f61004270c9afeff5ecb536e`.
+- **Owner decision required:** commit `d2a792d0c91fdda18496d90893dabaf1e8220893` briefly published the exact Owner-provided local Windows path in two new documents, contrary to `PISHADOW_V3.md` §6. Corrective commits `6188297958c50dd449473fdb482134ad04a9794c` and `46f3acc36e954731f61004270c9afeff5ecb536e` removed it from current file contents. The earlier commit remains in public history and may persist in clones/caches. No history rewrite was performed. The disclosure was a local filesystem path, not an authentication secret. Further remediation is reserved to the Owner.
+- GitHub confirms the repository is public and forking is enabled. This is consistent with DL-022; public history is treated as persistent. The 403 imported historical records remain under the DL-015 byte-for-byte exception; no historical file was altered.
+- GitHub reports `main.protected = false` and an empty rulesets list. Application of DL-025 protections remains deferred by the Owner. No repository setting was changed. Collaborator roster is NOT VERIFIED because the connected read interface did not expose it.
+- The active branch tree contained no recognized dependency manifest/lockfile and no `.github/` workflows. Dependency versions and automated CI/dependency checks therefore remain NOT VERIFIED.
+- Six targeted credential-pattern searches returned no matches on default `main`; this does not cover the active branch or full Git history. Secret-scanning status and exhaustive absence of secrets remain NOT VERIFIED because the alert view was not available through the connected read interface.
+- Sampled data-bearing CSV rows contained symbol/time classifications, source metadata and aggregated experiment statistics; no raw OHLC rows, trading positions or account balances appeared in the samples. This was not a full data-file audit.
+- **DL-024 review completed with limitations; repository is not certified free of publication or supply-chain risk.** The bounded review does not replace the final pre-deployment security check. Human Approval remains the sole production gate.
