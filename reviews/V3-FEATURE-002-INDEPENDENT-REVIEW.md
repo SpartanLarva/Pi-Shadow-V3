@@ -32,7 +32,7 @@ The implementation meets the bounded extraction task. It adds one pure True Rang
    PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -v -p no:cacheprovider protocols/test_exp0001_tr_atr.py
    ```
    Result: **16 passed in 0.36s**. Environment: Python 3.13.5, pytest 9.0.2, Linux. This is a rerun of the source contents retrieved from the reviewed GitHub commit; it is not a run in Claude's checkout. Claude separately reports 16 passed in 0.16s under Python 3.13.18, NumPy 2.5.3 and pytest 9.1.1.
-8. The complete source diff contains no modification to `exp0001_g_selection.py`, `exp0001_events.py`, `exp0001_power_table.py`, or any result artifact. The branch diff from the task base contains only the two source/test additions and the separate Channel B report.
+8. The complete source diff contains no modification to `exp0001_g_selection.py`, `exp0001_events.py`, `exp0001_power_table.py`, or any result artifact. At the implementation/report review checkpoint, the branch diff from the task base contained only the two source/test additions and the separate Channel B report. The later commits in this branch add this independent review and update only `NEXT_ACTIONS.md` and `CURRENT_STATE.md`.
 9. GitHub comparison confirms `main` remains exactly at `33539df3df07e23677f595a26a7f7ab9a1d2b0b7`; no commit from this task was published to `main`.
 
 ## Limitations and qualifications
