@@ -1,6 +1,6 @@
 # V3 Phase 1B, step 1: Registry/Ledger (pure code + append-only store)
 
-Status: implemented, tested, NOT committed, awaiting independent review. No broker, transport, OS users/groups, systemd, sudoers,
+Status: implemented and committed to `development/v3-build`. Tests and a measurement harness are present; their execution was not independently re-run in the 2026-12-20 E2-D04 source review. No broker, transport, OS users/groups, systemd, sudoers,
 launcher, loader migration or protected-data reads. Old `registry/hypotheses.jsonl`, `registry/access_log.jsonl`, `data_contract/loader.py`,
 `access_policy.py`, `registry_contract.py` are unchanged.
 
@@ -68,7 +68,7 @@ and return the head). Round-2 review fixes:
 - **`expose()`** validates every generated record (corr_ids against state and each other, rules, size) before the first append; a collision writes nothing.
 - **strict_json** rejects lone UTF-16 surrogates in keys and values (parse and canonical); valid surrogate pairs and escaped separators are covered by tests.
 A COMPLETE line that fails parse/hash/chain/rules is never repaired: `LedgerDegraded`. File replaced, removed or shrunk while open: `LedgerDegraded`.
-`load_state` is a read-only snapshot (no lock, no writes).
+`load_state` is a read-only snapshot: it takes a shared `flock`, checks the uncertain-write marker while holding the lock, and writes no ledger data.
 
 ## Measurements (see `measure_ledger_v3.py`; `LEDGER_MEASURE_DIR` selects the filesystem)
 - 8 processes x 25 racing registrations for ONE interval across 4 sources: 1 winner, 199 `HOLDOUT_CONFLICT`, 0 other; 160/160 disjoint registrations succeed; chain contiguous and valid.
