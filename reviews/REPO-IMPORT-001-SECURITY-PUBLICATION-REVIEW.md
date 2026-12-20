@@ -73,7 +73,7 @@ Sampled rows from `audits/vision_vs_raw_20261205_discrepant_sample.csv`, `data_c
 
 | Finding | Current disposition | Owner action |
 |---|---|---|
-| F1 — local path in public history | Current files scrubbed; prior public commit remains | **Decision required:** accept residual historical exposure or explicitly authorize a defined history-remediation action |
+| F1 — local path in public history | Current files scrubbed; prior public commit remains | Owner accepted residual exposure under DL-026; no history rewrite or destructive remediation authorized |
 | F2 — public repo / historical records | Consistent with DL-015 and DL-022 | No change in this review |
 | F3 — `main` unprotected | Known and deferred under DL-025 | Owner applies minimal settings later; verify after application |
 | F4 — no dependency inventory / CI | Assessment not possible from repository manifests | Consider separately when implementation scope warrants it; no task created here |
