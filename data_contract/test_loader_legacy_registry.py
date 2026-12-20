@@ -214,10 +214,23 @@ def test_last_matching_legacy_record_wins(env):
     assert 'not in allowed_months' in str(e.value)
 
 
-def test_blank_lines_hold_no_record_and_are_ignored(env):
-    _put_data(env, GUARDED)
-    _registry(env, '', _legacy(env), '   ', '')
-    assert len(loader.load(SYM, [GUARDED], 'H1')) == 2
+@pytest.mark.parametrize('lines,n', [(('',), 1), (('   ',), 1), (('\t',), 1), (('', 'LEGACY'), 1), (('LEGACY', ''), 2), (('LEGACY', '   '), 2),
+                                     (('   ', 'LEGACY'), 1), (('LEGACY', '\t ', 'LEGACY'), 2)],
+                         ids=['empty', 'spaces', 'tab', 'empty-before', 'empty-after', 'spaces-after', 'spaces-before', 'spaces-between'])
+@pytest.mark.parametrize('fn', sorted(CALLS))
+def test_blank_and_whitespace_lines_denied_and_logged_once(env, no_disk, fn, lines, n):
+    _registry(env, *[_legacy(env) if x == 'LEGACY' else x for x in lines])
+    reason = _assert_one_denial(env, fn)
+    assert 'registry line %d is blank or whitespace-only' % n in reason
+
+
+def test_blank_line_does_not_affect_unguarded_months(env):
+    _put_data(env, OPEN)
+    _registry(env, '', '   ', _legacy(env))
+    assert len(CALLS['load'](OPEN, None)) == 2
+    assert len(CALLS['load_funding'](OPEN, None)) == 2
+    assert len(CALLS['load_premium'](OPEN, None)) == 2
+    assert all(r['allowed'] is True for r in _log(env)) and len(_log(env)) == 3
 
 
 def test_missing_registry_file_still_means_not_registered(env, no_disk):

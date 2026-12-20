@@ -40,16 +40,16 @@ def _terr_rows(x,keep):
     y=x[x.symbol.isin(ok)]; return y,len(x)-len(y)
 _LEGACY_KEYS=(('id',str),('file',str),('sha256',str),('allowed_months',list))
 def _legacy_registry(hid,rec):
-    """Legacy guard only (V3-ACCESS-002): the records of registry/hypotheses.jsonl. Every non-blank line must be a legacy hypothesis record
+    """Legacy guard only (V3-ACCESS-002): the records of registry/hypotheses.jsonl. Every line must be a legacy hypothesis record
     ({id,file,sha256,allowed_months,...} and no 'schema' key). Non-JSON text, a non-object value, a registry/v2 record, a registry/v3 envelope or any other
-    shape is NEVER skipped, translated or interpreted: it is a logged denial of the guarded request. Blank lines hold no record and are ignored."""
+    shape is NEVER skipped, translated or interpreted: it is a logged denial of the guarded request. A blank or whitespace-only line is not a JSON record either and is denied the same way."""
     p=os.path.join(REG,'hypotheses.jsonl')
     if not os.path.exists(p): return []
     out=[]
     try:
         with open(p) as f:
             for n,l in enumerate(f,1):
-                if not l.strip(): continue
+                if not l.strip(): _deny(rec,'registry line %d is blank or whitespace-only: not a JSON record, guarded access is denied (legacy guard does not interpret it)'%n)
                 try: x=json.loads(l)
                 except (ValueError,RecursionError): _deny(rec,'registry line %d is not valid JSON: guarded access is denied (legacy guard does not interpret it)'%n)
                 if not isinstance(x,dict): _deny(rec,'registry line %d is not a JSON object: guarded access is denied (legacy guard does not interpret it)'%n)
