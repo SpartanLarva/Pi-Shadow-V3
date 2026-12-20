@@ -3,7 +3,7 @@
 **Review date:** 2026-12-20  
 **Repository/ref reviewed:** `SpartanLarva/Pi-Shadow-V3`, `development/v3-build` at `46f3acc36e954731f61004270c9afeff5ecb536e`; public default branch `main` at `33539df3df07e23677f595a26a7f7ab9a1d2b0b7`  
 **Authority:** Owner-approved DL-024; publication rules in `PISHADOW_V3.md` §6; DL-015, DL-022 and DL-025  
-**Disposition:** **REVIEW COMPLETE WITH LIMITATIONS — OWNER DECISION REQUIRED FOR CONFIRMED PUBLIC-HISTORY DISCLOSURE.**
+**Disposition:** **REVIEW COMPLETE WITH LIMITATIONS — OWNER ACCEPTED RESIDUAL PUBLIC-HISTORY EXPOSURE UNDER DL-026; NO HISTORY REWRITE AUTHORIZED.**
 
 ## 1. Scope and method
 
@@ -82,6 +82,11 @@ Sampled rows from `audits/vision_vs_raw_20261205_discrepant_sample.csv`, `data_c
 
 ## 4. Overall conclusion
 
-The bounded review is complete, but the repository is **not certified free of publication or supply-chain risk**. The most immediate confirmed issue is F1: a private local path entered one public commit and remains in public Git history despite correction of current files. The Owner must decide whether to accept that residual exposure or authorize a specific remediation. No history rewrite, repository deletion, access-setting change, secret rotation, dependency installation or production action is authorized by this review.
+The bounded review is complete, but the repository is **not certified free of publication or supply-chain risk**. The most immediate confirmed issue is F1: a private local path entered one public commit and remains in public Git history despite correction of current files. The Owner accepted that residual exposure under DL-026 on 2026-12-20. The current-file correction stands. No history rewrite, force-push or repository deletion is authorized. No access-setting change, secret rotation, dependency installation or production action was performed by this review.
 
 The review does not replace the required final pre-deployment security check for material changes made after this date. Human Approval remains the sole production gate.
+
+
+## 5. Owner disposition
+
+On 2026-12-20 the Owner explicitly accepted the residual public-history exposure described in F1 and agreed with the recommendation to leave Git history unchanged. This is recorded as DL-026. The current-document corrections remain in place. No history rewrite, force-push, repository deletion or destructive remediation is authorized. The acceptance does not relax the publication rules for future commits.
