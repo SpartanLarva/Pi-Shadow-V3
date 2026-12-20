@@ -136,3 +136,8 @@ The imported records under `history/` are historical evidence as of their own da
 - Under DL-023, the five unrecovered manifest-listed versions and two missing references are closed as **UNRECOVERABLE WITHIN THE TWO AUTHORIZED BOUNDED SEARCH LOCATIONS**. This does not claim global absence: alternate-name copies and unrelated-file content hashes were not searched. Historical manifests, registers, provenance and all imported files remain unchanged.
 - The five recovered manifest-listed copies are additional historical evidence only; they do not authorize replacement of imported files or alteration of historical records.
 - The Owner-held search did not modify Lab, Production, source code, manifests or registers. The only remaining part of NEXT_ACTIONS #7 is the bounded DL-024 security/publication review.
+
+
+## 4E. Publication-safety correction (2026-12-20)
+
+A documentation update briefly included the exact Owner-provided local Windows archive path in the public development branch, contrary to `PISHADOW_V3.md` §6. The exact path has been removed from the current contents of the recovery review and this state document; the location is now described generically. The earlier commit remains in public Git history and may persist in clones/caches. No history rewrite was performed. This is a confirmed accidental disclosure of a local filesystem path, not an authentication secret. Further remediation is reserved for the Owner; see the DL-024 review.
