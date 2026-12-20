@@ -108,3 +108,11 @@ The imported records under `history/` are historical evidence as of their own da
 - **Public/private lifecycle (DL-022):** the public GitHub repository is the temporary V3 communication and development workspace. After V3 is finalized and deployed, the private environment becomes the authoritative record of the released system. The public repository is to be deleted only after a verified handover of final source, required Git history, documentation, evidence and release record. No deletion is authorized now; third-party clones and caches may persist.
 - **Historical import material and missing evidence (DL-023):** review `New Text Document.md` (identified by the Owner as the first ChatGPT conversation about building the system) and the four ZIP packages for selective V3 relevance. Search for the five manifest hash-conflict sources and two missing manifest references on Lab read-only first, then in Owner-held computer copies. If absent, mark them unrecoverable and close active recovery work; preserve historical manifests, registers and lineage unchanged.
 - **Security/publication review (DL-024):** a bounded, proportionate review is authorized. It is not a penetration test or broad host audit and does not authorize Lab/Production changes or deployment. Human Approval remains the sole production gate.
+
+
+## 4B. Owner decision on minimal protection of public `main` (DL-025, 2026-12-20)
+
+- The Owner approved only two protections: prevent deletion of `main` and prevent force-pushes to `main`.
+- No required CI/status checks, review-count requirement or heavier workflow gate is approved.
+- Current GitHub evidence: repository rulesets endpoint returned an empty list; branch listing reports `main` as `protected: false`. Direct branch-protection details returned HTTP 403 to the connected integration, so existing detailed settings could not be inspected.
+- **Application NOT DONE.** The available GitHub connector exposes read-only ruleset/branch-protection inspection and has no write operation for these repository settings. Do not represent the branch as protected until an authorized GitHub settings action succeeds and a fresh read confirms it.
