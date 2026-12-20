@@ -204,8 +204,6 @@ def run():
     findings = sorted(set(findings), key=lambda f: (f[0], f[1], f[2], f[3] or ''))
     for path, no, rid, target in findings:
         msg = '%s %s:%d' % (rid, safe(path), no)
-        if target is not None:
-            msg += ' target=%s' % safe(target)
         sys.stderr.write('pre-commit: ' + msg + '\n')
     if findings:
         sys.stderr.write('pre-commit: %d finding(s); commit blocked (staged state only; values are never printed).\n'
