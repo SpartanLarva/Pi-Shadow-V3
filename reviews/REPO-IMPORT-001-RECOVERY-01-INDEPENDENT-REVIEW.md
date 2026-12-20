@@ -93,3 +93,10 @@ The five recovered manifest-listed versions are additional historical evidence o
 ## 6. Remaining work
 
 The DL-023 source-recovery stage is closed within its stated search scope. The only remaining part of NEXT_ACTIONS item #7 is the bounded security/publication review authorized by DL-024. No code, Lab, Production, manifest or historical-register changes were made by the Owner-held search.
+
+
+## 7. DL-024 publication-safety incident — corrective disclosure
+
+A documentation update in commit `d2a792d0c91fdda18496d90893dabaf1e8220893` inadvertently included the exact local Windows archive path supplied by the Owner. This violated `PISHADOW_V3.md` §6, which prohibits publishing private-machine filesystem paths in new documents. The path has been removed from the current review and state-document contents by a corrective commit.
+
+**Residual exposure:** the earlier commit remains in public Git history and may be present in clones/caches. No history rewrite or repository deletion was performed. This is a confirmed, limited accidental disclosure of a local filesystem path; no authentication secret was included in that path. The Owner must decide whether any additional external remediation is warranted. The incident is not treated as resolved merely because the current file contents are corrected.
