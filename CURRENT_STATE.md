@@ -65,11 +65,12 @@
 - `docs/V3_PHASE_1B_LEDGER.md` was corrected: it now reflects that the library is committed on `development/v3-build`, and that `load_state()` uses a shared flock while remaining read-only. Tests/measurements were not rerun in this review.
 - No code, tests, Lab, runtime, DB, `/proc`, permissions, systemd manager or Production state was changed or inspected. E2-D04/G0/G0-VAL-E2 remain OPEN; D6.6b and pre-start Ledger append remain NOT APPROVED.
 
-## 1C. Collector sequencing and next V3 core thread (2026-12-20)
+## 1C. Collector sequencing and V3 access-control thread (2026-12-20)
 
 - **Collector sequencing — Owner-accepted [DL-027](DECISION_LOG.md):** do not migrate V2-derived collectors in advance. Continue V3 independently; when a concrete V3 capability requires a specific collector, review it against the then-defined requirements and adapt/integrate it once. DL-020 eligibility restrictions remain unchanged: only reviewed/adapted collectors may migrate; no V2 readers, workers, downstream/runtime components.
-- **Next active task:** [V3-ACCESS-001](handoffs/chatgpt_to_claude/V3-ACCESS-001_2026-12-20_registry-loader-integration-review.md), tracked as NEXT_ACTIONS #28. It is an evidence-only source/dataflow review of the gap between the existing `registry/v2` contract / Phase 1A policy and actual V3 loader calls. No code, tests, registry/data, Lab or Production changes are authorized by this task.
-- **Recovery checkpoint:** this task was issued against `development/v3-build` at parent commit `9f01877415d3d0812c718bb2622b04c3275aa4f1`. The live runtime and any external/manual loader invocations remain NOT VERIFIED.
+- **V3-ACCESS-001 — COMPLETE:** Claude's evidence-only report is [V3-ACCESS-001-REPORT.md](handoffs/claude_to_chatgpt/V3-ACCESS-001-REPORT.md), report commit `060af08cafca2d2f4e735c99053d32fcaf39ed0c`, reviewing source ref `0c0e7ba505f32c4911dc5fa69b51772fe6581df5`. Independent review is [V3-ACCESS-001-INDEPENDENT-REVIEW.md](reviews/V3-ACCESS-001-INDEPENDENT-REVIEW.md): **ACCEPTED — PASS WITH LIMITATIONS**. The loader currently uses the legacy registry format; Phase 1A policy and registry/v2 are not wired into active loader calls. The four Owner-reserved authorization decisions remain unresolved; no policy wiring is approved.
+- **Next active task:** [V3-ACCESS-002](handoffs/chatgpt_to_claude/V3-ACCESS-002_2026-12-20_logged-fail-closed-legacy-registry.md), tracked as NEXT_ACTIONS #29. Harden the existing legacy `_check` so malformed/non-legacy registry lines on guarded requests produce an explicit logged denial. Synthetic temporary-registry tests only; preserve valid legacy behavior and the unconditional territory invariant. No policy wiring, new persistence, Lab or Production work.
+- **Recovery checkpoint:** V3-ACCESS-001 review and V3-ACCESS-002 task were recorded on `development/v3-build`; latest verified state-document update follows the task issuance. The live runtime, actual external registry contents and any external/manual loader invocations remain NOT VERIFIED.
 
 ## 2. Project and E2-D04 sub-thread
 
