@@ -7,6 +7,7 @@ import sys, os, numpy as np, pandas as pd
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import exp0001_common as C
+from exp0001_tr_atr import tr_atr14
 CAND=[m*10.0**k for k in range(3,-10,-1) for m in (5,2,1)]
 def derive(p):
     p=np.unique(p[np.isfinite(p)&(p>0)])
@@ -20,8 +21,7 @@ def work(sym):
     if d is None: return []
     ts=pd.to_datetime(d.open_time,unit='ms'); day=ts.dt.floor('D').values.astype('datetime64[D]')
     o,h,l,c,v=[d[x].to_numpy(float) for x in ('open','high','low','close','volume')]
-    pc=np.concatenate([[c[0]],c[:-1]]); tr=np.maximum(h-l,np.maximum(np.abs(h-pc),np.abs(l-pc)))
-    atr=np.convolve(tr,np.ones(14)/14,mode='full')[:len(tr)]
+    _,atr=tr_atr14(h,l,c)
     out=[]
     days=np.arange(np.datetime64('2026-01-31'),np.datetime64('2026-07-01'))
     for dd in days:

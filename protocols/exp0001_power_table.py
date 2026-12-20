@@ -5,6 +5,7 @@ import sys, os, numpy as np, pandas as pd
 from multiprocessing import Pool
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import exp0001_common as C
+from exp0001_tr_atr import tr_atr14
 from exp0001_g_selection import derive
 G=10; H=12; COOL=12; WS=(2016,8640); QS=(0.05,0.10,0.20); SL=300000
 def work(sym):
@@ -13,8 +14,7 @@ def work(sym):
     ot=d.open_time.to_numpy('int64'); slot=ot//SL
     o,h,l,c,v,tb=[d[x].to_numpy(float) for x in ('open','high','low','close','volume','taker_buy_volume')]
     day=(ot//86400000).astype('int64')
-    pc=np.concatenate([[c[0]],c[:-1]]); tr=np.maximum(h-l,np.maximum(np.abs(h-pc),np.abs(l-pc)))
-    atr=np.convolve(tr,np.ones(14)/14,mode='full')[:len(tr)]
+    _,atr=tr_atr14(h,l,c)
     hour=((ot//3600000)%24).astype(int); wk=(((ot//86400000)+3)%7>=5).astype(float)  # 1970-01-01 is Thu: (day+3)%7 -> Mon=0, Sat=5, Sun=6
     d0=np.datetime64('2026-01-31').astype('datetime64[D]').astype(int)
     rows={}; prev_tick=None; tick_since=None; last_ev={}
