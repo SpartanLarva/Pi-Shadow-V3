@@ -16,8 +16,10 @@ URL-scheme links, "//" links, "#anchor"-only links and "/"-rooted links are igno
 anchors are not validated. Only Markdown files staged in this commit are checked; an unchanged Markdown file that links to
 a file deleted in this commit is NOT detected. Secret scanning looks at ADDED lines of staged text diffs only, with a
 narrow pattern set and a placeholder filter; it is not comprehensive secret detection.
-Diagnostics contain rule ID, path, line number (and the link target path for LINK rules). Matched values and source
-text are never printed. No network access; no files are modified; nothing is staged, committed or fixed.
+Diagnostics contain only the rule ID, the staged file path and the line number, one per finding as
+"pre-commit: <RULE> <path>:<line>", plus a summary count; link target paths, matched values and source text are never
+printed. Errors print "pre-commit: ERR001 <short reason>; commit blocked (fail closed)." with no file content.
+No network access; no files are modified; nothing is staged, committed or fixed.
 """
 import os
 import posixpath
