@@ -102,3 +102,9 @@ Accepted Owner decisions are listed in [DECISION_LOG.md](DECISION_LOG.md).
 ## 6. Where the history lives
 
 The imported records under `history/` are historical evidence as of their own dates. This repository does not re-assert any status inside them. 6 of the 409 examined source files were not imported (see the provenance register). The Master Continuity `R10.25` in the import is the latest authority record found; `CURRENT_STATE.md` sections above remain a separate transcription layer. Runtime and production state: `UNKNOWN`.
+
+## 4A. Owner decisions on repository lifecycle and REPO-IMPORT-001 (2026-12-20)
+
+- **Public/private lifecycle (DL-022):** the public GitHub repository is the temporary V3 communication and development workspace. After V3 is finalized and deployed, the private environment becomes the authoritative record of the released system. The public repository is to be deleted only after a verified handover of final source, required Git history, documentation, evidence and release record. No deletion is authorized now; third-party clones and caches may persist.
+- **Historical import material and missing evidence (DL-023):** review `New Text Document.md` (identified by the Owner as the first ChatGPT conversation about building the system) and the four ZIP packages for selective V3 relevance. Search for the five manifest hash-conflict sources and two missing manifest references on Lab read-only first, then in Owner-held computer copies. If absent, mark them unrecoverable and close active recovery work; preserve historical manifests, registers and lineage unchanged.
+- **Security/publication review (DL-024):** a bounded, proportionate review is authorized. It is not a penetration test or broad host audit and does not authorize Lab/Production changes or deployment. Human Approval remains the sole production gate.
