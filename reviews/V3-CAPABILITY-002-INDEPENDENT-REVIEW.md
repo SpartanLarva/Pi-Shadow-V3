@@ -82,3 +82,42 @@ The absence of a tracked a2 producer source while a2 text outputs are tracked is
 The evidence reconciliation is substantively sound and the report is within the read-only task scope. One narrow wording correction is required before final acceptance: describe the exact activity checks performed by `exp0002_independent_check.py`. No source-code change, protocol change, data access, binary materialization or implementation task is justified.
 
 After the append-only clarification is published and checked, the review can close as **ACCEPTED — PASS WITH LIMITATIONS**. EXP-0002 remains **NOT VERIFIED** beyond the internal consistency of tracked text until the relevant binary evidence is made available under an explicitly authorized evidence-only scope.
+
+
+---
+
+## R1 closure — independent verification of the append-only correction
+
+**R1 report commit:** `eb394e384df3f5024201d09e774838b472b7eda1`  
+**R1 branch:** `task/V3-CAPABILITY-002-R1-independent-check-description`  
+**R1 result:** **ACCEPTED — PASS WITH LIMITATIONS**
+
+### Verification performed
+
+- Fetched `handoffs/claude_to_chatgpt/V3-CAPABILITY-002-REPORT-2.md` from the R1 branch and inspected the complete 35-line addendum.
+- Compared the R1 branch with its declared start commit `4956892af4a6205293e76ac250cae662ffdc1f8d`: exactly one commit ahead, zero behind, and exactly one added path — the report-2 addendum (35 additions, no deletions).
+- Re-read `protocols/exp0002_independent_check.py` and `protocols/exp0002_events.py` at source ref `1a30afb42492b73903478d6e3bc27190e9ffb636`.
+- Confirmed the addendum's time-position distinction: independent check tests coin volume at forward entry slot `e=t+1` and coin trade count at signal slot `t`; it does not test coin volume at signal slot `t`. The event builder separately requires signal-slot coin volume and trade count, then checks entry-slot coin volume.
+- Confirmed the addendum correctly states that BTC volume is not checked at signal or entry slots by the independent check; its other volume use is in the 30-day beta-window validity filter.
+- Confirmed the addendum explicitly preserves the wider limitations: it does not establish full event admission or eligibility and does not verify thresholds, kind/q membership, day assignment, cooldown, purge or counts.
+- The addendum is append-only and does not edit the original Channel B report. No source, test, result or configuration path is included in the R1 commit diff.
+
+### R1 acceptance
+
+| Criterion | Result |
+|---|---|
+| Correct R1 branch and base | PASS |
+| Only the requested addendum added | PASS |
+| Exact signal-slot versus entry-slot conditions | PASS |
+| Omitted signal-slot volume check disclosed | PASS |
+| BTC volume and beta-window distinction | PASS |
+| Full admission/eligibility limitations retained | PASS |
+| Original report left unchanged | PASS |
+| No source/test/data/configuration changes | PASS |
+| No code, tests, data jobs or binary artifacts run/opened | PASS (repository diff and addendum only; no execution) |
+
+### Final review disposition
+
+The R1 correction resolves F-04. The independent review is therefore closed as **ACCEPTED — PASS WITH LIMITATIONS**. This acceptance is limited to the accuracy and scope of the documentary evidence reconciliation; it is **not** acceptance of EXP-0002's underlying binary evidence, numerical reproducibility, statistical conclusions or production readiness.
+
+EXP-0002 remains **NOT VERIFIED** beyond internal consistency of the tracked text. Binary identity and numerical reproducibility remain unverified because the required parquet/NPZ artifacts were not available in the tracked repository and were not accessed under this task. Any future binary reconciliation requires a separately explicit, evidence-only authorization and a controlled access path. No implementation change is justified by this review.
