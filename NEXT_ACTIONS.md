@@ -50,7 +50,7 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 
 ## Recommended next highest-priority task
 
-The next unresolved action is the Owner-reserved source-access decision identified in Draft 09 §4.9.6: provide primary statistical sources S1–S7 or explicitly authorize their external retrieval. Until that decision is made, a theory-assessment task requiring those sources is blocked. R9 is DONE — PASS WITH LIMITATIONS; no p-value object is selected and no formal T-FWER guarantee is established.
+The next active work is #45, a bounded comparison of possible repairs to N and C and alternative candidates against the P1 conditional-validity premise. It uses only repository evidence and the already retrieved S1–S7 sources; it does not select or implement a p-value. The source review found no current p-value object proven conditionally super-uniform. The Owner retains all inferential-method selection and other DL-030-reserved decisions.
 
 ## Not scheduled
 
