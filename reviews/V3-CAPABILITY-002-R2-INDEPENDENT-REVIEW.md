@@ -64,3 +64,14 @@ The claims about Lab read-only access and no execution are based on Claude's rep
 - Require an append-only clarification for F-01; do not rewrite the original R2 report.
 - Do not mark the EXP-0002 binary evidence chain fully reconciled. The Parquet content aggregates remain NOT VERIFIED and the a1 calibration mismatch remains unresolved.
 - No source-code, data, protocol, test, production or Lab action is authorized by this review.
+
+
+## R3 closure — append-only correction independently verified
+
+**R3 commit reviewed:** `be812014aa18a44a04aa4e9948996592465d633b` on `task/V3-CAPABILITY-002-R3-npz-axis-description`.
+
+GitHub compare from R3 base `54ac725d7572cf6fc53afd49622d2ea2a33e8934` to the R3 commit shows exactly one commit ahead, zero behind, and one changed path: `handoffs/claude_to_chatgpt/V3-CAPABILITY-002-R2-REPORT.md`, with 17 additions and 0 deletions. The appended addendum explicitly supersedes the erroneous “territory size (the symbol axis)” sentence and correctly describes the last dimension as 182 discovery days × 5 bins = 910 day-bin positions. Its source explanation agrees with the inspected a1/a3 allocation, aggregation and report reshape logic.
+
+The addendum preserves the prior R2 content and explicitly leaves the Parquet data-page aggregates NOT VERIFIED and the a1/a2 null-mean discrepancy unresolved. Its scope confirmation says no Lab/binary access or execution occurred in R3. No new evidence is claimed for those outstanding matters.
+
+**R3 disposition: ACCEPTED — PASS.** Finding F-01 is closed. R2 remains **COMPLETE WITH DEVIATIONS**; the R3 documentary correction does not upgrade the underlying evidence status or close the a1/a2 discrepancy / Parquet content checks.
