@@ -100,3 +100,20 @@ Inference (not proof): the parquet files were most probably produced by the EXP-
 ## 9. Confirmations
 
 No Lab file was altered, moved, renamed, deleted, copied, regenerated, normalized, repaired or re-saved. No experiment, protocol script, test, collector, validation or research job was run. No database, exchange/network service, credential or Production access. No raw rows, symbol lists, private absolute paths, hostnames, usernames or account identifiers are in this report; no binary was uploaded or attached. No source, test, configuration, data, result, registry, decision or project-state file was changed. The territory invariant and the four Owner-reserved access-control decisions are untouched.
+
+---
+
+## Addendum R3 (append-only correction; task V3-CAPABILITY-002-R3)
+
+| Field | Value |
+|---|---|
+| Base / source ref | `54ac725d7572cf6fc53afd49622d2ea2a33e8934` (R3 assignment commit on top of review commit `68be0cf47f6e671a426e4b8794f46ed7b71446ca`); source files as at R2 source ref `5ed80017fd69b75749ec2173f8af6edfc410ed26` |
+| Scope | Documentation only; the text above this addendum is unchanged |
+
+**Superseded statement.** §5 of this report says, for the shape `(201, 6, 910)`: "910 equals the territory size (the symbol axis)". That statement was **incorrect** and is superseded by this addendum.
+
+**Corrected interpretation.** The last axis of `SUMU` and `CNTU` has 910 **day-bin positions**: 182 discovery days × 5 bins. It is **not** a symbol axis and is not a measure of territory size. Source basis (re-read, not re-measured): in `protocols/exp0002_a1_run.py` and `protocols/exp0002_a3_run.py` line 13, `ND=D1-D0+1` (182 discovery days, 2026-01-31 … 2026-07-31) and `NB=5`; `SUMU` and `CNTU` are allocated with shape `(NSH, NK, ND*NB)` (a1 line 68, a3 line 69); values are aggregated into the last axis by `flat=day*NB+bin` (a1 line 104, a3 line 110: `flat=dd*NB+bb`); `protocols/exp0002_a1_report.py` and `exp0002_a3_report.py` (line 11–12, `ND=182`, `NB=5` at line 6) reshape the last axis to `(ND, NB)`. The symbol dimension is aggregated before the arrays are saved; the tracked runinfo records `symbols_used 543` for both runs. The axes of `(201, 6, 910)` are therefore: 201 shifts (the real shift 0 plus 200 null shifts), 6 keys, 182×5 day-bin positions.
+
+**Unchanged.** The observed NPZ shapes and dtypes, the `NEV` values and comparisons (`NEV[0]` equals the power-table and calibration `real:` counts; the `a3` null means match the tracked a3 calibration; the `a1` null means match the tracked a2 calibration text and not the tracked a1 text), the R2 execution status (COMPLETE WITH DEVIATIONS), the evidence limits and the statement that parquet content aggregates were not verified remain exactly as reported above. The a1/a2 mismatch is not investigated or explained here.
+
+**Confirmation.** No Lab or binary access in R3; no binary artifact was opened, hashed, loaded or copied; no script, test, protocol or data job was run; no source, test, data, configuration, result, runinfo, calibration file, decision or project-state file was changed. Only this report received an appended addendum.
