@@ -119,9 +119,9 @@ DL-030 requires every true-null p-value in cycle k to be super-uniform condition
 
 C. J. Clopper and E. S. Pearson (1934), “The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial,” *Biometrika* 26(4), 404–413. Public original paper retrieved: [PDF](https://barestatistics.nl/uploads/1/1/7/9/11797954/clopper__pearson_1934.pdf); JSTOR stable record: [4615733](https://www.jstor.org/stable/4615733).
 
-The original construction is based on a binomial count: a sample of n units from a population with common success probability p. In the repository, the a3 calibration code computes a one-sided Clopper–Pearson upper bound from k rejections among 200 shift runs.
+The original construction is based on a binomial count: a sample of n units with a common success probability p. In the repository, the a3 calibration code computes a one-sided Clopper–Pearson upper bound from k rejections among 200 shift runs. Each run also contains its own bootstrap Monte Carlo resampling.
 
-However, those 200 offsets are sampled without replacement from a finite set of 207 possible offsets, and all 200 shifted series are transformations of the same original observed dataset. Conditional on that dataset, the rejection indicators are fixed values over the finite shift set; the random count from selecting 200 of 207 is hypergeometric, not a binomial count of 200 independent Bernoulli trials. No independent Bernoulli model is established.
+The 200 offsets are sampled without replacement from a finite set of 207 possible offsets, and all shifted series are transformations of the same original observed dataset. If one conditions on the realized per-offset bootstrap outcomes, selecting 200 of 207 produces a finite-population (hypergeometric) count, not a binomial count. Without conditioning on those bootstrap outcomes, the shift-specific rejection probabilities need not be equal and the shifted series share the same source data; no i.i.d. Bernoulli model is established. Neither interpretation justifies the reported binomial Clopper–Pearson bound.
 
 **S6 conclusion:** the recorded Clopper–Pearson upper bounds are not justified as binomial confidence bounds for a false-positive probability. This corrects the interpretation of the calibration diagnostic; it does not, by itself, invalidate or validate `p_C`.
 
