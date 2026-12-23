@@ -481,3 +481,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Added coordinated backup/restore checkpoint requirements binding a PostgreSQL recovery anchor to a complete artifact inventory, checkpoint ID/epoch, both snapshot completion states and post-restore verification.
 - POSIX is still only the preferred single-host candidate. Actual-host tests for atomic same-filesystem publication, file/directory fsync, no-overwrite concurrency and restart read-back have NOT RUN; no POSIX durability claim is made.
 - R20 remains PROPOSED — NOT APPROVED. Owner sign-off on §§2–6 and §11–16, host-level POSIX evidence, concrete backup/restore testing and any future bot-export implementation approval remain outstanding.
+
+
+## 20I. Target OS confirmed for POSIX evaluation (2026-12-23)
+
+- Owner confirmed the single-host V3 research computer will run Ubuntu 26.04 LTS.
+- R20 §17 records this as the target OS. Actual filesystem type, source volume, mount options and artifact target directory remain unknown; no assumption (including ext4) is made.
+- Next technical prerequisite is read-only identification of the actual target filesystem/mount, followed by the §13 targeted durability test on that host. Neither host inspection nor POSIX durability tests have been performed in this review.
