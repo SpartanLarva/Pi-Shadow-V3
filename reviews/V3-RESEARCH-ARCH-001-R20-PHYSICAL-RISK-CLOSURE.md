@@ -286,3 +286,17 @@ The exact WAL archiving/PITR tool, snapshot mechanism, manifest storage, RPO/RTO
 - definition and separate approval of the concrete bot export interface if/when bot delivery becomes an active task.
 
 The topology is resolved, but POSIX backend semantics are not yet proven. Textual specification is not a substitute for the host-level durability test.
+## 17. Confirmed target operating system (2026-12-23)
+
+The Owner confirmed that the single-host V3 research computer will run **Ubuntu 26.04 LTS**.
+
+This fixes the target OS for the initial POSIX durability evaluation, but it does not identify the actual filesystem or its mount/durability configuration. Do not assume ext4 or any other filesystem from the OS choice alone. Before the test, identify the filesystem backing the intended artifact directory and record at least:
+
+- filesystem type and source device/volume;
+- mount point and mount options;
+- whether staging and final publication paths are on the same filesystem;
+- relevant storage/virtualization layer where known (for example local disk, RAID, LVM, virtual disk, network-backed volume).
+
+Use read-only host inspection for identification (for example `findmnt -T <artifact-directory> -o TARGET,SOURCE,FSTYPE,OPTIONS`, `stat -f -c %T <artifact-directory>`, and `lsblk -f`). The target artifact directory has not yet been selected/verified in this review, and no host inspection or POSIX durability test has been performed.
+
+The targeted test in §13 must run on that actual Ubuntu 26.04 LTS host and actual target filesystem. OS identification alone is not evidence that rename/fsync/no-overwrite/crash guarantees pass.
