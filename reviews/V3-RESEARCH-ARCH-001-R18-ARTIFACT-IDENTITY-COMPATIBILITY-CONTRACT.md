@@ -171,3 +171,87 @@ These are proposed future test objectives, not tests run or implementation commi
 Adopt this logical contract as the design basis for the V3 artifact catalog and reuse protocol, subject to Owner review. The next design step, after acceptance, is a physical design comparison for the PostgreSQL metadata contract and artifact-storage interface, still without runtime deployment or migration. Only after that should a bounded non-production implementation task be defined.
 
 **Current status:** PROPOSED — NOT APPROVED. No schema, code, tests, database or artifact storage were created or accessed by this design.
+
+## 13. Pre-approval clarifications (R18 review checklist)
+
+This section resolves the four checklist items at the logical-contract level. It does not select physical implementation details.
+
+### 13.1 Parent content digests and inferential stage are part of `artifact_key`
+
+**Parent identity is inside the key.** For every parent input, the canonical identity payload includes both the parent's semantic `artifact_key` and its finalized `content_digest` (plus the declared parent role/order where order is semantically meaningful). This means a parent rebuilt with different bytes cannot silently feed a child under the old identity, even if its logical name or time coverage is unchanged.
+
+**The output's own content digest is outside its key.** The artifact's `content_digest` is calculated after finalization and is the output-integrity identity, not a pre-computation request field. It is compared with the stored digest on every reuse.
+
+**Inferential/research stage is inside the key when it changes the meaning or permitted interpretation of the artifact.** The stage/purpose identifier (for example discovery diagnostic, calibration, confirmation, or economic evaluation) is a required semantic identity dimension for stage-bearing artifact kinds. Artifact kinds with no inferential stage must explicitly declare not-applicable. Stage cannot be changed by relabelling an existing artifact. A discovery artifact therefore cannot satisfy a confirmation request, even if all numerical bytes happen to match. Access role/principal remains separate audit/access lineage and is not included in the key unless it demonstrably changes produced values.
+
+### 13.2 Logical state machine and fencing
+
+Attempt execution state and artifact publication state are separate.
+
+**ATTEMPT state machine:**
+
+`CREATED → RUNNING → SUCCEEDED`
+
+Alternative terminal outcomes from `CREATED` or `RUNNING`: `FAILED` or `ABORTED`. Terminal attempt states never transition back to RUNNING. A retry is a new ATTEMPT with a new identifier and a link to the prior attempt where applicable. `SUCCEEDED` means execution completed; it does not by itself mean the artifact passed integrity/completeness checks or became reusable.
+
+**Artifact-generation state machine:**
+
+`DRAFT → FINALIZED`
+
+A DRAFT is private/incomplete and never reusable. It may instead transition to `QUARANTINED` or `INVALIDATED` if integrity, identity or production checks fail before publication. A FINALIZED generation may later transition to exactly one terminal disposition: `SUPERSEDED`, `INVALIDATED` or `QUARANTINED`. These terminal dispositions are irreversible for that generation; a correction or recovery creates a new generation/record rather than restoring the old one.
+
+- `FINALIZED`: content is complete, digest verified, required lineage bound and publication committed; eligible for reuse only if the §5 exact-match predicate also holds.
+- `SUPERSEDED`: an explicitly linked successor replaces this generation for the same declared logical role. Supersession does not imply the old bytes were corrupt; historical reads remain possible subject to authorization and lineage.
+- `INVALIDATED`: a required input, source revision, specification, producer contract, scope or completeness assumption changed, so the generation is no longer eligible for new reuse under the affected request.
+- `QUARANTINED`: integrity mismatch, same-key/different-content conflict, suspected corruption, unresolved nondeterminism or other safety concern prevents reuse pending investigation. Quarantine is not a deletion or a scientific verdict.
+
+The state transition and all required lineage/supersession references must commit atomically. No consumer may read DRAFT content as a valid artifact. No state transition may erase prior state history.
+
+**Fencing rule:** every writer/publisher for a logical artifact publication slot operates under a monotonically increasing fencing token. Acquiring a newer publication attempt advances the token. A writer may finalize or publish only if the token it presents is still the current token at the atomic commit point. A stale writer with an older token must be rejected even if its computation finishes later. Token allocation, current-token comparison and publication are one serialized/atomic decision. Tokens are not artifact identity and do not enter `artifact_key`; they protect publication ordering and prevent stale writers from winning. The physical lease/lock mechanism is deliberately not selected here.
+
+### 13.3 Incremental seams, revisions and deletions
+
+There is no universal fixed lookback or overlap duration. Each artifact kind that supports incremental production must declare a versioned **incremental contract** before it is used. At minimum it specifies:
+
+- partition and interval boundary convention (prefer explicit half-open intervals `[start, end)` where appropriate);
+- required lookback/overlap window and the reason it is sufficient for the transformation;
+- whether the computation is causal, stateful or dependent on earlier history;
+- stable source-record/partition identity and source revision/version semantics;
+- ordering, deduplication and seam-reconciliation rules;
+- late-arriving data and correction horizon, if bounded;
+- how source deletions are represented and propagated;
+- completeness checks for gaps, overlaps, duplicate boundaries and missing partitions.
+
+The declared lookback is not a substitute for source revision identity. If a correction can affect values earlier than the declared lookback, the incremental contract must identify the affected range and invalidate/recompute every dependent artifact; if the impact range cannot be bounded safely, perform a full recomputation or mark reuse unavailable.
+
+**Tombstones/deletions:** deletion or withdrawal of a source record/partition must be represented by an explicit revision/tombstone in source lineage. Tombstones participate in input identity and seam reconciliation. Absence from a later file or query is not sufficient evidence that a record was intentionally deleted. If the source cannot expose deletion/revision semantics, the affected artifact cannot be claimed complete after a possible deletion; it must be blocked or fully rebuilt from an authoritative snapshot.
+
+A composed artifact records the exact ordered segment identities and digests, declared seam policy/version, and reconciliation result. A seam mismatch, unresolved correction or missing tombstone makes the composed artifact incomplete and therefore not reusable. No segment or finalized artifact is edited in place.
+
+### 13.4 Public/project redaction for errors and conflicts
+
+Runtime evidence and public/project summaries have different disclosure boundaries.
+
+**Private runtime records** may retain the exact internal diagnostic details required for investigation, subject to the applicable access controls and secret-handling policy. They must not be copied wholesale into public GitHub, reports or handoffs.
+
+**Public/project metadata and conflict summaries** must not contain:
+- raw input/output values, market rows, trade/position/account information or private derived payloads;
+- absolute paths, hostnames, internal addresses, bucket/container names, private URIs or storage credentials;
+- passwords, tokens, keys, connection strings, environment dumps or secret-bearing configuration;
+- raw SQL, filesystem error text, stack traces, command output or exception messages that may reveal private details;
+- full private artifact locators or unreviewed content digests that could expose/link private data.
+
+A sanitized public conflict record may contain only a non-sensitive incident/reference ID, a controlled reason code (for example `IDENTITY_CONFLICT`, `CONTENT_DIGEST_MISMATCH`, `STALE_FENCE_REJECTED`, `INCOMPLETE_INPUT`), a coarse lifecycle status, safe public component/version identifiers, and a short reviewed explanation. Full keys/digests, exact values and locators remain in the private runtime record unless separately reviewed and explicitly approved for publication. Redaction must be applied before any message reaches public logs or repository artifacts, not after publication.
+
+These rules apply especially to §8 same-key/different-content conflicts: preserve both private attempt/evidence records and publish only a sanitized incident summary. Never place the conflicting raw values or storage locations in the public conflict payload.
+
+## 14. Revised pre-approval position
+
+The four checklist items are now addressed as follows:
+
+1. Parent content digests are inside `artifact_key`; the artifact's own output `content_digest` is outside it. Inferential/research stage is inside the key when semantically applicable.
+2. ATTEMPT and artifact-generation state machines are separate; terminal artifact dispositions are irreversible; publication is protected by monotonic fencing tokens checked atomically.
+3. Incremental seams are governed by a versioned artifact-kind contract; no universal lookback is invented; revisions and tombstones are explicit inputs and invalidate affected descendants.
+4. Public conflict/error summaries are allow-listed and sanitized; raw values, private paths, secrets and unreviewed digests remain out of public/project metadata.
+
+R18 remains **PROPOSED — NOT APPROVED** until the Owner accepts or changes these clarifications. No physical schema, storage mechanism, runtime integration or implementation is selected by this section.
