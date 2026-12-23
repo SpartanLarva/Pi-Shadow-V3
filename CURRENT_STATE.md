@@ -488,3 +488,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Owner confirmed the single-host V3 research computer will run Ubuntu 26.04 LTS.
 - R20 §17 records this as the target OS. Actual filesystem type, source volume, mount options and artifact target directory remain unknown; no assumption (including ext4) is made.
 - Next technical prerequisite is read-only identification of the actual target filesystem/mount, followed by the §13 targeted durability test on that host. Neither host inspection nor POSIX durability tests have been performed in this review.
+
+
+## 20J. R20 publication and checkpoint ordering refinements (2026-12-23)
+
+- Owner identified two further implementation-gate details, recorded in R20 §18.
+- No-overwrite publication must use a tested primitive such as Linux `renameat2(RENAME_NOREPLACE)` where supported, or a tested same-filesystem `link` + `unlink` fallback for regular files. Ordinary overwriting `rename(2)` is prohibited as a no-overwrite substitute; unsupported semantics fail closed.
+- Checkpoint sequence now explicitly captures and durably completes the immutable artifact inventory first, then creates a non-recoverable PREPARING checkpoint record binding the PostgreSQL recovery anchor to that manifest, completes/verifies both backup sides, and only then appends/commits RECOVERABLE. Crashes before the final transition leave no valid recovery set.
+- These are specification refinements only. No POSIX host test, adapter implementation, backup operation or restore test was run.
