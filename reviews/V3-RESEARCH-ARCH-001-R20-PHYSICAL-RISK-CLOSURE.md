@@ -300,3 +300,27 @@ This fixes the target OS for the initial POSIX durability evaluation, but it doe
 Use read-only host inspection for identification (for example `findmnt -T <artifact-directory> -o TARGET,SOURCE,FSTYPE,OPTIONS`, `stat -f -c %T <artifact-directory>`, and `lsblk -f`). The target artifact directory has not yet been selected/verified in this review, and no host inspection or POSIX durability test has been performed.
 
 The targeted test in §13 must run on that actual Ubuntu 26.04 LTS host and actual target filesystem. OS identification alone is not evidence that rename/fsync/no-overwrite/crash guarantees pass.
+## 18. Two additional implementation-gate clarifications
+
+### 18.1 Atomic no-overwrite publication is not ordinary POSIX rename
+
+R20 §13.3 must not treat standard `rename(2)` as a no-overwrite primitive: on POSIX/Linux it normally replaces an existing destination. The adapter must use and test a specific no-replace publication idiom on the actual Ubuntu 26.04 LTS kernel and target filesystem.
+
+Preferred Linux candidate: `renameat2(..., RENAME_NOREPLACE)`, but only if the syscall and target filesystem support the required semantics. A possible fallback for regular files is `link(staging, final)` followed by `unlink(staging)`, handling `EEXIST` as a publication conflict; this requires same-filesystem hard-link support and must be tested on the actual mount. It must not be assumed to work on every filesystem, network/virtualized mount or storage layer.
+
+The adapter must never silently fall back to ordinary overwriting `rename(2)`. If the selected no-replace primitive is unsupported or its guarantees cannot be demonstrated, publication fails closed and the backend profile must be reassessed. Tests must include concurrent publishers targeting the same final name, verify that exactly one succeeds, verify the losing writer receives an explicit already-exists/conflict result, and verify that the winner's bytes remain unchanged. Durability ordering still requires the appropriate file and containing-directory fsync operations after publication.
+
+### 18.2 Checkpoint manifest and recoverability publication order
+
+The checkpoint protocol in §15 must use an explicit non-recoverable preparation phase and a final recoverability commit. The required order is:
+
+1. Establish a consistent PostgreSQL checkpoint boundary/recovery anchor and define the database snapshot whose finalized artifact references are in scope. Prevent ambiguity from concurrent finalizations by using a documented snapshot/barrier protocol.
+2. Capture the complete immutable artifact-generation set referenced by that database boundary, including each immutable locator generation, digest and byte length. Verify that every referenced object exists and matches the inventory before the inventory is declared complete.
+3. Persist and durably complete the immutable artifact inventory/manifest, with its own identity/digest.
+4. Only **after** the inventory is complete, create the checkpoint record binding the PostgreSQL recovery anchor to that exact manifest identity/digest and checkpoint ID. The checkpoint record is initially `PREPARING` / not recoverable.
+5. Complete and verify the corresponding PostgreSQL and artifact snapshots/backup products, preserving the bound checkpoint identity.
+6. In a final transaction, mark the checkpoint `RECOVERABLE` only after both snapshot completion states and the cross-store consistency verification are recorded and pass.
+
+A crash before step 4 leaves no bound checkpoint record; a crash after step 4 but before step 6 leaves a non-recoverable `PREPARING` checkpoint. Neither state may be advertised or selected as a valid recovery set. The recoverability transition is the final publication point and must be append-only/auditable; it must not be inferred from the presence of a partial manifest or one completed backup side.
+
+The implementation must prove that the database recovery anchor and artifact inventory refer to the same logical checkpoint boundary. If the chosen PostgreSQL backup method or artifact snapshot mechanism cannot establish that relationship, the checkpoint is not recoverable and the protocol must be redesigned before implementation.
