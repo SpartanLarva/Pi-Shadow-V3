@@ -496,3 +496,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - No-overwrite publication must use a tested primitive such as Linux `renameat2(RENAME_NOREPLACE)` where supported, or a tested same-filesystem `link` + `unlink` fallback for regular files. Ordinary overwriting `rename(2)` is prohibited as a no-overwrite substitute; unsupported semantics fail closed.
 - Checkpoint sequence now explicitly captures and durably completes the immutable artifact inventory first, then creates a non-recoverable PREPARING checkpoint record binding the PostgreSQL recovery anchor to that manifest, completes/verifies both backup sides, and only then appends/commits RECOVERABLE. Crashes before the final transition leave no valid recovery set.
 - These are specification refinements only. No POSIX host test, adapter implementation, backup operation or restore test was run.
+
+
+## 20K. R21 — isolated Lab verification task opened (2026-12-23)
+
+- Owner corrected the execution approach: Claude has Lab access and is to perform the technical tests; the Owner should not be asked to run terminal commands and relay output.
+- Opened [V3-RESEARCH-ARCH-001-R21](handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R21_2026-12-23_ubuntu-posix-and-checkpoint-tests.md) on `task/V3-RESEARCH-ARCH-001-R21-physical-backend-tests`, based on R20 review HEAD `e580d1ec5ed52ecedf1bf77fb87d75baf5e7a642`.
+- Scope: first identify the actual Lab host/OS/filesystem read-only; run POSIX no-overwrite, concurrent publication, atomic visibility, fsync, interruption and digest/read-back tests only if Lab is the actual Ubuntu 26.04 LTS target host; attempt coordinated PostgreSQL/artifact checkpoint/restore only in a disposable local cluster and only if installed tools permit without root/package installation or touching existing services/databases.
+- Owner's latest instruction is treated as a narrow task-specific authorization for temporary isolated test files/processes and a disposable test cluster only. Existing Lab data/services, V2, Production, packages, system configuration and persistent environment state remain out of scope. No DDL or production adapter implementation is authorized.
+- R21 is OPEN. No test has yet been run; this entry records task setup only. Await Claude's Channel B evidence, then independently review before changing R20 gate status.
