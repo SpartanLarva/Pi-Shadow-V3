@@ -45,7 +45,7 @@ The exact field set is conditional on artifact kind, but no required dimension m
 | Specification | Canonical SPEC identity and digest; canonical parameters/configuration digest; feature/grammar/transform definition versions | Binds output to the exact frozen research specification |
 | Inputs | Ordered or canonically sorted parent artifact IDs and content digests; source dataset identity/version or immutable snapshot/manifest identity; declared input coverage | Detects changed or replaced upstream data and parent artifacts |
 | Scope | Symbol/instrument set; primitive/timeframe; exact start/end boundaries and inclusivity; timezone/calendar/session convention; any partition dimensions | Prevents accidental reuse across different data territories or windows |
-| Territory and access context | Observation-territory manifest identity/version/hash where observation-aware; declared role/purpose provenance reference where required | Prevents artifacts built under a different allowed observation universe or access purpose being treated as equivalent |
+| Observation territory | Observation-territory manifest identity/version/hash where observation-aware | Prevents artifacts built under a different allowed observation universe from being treated as equivalent |
 | Execution semantics | Determinism-relevant settings such as random seed, algorithm mode, numeric precision/backend, parallel reduction mode, and relevant environment/library contract where they can affect values | Makes reproducibility-affecting execution differences visible |
 | Completeness contract | Expected partitions/range, completion criteria, and whether the artifact is full, incremental segment, partial or failed | Prevents incomplete output from masquerading as reusable complete output |
 
@@ -134,7 +134,7 @@ Under DL-032/DL-033, the logical responsibility split is:
 
 **Raw source data** remains in its existing authorized source systems. The artifact store must not become an uncontrolled duplicate raw-data repository. Derived artifacts are persisted once and reused by downstream consumers where the exact-match predicate holds.
 
-Locators must be opaque logical references in public/project metadata. Do not persist private absolute paths or host-specific addresses as artifact identity. Resolving a locator is a storage concern; identity and authorization remain separate.
+Locators must be opaque logical references in public/project metadata. Do not persist private absolute paths or host-specific addresses as artifact identity. Resolving a locator is a storage concern; identity and authorization remain separate. Access-role, principal and purpose provenance, where required, is recorded separately as access/audit lineage. It is not part of semantic artifact identity unless a documented transformation explicitly makes it affect the produced values. Authorization is re-evaluated independently at read time and is never inferred from artifact identity or existence.
 
 ## 10. Explicit non-goals and unresolved physical design
 
