@@ -463,3 +463,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 
 - Owner identified two additional schema-level safeguards for the future DDL gate: (1) a nullable, explicit `adopted_payload_from_generation_id` self-reference or lineage edge, allowed only to a source generation that was never FINALIZED and is not QUARANTINED / on a CONFLICT_HOLD slot; adoption remains distinct from ordinary R18 finalized-parent reuse; (2) release of `CONFLICT_HOLD` must append an immutable resolution event referencing the incident ID, with any current slot-state field only a transactional projection of that event history.
 - Added both requirements as §11 of [R20 physical risk closure](reviews/V3-RESEARCH-ARCH-001-R20-PHYSICAL-RISK-CLOSURE.md). They are DDL acceptance criteria, not authorization to implement or release a conflict hold now.
+
+
+## 20G. Research-host and bot-host topology clarified (2026-12-23)
+
+- Owner confirmed that the Pi Shadow research system runs on one computer and bots run on another computer.
+- R20 now treats the Research State Store and artifact backend as a single-host research deployment profile. The bot computer is a separate downstream execution plane, not a second research node or shared Research State Store host.
+- Initial artifact backend recommendation is a private local POSIX filesystem behind the storage adapter, conditional on targeted verification of the actual filesystem's immutable publication, fsync, read-back and crash-recovery semantics.
+- The bot host is not assumed to have direct PostgreSQL or artifact-directory access. A future controlled delivery interface for authorized downstream bot inputs is outside R20 and remains unspecified.
+- This resolves the topology question but does not mean the Owner has accepted R20 §§2–6/§11, approved a backend without filesystem testing, or authorized DDL/implementation/deployment.
