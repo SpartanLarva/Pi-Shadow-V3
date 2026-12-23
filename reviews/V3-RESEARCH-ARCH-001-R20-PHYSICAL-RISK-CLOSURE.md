@@ -146,7 +146,7 @@ R20 does not select WAL archive technology, snapshot product, RPO/RTO, retention
 
 ## 7. Initial non-production backend profile — evidence gate
 
-R19 compared private POSIX storage, object storage, shared/network filesystems and database payload storage. R20 does not select one because the canonical repository evidence currently reviewed does not establish whether the first V3 non-production deployment is single-host or multi-host, nor does it identify a target filesystem/provider whose durability semantics can be tested.
+R19 compared private POSIX storage, object storage, shared/network filesystems and database payload storage. Owner clarified the deployment topology on 2026-12-23: the Pi Shadow research system runs on one computer; bots run on a different computer. Therefore the Research State Store and its artifact backend are a **single-host research profile**. The bot computer is a separate downstream execution plane, not a second Research State Store node or a distributed research worker. The exact target filesystem/provider and its durability semantics still require verification.
 
 Backend selection must therefore follow this gate:
 - **Single-host profile:** private POSIX filesystem may be selected only if V3's first non-production execution is explicitly single-host and the target filesystem supports the required create-without-overwrite, atomic publication, file fsync, directory fsync and crash-recovery semantics verified by tests.
@@ -211,3 +211,16 @@ The slot's current operational state may be maintained as a transactionally upda
 The exact operator role and resolution workflow remain unselected and require the appropriate Owner decision. This event is an audit/control record, not a production approval or access grant.
 
 These two requirements are additional DDL acceptance criteria and must be carried into any later schema proposal.
+
+
+## 12. Owner-confirmed deployment topology (2026-12-23)
+
+The Owner confirmed: “системата работи на един компютър на друг се пускат ботовете” — the research system operates on one computer; bots are run on another.
+
+Architecture interpretation:
+
+- The V3 research engine, PostgreSQL Research State Store and private artifact storage form a single-host research deployment profile.
+- The bot machine is a separate downstream execution plane. It is not a second research host, shared Research State Store node, or reason by itself to choose object storage.
+- Initial artifact backend recommendation: private local POSIX filesystem, accessed only through the storage adapter. Locking this choice remains conditional on verifying the actual target filesystem's durability and crash semantics.
+- Do not expose PostgreSQL or the research artifact directory directly to the bot machine by default. A future bot-delivery mechanism must transfer only the specifically authorized downstream outputs, with its own integrity, authorization and audit contract. No such mechanism is selected here.
+- This topology clarification does not constitute Owner acceptance of the five R20 risk rules, approval of a physical schema, DDL, implementation, deployment or any Production action.
