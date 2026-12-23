@@ -416,7 +416,7 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - ChatGPT drafted [R18 artifact identity and compatibility contract](reviews/V3-RESEARCH-ARCH-001-R18-ARTIFACT-IDENTITY-COMPATIBILITY-CONTRACT.md) on `review/V3-RESEARCH-ARCH-001-R18-artifact-identity-contract`.
 - The proposal separates semantic request identity (`artifact_key`), byte-content identity (`content_digest`) and opaque record identity (`artifact_id`).
 - It defines required semantic identity dimensions, an exact-match reuse predicate, incremental segment/composition rules, invalidation/supersession, idempotency and same-key/different-content conflict handling, plus the PostgreSQL metadata / separately managed artifact boundary.
-- R18 is **PROPOSED — NOT APPROVED**. It is logical only: no PostgreSQL schema, storage technology/layout, file format, digest implementation, code, tests, runtime, Lab or Production activity.
+- R18 is **OWNER-ACCEPTED — LOGICAL CONTRACT** under DL-034. It is logical only: no PostgreSQL schema, storage technology/layout, file format, digest implementation, code, tests, runtime, Lab or Production activity.
 - R17 independent review is PASS WITH LIMITATIONS; NEXT_ACTIONS #55 is DONE. #56 is the Owner review of R18's logical artifact identity/compatibility contract. No implementation is authorized by the proposal.
 
 
@@ -427,4 +427,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - ATTEMPT and artifact-generation lifecycles are separate. Artifact generations move DRAFT→FINALIZED, then at most one irreversible terminal disposition (SUPERSEDED / INVALIDATED / QUARANTINED); publication requires a current monotonic fencing token checked atomically.
 - Incremental seam/lookback policy is declared per versioned artifact kind; no universal numeric lookback is invented. Source revisions and tombstones participate in identity and invalidation.
 - Public/project conflict/error records are allow-listed and sanitized; raw values, private paths/locators, secrets, raw exception/SQL output and unreviewed private digests are excluded.
-- R18 remains PROPOSED — NOT APPROVED. No physical schema, storage mechanism, runtime integration or implementation is selected.
+- Owner accepted R18 after the four checklist clarifications; recorded as DL-034. No physical schema, storage mechanism, runtime integration or implementation is selected.
+
+
+## 20C. R18 accepted by Owner (2026-12-23)
+
+- Owner accepted the corrected R18 logical artifact identity and compatibility contract; recorded as [DL-034](DECISION_LOG.md).
+- R18 §§1–14 are now the accepted logical baseline: semantic artifact request identity, parent digest inclusion, stage separation, output content digest, exact-match reuse, lifecycle state machines, fencing, incremental seams/revisions/tombstones, invalidation and public conflict/error redaction.
+- This acceptance does not approve physical PostgreSQL schema, storage technology/layout, file format, digest/canonicalization implementation, retention/backup/replication, deployment, runtime integration, V2 reader/worker migration, Lab changes or Production actions.
+- The next design task is a bounded physical architecture proposal for PostgreSQL Research State Store metadata and the separate artifact-storage interface, explicitly conforming to R18 and preserving DL-032/DL-033.
