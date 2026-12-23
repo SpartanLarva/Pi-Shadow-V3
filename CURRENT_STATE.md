@@ -592,3 +592,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R28-R01 (MEDIUM): the statement that same-operation retries add zero events must be limited to idempotent re-append of the same already-committed event operation with the same identity and canonical payload. R22-R1 does not specify whether a failed/abandoned checkpoint retry reuses its checkpoint ID or how many events it appends.
 - R28 also surfaced three unresolved documentary consistency points: R16/Draft 09 research ATTEMPT versus R18 artifact-production ATTEMPT; stale SQLite recommendation in R16 versus PostgreSQL selected by DL-033; and R20/R22-R1 checkpoint lifecycle granularity. No choice or source-document edit was made in the review.
 - NEXT_ACTIONS item 66 is DONE — PASS WITH LIMITATIONS. Item 67 registers a bounded R29 contract-consistency follow-up. Owner-reserved item 63 remains unchanged.
+
+
+## 20T. R29 contract-consistency mapping opened (2026-12-23)
+
+- R29 is published on `task/V3-RESEARCH-ARCH-001-R29-contract-consistency-mapping`, based on review commit `e4336947679793dcf73da742a820333e73830adb`. Task commit: `84bb43f2367f3a028a325aec09b642b999c28a7f`.
+- Scope is read-only documentary analysis of three linked consistency points from R28: research execution ATTEMPT versus artifact-production ATTEMPT; stale SQLite wording in R16 versus DL-033; and R20/R22-R1 checkpoint lifecycle phases versus journal event granularity. It also narrows R28-R01 retry wording.
+- Claude is instructed to present exact alternatives and identify any Owner-reserved choice, without editing source contracts, decisions or state documents and without choosing architecture/schema/policy.
+- NEXT_ACTIONS item 67 is OPEN pending the Channel B report. No Lab, code, tests, external retrieval, database, runtime or Production access is authorized or required.
