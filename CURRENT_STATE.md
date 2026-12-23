@@ -600,3 +600,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Scope is read-only documentary analysis of three linked consistency points from R28: research execution ATTEMPT versus artifact-production ATTEMPT; stale SQLite wording in R16 versus DL-033; and R20/R22-R1 checkpoint lifecycle phases versus journal event granularity. It also narrows R28-R01 retry wording.
 - Claude is instructed to present exact alternatives and identify any Owner-reserved choice, without editing source contracts, decisions or state documents and without choosing architecture/schema/policy.
 - NEXT_ACTIONS item 67 is OPEN pending the Channel B report. No Lab, code, tests, external retrieval, database, runtime or Production access is authorized or required.
+
+
+## 20U. R29 independent review and R30 documentation corrections (2026-12-23)
+
+- R29 execution commit `61eacca479c2175fba8f96f10fa7c27d1cf5c691` was independently compared with base `703ca9585a3add06c76c4037281083c0a6ec6b7d`: exactly one new report file (204 lines), no other changed path.
+- Independent review verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R29-INDEPENDENT-REVIEW.md`. Main and `development/v3-build` refs matched the reported values (`44d82124b77f7e29da50e5b936c2f664dfe47c6e` and `53e63f9bfcfd5bea0061885a1238e953abba37ad`).
+- Accepted findings: ATTEMPT senses cannot be safely conflated; the ATTEMPT relationship remains Owner-reserved (D1). DL-033 supersedes R16's SQLite recommendation. R22-R1's four named events are a PROPOSED refinement consistent with R20/DL-035, not an accepted event schema. R28 retry idempotency wording needs narrowing.
+- R29-R01 (LOW): proposed R16 supersession addendum omits the SQLite-dependent condition in §6 Option C. Include it in the correction; do not rewrite historical R16 content.
+- R30 is registered to implement only three bounded documentary clarifications: a separate R28 retry correction note (including A3), an append-only R16 status addendum (including Option C), and an R20/R22-R1 alignment note. It must not choose D1, define failed-checkpoint retry policy, or freeze the journal schema.
+- NEXT_ACTIONS item 67 is DONE — PASS WITH LIMITATIONS; item 68 is OPEN. Item 63 remains untouched.
