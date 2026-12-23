@@ -330,3 +330,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Assumptions should be empirically assessable where possible. Diagnostics can assess observable implications but do not prove theoretical assumptions. Data-adaptive block lengths, windows and separation/embargo parameters require a justified rule that does not tune on confirmation outcomes.
 - No p-value object or inferential method is selected. No numerical alpha, schedule, Kmax, stopping, window plan, S7 policy, persistence, access, territory, architecture, implementation or Production action is approved.
 - NEXT_ACTIONS #46 is DONE. The next bounded technical task will develop candidate design criteria and data-adaptive estimation/selection rules consistent with DL-030/DL-031, without selecting or implementing a p-value.
+
+
+## 1S. R12 — adaptive design criteria under DL-030 / DL-031 (2026-12-23)
+
+- ChatGPT completed [V3-RESEARCH-ARCH-001-R12-ADAPTIVE-VALIDITY-DESIGN.md](reviews/V3-RESEARCH-ARCH-001-R12-ADAPTIVE-VALIDITY-DESIGN.md), branch `review/V3-RESEARCH-ARCH-001-R12-adaptive-validity-design`. The analysis defines the required asymptotic conditional-super-uniformity statement in probability, conditioning on the complete pre-confirmation history, and the need to cover predictable alpha_k levels and the cycle horizon.
+- Data-adaptive block lengths, windows, gaps/embargo and sufficiency thresholds are allowed in principle only through justified rules estimated from pre-confirmation information, frozen before confirmation, with their selection included in the validity argument. Confirmation outcomes must not tune the test that evaluates those same outcomes. Empirical diagnostics are useful but do not prove theoretical assumptions.
+- N's next plausible research path is a growing-block bootstrap combined with a time-series sample-splitting/dependence argument; C would require a redesigned conditional-invariance transformation on a common support. No p-value object or method is selected.
+- NEXT_ACTIONS #47 is DONE. #48 opens a bounded investigation of whether the N route can meet both the marginal bootstrap assumptions and DL-031 conditional validity in probability, using only existing repository evidence and the already retrieved S1–S7 sources. No implementation or further external retrieval is authorized.
