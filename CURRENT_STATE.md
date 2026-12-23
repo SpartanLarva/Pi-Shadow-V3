@@ -582,3 +582,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R27's 1,000 generic commits can be described as 250 successful checkpoints only under the conditional assumption of exactly four mandatory events per checkpoint and no additional failure events. Its 5:1 stale-orphan/winner ratio and approximately 380-byte candidate payload are synthetic harness parameters, not measured V3 workload characteristics.
 - R28 is published on `task/V3-RESEARCH-ARCH-001-R28-journal-workload-mapping`, based on `4403adc48653f56107649d65983ee2c1029e542c`. Task commit: `b2807e678e8b3a8f392465e1f7c94e844c01718e`. Scope is read-only repository mapping; no Lab, code, tests, external retrieval, database, runtime or Production access.
 - NEXT_ACTIONS item 66 is OPEN pending Claude's Channel B report and independent review. Owner-reserved choices in item 63 remain unchanged.
+
+
+## 20S. R28 independent review and R29 follow-up (2026-12-23)
+
+- R28 execution commit `be0c1e0de17684c519312128090af8d39638cca3` was independently compared with execution base `c507fd181f5f0c47ab68faaab3f552b758368de5`: exactly one new report file, 181 lines; no other path changed.
+- Independent review verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R28-INDEPENDENT-REVIEW.md`. Main and `development/v3-build` refs matched the reported values (`44d82124b77f7e29da50e5b936c2f664dfe47c6e` and `53e63f9bfcfd5bea0061885a1238e953abba37ad`).
+- Accepted: R22-R1's four mandatory successful-checkpoint events; separation of journal events, manifest entries and artifact generations; conditional 200/500/1,000 → 50/125/250 arithmetic only under explicit four-event assumptions; and the conclusion that no real capacity/performance forecast is supported.
+- R28-R01 (MEDIUM): the statement that same-operation retries add zero events must be limited to idempotent re-append of the same already-committed event operation with the same identity and canonical payload. R22-R1 does not specify whether a failed/abandoned checkpoint retry reuses its checkpoint ID or how many events it appends.
+- R28 also surfaced three unresolved documentary consistency points: R16/Draft 09 research ATTEMPT versus R18 artifact-production ATTEMPT; stale SQLite recommendation in R16 versus PostgreSQL selected by DL-033; and R20/R22-R1 checkpoint lifecycle granularity. No choice or source-document edit was made in the review.
+- NEXT_ACTIONS item 66 is DONE — PASS WITH LIMITATIONS. Item 67 registers a bounded R29 contract-consistency follow-up. Owner-reserved item 63 remains unchanged.
