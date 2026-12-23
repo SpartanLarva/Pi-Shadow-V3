@@ -320,3 +320,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - A directly conditional test would target P1 most directly, but no concrete conditional model/test or matching validity proof is currently specified in the retrieved sources.
 - **Owner clarification required:** DL-030 says conditional super-uniformity given the complete pre-confirmation history, but does not state whether the intended standard is finite-sample/pathwise conditional validity or asymptotic conditional validity in probability. Lunde (2019) supports only the latter type under its assumptions and explicitly does not establish pathwise validity. ChatGPT recommends retaining DL-030 as written and not weakening the guarantee without explicit Owner approval.
 - NEXT_ACTIONS #45 is DONE. #46 records the Owner clarification. DL-030 itself is unchanged; no p-value object, formal T-FWER guarantee, inferential-method choice or implementation is approved.
+
+
+## 1R. Owner decision DL-031 — asymptotic conditional-validity standard (2026-12-23)
+
+- The Owner explicitly approved option B: **asymptotic conditional validity in probability** is acceptable for P1, under the conditions described in the R11 comparison and the Owner's clarification.
+- Recorded as [DL-031](DECISION_LOG.md). This clarifies DL-030; it does not change its program-level T-FWER target, alpha pre-allocation (alpha_k fixed before cycle k; sum(alpha_k) <= alpha) or Holm within each cycle.
+- Every candidate method must state its asymptotic regime/sequence, conditioning on the complete pre-confirmation history, convergence statement and theoretical assumptions. It must justify asymptotic conditional super-uniformity, not merely marginal validity or unconditional/on-average calibration.
+- Assumptions should be empirically assessable where possible. Diagnostics can assess observable implications but do not prove theoretical assumptions. Data-adaptive block lengths, windows and separation/embargo parameters require a justified rule that does not tune on confirmation outcomes.
+- No p-value object or inferential method is selected. No numerical alpha, schedule, Kmax, stopping, window plan, S7 policy, persistence, access, territory, architecture, implementation or Production action is approved.
+- NEXT_ACTIONS #46 is DONE. The next bounded technical task will develop candidate design criteria and data-adaptive estimation/selection rules consistent with DL-030/DL-031, without selecting or implementing a p-value.
