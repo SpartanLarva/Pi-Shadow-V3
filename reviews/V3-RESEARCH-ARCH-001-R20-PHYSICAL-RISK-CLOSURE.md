@@ -345,3 +345,14 @@ At minimum, the physical protocol must ensure:
 The exact journal storage location, file/database format, publication primitive, replication or backup target, cryptographic mechanism, retention, RPO/RTO and implementation remain OPEN. The journal may be placed on the existing host/storage if its durability and recovery contract are proven; this decision does not assert that co-location protects against physical device loss. No extra storage purchase is currently required or authorized by DL-035.
 
 R21's disposable proof of concept provides initial evidence for this logical model, but does not prove a production journal implementation. R22 should now refine the journal lifecycle, fencing, durable append, backup/recovery and checkpoint-selection protocol without drafting DDL or implementing an adapter. Power-loss durability and data-volume device-specific behavior remain NOT VERIFIED.
+## 20. R21 evidence and subsequent Owner resolution of checkpoint authority
+
+R21 execution evidence and its independent review are recorded in:
+- [R21 POSIX and checkpoint evidence](V3-RESEARCH-ARCH-001-R21-POSIX-AND-CHECKPOINT-EVIDENCE.md) on the R21 task branch;
+- [R21 independent review](V3-RESEARCH-ARCH-001-R21-INDEPENDENT-REVIEW.md) on the R21 review branch.
+
+R21 is **PASS WITH LIMITATIONS**. The tested Ubuntu 26.04 LTS / ext4 OS-volume results support the tested no-overwrite publication and atomic-visibility behavior. The data-volume device remains NOT VERIFIED; power-loss/device-cache durability remains NOT VERIFIED. The PostgreSQL/artifact checkpoint proof of concept passed with limitations and exposed the checkpoint-register/PITR boundary issue.
+
+The Owner subsequently resolved the logical authority choice by accepting an external append-only checkpoint journal under **DL-035**. R20 §19 records the scope and limits of that decision. The proposed protocol clarification is in [R22](V3-RESEARCH-ARCH-001-R22-EXTERNAL-CHECKPOINT-JOURNAL-PROTOCOL.md).
+
+This resolves the **logical authority direction** for R21-F01, but does not prove or select the journal's physical backend, placement, append primitive, replication/backup mechanism, retention or RPO/RTO. Those remain open. R20 remains PROPOSED — NOT APPROVED as a complete physical design; no DDL or adapter implementation is authorized.
