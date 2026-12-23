@@ -390,3 +390,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-032 already approves the separate Research State Store boundary. The concrete storage engine remains unselected and Owner-reserved. R16 recommends SQLite subject to private runtime storage, append-only logical semantics, integrity/migration/backup checks and no raw market-data duplication.
 - No code, tests, SQLite prototype, runtime DB, guarded data, Lab or Production was accessed or changed.
 - NEXT_ACTIONS #53 is DONE. #54 is the remaining Owner decision on the concrete storage engine. #52 remains open for the separate confirmation access-control decisions.
+
+
+## 1Y. DL-033 — PostgreSQL and reusable artifact direction approved (2026-12-23)
+
+- Owner selected **PostgreSQL** as the concrete database-engine direction for the separate Research State Store and affirmed the separate reusable file-artifact model; recorded in [DL-033](DECISION_LOG.md).
+- Intended separation: PostgreSQL stores research-cycle state, metadata and lineage; derived intermediate outputs remain separately managed file artifacts, referenced by stable identity and lineage so downstream stages can reuse compatible results rather than recompute them.
+- DL-033 does not select a specific schema, PostgreSQL deployment, filesystem/object store, file format, artifact catalog schema, retention/cache policy, transaction protocol, runtime integration or V2 component migration.
+- R16's SQLite recommendation is superseded by DL-033. Ledger v3 remains unchanged and separate under DL-032.
+- R17 is a bounded read-only Claude inspection of the V2/Lab PostgreSQL and file-artifact producer→consumer path. No Lab/DB/filesystem/runtime writes, raw market-data reads, secrets, jobs, migration or Production action are authorised.
+- R17 will map only reusable design principles. V2 readers, workers and downstream/runtime components remain excluded by DL-020; collector migration remains deferred by DL-027.
