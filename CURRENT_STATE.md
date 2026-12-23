@@ -418,3 +418,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - It defines required semantic identity dimensions, an exact-match reuse predicate, incremental segment/composition rules, invalidation/supersession, idempotency and same-key/different-content conflict handling, plus the PostgreSQL metadata / separately managed artifact boundary.
 - R18 is **PROPOSED — NOT APPROVED**. It is logical only: no PostgreSQL schema, storage technology/layout, file format, digest implementation, code, tests, runtime, Lab or Production activity.
 - R17 independent review is PASS WITH LIMITATIONS; NEXT_ACTIONS #55 is DONE. #56 is the Owner review of R18's logical artifact identity/compatibility contract. No implementation is authorized by the proposal.
+
+
+## 20B. R18 checklist clarifications (2026-12-23)
+
+- Owner's suggested pre-approval checklist was incorporated into R18 §§13–14.
+- Parent artifact content digests are part of child `artifact_key`; the artifact's own output `content_digest` remains outside it. Inferential/research stage is a semantic key dimension where applicable.
+- ATTEMPT and artifact-generation lifecycles are separate. Artifact generations move DRAFT→FINALIZED, then at most one irreversible terminal disposition (SUPERSEDED / INVALIDATED / QUARANTINED); publication requires a current monotonic fencing token checked atomically.
+- Incremental seam/lookback policy is declared per versioned artifact kind; no universal numeric lookback is invented. Source revisions and tombstones participate in identity and invalidation.
+- Public/project conflict/error records are allow-listed and sanitized; raw values, private paths/locators, secrets, raw exception/SQL output and unreviewed private digests are excluded.
+- R18 remains PROPOSED — NOT APPROVED. No physical schema, storage mechanism, runtime integration or implementation is selected.
