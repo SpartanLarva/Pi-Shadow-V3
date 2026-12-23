@@ -447,3 +447,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Reused Ledger v3's proven engineering lessons (append-only evidence, writer serialization, fsync, quarantine, fail-closed recovery) without forking or modifying its code/semantics.
 - R19 is a proposal, not an Owner-approved physical architecture. No schema, code, tests, benchmark, DB, Lab, runtime, artifact storage or Production operation was performed.
 - Next Owner decision: accept/revise the proposed physical protocol and responsibility split. Backend/topology and detailed schema remain separate later decisions based on actual V3 runtime requirements.
+
+
+## 20E. R20 — physical publication and restore risk closure (2026-12-23)
+
+- Owner review identified five material gaps in R19: stale-fence orphan payloads, slot-level handling of same-key/different-digest conflicts, distinct idempotency keys converging on one artifact request, repeated full-digest verification cost, and PostgreSQL/artifact backup-restore skew.
+- ChatGPT prepared [R20 physical risk closure](reviews/V3-RESEARCH-ARCH-001-R20-PHYSICAL-RISK-CLOSURE.md) on `review/V3-RESEARCH-ARCH-001-R20-physical-risk-closure`.
+- Proposed rules: a newer current-fence attempt may adopt only a fully verified orphan payload under exact R18 identity/digest/representation/lineage, while preserving the old attempt; same-key/different-digest places the publication slot in operator-gated `CONFLICT_HOLD`; distinct idempotency keys for the same canonical artifact request converge on one active DRAFT/current fence; a bounded process-local verification cache is allowed only for immutable generation-addressed objects, with full verification on cache miss; restore recovery blocks reuse until PostgreSQL and artifact restore/inventory barriers complete, then missing finalized objects become QUARANTINED, not automatically invalidated.
+- Backend profile remains unresolved because reviewed canonical evidence does not establish single-host vs multi-host first V3 non-production topology or the exact target filesystem/provider. R20 explicitly refuses to guess. POSIX is conditional on a tested single-host profile; object storage is the first candidate for a multi-host profile.
+- R20 is PROPOSED — NOT APPROVED. No DDL, code, tests, benchmark, crash/restore simulation, database, Lab, runtime or Production resource was accessed or changed.
+- DDL gate requires Owner review of R20's five rules and an explicit initial non-production topology decision before selecting and testing a backend.
