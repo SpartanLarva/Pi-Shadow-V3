@@ -457,3 +457,9 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Backend profile remains unresolved because reviewed canonical evidence does not establish single-host vs multi-host first V3 non-production topology or the exact target filesystem/provider. R20 explicitly refuses to guess. POSIX is conditional on a tested single-host profile; object storage is the first candidate for a multi-host profile.
 - R20 is PROPOSED — NOT APPROVED. No DDL, code, tests, benchmark, crash/restore simulation, database, Lab, runtime or Production resource was accessed or changed.
 - DDL gate requires Owner review of R20's five rules and an explicit initial non-production topology decision before selecting and testing a backend.
+
+
+## 20F. R20 DDL constraints clarified (2026-12-23)
+
+- Owner identified two additional schema-level safeguards for the future DDL gate: (1) a nullable, explicit `adopted_payload_from_generation_id` self-reference or lineage edge, allowed only to a source generation that was never FINALIZED and is not QUARANTINED / on a CONFLICT_HOLD slot; adoption remains distinct from ordinary R18 finalized-parent reuse; (2) release of `CONFLICT_HOLD` must append an immutable resolution event referencing the incident ID, with any current slot-state field only a transactional projection of that event history.
+- Added both requirements as §11 of [R20 physical risk closure](reviews/V3-RESEARCH-ARCH-001-R20-PHYSICAL-RISK-CLOSURE.md). They are DDL acceptance criteria, not authorization to implement or release a conflict hold now.
