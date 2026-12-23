@@ -610,3 +610,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R29-R01 (LOW): proposed R16 supersession addendum omits the SQLite-dependent condition in §6 Option C. Include it in the correction; do not rewrite historical R16 content.
 - R30 is registered to implement only three bounded documentary clarifications: a separate R28 retry correction note (including A3), an append-only R16 status addendum (including Option C), and an R20/R22-R1 alignment note. It must not choose D1, define failed-checkpoint retry policy, or freeze the journal schema.
 - NEXT_ACTIONS item 67 is DONE — PASS WITH LIMITATIONS; item 68 is OPEN. Item 63 remains untouched.
+
+
+## 20V. R30 append-only documentary clarifications opened (2026-12-23)
+
+- R30 is published on `task/V3-RESEARCH-ARCH-001-R30-append-only-documentary-clarifications`, based on review commit `33e0d9412ad0f6ea6ced622ebff477d1993fe779`. Task-definition commit: `1bdd994389137a8a803bd93722d05ae0a88f0d81`.
+- Scope: (1) a separate correction note for the two R28 retry statements; (2) an append-only R16 addendum superseding SQLite guidance under DL-033, explicitly including §6 Option C; and (3) a separate R20/R22-R1 checkpoint phase/event alignment note.
+- Historical R28, R20 and R22-R1 documents are not to be edited. The R16 addendum must be appended at EOF only. Four deliverable paths including the Channel B report are expected.
+- R30 does not decide the OWNER-RESERVED ATTEMPT relationship (D1), failed-checkpoint retry policy, or journal schema/event vocabulary. No code, tests, external retrieval, Lab, runtime, database, guarded data or Production activity is authorized or required.
+- NEXT_ACTIONS item 68 is OPEN pending independent review of the four deliverables.
