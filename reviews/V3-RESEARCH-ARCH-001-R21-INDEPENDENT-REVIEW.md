@@ -140,3 +140,11 @@ R21 may be marked execution-reviewed with limitations. It does not close the ent
 - Checkpoint-register authority relative to PITR restore point: **OPEN — requires R22 design correction**.
 - R20 physical architecture: **PROPOSED — NOT APPROVED**.
 - DDL/adapter implementation and Production: **NOT AUTHORIZED by this review**.
+
+## 9. Subsequent Owner decision — R21-F01 logical direction resolved
+
+After this review, the Owner explicitly accepted Option A: an external append-only checkpoint journal outside the PostgreSQL PITR recovery boundary. This decision is recorded as DL-035 in DECISION_LOG.md. It resolves the Owner-choice portion of R21-F01; it does not mean the physical journal protocol is implemented or fully approved.
+
+R22 now proposes the journal lifecycle, checkpoint binding, fencing, append integrity, restore selection and independent journal-recovery requirements: [R22 External Checkpoint Journal Protocol](V3-RESEARCH-ARCH-001-R22-EXTERNAL-CHECKPOINT-JOURNAL-PROTOCOL.md). R22 remains PROPOSED. Journal storage/placement, durability, independent backup, integrity mechanism, retention and operational policy remain open.
+
+R21 execution verdict remains PASS WITH LIMITATIONS. Data-volume device-specific behavior and power-loss durability remain NOT VERIFIED. No DDL, adapter, journal implementation or Production action is authorized.
