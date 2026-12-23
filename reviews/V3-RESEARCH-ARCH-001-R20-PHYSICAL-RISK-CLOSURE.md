@@ -181,3 +181,33 @@ Ledger v3 remains unchanged. Research State Store records and artifact locators 
 Accept the five recommended physical rules in §§2–6 as the proposed R20 risk closure. Keep the backend profile open until the Owner identifies the initial non-production topology and the actual target filesystem/provider can be evaluated. Only after these points are accepted should the project proceed to a minimal DDL and storage-adapter design.
 
 **Current status: PROPOSED — NOT APPROVED.**
+
+## 11. Additional DDL constraints identified during Owner review
+
+These constraints refine the future schema design; they do not authorize DDL or implementation.
+
+### 11.1 Explicit provenance edge for orphan-payload adoption
+
+The artifact-generation record (or a dedicated append-only lineage edge) must include a nullable reference such as `adopted_payload_from_generation_id`, self-referencing the source artifact generation. It is populated only when the current ATTEMPT adopts an orphan immutable payload under §2.2.
+
+The schema and transaction protocol must enforce all of the following:
+
+- The source generation was **never FINALIZED**. This must be verifiable from immutable lifecycle history, not inferred only from its current status.
+- The source generation is not `QUARANTINED`, and its publication slot is not in `CONFLICT_HOLD`.
+- The source reference identifies the exact immutable payload generation whose bytes were independently verified for adoption.
+- The adopting generation is finalized under the new ATTEMPT and its current fencing token; the source ATTEMPT/DRAFT is not revived, rewritten or marked FINALIZED.
+- The adoption edge is not the ordinary R18 parent-input/reuse edge. Normal reuse continues to reference an already-FINALIZED eligible artifact through the standard parent lineage. The dedicated adoption reference exists only to preserve the provenance of a pre-finalization orphan payload.
+
+The DDL design must choose a representation that can enforce these rules transactionally (including lifecycle-history checks that cannot be expressed as a simple foreign key alone). If the required source history is incomplete or ambiguous, adoption is refused.
+
+### 11.2 Append-only CONFLICT_HOLD release audit
+
+A `CONFLICT_HOLD` release must be represented by an append-only resolution event referencing the original sanitized incident ID and the relevant internal slot identity. A bare mutable operation such as `UPDATE publication_slot SET state = 'OPEN'` is not an acceptable source of truth.
+
+The event must record, at minimum, the resolution event identity, incident reference, controlled resolution reason, actor/authority reference, timestamp and resulting disposition. Sensitive internal details remain in private runtime records; public/project summaries follow R18 redaction.
+
+The slot's current operational state may be maintained as a transactionally updated projection/cache, but it is derived from the append-only incident and resolution history. In one PostgreSQL transaction, the system must append the authorized resolution event and update the projection. If the event cannot be appended, the hold remains effective. Repeated or conflicting release events must be idempotently rejected or explicitly represented; they must never erase the original incident.
+
+The exact operator role and resolution workflow remain unselected and require the appropriate Owner decision. This event is an audit/control record, not a production approval or access grant.
+
+These two requirements are additional DDL acceptance criteria and must be carried into any later schema proposal.
