@@ -400,3 +400,21 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R16's SQLite recommendation is superseded by DL-033. Ledger v3 remains unchanged and separate under DL-032.
 - R17 is a bounded read-only Claude inspection of the V2/Lab PostgreSQL and file-artifact producer→consumer path. No Lab/DB/filesystem/runtime writes, raw market-data reads, secrets, jobs, migration or Production action are authorised.
 - R17 will map only reusable design principles. V2 readers, workers and downstream/runtime components remain excluded by DL-020; collector migration remains deferred by DL-027.
+
+
+## 1Z. R17 — V2 PostgreSQL and artifact-reuse inspection independently reviewed (2026-12-23)
+
+- Claude published R17 on `task/V3-RESEARCH-ARCH-001-R17-postgres-artifact-reuse`, commit `53aecd3c2f4bf8a74757464b16c7fc1c89b3c288`; the branch diff from execution base `402af0b21e5b4ce56aa5f34bf75a0337183df6bc` contains exactly two new deliverables.
+- Independent review: [R17 independent review](reviews/V3-RESEARCH-ARCH-001-R17-INDEPENDENT-REVIEW.md), verdict **PASS WITH LIMITATIONS**.
+- R17's reported V2 findings: PostgreSQL 18.7 held metadata, version labels and derived rows, not file content or a complete artifact catalog/content hashes. The traced feature-builder → Feather store → observation-worker path used incremental/time-watermark reuse, but lacked complete input/spec/code/content identity and read-time compatibility checking.
+- The V2 evidence is based on Claude's read-only Lab inspection and is not independently re-measured by ChatGPT. Only the observation chain was traced end-to-end; other consumers, legacy sidecar producer, fsync durability, concurrent behavior and some schema surfaces remain unknown/unverified.
+- No V2 readers/workers/downstream runtime components are eligible for migration; DL-020/DL-027 remain unchanged. V2 findings are design evidence only.
+- R17 is complete with limitations. No Lab, PostgreSQL, filesystem, runtime, guarded data or Production writes were performed by the review.
+
+## 20A. R18 — logical artifact identity and compatibility contract (2026-12-23)
+
+- ChatGPT drafted [R18 artifact identity and compatibility contract](reviews/V3-RESEARCH-ARCH-001-R18-ARTIFACT-IDENTITY-COMPATIBILITY-CONTRACT.md) on `review/V3-RESEARCH-ARCH-001-R18-artifact-identity-contract`.
+- The proposal separates semantic request identity (`artifact_key`), byte-content identity (`content_digest`) and opaque record identity (`artifact_id`).
+- It defines required semantic identity dimensions, an exact-match reuse predicate, incremental segment/composition rules, invalidation/supersession, idempotency and same-key/different-content conflict handling, plus the PostgreSQL metadata / separately managed artifact boundary.
+- R18 is **PROPOSED — NOT APPROVED**. It is logical only: no PostgreSQL schema, storage technology/layout, file format, digest implementation, code, tests, runtime, Lab or Production activity.
+- R17 independent review is PASS WITH LIMITATIONS; NEXT_ACTIONS #55 is DONE. #56 is the Owner review of R18's logical artifact identity/compatibility contract. No implementation is authorized by the proposal.
