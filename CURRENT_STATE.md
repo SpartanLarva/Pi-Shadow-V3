@@ -436,3 +436,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R18 §§1–14 are now the accepted logical baseline: semantic artifact request identity, parent digest inclusion, stage separation, output content digest, exact-match reuse, lifecycle state machines, fencing, incremental seams/revisions/tombstones, invalidation and public conflict/error redaction.
 - This acceptance does not approve physical PostgreSQL schema, storage technology/layout, file format, digest/canonicalization implementation, retention/backup/replication, deployment, runtime integration, V2 reader/worker migration, Lab changes or Production actions.
 - The next design task is a bounded physical architecture proposal for PostgreSQL Research State Store metadata and the separate artifact-storage interface, explicitly conforming to R18 and preserving DL-032/DL-033.
+
+
+## 20D. R19 — PostgreSQL and artifact-storage physical design proposal (2026-12-23)
+
+- ChatGPT prepared [R19 PostgreSQL + artifact physical design](reviews/V3-RESEARCH-ARCH-001-R19-POSTGRES-ARTIFACT-PHYSICAL-DESIGN.md) on `review/V3-RESEARCH-ARCH-001-R19-postgres-artifact-physical-design`.
+- Proposed responsibility split: PostgreSQL owns research state, artifact identity/lineage/lifecycle, idempotency and publication fencing; a separate private artifact backend owns immutable derived payload bytes; Ledger v3 remains unchanged and independent.
+- Proposed publication protocol: short DB transaction reserves DRAFT + monotonic fence; artifact is written to private staging, completed and verified, then immutably published; a second short DB transaction checks the current fence and atomically records FINALIZED. DB transactions are never held across file/network I/O. Orphans and crash states are reconciled without guessing or destructive cleanup.
+- Compared private POSIX filesystem, object storage, shared/network filesystem and PostgreSQL payload storage. No artifact backend is selected: deployment topology is not established. Storage-neutral interface is recommended; POSIX only if single-host topology is evidenced, object storage if multi-host/shared durable access is required.
+- Reused Ledger v3's proven engineering lessons (append-only evidence, writer serialization, fsync, quarantine, fail-closed recovery) without forking or modifying its code/semantics.
+- R19 is a proposal, not an Owner-approved physical architecture. No schema, code, tests, benchmark, DB, Lab, runtime, artifact storage or Production operation was performed.
+- Next Owner decision: accept/revise the proposed physical protocol and responsibility split. Backend/topology and detailed schema remain separate later decisions based on actual V3 runtime requirements.
