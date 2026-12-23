@@ -1,0 +1,183 @@
+# V3-RESEARCH-ARCH-001-R20 — physical publication, idempotency, verification and restore risk closure
+
+**Date:** 2026-12-23  
+**Author:** ChatGPT  
+**Status:** PROPOSED — NOT APPROVED  
+**Relationship:** R20 is a focused addendum to R19. It does not replace the R18 logical contract or select an unverified storage backend.
+
+## 1. Purpose and governing baseline
+
+R20 resolves five physical-design ambiguities identified during Owner review of R19:
+1. orphaned immutable bytes after Phase B but before PostgreSQL FINALIZED;
+2. repeated same-`artifact_key` / different-`content_digest` conflicts;
+3. distinct idempotency keys targeting the same artifact request;
+4. repeated full-content verification cost;
+5. PostgreSQL/artifact backup-restore skew.
+
+Binding baseline: DL-032 and DL-033; accepted R18 / DL-034; Ledger v3 remains separate. R18's ATTEMPT and artifact-generation state machines, immutable terminal dispositions, exact-match reuse predicate, parent lineage and redaction rules remain unchanged. R20 adds physical coordination rules only.
+
+## 2. Phase B → C orphan race: preserve bytes, reject stale publication, permit tightly bounded adoption
+
+### 2.1 Distinguish payload validity from publication authority
+
+An immutable object may contain complete, digest-valid bytes while its original publisher has lost the right to finalize because a newer attempt advanced the publication-slot fencing token. These are separate facts:
+- payload integrity: whether the exact immutable object is complete and matches its recorded digest/length;
+- publication authority: whether the attempt's fencing token is still current;
+- artifact eligibility: whether a current attempt has finalized the object under the exact R18 identity and lineage.
+
+Valid bytes do not grant a stale attempt publication authority. A stale attempt can never finalize, even if its upload succeeded.
+
+### 2.2 Adoption rule
+
+A newer current-fence attempt MAY adopt an already-published immutable payload instead of recomputing it, but only when all of the following are verified:
+1. exact `artifact_key` and exact canonical request identity match;
+2. parent artifact identities and content digests match exactly and in the declared order/roles;
+3. producer, semantic contract, dependencies, environment and deterministic settings match the R18 identity dimensions;
+4. exact `content_digest`, byte length, artifact kind, representation/format contract and completeness metadata match;
+5. the immutable object generation/version is addressable and independently re-verified from stored bytes;
+6. the current attempt holds the current fencing token at the finalization transaction;
+7. no `CONFLICT_HOLD`, invalidation, quarantine or other incompatibility exists for the slot/generation.
+
+If any field is unknown or differs, adoption is refused and the current attempt must recompute from authorized inputs or remain blocked.
+
+### 2.3 Provenance treatment
+
+Adoption does not revive or finalize the old ATTEMPT or old DRAFT generation. The old attempt remains in its actual terminal/incomplete state; its stale publication is rejected and its evidence is retained. The current attempt records an explicit `adopted_payload_from` reference to the immutable object generation and the source attempt. A new artifact-generation record is finalized under the current attempt and current fence, referencing those already-verified immutable bytes. The old DRAFT generation is not silently rewritten.
+
+An orphan that fails verification, has incomplete identity/lineage, or cannot be safely adopted remains non-reusable and is quarantined. No filename, timestamp or 'newest object' heuristic is permitted.
+
+**Decision recommendation:** permit exact-identity, exact-digest adoption by a newer fenced attempt. This preserves compute-once/reuse intent without weakening the fence or provenance model.
+
+## 3. Same-key / different-digest: slot-level CONFLICT_HOLD
+
+R18 already requires both attempt/evidence records to be preserved and a reproducibility conflict to be surfaced. R20 proposes that this conflict also affects the publication slot, not only the individual generation.
+
+### 3.1 Proposed slot state
+
+The publication slot gains a physical operational state separate from the R18 artifact-generation state machine:
+- `OPEN`: new attempt reservation is permitted subject to identity and concurrency rules;
+- `CONFLICT_HOLD`: no new attempt may reserve or finalize for this `artifact_key` until an explicit resolution is recorded.
+
+On observing the same `artifact_key` with different verified content digests:
+1. preserve both ATTEMPT records and immutable payload generations;
+2. quarantine the conflicting generation(s) as required by R18;
+3. atomically set the publication slot to `CONFLICT_HOLD` and append a sanitized conflict incident reference;
+4. reject subsequent reservation, retry, adoption and finalization attempts for that key;
+5. require an explicit operator disposition after investigation (for example identity defect corrected by a new key, deterministic execution cause resolved, or an explicitly documented exceptional resolution).
+
+Retries must not clear the hold. A resolution action must be audited and must not rewrite prior records. A changed semantic identity produces a new `artifact_key`; it is not a way to silently clear the old conflict.
+
+The exact operator role/workflow for releasing a hold is not selected by R20. The hold is a fail-closed gate, not a new data-access grant or a production approval mechanism.
+
+**Decision recommendation:** use slot-level `CONFLICT_HOLD`, not advisory-only quarantine. It prevents infinite retry loops and makes the reproducibility failure visible at the identity boundary.
+
+## 4. Distinct idempotency keys targeting the same `artifact_key`
+
+Idempotency and artifact identity answer different questions:
+- idempotency key: is this caller retrying the same operation request?
+- `artifact_key`: is this the same semantic artifact request?
+
+### 4.1 Precedence rule
+
+For two or more different idempotency keys targeting the same `artifact_key`:
+1. PostgreSQL first compares the full canonical request identity, not only the hash value. A hash collision or same-key/different-request mismatch is a hard identity conflict and places the slot on `CONFLICT_HOLD`.
+2. If the canonical request identity is identical and a FINALIZED eligible generation exists, all idempotency records resolve to that generation after normal authorization and integrity checks.
+3. If an active DRAFT exists under the current fence, the new idempotency key attaches to that active ATTEMPT; it does not create a competing ATTEMPT or advance the fence.
+4. If no active attempt exists and the slot is OPEN, one transaction reserves a new fence and creates the ATTEMPT. A database uniqueness/locking rule ensures only one active publication attempt for the slot.
+5. If the prior attempt is stale/failed/aborted, a new attempt may reserve a newer fence. It may use the §2 adoption rule for a verified orphan payload.
+6. If the slot is in `CONFLICT_HOLD`, every idempotency key is rejected with the same safe conflict class until explicit resolution.
+
+Each caller's idempotency key is retained as a distinct idempotency record pointing to the shared ATTEMPT or finalized generation. Reusing one idempotency key with a different canonical payload remains a hard conflict under R18.
+
+**Decision recommendation:** deduplicate concurrent same-request operations by `artifact_key` to one active DRAFT/current fence. Do not allow competing same-key attempts merely because callers supplied different idempotency keys.
+
+## 5. Read-time integrity verification cost
+
+Full digest verification remains the correctness baseline, but repeating a full-file hash on every read from an immutable object can dominate I/O.
+
+### 5.1 Safe initial optimization
+
+Permit a bounded storage-adapter verification cache keyed by the exact immutable storage generation identity, including:
+- opaque locator plus backend generation/version identifier;
+- expected `content_digest` and byte length;
+- artifact representation/format contract version;
+- verification algorithm/version.
+
+On a cache miss, the adapter reads and verifies the complete stored payload before marking that exact generation verified. On a cache hit, the adapter may rely on the cached verification only if the backend guarantees that the addressed generation is immutable and cannot resolve to different bytes. Authorization is still checked independently on every consumer request; a verification cache is never an authorization cache.
+
+Initial cache scope should be process-local/in-memory and bounded. Restart loses the cache and causes re-verification. Do not persist a verified marker as an independent source of truth or add a new database table solely for this optimization.
+
+If the backend cannot guarantee immutable generation addressing, cache reuse is disabled and the full digest is checked for each read.
+
+### 5.2 Future large-artifact optimization
+
+Chunked or manifest/Merkle verification is a possible future optimization for partial reads or very large artifacts. It is not required for the initial design and is not selected now. It would require an explicit versioned manifest contract, chunk identity/order/length, root digest, completeness semantics and consumer compatibility rules. It must not be introduced as an undocumented shortcut around R18's full content identity.
+
+**Decision recommendation:** full verification once per immutable generation per process/host, with a bounded adapter-local cache only where immutability is guaranteed. Defer chunked/Merkle manifests until measured evidence demonstrates a material need.
+
+## 6. PostgreSQL and artifact-store backup/restore skew
+
+PostgreSQL WAL/PITR and artifact snapshots may represent different instants. A restored database may contain FINALIZED references to objects absent from the restored artifact snapshot, or the storage snapshot may contain objects whose metadata was rolled back.
+
+### 6.1 Restore barrier
+
+After a restore, the Research State Store remains in a recovery/degraded mode until BOTH of these are complete:
+1. PostgreSQL recovery/PITR is complete and its restore point/epoch is recorded;
+2. the artifact backend restore is complete and its inventory/restore manifest is declared complete for the corresponding recovery operation.
+
+No consumer may treat unresolved artifact references as reusable while the restore barrier is open. Do not classify missing objects while the storage restore is still incomplete.
+
+### 6.2 Reconciliation after the barrier
+
+After both restore sides are declared complete:
+- every FINALIZED metadata reference is checked against the exact immutable object generation, digest and length;
+- an object missing after the completed restore is marked unavailable and the associated FINALIZED generation transitions to `QUARANTINED`, preserving all metadata and lineage;
+- a digest/length mismatch also causes `QUARANTINED`;
+- a storage object with no matching restored metadata is an orphan; it is retained for investigation and is not adopted automatically;
+- no missing/corrupt object is automatically marked `INVALIDATED`, because the evidence indicates a storage/recovery integrity problem, not necessarily a semantic input change.
+
+Because R18 terminal dispositions are irreversible, later recovery of the original bytes does not reverse QUARANTINED. A new artifact generation must be created and verified, with an explicit recovery/supersession link. This preserves the history of the failed restore state.
+
+### 6.3 Backup consistency objective
+
+R20 does not select WAL archive technology, snapshot product, RPO/RTO, retention or orchestration. The later deployment profile must define a recoverable checkpoint protocol that binds a PostgreSQL restore point to the artifact inventory/manifest, and demonstrate it with restore tests. Merely taking two periodic backups and hoping their timestamps align is insufficient.
+
+**Decision recommendation:** after the restore barrier and complete inventory, missing finalized objects transition to `QUARANTINED`, never auto-invalidated or silently recomputed. Until the barrier closes, keep the store unavailable for artifact reuse.
+
+## 7. Initial non-production backend profile — evidence gate
+
+R19 compared private POSIX storage, object storage, shared/network filesystems and database payload storage. R20 does not select one because the canonical repository evidence currently reviewed does not establish whether the first V3 non-production deployment is single-host or multi-host, nor does it identify a target filesystem/provider whose durability semantics can be tested.
+
+Backend selection must therefore follow this gate:
+- **Single-host profile:** private POSIX filesystem may be selected only if V3's first non-production execution is explicitly single-host and the target filesystem supports the required create-without-overwrite, atomic publication, file fsync, directory fsync and crash-recovery semantics verified by tests.
+- **Multi-host profile:** evaluate object storage first, using a specific provider only after verifying immutable generation/version addressing, conditional create, multipart completion, read-after-write behavior, checksum semantics and restore inventory behavior.
+- **Shared/network filesystem:** do not select by assumption; require direct tests of lock, rename, fsync, cache-coherence and failure semantics on the exact implementation.
+
+No actual backend can be safely picked from the current evidence alone. This is a genuine Owner/deployment-context gate, not a reason to guess. Choosing a backend also does not authorize deployment or runtime integration.
+
+## 8. Proposed DDL gate checklist
+
+DDL/schema work should not start until these are resolved:
+
+- [ ] Owner accepts or revises the §2 exact-identity orphan-adoption rule.
+- [ ] Owner accepts or revises slot-level `CONFLICT_HOLD` and its explicit operator-gated resolution.
+- [ ] Owner accepts or revises same-`artifact_key` idempotency precedence and one-active-DRAFT rule.
+- [ ] Owner accepts or revises the process-local immutable-generation verification cache; chunked/Merkle manifests remain deferred.
+- [ ] Owner accepts or revises the restore barrier and post-restore QUARANTINED disposition.
+- [ ] Owner identifies the intended first non-production topology: single-host or multi-host. The backend is then selected against that topology and tested semantics.
+- [ ] The chosen backend's publication, immutable-generation, verification and recovery guarantees are supported by primary provider/filesystem documentation and targeted tests.
+- [ ] The backup/restore checkpoint and artifact-inventory consistency protocol is specified for the chosen backend.
+
+Passing this gate permits a bounded PostgreSQL schema/storage-adapter design task. It does not itself authorize DDL execution, runtime integration, Lab/Production activity, V2 reader/worker migration or deployment.
+
+## 9. Explicit non-decisions and safety
+
+R20 does not select exact SQL schema, table/column names, indexes, partitioning, digest algorithm, canonical serialization, file format, cache persistence, chunk size, object-store provider, filesystem path/layout, retention, deletion, garbage collection, backup product, RPO/RTO, service topology, credentials, access broker or runtime deployment.
+
+Ledger v3 remains unchanged. Research State Store records and artifact locators do not grant data access. `get_observation_territory()` remains the sole authority for observation territory. No raw/guarded market data, Lab, database, runtime or Production resource was accessed. No code, DDL, tests, benchmark, crash simulation or restore test was run for R20.
+
+## 10. Recommendation
+
+Accept the five recommended physical rules in §§2–6 as the proposed R20 risk closure. Keep the backend profile open until the Owner identifies the initial non-production topology and the actual target filesystem/provider can be evaluated. Only after these points are accepted should the project proceed to a minimal DDL and storage-adapter design.
+
+**Current status: PROPOSED — NOT APPROVED.**
