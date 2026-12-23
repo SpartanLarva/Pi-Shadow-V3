@@ -472,3 +472,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Initial artifact backend recommendation is a private local POSIX filesystem behind the storage adapter, conditional on targeted verification of the actual filesystem's immutable publication, fsync, read-back and crash-recovery semantics.
 - The bot host is not assumed to have direct PostgreSQL or artifact-directory access. A future controlled delivery interface for authorized downstream bot inputs is outside R20 and remains unspecified.
 - This resolves the topology question but does not mean the Owner has accepted R20 §§2–6/§11, approved a backend without filesystem testing, or authorized DDL/implementation/deployment.
+
+
+## 20H. R20 additional DDL-gate watchouts (2026-12-23)
+
+- Added a concrete enforcement direction for the adoption source historical non-finalization rule: append-only generation lifecycle events plus a controlled PostgreSQL transition/adoption writer with source-row locking and guarded database privileges/triggers. A plain FK/CHECK is insufficient. A QUARANTINED generation is never eligible for adoption, including storage/restore quarantine where bytes later appear readable.
+- Added a bot-plane export/import boundary: versioned manifest, sender eligibility and separate recipient/purpose authorization, self-contained controlled transfer (no shared-folder mount), receiver digest/compatibility verification and auditable receipt. No transport or bot interface selected/implemented.
+- Added coordinated backup/restore checkpoint requirements binding a PostgreSQL recovery anchor to a complete artifact inventory, checkpoint ID/epoch, both snapshot completion states and post-restore verification.
+- POSIX is still only the preferred single-host candidate. Actual-host tests for atomic same-filesystem publication, file/directory fsync, no-overwrite concurrency and restart read-back have NOT RUN; no POSIX durability claim is made.
+- R20 remains PROPOSED — NOT APPROVED. Owner sign-off on §§2–6 and §11–16, host-level POSIX evidence, concrete backup/restore testing and any future bot-export implementation approval remain outstanding.
