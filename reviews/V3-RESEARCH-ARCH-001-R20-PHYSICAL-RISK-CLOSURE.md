@@ -36,7 +36,7 @@ A newer current-fence attempt MAY adopt an already-published immutable payload i
 4. exact `content_digest`, byte length, artifact kind, representation/format contract and completeness metadata match;
 5. the immutable object generation/version is addressable and independently re-verified from stored bytes;
 6. the current attempt holds the current fencing token at the finalization transaction;
-7. no `CONFLICT_HOLD`, invalidation, quarantine or other incompatibility exists for the slot/generation.
+7. no `CONFLICT_HOLD`, invalidation, quarantine or other incompatibility exists for the slot/generation. A `QUARANTINED` source is never eligible for adoption, including when quarantine originated from a storage/restore incident and the bytes appear readable; terminal quarantine is not bypassed by a later digest check.
 
 If any field is unknown or differs, adoption is refused and the current attempt must recompute from authorized inputs or remain blocked.
 
@@ -192,6 +192,8 @@ The artifact-generation record (or a dedicated append-only lineage edge) must in
 
 The schema and transaction protocol must enforce all of the following:
 
+**Enforcement recommendation:** use an append-only generation lifecycle-event table as the historical authority and a controlled PostgreSQL transition/adoption function (with row locking on the source generation) as the only permitted writer. At adoption creation/finalization, the function checks that no `FINALIZED` event has ever existed for the source generation and that no `QUARANTINED` event exists; the same transaction inserts the adoption edge and event. Database privileges/triggers must prevent bypass through direct event or generation-state writes. A derived `ever_finalized` flag may be maintained only by this same append-only event writer as an optimization, never as an independently mutable truth. A plain CHECK constraint or foreign key alone is insufficient.
+
 - The source generation was **never FINALIZED**. This must be verifiable from immutable lifecycle history, not inferred only from its current status.
 - The source generation is not `QUARANTINED`, and its publication slot is not in `CONFLICT_HOLD`.
 - The source reference identifies the exact immutable payload generation whose bytes were independently verified for adoption.
@@ -224,3 +226,63 @@ Architecture interpretation:
 - Initial artifact backend recommendation: private local POSIX filesystem, accessed only through the storage adapter. Locking this choice remains conditional on verifying the actual target filesystem's durability and crash semantics.
 - Do not expose PostgreSQL or the research artifact directory directly to the bot machine by default. A future bot-delivery mechanism must transfer only the specifically authorized downstream outputs, with its own integrity, authorization and audit contract. No such mechanism is selected here.
 - This topology clarification does not constitute Owner acceptance of the five R20 risk rules, approval of a physical schema, DDL, implementation, deployment or any Production action.
+
+## 13. POSIX durability proof required before adapter/DDL implementation
+
+The single-host topology makes a private local POSIX filesystem the preferred initial backend candidate, but it is not yet a proven backend. Before any DDL/storage-adapter implementation is based on POSIX semantics, run a small targeted test on the **actual intended host OS and target filesystem** covering:
+
+1. atomic same-filesystem rename/publication visibility (consumers see either no final object or the complete final object, never a partial final object);
+2. file fsync followed by directory fsync ordering and durability after process/host interruption to the extent testable in the target environment;
+3. no-overwrite creation/publication under concurrent attempts (the losing writer must receive an explicit conflict and must not replace bytes);
+4. staging and final locations are on the same filesystem where atomic rename is relied upon;
+5. read-back digest/length verification after publication and after a controlled restart.
+
+Record OS, filesystem type/mount options, test method, observed results and limitations in a sanitized evidence report. Do not claim that a process-kill test proves power-loss durability; distinguish what was actually tested. No test has yet been run because the actual target host/filesystem has not been inspected in this task. If any required guarantee fails or is unknown, do not implement against assumed POSIX semantics; reassess the backend.
+
+## 14. Bot-plane export boundary (separate from research storage)
+
+The bot computer is a separate downstream execution plane. It must not mount the Research State Store artifact directory or connect directly to the research PostgreSQL database as an ad hoc shortcut.
+
+Any future delivery mechanism must be an explicit export/import boundary with at least:
+
+- a versioned export manifest identifying the authorized output package, artifact kind/contract version, source artifact identity, content digest, byte length and completeness;
+- a sender-side check that the output is eligible for downstream use under the applicable scientific/economic/human approval gates; the export itself does not create approval;
+- a separate authorization decision for the specific export/recipient/purpose, independent of artifact existence or possession of a locator;
+- transfer of a self-contained export package through a controlled channel, not a shared-folder mount;
+- receiver-side digest/length verification and manifest/schema compatibility checks before a bot can consume it;
+- an auditable receipt/result linking the received package to the source artifact and export manifest;
+- fail-closed handling for missing, altered, duplicate, stale or unauthorized packages.
+
+This is a boundary contract only. R20 does not select a transport, credentials, API, file format, signing mechanism, bot orchestration, network topology or production workflow. Ledger v3 and existing access controls remain unchanged. No bot delivery interface is authorized or implemented by this document.
+
+## 15. Backup/restore checkpoint protocol requirement
+
+The restore barrier in §6 needs a concrete checkpoint identity before a deployment-specific backup implementation can be designed. The future protocol must create a coordinated recovery checkpoint that binds:
+
+- a PostgreSQL recovery anchor (for example a recorded WAL/PITR LSN or equivalent database restore identifier);
+- an artifact inventory/manifest covering every immutable generation referenced by finalized metadata at that checkpoint, with locator generation, digest and byte length;
+- the completion status of both database and artifact snapshots;
+- a unique checkpoint ID and declared consistency epoch;
+- a restore verification report confirming that the restored PostgreSQL state and restored artifact inventory correspond to the same checkpoint.
+
+The checkpoint protocol must prevent declaring a backup set recoverable until both sides are complete and reconciled. A backup taken on one side without the corresponding other side is an incomplete recovery set. After restore, keep the store unavailable for reuse until the §6 restore barrier and full reference reconciliation finish; missing/corrupt finalized objects become QUARANTINED, not automatically invalidated or silently recomputed.
+
+The exact WAL archiving/PITR tool, snapshot mechanism, manifest storage, RPO/RTO, retention and operational runbook remain open. No backup/restore test or actual backup operation has been performed for R20.
+
+## 16. Updated gate status
+
+**Resolved by text/topology:**
+- single-host research engine with a separate bot execution computer;
+- adoption provenance reference and append-only CONFLICT_HOLD resolution audit;
+- historical non-finalization enforcement direction;
+- explicit rule that no QUARANTINED generation is eligible for orphan adoption;
+- bot-plane export/import boundary requirements;
+- required PostgreSQL/artifact coordinated checkpoint contents.
+
+**Still pending before DDL/adapter implementation:**
+- Owner sign-off on R20 §§2–6 and §11–15, including orphan adoption, slot hold, idempotency precedence, verification cache, restore handling and the new boundary requirements;
+- actual-host POSIX durability test and reviewed evidence report;
+- selection of the exact backup/restore mechanisms and a tested coordinated checkpoint/recovery procedure;
+- definition and separate approval of the concrete bot export interface if/when bot delivery becomes an active task.
+
+The topology is resolved, but POSIX backend semantics are not yet proven. Textual specification is not a substitute for the host-level durability test.
