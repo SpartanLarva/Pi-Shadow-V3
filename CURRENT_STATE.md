@@ -370,3 +370,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The existing Ledger v3 is an access/claim ledger, not a research-result ledger. Extending it or creating separate research persistence would be a new persistence/source-of-truth decision, not authorized by DL-017. Git-tracked research artifacts also require an explicit decision because the repository is public and is not a transactional runtime ledger.
 - R15 recommends keeping the access ledger within its current contract and not implementing S0–S7 until the Owner selects the research-state persistence/source of truth and resolves the confirmation access boundary. A discovery-only computation could reuse existing loaders/calculations, but without durable lineage it is not a genuine autonomous research slice.
 - NEXT_ACTIONS #50 is DONE. #51 is the Owner decision on the research-state persistence/source of truth. #52 records the separate Owner access-control decisions and is sequenced after #51.
+
+
+## 1W. DL-032 — separate Research State Store approved (2026-12-23)
+
+- Owner approved a separate **Research State Store** as the authoritative persistence boundary for scientific research-cycle state and lineage: CYCLE, CELL, SPEC, ATTEMPT and OUTCOME.
+- **Ledger v3 remains dedicated to access/claim authorization and exposure lineage.** Its record types and semantics are unchanged.
+- Decision recorded as [DL-032](DECISION_LOG.md).
+- DL-032 approves the architectural separation and research-state source-of-truth boundary only. It does not select a concrete storage engine, file/database format, detailed schema, transaction/concurrency/recovery protocol, retention/backup policy, runtime deployment, access broker integration or confirmation authorization model.
+- No guarded data, Lab, runtime, database or Production was accessed or changed. No implementation or deployment was authorized.
+- R16 is the next bounded design task: specify the minimum Research State Store logical contract and compare concrete persistence options against repository constraints, DL-017 and DL-032. Any unresolved Owner-reserved choice will be isolated before implementation.
