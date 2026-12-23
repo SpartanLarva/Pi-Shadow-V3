@@ -554,3 +554,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R27 execution report status COMPLETE with 14 reported PASS and 0 FAIL. The independent review does not reproduce the tests or independently verify the Lab environment/privacy scan; those remain implementer-reported.
 - Owner direction to preserve simplicity remains in force. No orphan registry, garbage collector, fairness subsystem, cache, segment or snapshot layer is justified by R27 alone. The full-digest filename correction is the only narrow technical hardening supported by this evidence if Candidate C is later taken forward.
 - Candidate C remains **NOT SELECTED**. R27 makes no retention, retry-fairness, head-anchor, capacity, RPO/RTO, physical-backend, DDL, adapter, implementation, deployment or Production decision. R26 Owner-reserved choices remain open.
+
+
+## 20P. REPO-STATE-008 independent review (2026-12-23)
+
+- Claude's REPO-STATE-008 completion is published on `task/REPO-STATE-008-state-link-repair-r21-sync`, report commit `3803b66d7a9a80c999b1948f89fe08e66b6dcf4b`, based on `5edf2125ab35d2d1ab1179438202f4bce0cf6445`. GitHub comparison confirms two commits ahead, zero behind, and exactly three changed paths: `CURRENT_STATE.md`, `NEXT_ACTIONS.md`, and the named Channel B report.
+- Independent review: **PASS WITH LIMITATIONS**. Review file: [REPO-STATE-008 independent review](reviews/REPO-STATE-008-INDEPENDENT-REVIEW.md). The seven original LINK001 occurrences are addressed; R3/R4 links target their existing review branches; the missing FIX-02 review remains explicitly NOT VERIFIED; R21 item 61 is correctly DONE — PASS WITH LIMITATIONS with data-volume-device and power-loss limits preserved.
+- The second pre-commit run, no-bypass claim and privacy scan are accepted as Claude-reported; they were not independently rerun. No Lab test was claimed. The hook and decision log were unchanged.
+- NEXT_ACTIONS item 65 is **DONE — PASS WITH LIMITATIONS**. No architecture, policy, evidence or production decision changed.
