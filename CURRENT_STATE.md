@@ -380,3 +380,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-032 approves the architectural separation and research-state source-of-truth boundary only. It does not select a concrete storage engine, file/database format, detailed schema, transaction/concurrency/recovery protocol, retention/backup policy, runtime deployment, access broker integration or confirmation authorization model.
 - No guarded data, Lab, runtime, database or Production was accessed or changed. No implementation or deployment was authorized.
 - R16 is the next bounded design task: specify the minimum Research State Store logical contract and compare concrete persistence options against repository constraints, DL-017 and DL-032. Any unresolved Owner-reserved choice will be isolated before implementation.
+
+
+## 1X. R16 — Research State Store logical contract and persistence options (2026-12-23)
+
+- ChatGPT completed [V3-RESEARCH-ARCH-001-R16-RESEARCH-STORE-CONTRACT.md](reviews/V3-RESEARCH-ARCH-001-R16-RESEARCH-STORE-CONTRACT.md) on `review/V3-RESEARCH-ARCH-001-R16-research-store-contract`.
+- Defined minimum CYCLE/CELL/SPEC/ATTEMPT/OUTCOME logical record families, parent/identity invariants, append-only correction/supersession, idempotency, atomicity, concurrency, lineage completeness, privacy and separation from Ledger v3 / territory / Production approval.
+- Compared canonical JSONL, SQLite, immutable per-record files and Git-tracked records. SQLite is recommended as the leading live-store candidate because transactional relational constraints fit the linked record families; however, no SQLite implementation or benchmark exists in the repository and no test/prototype was run.
+- DL-032 already approves the separate Research State Store boundary. The concrete storage engine remains unselected and Owner-reserved. R16 recommends SQLite subject to private runtime storage, append-only logical semantics, integrity/migration/backup checks and no raw market-data duplication.
+- No code, tests, SQLite prototype, runtime DB, guarded data, Lab or Production was accessed or changed.
+- NEXT_ACTIONS #53 is DONE. #54 is the remaining Owner decision on the concrete storage engine. #52 remains open for the separate confirmation access-control decisions.
