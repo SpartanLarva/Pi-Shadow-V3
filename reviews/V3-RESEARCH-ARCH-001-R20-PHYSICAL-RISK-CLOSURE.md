@@ -324,3 +324,24 @@ The checkpoint protocol in §15 must use an explicit non-recoverable preparation
 A crash before step 4 leaves no bound checkpoint record; a crash after step 4 but before step 6 leaves a non-recoverable `PREPARING` checkpoint. Neither state may be advertised or selected as a valid recovery set. The recoverability transition is the final publication point and must be append-only/auditable; it must not be inferred from the presence of a partial manifest or one completed backup side.
 
 The implementation must prove that the database recovery anchor and artifact inventory refer to the same logical checkpoint boundary. If the chosen PostgreSQL backup method or artifact snapshot mechanism cannot establish that relationship, the checkpoint is not recoverable and the protocol must be redesigned before implementation.
+## 19. Owner decision — external append-only checkpoint journal (DL-035)
+
+The Owner has accepted Option A: an **external append-only checkpoint journal** is the authoritative record of checkpoint preparation and recoverability, outside the PITR recovery boundary of the PostgreSQL Research State Store. See DL-035.
+
+Here, **external** is a logical/recovery-boundary distinction. It means the journal's authoritative history must not exist solely inside the PostgreSQL database that may be restored to an earlier PITR point. It does **not** require a second physical disk, server, database engine or storage product. No additional hardware or storage capacity is implied by this decision.
+
+The journal is a small control/audit record, not a second copy of the research artifacts. It binds a checkpoint ID to the exact PostgreSQL recovery anchor/backup identity and the complete immutable artifact inventory/backup identity. It records append-only lifecycle evidence, including preparation and the final recoverability decision.
+
+At minimum, the physical protocol must ensure:
+
+1. a unique checkpoint ID and monotonic/fenced journal sequence;
+2. a PREPARING entry binds the already durable artifact-manifest identity/digest and the intended PostgreSQL recovery anchor/backup identity;
+3. database and artifact backup products are independently completed and verified against that binding;
+4. a final append-only RECOVERABLE entry is published only after both sides and their cross-store consistency verify;
+5. journal append publication is durable and integrity-verifiable, and concurrent/retried writers cannot reorder, overwrite or equivocate about checkpoint state;
+6. after restore, the journal is consulted independently of the PITR-restored database, and the selected checkpoint is accepted only if its journal record, PostgreSQL recovery result, artifact inventory and restored objects all reconcile;
+7. the journal itself has an explicit backup/recovery/reconciliation plan. Loss, truncation, corruption or an unavailable journal must fail closed; it must never be reconstructed by trusting the PITR-restored database alone.
+
+The exact journal storage location, file/database format, publication primitive, replication or backup target, cryptographic mechanism, retention, RPO/RTO and implementation remain OPEN. The journal may be placed on the existing host/storage if its durability and recovery contract are proven; this decision does not assert that co-location protects against physical device loss. No extra storage purchase is currently required or authorized by DL-035.
+
+R21's disposable proof of concept provides initial evidence for this logical model, but does not prove a production journal implementation. R22 should now refine the journal lifecycle, fencing, durable append, backup/recovery and checkpoint-selection protocol without drafting DDL or implementing an adapter. Power-loss durability and data-volume device-specific behavior remain NOT VERIFIED.
