@@ -1,7 +1,7 @@
 # V3-RESEARCH-ARCH-001-R18 — logical artifact identity and compatibility contract
 
 **Date:** 2026-12-23  
-**Status:** PROPOSED — NOT APPROVED  
+**Status:** OWNER-ACCEPTED — LOGICAL CONTRACT  
 **Scope:** logical contract only; no physical schema, storage layout, file format or code.
 
 ## 1. Purpose and governing decisions
@@ -254,4 +254,4 @@ The four checklist items are now addressed as follows:
 3. Incremental seams are governed by a versioned artifact-kind contract; no universal lookback is invented; revisions and tombstones are explicit inputs and invalidate affected descendants.
 4. Public conflict/error summaries are allow-listed and sanitized; raw values, private paths, secrets and unreviewed digests remain out of public/project metadata.
 
-R18 remains **PROPOSED — NOT APPROVED** until the Owner accepts or changes these clarifications. No physical schema, storage mechanism, runtime integration or implementation is selected by this section.
+The Owner accepted R18 after these clarifications on 2026-12-23; see DL-034. No physical schema, storage mechanism, runtime integration or implementation is selected by this contract.
