@@ -51,3 +51,7 @@ Under the proposed sequence the final `RECOVERABLE` event or record remains the 
 ## 8. Other matters left open
 
 Failed or abandoned checkpoint retry (checkpoint-ID reuse, event count and event sequence), journal format, serialization, physical backend, retention and orphan handling remain open exactly as in R22-R1 §14 and NEXT_ACTIONS item 63.
+
+## 9. Reference clarification (appended 2026-12-24; R31)
+
+Failed or abandoned checkpoint retry details, including checkpoint-ID reuse, event count and event sequence, remain NOT SPECIFIED under R22-R1 §6. The separate physical and operational journal questions (format, serialization, fencing/recovery, retention and recovery arrangements) are listed in R22-R1 §14. NEXT_ACTIONS item 63 concerns the distinct Candidate C policy decisions on orphan retention/quarantine/collection, retry fairness/liveness and head-anchor failure-domain / rollback-loss risk; it does not specify failed-checkpoint retry semantics. This clarification changes no status, policy or decision.
