@@ -822,3 +822,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Restore-barrier audit relations are acceptable in principle as local R20 restore-operation audit/gating, provided they never select checkpoints, mirror journal status or establish recoverability. External journal authority remains DL-035/DL-042.
 - Opened R38 on `task/V3-RESEARCH-ARCH-001-R38-postgres-ddl-corrections` from R37 commit `7e1e98cecbae2b481d1a14d84d36e1eef1ee525b`. R38 is design-only and must create an append-only corrected draft; R37 remains unchanged.
 - Next action: Claude addresses R37-R01–R37-R11; ChatGPT independently reviews the R38 result. No SQL parsing/execution, DB, Lab, runtime or Production activity occurred.
+
+## 20AU. R38 independent review and R39 correction task opened (2026-12-24)
+
+- Independently fetched R38 task branch and verified commit `0f1af855cae497661f7a95c2221ed8168322f83c`, based on execution-start HEAD `753f19010c23b379badc91b0c995d6862b41ba07`.
+- GitHub comparison verified exactly two added deliverables and no existing-file modifications. `main` and `development/v3-build` remained unchanged.
+- Independent review recorded on `review/V3-RESEARCH-ARCH-001-R38-independent-review`, commit `c4c34f8e864c1d9d9e0f0d813145b4536686de35`, verdict **FAIL — REVISION REQUIRED**.
+- R38's F3R ordered writes are internally safe against the one-FINALIZED partial unique index, but the path is unreachable: F1 returns REUSED_FINALIZED_GENERATION whenever a finalized generation exists and never creates the new current attempt required by F2/F3R. This leaves R37-R01 unresolved end-to-end.
+- Additional findings: P-29's different-digest recovery path calls F5 before inserting the candidate generation, while the incident CHECK/FKs require both observed and reference generation IDs; candidate `check_slot_state` decodes a bytea textual value as bare hex before overwriting it with NEW.artifact_key; ordinary finalized-reuse and explicit replacement intent lack a distinct contract/idempotency route.
+- Positive corrections retained: SPEC binding, outcome evidence contracts, slot-level parent identity with trusted canonicalizer boundary, P-20 withdrawal, cycle freeze, recovery provenance, generated public incident references, exact idempotency row shape, P-13 and local restore audit boundary. Function bodies remain explicitly blocked and NOT IMPLEMENTED; SQL remains NOT RUN.
+- Opened R39 on `task/V3-RESEARCH-ARCH-001-R39-supersession-recovery-corrections` from R38 commit `0f1af855cae497661f7a95c2221ed8168322f83c`. R39 must correct reachability and transaction consistency without deciding P-26/P-29 or weakening ordinary R20 §4.1 reuse.
+- Next action: Claude prepares R39 append-only design/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
