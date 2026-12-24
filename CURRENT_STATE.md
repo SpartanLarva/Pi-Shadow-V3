@@ -663,3 +663,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The commit changed exactly four paths relative to R31 review base `eaef26b083c9edecf45c2e3b8130ae321c94dad2`: appended DL-037; appended this state section 20Z; closed NEXT_ACTIONS item 63 and opened item 70; added the R32 Channel A task.
 - Immediately after publication, `main` remained `44d82124b77f7e29da50e5b936c2f664dfe47c6e` and `development/v3-build` remained `53e63f9bfcfd5bea0061885a1238e953abba37ad`. Neither branch was changed.
 - Publication was performed on the dedicated task branch under the routine repository authorization in DL-016. The Owner decision itself is recorded separately as DL-037. No Lab, database, runtime or Production action occurred.
+
+## 20AB. R32 publication-checkpoint commit recorded (2026-12-24)
+
+- The publication-checkpoint commit `f60f57a015947f256921bb7b78e48d306f49f34f` was pushed to `task/V3-RESEARCH-ARCH-001-R32-owner-decisions-and-target-discovery`; its branch ref was read back and matched the commit SHA.
+- It appends the publication record for the preceding R32 decision/task commit `51b90c0f922aeed66c6bc2f61d98456284f5545b`. The two-commit branch comparison against the R31 review base remains exactly four changed paths.
+- This commit also clarifies NEXT_ACTIONS item 63's historical description: its Owner-reserved questions were pending when opened and are now resolved by DL-037. The current item status remains DONE — OWNER ACCEPTED.
+- No Lab, database, runtime or Production action occurred. `main` and `development/v3-build` were not changed.
