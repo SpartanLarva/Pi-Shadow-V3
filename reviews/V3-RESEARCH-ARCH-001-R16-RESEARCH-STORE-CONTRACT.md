@@ -211,3 +211,14 @@ If SQLite is approved, implementation can proceed as a non-production, research-
 - No runtime database, private registry, Lab or Production state was accessed.
 - No tests, benchmarks, crash simulations or SQLite prototypes were run.
 - No code, data, existing ledger, territory manifest or historical evidence was modified.
+
+## 10. Status addendum after DL-033 (appended 2026-12-24; task V3-RESEARCH-ARCH-001-R30)
+
+This addendum is append-only. No text above this heading was edited, deleted or reordered; the earlier sections remain as the historical record of what R16 recommended and asked at the time.
+
+1. **Engine selection superseded.** DL-033 (OWNER-ACCEPTED) selected PostgreSQL as the concrete database engine for the separate Research State Store and states that SQLite is no longer the selected recommendation.
+2. **Superseded as engine-selection guidance:** the header result naming SQLite as the leading candidate; §6 Option B; §6 Option C, including its condition "unless a concrete requirement rules out SQLite", which is no longer an open route to select SQLite under the current decision; the §7 recommendation of SQLite; and the §8 question asking the Owner to approve SQLite or direct a different option. DL-033 is the Owner's answer to that question.
+3. **Not applicable to the selected direction:** the §7 suggestions of one SQLite database file and of a WAL or other journal mode.
+4. **Status of the remaining proposals.** The engine-neutral logical requirements in §§2–5 and §7 remain PROPOSED. This addendum does not promote them to accepted status, and DL-033 did not accept them separately.
+5. **Historical evidence preserved.** The statements in §9 about what was or was not inspected, found or run when R16 was written remain historical evidence and are not rewritten.
+6. **No approval is implied.** This addendum does not modify DL-033 and does not approve any PostgreSQL schema or DDL, deployment, transaction protocol, backup design, runtime integration or artifact-storage detail; DL-033 itself states those are not approved.
