@@ -636,3 +636,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R31 is published on `task/V3-RESEARCH-ARCH-001-R31-checkpoint-reference-clarification`. It appends a precise reference clarification only: checkpoint retry semantics to R22-R1 §6; physical/operational journal questions to §14; item 63 to its separate Candidate C policy scope.
 - R31 does not decide retry policy, D1, D2 or D3, and does not change item 63 or any source decision. Exactly two deliverable paths are expected: the alignment note with an EOF-only addendum and a Channel B report.
 - NEXT_ACTIONS item 69 is OPEN pending the two-path independent review. No tests, Lab, runtime, database, guarded-data or Production activity is authorized or required.
+
+
+## 20Y. R31 independent review and closure (2026-12-24)
+
+- R31 execution HEAD `f942dc07a7e624016dfaf42a828629109fe1e6b2` was independently compared with actual implementation start `78c04d496d6102f47a83e1f18651366b380dfef4`: exactly two deliverable paths changed. The alignment note has four additions and zero deletions; the prior content is a byte-identical prefix.
+- The task's earlier setup base `5172d7d2626842694f27dce219b88fa088d58f56` precedes three setup commits affecting `CURRENT_STATE.md`, `NEXT_ACTIONS.md` and the task file. The report's use of branch-start HEAD `78c04d4...` as the working base is therefore justified and accepted as a disclosed deviation.
+- Independent review verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R31-INDEPENDENT-REVIEW.md`. §9 accurately distinguishes retry semantics in R22-R1 §6, physical/operational open matters in §14, and the separate Candidate C policy scope in item 63.
+- Privacy scan and hook results remain implementer-reported; they were not independently rerun. No tests were run or required. No source decision or Owner-reserved matter changed.
+- NEXT_ACTIONS item 69 is DONE — PASS WITH LIMITATIONS. D1, D2, D3 and item 63 remain unchanged. No further R31 follow-up is warranted.
