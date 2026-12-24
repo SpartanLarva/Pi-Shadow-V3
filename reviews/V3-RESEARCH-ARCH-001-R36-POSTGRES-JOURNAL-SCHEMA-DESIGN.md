@@ -392,3 +392,16 @@ The proposed first-slice model is:
 - one promoted CELL per SPEC for the initial bounded grammar.
 
 This recommendation resolves the cardinality question without adding a generic many-to-many registry or confusing computation, publication and data lineage. It remains **PROPOSED — OWNER DECISION REQUIRED**. No DDL or implementation is authorized by this analysis.
+
+### 13.7 D1 Owner disposition (2026-12-24)
+
+**OWNER-ACCEPTED — DL-040.** The Owner accepted the source-traced D1 relationship/cardinality recommendation in R36 §13. The accepted logical constraints are:
+- every research-execution ATTEMPT belongs to one CYCLE;
+- its SPEC reference is nullable for pre-SPEC discovery/scan and required for confirmatory execution;
+- one research-execution ATTEMPT may own zero or more artifact-production ATTEMPTs;
+- each artifact-production ATTEMPT belongs to exactly one research-execution ATTEMPT;
+- multi-input artifact lineage is represented by R18 artifact_parent, not multiple research-execution parents;
+- adoption provenance remains separate and identifies the earlier immutable payload/source publication attempt;
+- every initial-slice SPEC has exactly one PROMOTED CELL parent; one PROMOTED CELL produces at most one SPEC under the initial grammar.
+
+This accepts logical semantics only. It does not freeze SQL names/types/constraints/indexes/transactions or authorize DDL, database activity, journal writer, adapter, runtime integration, Lab/Production change or deployment. D2 and D3 remain Owner-reserved.

@@ -763,3 +763,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Recommendation appended to R36 §13: one research-execution ATTEMPT may own 0..N artifact-production ATTEMPTs; each artifact-production ATTEMPT belongs to exactly one research execution. Multiple input artifacts belong in R18 `artifact_parent` lineage, not a many-to-many ATTEMPT relation. Adoption provenance remains a separate edge.
 - Recommends a cycle-bound general research-execution ATTEMPT with optional SPEC for discovery and mandatory SPEC for confirmation, reconciling R16's broad purposes with Draft 09's confirmatory-only record; recommends one promoted CELL per SPEC in the first slice.
 - D1 remains PROPOSED — OWNER DECISION REQUIRED. No DDL, implementation or decision-log change. R36 remains on its task branch; main and development/v3-build remain untouched.
+
+## 20AN. R36 D1 Owner decision recorded (2026-12-24)
+
+- Owner explicitly accepted the source-traced D1 relationship recommendation in R36 §13. The decision is recorded as DL-040.
+- Accepted: cycle-bound research-execution ATTEMPT; nullable SPEC for pre-SPEC discovery and mandatory SPEC for confirmation; one research execution to 0..N artifact-production ATTEMPTs, with exactly one research-execution parent per artifact-production ATTEMPT; multiple input artifacts represented by R18 artifact_parent; adoption provenance kept separate; one PROMOTED CELL per SPEC in the initial bounded grammar.
+- R36 §13.7 records the disposition. This is logical semantics only; exact SQL DDL and implementation remain unauthorized.
+- NEXT_ACTIONS item 76 remains the R36 design task; D1 is resolved, while D2 journal envelope/event payload schema and D3 journal-ahead-of-head recovery remain Owner-reserved.
+- No database, Lab, runtime, guarded-data or Production activity occurred. main and development/v3-build are unchanged.
