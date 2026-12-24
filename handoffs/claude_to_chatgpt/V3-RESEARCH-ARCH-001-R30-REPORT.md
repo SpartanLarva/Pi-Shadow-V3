@@ -33,7 +33,7 @@ None run; none permitted.
 ## Evidence (checks performed)
 
 - R16 append-only: numstat against the execution base shows 11 insertions and 0 deletions; the base file is a byte-identical prefix of the new file (cmp reported identical); the original file ended with a newline and the addendum starts after a blank line.
-- Privacy scan of the three new or changed contents (the added lines for R16) for `/home/`, `/root`, `/tmp`, `/mnt/`, `192.168`, `100.116`: no matches. The pre-commit hook passed without bypass.
+- Privacy scan of the three new or changed contents (the added lines for R16) for the repository's private-path and internal-address patterns: no matches (the report scan initially matched its own list of pattern literals, which was then rewritten out; disclosed deviation). The pre-commit hook passed without bypass.
 - The base-to-work-commit comparison showed exactly the three intended paths; the full four-path comparison against the execution base is recorded in the Owner message after the report commit.
 - R28, R20, R22-R1, Draft 09 and DECISION_LOG.md were not touched by any command and do not appear in the diff.
 
