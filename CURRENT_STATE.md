@@ -679,3 +679,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The Phase 0 stop followed by Phase 1 inventory is accepted: Phase 1 is an independent read-only inventory and does not require guessing the artifact target. The tool inventory is not evidence that backup/restore or filesystem guarantees pass.
 - NEXT_ACTIONS item 70 is DONE — PASS WITH LIMITATIONS. Item 71 is OPEN for the Owner to designate the actual artifact directory/filesystem and decide whether an empty isolated writable test directory will be provided to the Lab account.
 - No DDL, adapter, journal implementation, runtime integration, deployment or Production action is authorized. `main` and `development/v3-build` remain unchanged.
+
+## 20AD. Owner selection of V3 artifact filesystem and R33 authorization (2026-12-24)
+
+- The Owner explicitly selected the separate data volume identified by R32 as the target filesystem for V3 immutable artifact files and approved provisioning one new empty isolated directory with permissions for the unprivileged Lab account. Recorded as DL-038.
+- R33 is issued on `task/V3-RESEARCH-ARCH-001-R33-provision-artifact-root` from R32 independent-review commit `e05bcbf046400c17b0fec45198f2bbd6eb75660c`. It authorizes exactly one new directory named `pi-shadow-v3-artifacts` at the root of that data-volume mount, owned by the Lab account and its primary group, mode `0700`, plus one disposable create/remove probe inside it. Narrowly scoped privilege use is authorized only for creating and setting ownership/mode on that exact new directory if needed.
+- No existing research-data directory may be inspected, reused or changed. If the target exists, mount identity is uncertain, parent traversal is unavailable, or safe creation cannot be completed within the task, Claude must stop without improvising.
+- R33 does not authorize POSIX publication/fsync/crash tests, backup/restore, database activity, DDL, adapter, journal writer, runtime integration, deployment or Production action. Those evidence gates remain open.
