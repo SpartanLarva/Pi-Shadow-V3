@@ -702,3 +702,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R33 provisions only the artifact-root directory. POSIX no-overwrite/atomic publication, fsync/restart durability, power-loss durability and coordinated backup/restore remain NOT VERIFIED. No DDL, adapter, journal writer, runtime integration or Production action is authorized.
 - NEXT_ACTIONS item 72 is DONE — PASS WITH LIMITATIONS. Item 73 is OPEN for explicit Owner authorization of a bounded R34 target-volume POSIX publication test. No test writes are authorized until that decision is made.
 - `main` remained `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remained `53e63f9bfcfd5bea0061885a1238e953abba37ad` at review time. Neither was changed by R33 or this review.
+
+## 20AG. R34 Owner authorization and task publication (2026-12-24)
+
+- The Owner explicitly authorized the bounded R34 target-volume POSIX publication evidence run described in NEXT_ACTIONS item 73. Recorded as DL-039.
+- R34 is issued on `task/V3-RESEARCH-ARCH-001-R34-target-volume-posix-tests`, based on R33 independent-review commit `4ef869c2570bdaec1b7586815141dc73e080dfc9`. It authorizes synthetic tests only inside one temporary workspace beneath the existing R33 artifact root on the R32 data volume. The workspace must be removed and the artifact root left empty.
+- The bounded test covers same-filesystem staging/final visibility; `renameat2(RENAME_NOREPLACE)` no-overwrite behavior; 100 rounds × 8 competing writers; concurrent-reader visibility; digest/length read-back; file and directory fsync ordering; and process-level `SIGKILL`/restart at specified boundaries.
+- Execution is limited to the unprivileged Lab account. No writes outside the temporary workspace, no privilege escalation, package/service/configuration changes, database/backup/restore, power-loss/device-cache/host-reboot testing, DDL, adapter, journal writer, runtime integration, deployment or Production action is authorized. If the no-replace primitive or a required tool is unavailable, Claude must report the limitation rather than improvise.
+- NEXT_ACTIONS item 73 is DONE — OWNER ACCEPTED (DL-039); item 74 is OPEN for Claude execution and ChatGPT independent review. No test result is asserted at task publication.
+- `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad` at task publication. Neither is modified.
