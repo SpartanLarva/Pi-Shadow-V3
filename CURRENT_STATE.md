@@ -779,3 +779,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - It explicitly separates journal recovery epoch, writer fencing token and database/artifact consistency-cut barrier epoch; timestamps remain informational and do not establish order or recoverability.
 - Recommendation is logical only. Physical serialization, canonical byte encoding, digest algorithm, authentication, journal format/backend, retention and implementation remain unselected. No failure/abandonment event vocabulary is added.
 - D1 is accepted and recorded in DL-040. D2 is PROPOSED for Owner decision; D3 journal-ahead-of-head recovery remains unresolved. No DDL, database, Lab, runtime, guarded-data or Production activity occurred.
+
+## 20AP. R36 D2 Owner decision recorded (2026-12-24)
+
+- Owner explicitly accepted the logical journal envelope and four event-specific payload contract in R36 §§14.1–14.4. Recorded as DL-041.
+- Accepted logical semantics include immutable event identity/order/idempotency, versioned envelope/payload contracts, explicit canonicalization/digest identifiers, exact shared checkpoint binding, and evidence-bearing payloads for the four DL-037 successful-path events.
+- The journal recovery epoch, writer fencing token and database/artifact consistency-cut epoch remain distinct.
+- Physical serialization/canonical bytes, digest algorithm, authentication, genesis representation, journal format/backend, storage path, retention/backup and operational implementation remain unselected. No failure/abandonment events added.
+- D1 and D2 are accepted. D3 journal-ahead-of-head recovery remains Owner-reserved. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.

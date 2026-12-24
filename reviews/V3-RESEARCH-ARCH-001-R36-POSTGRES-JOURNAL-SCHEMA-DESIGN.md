@@ -476,3 +476,9 @@ The two side-verification events may be appended in either order. The final even
 D2 may accept the above field meanings and invariants while leaving the following open: physical serialization, canonical byte encoding details, digest algorithm choice, optional authentication/signatures, genesis representation, journal file/database format, storage path/backend, retention and backup method. These are separate physical-format and operational decisions; they must be versioned and tested before a writer is implemented.
 
 **Recommendation:** accept §§14.1–14.4 as the logical D2 contract, with the three epoch concepts kept distinct. Do not approve SQL DDL, a journal writer, physical format/backend or deployment as part of D2.
+
+### 14.5 D2 Owner disposition (2026-12-24)
+
+**OWNER-ACCEPTED — DL-041.** The Owner accepted the logical event-envelope and event-specific payload contract in §§14.1–14.4.
+
+This acceptance fixes the logical fields and invariants only. Physical serialization, canonical byte encoding, digest algorithm, authentication/signatures, genesis representation, journal format/backend, storage location, retention/backup and implementation remain open. No failure/abandonment event vocabulary is added. No DDL or writer implementation is authorized.
