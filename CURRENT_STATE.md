@@ -670,3 +670,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - It appends the publication record for the preceding R32 decision/task commit `51b90c0f922aeed66c6bc2f61d98456284f5545b`. The two-commit branch comparison against the R31 review base remains exactly four changed paths.
 - This commit also clarifies NEXT_ACTIONS item 63's historical description: its Owner-reserved questions were pending when opened and are now resolved by DL-037. The current item status remains DONE — OWNER ACCEPTED.
 - No Lab, database, runtime or Production action occurred. `main` and `development/v3-build` were not changed.
+
+## 20AC. R32 independent review and next Owner gate (2026-12-24)
+
+- R32 report commit `2687c364656d618798b252f577fd40d8e9f5d125` was independently compared with execution start `ae62e4ad24b6d8821f962a2d3d0101c70fd69550`: exactly one new Channel B report path, 110 lines. The task-setup base discrepancy is correctly resolved by comparing from the actual branch HEAD at execution start.
+- Independent verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R32-INDEPENDENT-REVIEW.md`. The report correctly leaves the actual artifact target NOT VERIFIED, does not substitute the OS volume, and leaves data-volume scratch creation BLOCKED at the inspected mount root. Other locations remain NOT VERIFIED. No POSIX, fsync, crash, backup/restore or power-loss test was run.
+- R32-R07 (MEDIUM): the Channel B report does not enumerate exact observational command invocations and exit statuses as required by the task; observations remain Claude-reported and were not independently reproduced. R32-R08 (LOW): the report omits privacy-scan and hook outcomes; the Owner message reports both, but they were not independently rerun.
+- The Phase 0 stop followed by Phase 1 inventory is accepted: Phase 1 is an independent read-only inventory and does not require guessing the artifact target. The tool inventory is not evidence that backup/restore or filesystem guarantees pass.
+- NEXT_ACTIONS item 70 is DONE — PASS WITH LIMITATIONS. Item 71 is OPEN for the Owner to designate the actual artifact directory/filesystem and decide whether an empty isolated writable test directory will be provided to the Lab account.
+- No DDL, adapter, journal implementation, runtime integration, deployment or Production action is authorized. `main` and `development/v3-build` remain unchanged.
