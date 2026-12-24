@@ -482,3 +482,48 @@ D2 may accept the above field meanings and invariants while leaving the followin
 **OWNER-ACCEPTED — DL-041.** The Owner accepted the logical event-envelope and event-specific payload contract in §§14.1–14.4.
 
 This acceptance fixes the logical fields and invariants only. Physical serialization, canonical byte encoding, digest algorithm, authentication/signatures, genesis representation, journal format/backend, storage location, retention/backup and implementation remain open. No failure/abandonment event vocabulary is added. No DDL or writer implementation is authorized.
+
+## 15. D3 — recommended journal-ahead-of-head recovery policy (2026-12-24)
+
+This is a proposed logical recovery policy for Owner disposition. It does not authorize an automatic repair routine or journal writer.
+
+### 15.1 Detection and immediate state
+
+If the journal contains a complete event beyond the sequence/hash named by the separately retained latest-head commitment:
+
+1. Enter a persistent RECOVERY_HOLD state.
+2. Block all checkpoint selection, journal appends, checkpoint retries and writer acquisition.
+3. Preserve the journal and head commitment byte-for-byte as evidence; do not truncate, rewrite, delete, compact or replace either.
+4. Do not advance the head to the journal tail, even when the tail event has a valid digest and hash-chain link.
+5. Treat every event after the verified prior head as uncommitted evidence, not as a committed logical transition or recovery selector.
+
+A valid hash chain proves internal consistency of the tail; it does not prove that the head update committed. The old head is the commit frontier.
+
+### 15.2 Authorized recovery procedure
+
+Resumption requires an explicit, auditable recovery authorization and a new recovery_epoch. The procedure must:
+
+1. Preserve immutable copies/references and digests of the pre-recovery journal and head evidence.
+2. Verify the old head commitment and the entire journal prefix through that exact sequence/hash. If this cannot be established, no prior checkpoint is automatically eligible.
+3. Classify all records after the old head as uncommitted historical evidence. They remain preserved and are never silently adopted into the committed history.
+4. Establish a new recovery epoch and invalidate every prior writer-fencing token.
+5. Create an auditable recovery-decision record outside the ordinary four-event successful-checkpoint vocabulary. It identifies the old epoch/head, preserved evidence, new epoch, authorization, operator/reason and the explicit disposition of prior checkpoint IDs.
+6. Permit only those earlier CHECKPOINT_RECOVERABLE records that lie within the verified old committed prefix and whose complete database/artifact bindings still pass the normal recovery-selection checks. If no such record can be proven, checkpoint selection remains blocked.
+7. Initialize the new epoch's head from its explicitly established genesis/recovery anchor. No old-epoch writer may resume.
+
+The recovery-decision record is not a fifth successful-checkpoint event and does not change DL-037's four-event path. Its exact physical representation remains a later format detail.
+
+### 15.3 Explicit prohibitions
+
+- No automatic head advancement to the journal tail.
+- No automatic truncation or deletion of the ahead records.
+- No adoption of an ahead CHECKPOINT_RECOVERABLE event merely because its payload and chain validate.
+- No reuse of old writer tokens or sequence authority in the new epoch.
+- No checkpoint selection from an unverified prefix or incomplete recovery-decision record.
+- No resumption solely because a human has inspected the files informally; the authorized recovery decision and evidence must be durably recorded.
+
+### 15.4 Recommendation and limits
+
+**Recommendation:** accept this fail-closed, preserve-both, verified-prefix policy. The previously committed head defines the maximum committed prefix; journal records beyond it are preserved but never promoted automatically. Recovery is an explicit authorized transition to a new epoch, with prior checkpoint eligibility limited to complete recoverable records inside the verified old prefix.
+
+This policy does not provide protection against joint rollback/loss of the journal and local head with the whole device; that limitation remains explicitly accepted by DL-037. It does not select a physical recovery-record format, journal backend, cryptographic mechanism or implementation. No automatic repair, DDL, journal writer or deployment is authorized.

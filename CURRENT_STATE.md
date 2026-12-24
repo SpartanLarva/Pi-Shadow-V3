@@ -787,3 +787,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The journal recovery epoch, writer fencing token and database/artifact consistency-cut epoch remain distinct.
 - Physical serialization/canonical bytes, digest algorithm, authentication, genesis representation, journal format/backend, storage path, retention/backup and operational implementation remain unselected. No failure/abandonment events added.
 - D1 and D2 are accepted. D3 journal-ahead-of-head recovery remains Owner-reserved. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.
+
+## 20AQ. R36 D3 journal-ahead-of-head recovery recommendation prepared (2026-12-24)
+
+- Prepared an append-only D3 recommendation in R36 §15 after recording Owner acceptance of D2 (DL-041).
+- Proposed behavior is fail-closed RECOVERY_HOLD: preserve journal and head unchanged, block selection/writes, never auto-advance the head, and treat records beyond the verified prior head as uncommitted evidence.
+- Recovery requires explicit auditable authorization, verification of the old committed prefix, a new recovery epoch, invalidation of prior writer tokens, and a durable recovery-decision record. Only complete CHECKPOINT_RECOVERABLE events within the verified old prefix may remain eligible, subject to normal binding/reconciliation checks.
+- The recovery-decision record is not a fifth successful-checkpoint event. Physical format/backend and implementation remain open.
+- D1 (DL-040) and D2 (DL-041) are accepted. D3 awaits Owner disposition. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.
