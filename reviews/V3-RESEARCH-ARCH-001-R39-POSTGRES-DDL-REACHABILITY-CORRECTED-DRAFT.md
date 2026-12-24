@@ -1,0 +1,1661 @@
+# V3-RESEARCH-ARCH-001-R39 — PostgreSQL Research State Store DDL: reachability-corrected design draft
+
+**Status: PROPOSED — NOT APPROVED; NOT EXECUTED.**
+**Date:** 2026-12-24
+**Task:** V3-RESEARCH-ARCH-001-R39 (design corrections only)
+**Execution-start HEAD:** `3ace190d04db397a1a05a581aefbd6681021d1bf`
+**Corrects (append-only; R37 and R38 are not edited):** `reviews/V3-RESEARCH-ARCH-001-R38-POSTGRES-DDL-CORRECTED-DRAFT.md` at commit `0f1af855cae497661f7a95c2221ed8168322f83c`
+**Driven by:** R38 independent review (commit `c4c34f8e864c1d9d9e0f0d813145b4536686de35`, verdict FAIL — REVISION REQUIRED), findings R38-R01 to R38-R04
+**Target engine:** PostgreSQL 18 (DL-033)
+
+> **Read this first.** This is a complete, self-contained replacement draft for R38. It carries R38 forward unchanged except where §0 says otherwise. All SQL is proposed text inside a design document. **No SQL was parsed, executed, linted or tested; no database, Lab, runtime or Production resource was touched.** It is not a migration, not implementation-ready and not a complete schema specification (§7.0 states which enforcement paths exist at which level of detail; §12.A lists the implementation blockers). **Two Owner decisions gate parts of it and are NOT decided here: P-26 (whether replacement/supersession is permitted at all) and P-29 (whether a different-digest recovery replacement is permitted).** Nothing here is OWNER-ACCEPTED unless it names an accepted decision (DL-nnn).
+
+## 0. R39 change map — R38 findings to corrections
+
+| Finding | Severity | Disposition | Where |
+|---|---|---|---|
+| **R38-R01** F3R unreachable: F1 step 10 never reserves a replacement attempt | CRITICAL | **Resolved end to end, conditionally.** A new, distinct writer F1R `reserve_replacement_attempt` (own idempotency scope, own immutable `replacement_*` columns on the attempt, no grantee) is the only way to create the current RUNNING attempt that F2/F3R need while a FINALIZED generation exists. F3R accepts only attempts created by F1R; F3 refuses them. The reachability chain F1R → F4 → F2 → F3R is proved state by state, including races with ordinary reuse, another replacement, conflict hold, stale and failed attempts. **The whole path depends on P-26 and is ungranted until the Owner decides**; if P-26 is not approved, supersession is unavailable and nothing else changes. | §7.5R, §7.6, §7.7, §7.8, §7.8a, §6.2, §6.7 |
+| **R38-R02** P-29 different-digest conflict could not satisfy the incident FKs | HIGH | **Resolved.** "Register-then-hold": F2 inserts the candidate DRAFT generation (+ its DRAFT transition and parent rows) first, then F5 opens the `CONTENT_DIGEST_MISMATCH` incident naming that new row and the existing reference row, in **one** transaction that commits. The attempt is ABORTED (`CONFLICT_HOLD_OPENED`); the slot enters `CONFLICT_HOLD`; the quarantined generation is never touched; nothing is finalized, adopted, deleted or rewritten. The policy question (P-29) stays open. No schema change. | §7.6 step 8, §7.9 F5, §6.4, §7.10 |
+| **R38-R03** `check_slot_state` decoded a jsonb text as hex | MEDIUM | **Fixed.** The initializer is removed; the typed `NEW.artifact_key` is used; the same typed-field correction is applied to the two sibling check functions; attachment and known-weakness text re-checked and updated. Still NOT PARSED / NOT EXECUTED. | §7.1 |
+| **R38-R04** replacement intent vs ordinary reuse undefined | MEDIUM | **Resolved.** F1 has no mode and cannot be made to bypass finalized reuse; replacement intent is a different function, a different idempotency scope and a mandatory explicit target generation; requester identity (P-13) and the single research parent (DL-040) are preserved. Authority/role is stated as unresolved, not invented. | §7.5, §7.5R, §6.7 |
+
+**Decision dependencies (kept explicit).**
+- **P-26 (OWNER DECISION REQUIRED).** The replacement path presents a *candidate* route for identical-content supersession. If P-26 is rejected or undecided: F1R and F3R remain ungranted, `replacement_*` columns stay NULL, and supersession is unavailable; every other part of the design is unaffected.
+- **P-29 (OWNER DECISION REQUIRED).** Only the conservative fail-closed conflict path is made coherent. Whether a different-digest recovery replacement may ever be accepted is not decided; no function in this draft accepts one.
+- **P-33 (new).** Who may call F1R and what authority evidence is required is Owner-reserved; the draft records opaque authority/actor references and grants the function to nobody.
+
+R38 §K dispositions (P-13 attach-to-active, local non-authoritative restore audit, P-07/P-08/P-11 and other reserved choices provisional, tamper-evidence/roles/lease/migration/deployment out of scope) are preserved unchanged.
+
+## 0b. R38 change summary (carried forward unchanged; R37 findings → R38 corrections)
+
+| Finding | Severity | Disposition in this draft | Where |
+|---|---|---|---|
+| R37-R01 supersession impossible under one-FINALIZED index; F3/F8 contradictory | CRITICAL | **Resolved.** F3 only finalizes when no FINALIZED generation exists. A separate slot-locked replacement function (F3R) appends the old row's `FINALIZED → SUPERSEDED` and the successor's `DRAFT → FINALIZED` in one transaction, in an order that never lets two rows be FINALIZED, even inside the transaction. Different-digest successor is a conflict, not a supersession. Proved step by step against the index. | §7.8 (F3R), §7.7 (F3), §7.9 (F8), §6.5 |
+| R37-R02 execution SPEC not tied to slot SPEC | HIGH | **Resolved declaratively.** Kind contract declares `spec_binding`; slot and artifact attempt carry it; composite FKs force `(artifact_key, spec_id)` and `(research_attempt_id, spec_id)` agreement; SPEC-less kinds are explicit. | §4.1, §6.1, §6.2 |
+| R37-R03 outcome evidence eligibility | HIGH | **Resolved.** `record_outcome` contract specified; evidence must be a FINALIZED generation of an OPEN slot, SPEC/stage compatible, and (declaratively) digest- and SPEC-consistent. Evidence never promotes an artifact. | §5.4, §7.11 (R6) |
+| R37-R04 parent list not bound to the canonical request | HIGH | **Trust boundary stated.** Parents are slot-level identity (`artifact_slot_parent`), generation-level rows must equal them declaratively, but equality of the structured list to the hashed canonical bytes is a **trusted-canonicalizer obligation**, not a database check. | §6.1, §6.5, §7.12 |
+| R37-R05 adoption predicates incomplete; P-20 | HIGH | **Resolved.** Every R20 §2.2 predicate enumerated with its source (inherited / compared); P-20 **withdrawn**; retry by a later fence is permitted. | §7.10 (F7), §6.3 |
+| R37-R06 placeholder triggers/functions | HIGH | **Resolved by split.** Exact `CREATE TRIGGER` attachments; candidate PL/pgSQL for generic guards; full signatures and algorithmic contracts for every writer; function bodies that remain pseudocode are marked **NOT IMPLEMENTED — implementation blocker** (IB-nn). | §7, §12.A |
+| R37-R07 cycle freeze stricter than R16 | MEDIUM | **Resolved.** Header frozen at the first `cell_disposition` insert (first candidate evaluated), in the same transaction; pre-freeze amendments audited. R37's stricter rule withdrawn as a default. | §5.1, §5.2 |
+| R37-R08 P-17 source misstated | MEDIUM | **Corrected.** R20 §6.2 requires the link; mandatory when a new generation replaces a post-restore QUARANTINED one; column shape remains provisional. | §6.3, §7.6, P-17 |
+| R37-R09 `opaque_ref` not a privacy sanitizer | MEDIUM | **Resolved.** `opaque_ref` is a syntactic token only; public incident references are database-generated; public views expose only generated references and allow-listed fields. No privacy guarantee for private refs is claimed. | §4, §6.4, §6.8 |
+| R37-R10 P-13 clarification | MEDIUM | **Accepted and clarified:** `requesting_research_attempt_id` records the later requester only and never changes computation provenance. | §6.7, §7.5 |
+| R37-R11 idempotency result shape | LOW | **Resolved.** Exact per-scope shape, plus `result_kind` for artifact reservations (attempt XOR generation). | §6.7 |
+
+**Dispositions required by R38 §K (all preserved):** (1) P-13 attach-to-active: the artifact-production ATTEMPT keeps its single original research-execution parent; the later requester is recorded on the idempotency row only; no second computation-provenance parent exists. (2) The three restore-barrier relations are a **local, non-authoritative audit and gating mechanism** for R20 post-restore reconciliation; they do not mirror journal status, do not select checkpoints, do not establish recoverability and do not replace DL-035/DL-042; no PostgreSQL journal or recoverability projection exists. (3) P-07/P-08/P-11 and all other Owner-reserved choices stay provisional. (4) Tamper-evidence, role assignment, lease/takeover policy, migration, deployment and operational recovery are out of scope.
+
+## 1. Purpose, scope and governing decisions
+
+Same scope as R37: candidate PostgreSQL relations, constraints, indexes, guard triggers, controlled-writer functions and transaction boundaries for the **Research State Store metadata only**.
+
+| Source | Status | Used for |
+|---|---|---|
+| DL-032 | OWNER-ACCEPTED | Separate store; Ledger v3 unchanged. |
+| DL-033 | OWNER-ACCEPTED | PostgreSQL holds metadata and references; artifact bytes outside. |
+| DL-034 (R18) | OWNER-ACCEPTED | Three identities, exact-match reuse, state machines, fencing, incremental contract, redaction. |
+| DL-035, DL-036, DL-037 | OWNER-ACCEPTED | External journal is the authority outside PITR; R20 §§2–6, 11–18; four checkpoint events; distinct attempt identities. |
+| DL-040 (D1) | OWNER-ACCEPTED | Cycle-bound research-execution attempt, nullable SPEC for pre-SPEC discovery, 0..N artifact attempts each with exactly one execution parent, `artifact_parent` multi-input lineage, adoption provenance separate, one PROMOTED CELL ⇄ at most one SPEC. |
+| DL-041 (D2), DL-042 (D3) | OWNER-ACCEPTED | External journal envelope and fail-closed `RECOVERY_HOLD` — stored **nowhere** in this schema. |
+| R16, R20 | R16 PROPOSED (engine text superseded by DL-033); R20 PROPOSED as a whole, §§2–6, 11–18 accepted by DL-036 | Record families; conflict, adoption, restore rules. |
+
+**Not in this store (by decision):** journal events, journal head, checkpoint ledger, recovery epoch or decision, any authoritative or status projection of external checkpoint/journal state, payload bytes, raw or guarded data, access grants, observation-territory authority. The wording "no checkpoint/recoverability projection" means exactly: *no authoritative or status projection of the external journal or checkpoint state*. The local restore-operation audit (§6.6) is a separate R20 requirement and is not such a projection.
+
+## 2. Reading guide and conventions
+
+- Schema `rss`; names are candidates (P-01). Keys are `uuid` from the PostgreSQL 18 built-in `uuidv7()` (P-02); ordering by id or time is never lifecycle authority — explicit sequence columns are.
+- Content addresses are `bytea` + algorithm id; store-level allow-list `sha256` only (P-03), which does **not** select the external journal's digest. The built-in `sha256(bytea)` can check a stored address against its own stored canonical bytes; it cannot check payload digests (bytes are outside the database).
+- Canonical bytes are stored opaquely with a profile id; PostgreSQL compares bytes and never parses them (P-04). **Consequence, stated once and applied throughout:** any property that is only visible *inside* canonical bytes (for example the exact parent list) is a **trusted-writer obligation**, never described as database-enforced (§7.12).
+- **`opaque_ref` is a syntactic token type only.** Its pattern rejects slash, backslash, whitespace and `@`; it still admits host-like, address-like and host:port-like strings. It is a format check, **not** a privacy sanitizer. Privacy of values placed in private references is a writer-side obligation that the DDL cannot enforce.
+- Append-only means: guard triggers reject UPDATE, DELETE and TRUNCATE (also for the owner), and no application role has table DML. A superuser or owner can still disable triggers; the store is **not tamper-evident** (§9.3).
+- History tables are the authority for lifecycle; a projection column exists only where an index or constraint needs it, and a deferred trigger forces it to equal the latest history row.
+- Isolation `READ COMMITTED` + explicit row locks in a fixed order: slot → attempt → generations ascending by id → barrier (P-05). `serialization_failure`, `deadlock_detected`, `unique_violation` and `lock_not_available` are retryable and re-enter through the idempotent function.
+
+## 3. Relation map
+
+Twenty-five relations (R37's 23 plus `artifact_slot_parent` and `cycle_header_amendment`).
+
+```
+RESEARCH LIFECYCLE
+  research_cycle ◄── cycle_transition, cycle_header_amendment
+        ▲
+        ├── candidate_cell ◄── cell_disposition   (first insert freezes the cycle header)
+        │          ▲
+        │          └── research_spec  (source_cell_id UNIQUE; PK = content address)
+        └── research_execution_attempt (cycle_id NOT NULL; spec_id NULL for pre-SPEC discovery)
+                   ▲   ▲
+                   │   └── research_attempt_transition
+                   └── research_outcome ◄── outcome_evidence (→ artifact_generation), outcome_review
+
+ARTIFACT PUBLICATION
+  artifact_kind_contract ◄── artifact_publication_slot (PK artifact_key; spec_binding; OPEN / CONFLICT_HOLD; fence counter)
+                                  ▲   ▲                  ▲
+                                  │   └ artifact_slot_parent (identity-level ordered parents)
+                                  │                      └── artifact_conflict_incident ◄── artifact_slot_event
+                                  └── artifact_production_attempt (research_attempt_id NOT NULL; SPEC agrees with slot)
+                                             ▲  ▲
+                                             │  └── artifact_attempt_transition
+                                             └── artifact_generation (immutable payload record; state projection)
+                                                        ▲  ▲
+                                                        │  └── artifact_generation_transition (append-only authority)
+                                                        └── artifact_parent (resolved parent generations, must equal slot parents)
+
+IDEMPOTENCY            idempotency_record
+RESTORE AUDIT (local, non-authoritative)   restore_barrier ◄── restore_barrier_event, restore_reconciliation_item
+```
+
+### 3.1 Cardinalities and how each is carried
+
+| Edge | Cardinality | Carried by |
+|---|---|---|
+| research attempt → cycle | N : 1 required | NOT NULL FK |
+| research attempt → SPEC | N : 0..1; NULL for `DISCOVERY_SCAN`, required for `CONFIRMATION` | CHECK + composite FK `(spec_id, cycle_id)` |
+| SPEC → source CELL | exactly 1, PROMOTED, same cycle | NOT NULL composite FK to `cell_disposition` |
+| PROMOTED CELL → SPEC | 0..1 | UNIQUE `source_cell_id` |
+| research attempt → artifact attempts | 1 : 0..N | NOT NULL FK on the artifact attempt (DL-040) |
+| artifact attempt → research attempt | N : exactly 1 | NOT NULL FK; unchanged by attachment |
+| artifact attempt SPEC ⇄ slot SPEC ⇄ research attempt SPEC | equal when the kind is SPEC-bound | composite FKs, §6.1–6.2 |
+| artifact attempt → slot | N : 1; at most one `is_current` | FK + partial unique index |
+| generation → artifact attempt | 1 : 1 | UNIQUE `artifact_attempt_id` |
+| slot → FINALIZED generation | 0..1 at every committed and every intra-transaction instant | partial unique index + ordered writes (§7.8) |
+| slot → ordered parents | 0..N, identity-level | `artifact_slot_parent` |
+| generation → resolved parents | exactly the slot's parents | composite FK + deferred completeness check |
+| generation → adoption source | 0..1, same slot | composite self FK |
+| generation → recovery predecessor | 0..1, same slot | composite self FK (shape provisional, P-17) |
+| outcome → attempt and SPEC | exactly 1 each, SPEC = attempt's SPEC | composite FK |
+| outcome evidence → generation | N : 1 with immutable digest | composite FK + `record_outcome` checks |
+
+Distinct edges kept separate: **computation origin** (artifact attempt → research attempt), **publication attempt** (generation → artifact attempt), **adoption source**, **multi-input lineage** (slot parents / `artifact_parent`), **recovery predecessor** and **supersession successor** (a transition-row field, not a generation column).
+
+## 4. DDL draft — preamble, domains, reference relation
+
+```sql
+-- PROPOSED DRAFT — NOT EXECUTED — NOT APPROVED.
+CREATE ROLE rss_owner             NOLOGIN;   -- owns objects; owns SECURITY DEFINER functions
+CREATE ROLE rss_writer            NOLOGIN;   -- EXECUTE on controlled functions only
+CREATE ROLE rss_reader            NOLOGIN;   -- SELECT on public views only (not an access grant)
+CREATE ROLE rss_conflict_operator NOLOGIN;   -- P-14
+CREATE ROLE rss_restore_operator  NOLOGIN;   -- P-14
+
+CREATE SCHEMA rss AUTHORIZATION rss_owner;
+SET ROLE rss_owner;
+
+-- SYNTACTIC token types only. None of them is a privacy sanitizer (see §2).
+CREATE DOMAIN rss.opaque_ref    AS text  CHECK (VALUE ~ '^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$');
+CREATE DOMAIN rss.version_label AS text  CHECK (VALUE ~ '^[A-Za-z0-9][A-Za-z0-9._+-]{0,63}$');
+CREATE DOMAIN rss.reason_code   AS text  CHECK (VALUE ~ '^[A-Z][A-Z0-9_]{2,63}$');
+CREATE DOMAIN rss.digest_bytes  AS bytea CHECK (octet_length(VALUE) BETWEEN 16 AND 64);
+CREATE DOMAIN rss.digest_alg_id AS text  CHECK (VALUE IN ('sha256'));            -- P-03
+
+-- Database-GENERATED public reference (R37-R09). Fixed 4-letter prefix + 32 hex digits of a random UUID.
+-- It carries no caller-supplied text, so it cannot contain a host, address or path.
+CREATE DOMAIN rss.public_ref AS text CHECK (VALUE ~ '^INC-[0-9a-f]{32}$');
+CREATE FUNCTION rss.new_public_incident_ref() RETURNS rss.public_ref LANGUAGE sql VOLATILE
+  AS $$ SELECT ('INC-' || replace(gen_random_uuid()::text, '-', ''))::rss.public_ref $$;
+
+-- Result of every controlled writer. Conflict outcomes are RETURNED (so the hold and its incident COMMIT);
+-- only integrity violations and programming errors RAISE.
+CREATE TYPE rss.op_result AS (
+  result_code            text,
+  artifact_attempt_id    uuid,
+  artifact_generation_id uuid,
+  fence_token            bigint,
+  incident_id            uuid,
+  detail_code            rss.reason_code          -- allow-listed explanation, never free text
+);
+```
+
+### 4.1 `artifact_kind_contract` — versioned artifact-kind declaration (R18 §13.1, §13.3; R37-R02, R37-R03)
+
+The relation stores only that a declaration exists, its version, whether the kind is stage-bearing, whether it is incremental, **whether it is bound to a SPEC**, and whether it may serve as outcome evidence. The incremental contract's *content* stays in its versioned document; no universal lookback, overlap or retention horizon is defined here.
+
+```sql
+CREATE TABLE rss.artifact_kind_contract (
+  artifact_kind_id             rss.opaque_ref    NOT NULL,
+  contract_version             rss.version_label NOT NULL,
+  stage_bearing                boolean           NOT NULL,   -- R18 §13.1
+  supports_incremental         boolean           NOT NULL,   -- R18 §13.3
+  incremental_contract_version rss.version_label,
+  incremental_contract_digest  rss.digest_bytes,
+  incremental_digest_alg       rss.digest_alg_id,
+  spec_binding                 text              NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),   -- P-26b
+  may_be_outcome_evidence      boolean           NOT NULL DEFAULT false,                                                -- P-27
+  recorded_at                  timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (artifact_kind_id, contract_version),
+  UNIQUE (artifact_kind_id, contract_version, stage_bearing, supports_incremental, spec_binding),
+  CHECK (supports_incremental = (incremental_contract_version IS NOT NULL)),
+  CHECK (supports_incremental = (incremental_contract_digest  IS NOT NULL)),
+  CHECK (supports_incremental = (incremental_digest_alg       IS NOT NULL))
+);
+```
+
+`SPEC_NOT_APPLICABLE` is the only way a slot may exist with no SPEC. Which concrete kinds are SPEC-bound is a per-kind contract fact supplied when the kind is declared; this draft does not enumerate kinds.
+
+## 5. DDL draft — research lifecycle (R16 §3, DL-040)
+
+### 5.1 `research_cycle`, `cycle_transition`, `cycle_header_amendment` (R37-R07)
+
+R16 §3.1: cycle-defining fields become immutable **after the first candidate is evaluated**. R37's "immutable from creation" is withdrawn as a default. The first candidate evaluation is recorded by the first `cell_disposition` row of the cycle; the same transaction sets `header_frozen_at`, so freezing and first evaluation are atomic (§5.2, §7.11 R3).
+
+```sql
+CREATE TABLE rss.research_cycle (
+  cycle_id                          uuid              PRIMARY KEY DEFAULT uuidv7(),
+  workflow_grammar_version          rss.version_label NOT NULL,
+  research_objective_id             rss.opaque_ref    NOT NULL,
+  discovery_period                  tstzrange         NOT NULL,
+  data_contract_id                  rss.opaque_ref    NOT NULL,
+  code_identity                     rss.opaque_ref    NOT NULL,
+  environment_identity              rss.opaque_ref    NOT NULL,
+  pre_cycle_history_digest          rss.digest_bytes  NOT NULL,
+  pre_cycle_history_alg             rss.digest_alg_id NOT NULL,
+  candidate_generation_rule_id      rss.opaque_ref    NOT NULL,
+  candidate_generation_rule_version rss.version_label NOT NULL,
+  promotion_rule_id                 rss.opaque_ref    NOT NULL,
+  promotion_rule_version            rss.version_label NOT NULL,
+  header_frozen_at                  timestamptz,                 -- NULL until the first candidate is evaluated; set once, never cleared
+  created_at                        timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  CHECK (NOT isempty(discovery_period) AND NOT lower_inf(discovery_period) AND NOT upper_inf(discovery_period)
+         AND lower_inc(discovery_period) AND NOT upper_inc(discovery_period)),
+  UNIQUE (cycle_id, promotion_rule_id, promotion_rule_version)
+);
+
+CREATE TABLE rss.cycle_header_amendment (          -- audit of pre-freeze corrections; append-only
+  cycle_id        uuid        NOT NULL REFERENCES rss.research_cycle (cycle_id),
+  amendment_seq   integer     NOT NULL CHECK (amendment_seq >= 1),
+  field_name      text        NOT NULL CHECK (field_name IN
+     ('workflow_grammar_version','research_objective_id','discovery_period','data_contract_id','code_identity',
+      'environment_identity','pre_cycle_history_digest','pre_cycle_history_alg','candidate_generation_rule_id',
+      'candidate_generation_rule_version','promotion_rule_id','promotion_rule_version')),
+  prior_value     jsonb       NOT NULL,
+  new_value       jsonb       NOT NULL,
+  reason_code     rss.reason_code NOT NULL,
+  recorded_at     timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (cycle_id, amendment_seq, field_name)
+);
+
+CREATE TABLE rss.cycle_transition (
+  cycle_id             uuid              NOT NULL REFERENCES rss.research_cycle (cycle_id),
+  transition_seq       integer           NOT NULL CHECK (transition_seq >= 1),
+  from_state           text,
+  to_state             text              NOT NULL CHECK (to_state IN ('OPEN','CONFIRMATORY','CLOSED','ABORTED')),
+  alpha_allocation_ref rss.opaque_ref,
+  reason_code          rss.reason_code,
+  recorded_at          timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (cycle_id, transition_seq),
+  CHECK ((transition_seq = 1) = (from_state IS NULL)),
+  CHECK ((to_state = 'CONFIRMATORY') = (alpha_allocation_ref IS NOT NULL)),
+  CHECK (to_state <> 'ABORTED' OR reason_code IS NOT NULL)
+);
+```
+
+Operational consequence of the R16-aligned rule (stated, not decided): a header can be corrected until the first disposition is recorded; the correction is itself audited. `amend_cycle_header` refuses while any research-execution attempt of the cycle is in state `RUNNING`, because such a run may be evaluating candidates before its disposition rows exist. If the Owner wants the stricter R37 rule, it is a one-line change (P-06, still an open workflow choice).
+
+### 5.2 `candidate_cell` and `cell_disposition`
+
+```sql
+CREATE TABLE rss.candidate_cell (
+  cell_id                          uuid              PRIMARY KEY DEFAULT uuidv7(),
+  cycle_id                         uuid              NOT NULL REFERENCES rss.research_cycle (cycle_id),
+  coordinates                      jsonb             NOT NULL CHECK (jsonb_typeof(coordinates) = 'object'),
+  coordinates_digest               rss.digest_bytes  NOT NULL,
+  coordinates_digest_alg           rss.digest_alg_id NOT NULL,
+  evidence_window_ref              rss.opaque_ref,
+  generated_by_research_attempt_id uuid,
+  created_at                       timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (cell_id, cycle_id),
+  UNIQUE (cycle_id, coordinates_digest)
+);
+CREATE INDEX candidate_cell_cycle_ix ON rss.candidate_cell (cycle_id);
+
+CREATE TABLE rss.cell_disposition (
+  cell_id                          uuid              PRIMARY KEY,
+  cycle_id                         uuid              NOT NULL,
+  disposition                      text              NOT NULL CHECK (disposition IN ('PROMOTED','NOT_PROMOTED','INSUFFICIENT_DATA','EVALUATION_FAILED')),  -- P-07
+  reason_code                      rss.reason_code   NOT NULL,
+  promotion_rule_id                rss.opaque_ref    NOT NULL,
+  promotion_rule_version           rss.version_label NOT NULL,
+  sufficiency_status               text              NOT NULL CHECK (sufficiency_status IN ('SUFFICIENT','INSUFFICIENT','NOT_ASSESSED')),
+  descriptive_results              jsonb             CHECK (descriptive_results IS NULL OR jsonb_typeof(descriptive_results) = 'object'),
+  evaluated_by_research_attempt_id uuid,
+  recorded_at                      timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  FOREIGN KEY (cell_id, cycle_id) REFERENCES rss.candidate_cell (cell_id, cycle_id),
+  FOREIGN KEY (cycle_id, promotion_rule_id, promotion_rule_version)
+    REFERENCES rss.research_cycle (cycle_id, promotion_rule_id, promotion_rule_version),
+  UNIQUE (cell_id, cycle_id, disposition)
+);
+```
+
+**Freeze enforcement (R37-R07):** a BEFORE INSERT trigger on `cell_disposition` row-locks the cycle row and sets `header_frozen_at` if it is NULL (candidate function `rss.freeze_cycle_on_first_disposition`, §7.1); a deferred constraint trigger asserts that every cycle having a disposition has `header_frozen_at IS NOT NULL`. `research_cycle` guard (§7.1): header columns may change only while `header_frozen_at IS NULL` and only inside `amend_cycle_header`; `header_frozen_at` may change only NULL → timestamp; all columns are immutable afterwards.
+
+### 5.3 `research_spec` and `research_execution_attempt`
+
+`research_execution_attempt` is the DL-040 general run identity: cycle-bound, purpose-typed, SPEC nullable for pre-SPEC discovery and required for confirmation. Its state history is `research_attempt_transition`.
+
+```sql
+CREATE TABLE rss.research_execution_attempt (
+  research_attempt_id          uuid              PRIMARY KEY DEFAULT uuidv7(),
+  cycle_id                     uuid              NOT NULL REFERENCES rss.research_cycle (cycle_id),
+  spec_id                      rss.digest_bytes,                      -- FK added below, after research_spec exists
+  purpose                      text              NOT NULL CHECK (purpose IN ('DISCOVERY_SCAN','DISCOVERY_DIAGNOSTIC','CALIBRATION','CONFIRMATION')),  -- P-08
+  attempt_no                   integer           CHECK (attempt_no >= 1),                 -- per-SPEC ordinal, CONFIRMATION only
+  retry_of_research_attempt_id uuid,
+  is_audit_replay              boolean           NOT NULL DEFAULT false,
+  protocol_identity            rss.opaque_ref    NOT NULL,
+  code_identity                rss.opaque_ref    NOT NULL,
+  environment_identity         rss.opaque_ref    NOT NULL,
+  requested_data_interval      tstzrange,
+  data_role_ref                rss.opaque_ref,                        -- reference only; never an access grant
+  reproducibility_inputs       jsonb             CHECK (reproducibility_inputs IS NULL OR jsonb_typeof(reproducibility_inputs) = 'object'),
+  created_at                   timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (research_attempt_id, cycle_id),
+  UNIQUE (research_attempt_id, spec_id),
+  UNIQUE (spec_id, attempt_no),                                       -- NULLs are distinct: only CONFIRMATION rows are constrained
+  CHECK (purpose <> 'CONFIRMATION'   OR spec_id IS NOT NULL),         -- DL-040: confirmation requires a SPEC
+  CHECK (purpose <> 'DISCOVERY_SCAN' OR spec_id IS NULL),             -- DL-040: pre-SPEC discovery has no SPEC parent
+  CHECK ((purpose = 'CONFIRMATION') = (attempt_no IS NOT NULL)),
+  CHECK (retry_of_research_attempt_id IS DISTINCT FROM research_attempt_id),
+  FOREIGN KEY (retry_of_research_attempt_id, cycle_id)
+    REFERENCES rss.research_execution_attempt (research_attempt_id, cycle_id)
+);
+CREATE INDEX research_attempt_cycle_ix ON rss.research_execution_attempt (cycle_id);
+CREATE INDEX research_attempt_spec_ix  ON rss.research_execution_attempt (spec_id) WHERE spec_id IS NOT NULL;
+
+CREATE TABLE rss.research_attempt_transition (
+  research_attempt_id uuid            NOT NULL REFERENCES rss.research_execution_attempt (research_attempt_id),
+  transition_seq      integer         NOT NULL CHECK (transition_seq >= 1),
+  from_state          text,
+  to_state            text            NOT NULL CHECK (to_state IN ('CREATED','RUNNING','SUCCEEDED','FAILED','ABORTED')),
+  reason_code         rss.reason_code,
+  recorded_at         timestamptz     NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (research_attempt_id, transition_seq),
+  CHECK ((transition_seq = 1) = (from_state IS NULL)),
+  CHECK (to_state NOT IN ('FAILED','ABORTED') OR reason_code IS NOT NULL)
+);
+
+CREATE TABLE rss.research_spec (
+  spec_id                        rss.digest_bytes  PRIMARY KEY,       -- content address (R16 §3.3)
+  spec_digest_alg                text              NOT NULL DEFAULT 'sha256' CHECK (spec_digest_alg = 'sha256'),   -- P-03
+  canonical_spec                 bytea             NOT NULL,
+  cycle_id                       uuid              NOT NULL REFERENCES rss.research_cycle (cycle_id),
+  source_cell_id                 uuid              NOT NULL,
+  source_cell_disposition        text              NOT NULL DEFAULT 'PROMOTED' CHECK (source_cell_disposition = 'PROMOTED'),
+  hypothesis_family_id           rss.opaque_ref    NOT NULL,
+  statistic_id                   rss.opaque_ref    NOT NULL,
+  data_contract_id               rss.opaque_ref    NOT NULL,
+  territory_manifest_digest      rss.digest_bytes,                    -- identity reference only; get_observation_territory() stays the authority
+  territory_manifest_alg         rss.digest_alg_id,
+  code_identity                  rss.opaque_ref    NOT NULL,
+  protocol_identity              rss.opaque_ref    NOT NULL,
+  environment_identity           rss.opaque_ref    NOT NULL,
+  selection_rule_version         rss.version_label NOT NULL,
+  pre_confirmation_history_digest rss.digest_bytes NOT NULL,
+  pre_confirmation_history_alg   rss.digest_alg_id NOT NULL,
+  inferential_validity_status    text              NOT NULL CHECK (inferential_validity_status IN ('NOT_ASSESSED','ASSUMPTIONS_UNRESOLVED','ASSUMPTIONS_DECLARED')),   -- P-09: a label, never a validity claim
+  assumptions                    jsonb             CHECK (assumptions IS NULL OR jsonb_typeof(assumptions) = 'object'),
+  created_at                     timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  CHECK (spec_id = sha256(canonical_spec)),
+  CHECK ((territory_manifest_digest IS NULL) = (territory_manifest_alg IS NULL)),
+  UNIQUE (source_cell_id),                                            -- at most one SPEC per PROMOTED CELL (DL-040)
+  UNIQUE (spec_id, cycle_id),
+  FOREIGN KEY (source_cell_id, cycle_id, source_cell_disposition)     -- exactly one source CELL; it must be PROMOTED; same cycle
+    REFERENCES rss.cell_disposition (cell_id, cycle_id, disposition)
+);
+
+ALTER TABLE rss.research_execution_attempt
+  ADD FOREIGN KEY (spec_id, cycle_id) REFERENCES rss.research_spec (spec_id, cycle_id);   -- MATCH SIMPLE: skipped when spec_id IS NULL
+ALTER TABLE rss.candidate_cell
+  ADD FOREIGN KEY (generated_by_research_attempt_id, cycle_id)
+      REFERENCES rss.research_execution_attempt (research_attempt_id, cycle_id);
+ALTER TABLE rss.cell_disposition
+  ADD FOREIGN KEY (evaluated_by_research_attempt_id, cycle_id)
+      REFERENCES rss.research_execution_attempt (research_attempt_id, cycle_id);
+```
+
+`spec_id` carries R16's content-address rule: `CHECK (spec_id = sha256(canonical_spec))` makes a SPEC row self-verifying. Because the canonical spec bytes must bind the cycle and source cell (otherwise the same bytes in two cycles would collide on the primary key and fail closed), that binding is a writer obligation (P-10).
+
+
+(§5.3 is carried over from R37 without semantic change. Its FK on `(spec_id, cycle_id)` already guarantees that an attempt's SPEC belongs to the attempt's cycle.)
+
+### 5.4 `research_outcome`, `outcome_evidence`, `outcome_review` (R37-R03)
+
+```sql
+CREATE TABLE rss.research_outcome (
+  outcome_id                  uuid              PRIMARY KEY DEFAULT uuidv7(),
+  research_attempt_id         uuid              NOT NULL,
+  spec_id                     rss.digest_bytes  NOT NULL,
+  outcome_type                rss.opaque_ref    NOT NULL,
+  outcome_status              text              NOT NULL CHECK (outcome_status IN ('VALID','INVALID','INCONCLUSIVE','FAILED')),   -- P-07
+  inferential_stage           rss.opaque_ref,                         -- stage this outcome is evidence for; NULL = not stage-specific (P-27)
+  result_values               jsonb             NOT NULL CHECK (jsonb_typeof(result_values) = 'object'),
+  uncertainty_summary         jsonb             CHECK (uncertainty_summary IS NULL OR jsonb_typeof(uncertainty_summary) = 'object'),
+  units_contract_version      rss.version_label NOT NULL,
+  inferential_method_id       rss.opaque_ref,
+  inferential_method_version  rss.version_label,
+  family_adjustment_ref       rss.opaque_ref,
+  validity_status             text              NOT NULL CHECK (validity_status IN ('NOT_ASSESSED','DIAGNOSTIC_ONLY','ASSUMPTIONS_UNRESOLVED','ASSUMPTIONS_DECLARED')),
+  assumptions                 jsonb             CHECK (assumptions IS NULL OR jsonb_typeof(assumptions) = 'object'),
+  supersedes_outcome_id       uuid,
+  created_at                  timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  CHECK ((inferential_method_id IS NULL) = (inferential_method_version IS NULL)),
+  CHECK (supersedes_outcome_id IS DISTINCT FROM outcome_id),
+  UNIQUE (outcome_id, spec_id),
+  UNIQUE (supersedes_outcome_id),
+  FOREIGN KEY (research_attempt_id, spec_id) REFERENCES rss.research_execution_attempt (research_attempt_id, spec_id),
+  FOREIGN KEY (supersedes_outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id)
+);
+CREATE INDEX research_outcome_attempt_ix ON rss.research_outcome (research_attempt_id);
+
+-- Evidence rows are written ONLY by record_outcome (§7.11 R6) in the outcome's own transaction.
+CREATE TABLE rss.outcome_evidence (
+  outcome_id              uuid             NOT NULL REFERENCES rss.research_outcome (outcome_id),
+  evidence_ordinal        integer          NOT NULL CHECK (evidence_ordinal >= 1),
+  evidence_role           rss.opaque_ref   NOT NULL,
+  artifact_generation_id  uuid             NOT NULL,
+  artifact_key            rss.digest_bytes NOT NULL,
+  artifact_content_digest rss.digest_bytes NOT NULL,            -- immutable digest snapshot, verified by FK
+  spec_binding            text             NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),
+  spec_id                 rss.digest_bytes,                     -- the outcome's SPEC when the evidence kind is SPEC-bound
+  PRIMARY KEY (outcome_id, evidence_ordinal),
+  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
+  FOREIGN KEY (artifact_generation_id, artifact_key, artifact_content_digest)
+    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest),
+  FOREIGN KEY (outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id),      -- skipped when spec_id IS NULL
+  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),
+  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id)   -- skipped when spec_id IS NULL
+);
+CREATE INDEX outcome_evidence_generation_ix ON rss.outcome_evidence (artifact_generation_id);
+
+CREATE TABLE rss.outcome_review (
+  outcome_id    uuid           NOT NULL REFERENCES rss.research_outcome (outcome_id),
+  review_seq    integer        NOT NULL CHECK (review_seq >= 1),
+  review_state  text           NOT NULL CHECK (review_state IN ('ACCEPTED','REJECTED','CHANGES_REQUESTED')),
+  reviewer_ref  rss.opaque_ref NOT NULL,
+  reason_code   rss.reason_code,
+  recorded_at   timestamptz    NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (outcome_id, review_seq)
+);
+```
+
+What is enforced **declaratively** for evidence: the referenced generation exists and its `(artifact_key, content_digest)` equal the stored snapshot; a SPEC-bound evidence row's SPEC equals the outcome's SPEC **and** the slot's SPEC; the slot's SPEC-binding equals the evidence row's. What is **not** declarative and lives in `record_outcome` (CONTRACT ONLY, IB-07): the generation is currently FINALIZED, its slot is OPEN, the restore barrier is closed, the kind may be outcome evidence, and the stage is compatible. A later quarantine or invalidation of the evidence **does not mutate the outcome** (immutable); the view `outcome_evidence_current_standing` (§6.8) shows that the evidence is no longer eligible, so lineage and the historical fact are both preserved.
+
+The vocabulary stays non-promotional: `outcome_status`, `validity_status` and `review_state` never mean validated, economically viable, deployable or production-approved; referencing a generation as evidence never promotes the generation, never changes its state and never makes it a recommendation. Scientific outcome, review acceptance, economic evaluation and production approval remain separate (project rule 4; Human Approval is the only production gate). Whether a SPEC-less discovery execution may create an outcome stays open (P-11); this draft keeps outcomes SPEC-bound.
+
+## 6. DDL draft — artifact identity, publication, lineage, idempotency and restore audit
+
+### 6.1 `artifact_publication_slot` and `artifact_slot_parent` (R37-R02, R37-R04)
+
+The slot is the serialization point for fencing, one active attempt and `CONFLICT_HOLD`. Its identity columns are immutable; only `slot_state` and `current_fence` change, only inside controlled functions. The full canonical request is stored with its digest so identity comparison is by bytes, never by hash alone. The output `content_digest` is outside the key (R18 §13.1); parent keys and digests are inside it, so they are **identity-level** and live on the slot, not per generation.
+
+```sql
+CREATE TABLE rss.artifact_publication_slot (
+  artifact_key                rss.digest_bytes  PRIMARY KEY,
+  artifact_key_alg            rss.digest_alg_id NOT NULL,
+  canonicalization_profile_id rss.opaque_ref    NOT NULL,
+  identity_contract_version   rss.version_label NOT NULL,
+  canonical_request           bytea             NOT NULL,
+  artifact_kind_id            rss.opaque_ref    NOT NULL,
+  kind_contract_version       rss.version_label NOT NULL,
+  stage_bearing               boolean           NOT NULL,
+  supports_incremental        boolean           NOT NULL,
+  spec_binding                text              NOT NULL,
+  inferential_stage           rss.opaque_ref,
+  spec_id                     rss.digest_bytes  REFERENCES rss.research_spec (spec_id),
+  parent_count                integer           NOT NULL CHECK (parent_count >= 0),
+  slot_state                  text              NOT NULL DEFAULT 'OPEN' CHECK (slot_state IN ('OPEN','CONFLICT_HOLD')),
+  current_fence               bigint            NOT NULL DEFAULT 0 CHECK (current_fence >= 0),
+  created_at                  timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  CHECK (artifact_key = sha256(canonical_request)),                       -- alg is sha256-only (P-03)
+  CHECK (stage_bearing = (inferential_stage IS NOT NULL)),
+  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),          -- SPEC-less only for kinds that declare it
+  UNIQUE (artifact_key, spec_binding),
+  UNIQUE (artifact_key, spec_id),
+  FOREIGN KEY (artifact_kind_id, kind_contract_version, stage_bearing, supports_incremental, spec_binding)
+    REFERENCES rss.artifact_kind_contract (artifact_kind_id, contract_version, stage_bearing, supports_incremental, spec_binding)
+);
+CREATE INDEX artifact_slot_spec_ix ON rss.artifact_publication_slot (spec_id) WHERE spec_id IS NOT NULL;
+
+CREATE TABLE rss.artifact_slot_parent (          -- immutable; written with the slot, in F1's transaction
+  artifact_key          rss.digest_bytes NOT NULL REFERENCES rss.artifact_publication_slot (artifact_key),
+  parent_ordinal        integer          NOT NULL CHECK (parent_ordinal >= 1),
+  parent_role           rss.opaque_ref   NOT NULL,
+  parent_artifact_key   rss.digest_bytes NOT NULL REFERENCES rss.artifact_publication_slot (artifact_key),
+  parent_content_digest rss.digest_bytes NOT NULL,
+  PRIMARY KEY (artifact_key, parent_ordinal),
+  UNIQUE (artifact_key, parent_ordinal, parent_role, parent_artifact_key, parent_content_digest),
+  UNIQUE (artifact_key, parent_role, parent_artifact_key, parent_content_digest),
+  CHECK (parent_artifact_key <> artifact_key)
+);
+```
+
+A deferred constraint trigger requires `count(artifact_slot_parent) = parent_count` for every slot at commit. Acyclicity follows from creation order: a parent slot must already exist (FK) and have a FINALIZED generation with the cited digest when the child slot is created (F1 check); rows are immutable.
+
+**What the database does and does not enforce about the parent list (R37-R04):** it enforces (1) `artifact_key = sha256(canonical_request)`; (2) that the structured slot-parent rows exist, are ordered/role-labelled, reference real slots and have the declared count; (3) that every generation-level parent row equals a slot-parent row exactly (§6.5). It does **not** and cannot enforce that the structured slot-parent list equals the list encoded inside `canonical_request`, because the bytes are opaque. That equality is the **trusted-canonicalizer contract** (§7.12), a writer obligation, reported as such.
+
+### 6.2 `artifact_production_attempt` and `artifact_attempt_transition` (R37-R02)
+
+Own PK, own fence token, exactly one research-execution parent (DL-040). The SPEC carried here is a copy that must equal both the slot's SPEC and, for SPEC-bound kinds, the research parent's SPEC.
+
+```sql
+CREATE TABLE rss.artifact_production_attempt (
+  artifact_attempt_id            uuid             PRIMARY KEY DEFAULT uuidv7(),
+  artifact_key                   rss.digest_bytes NOT NULL REFERENCES rss.artifact_publication_slot (artifact_key),
+  research_attempt_id            uuid             NOT NULL REFERENCES rss.research_execution_attempt (research_attempt_id),
+  spec_binding                   text             NOT NULL,
+  spec_id                        rss.digest_bytes,
+  fence_token                    bigint           NOT NULL CHECK (fence_token >= 1),
+  is_current                     boolean          NOT NULL DEFAULT true,
+  retry_of_artifact_attempt_id   uuid,
+  -- Replacement intent (R38-R01/R38-R04). All four NULL for an ordinary attempt; all four non-NULL for an attempt
+  -- created ONLY by F1R (§7.5R). Immutable. P-33; depends on the unresolved P-26 decision.
+  replacement_target_generation_id uuid,
+  replacement_reason             rss.reason_code,
+  replacement_authority_ref      rss.opaque_ref,
+  replacement_actor_ref          rss.opaque_ref,
+  created_at                     timestamptz      NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (artifact_attempt_id, artifact_key),
+  UNIQUE (artifact_key, fence_token),
+  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
+  CHECK (num_nonnulls(replacement_target_generation_id, replacement_reason, replacement_authority_ref, replacement_actor_ref) IN (0, 4)),
+  CHECK (retry_of_artifact_attempt_id IS DISTINCT FROM artifact_attempt_id),
+  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),   -- binding equals the slot's
+  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id),        -- skipped when NULL; equals the slot's SPEC
+  FOREIGN KEY (research_attempt_id, spec_id) REFERENCES rss.research_execution_attempt (research_attempt_id, spec_id), -- skipped when NULL; execution has that SPEC
+  FOREIGN KEY (retry_of_artifact_attempt_id, artifact_key)
+    REFERENCES rss.artifact_production_attempt (artifact_attempt_id, artifact_key)
+);
+-- added by ALTER after artifact_generation exists (the two tables reference each other; see §10):
+--   ALTER TABLE rss.artifact_production_attempt ADD FOREIGN KEY (replacement_target_generation_id, artifact_key)
+--     REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key);     -- target is in the same slot
+CREATE UNIQUE INDEX artifact_attempt_one_current_ux ON rss.artifact_production_attempt (artifact_key) WHERE is_current;
+CREATE INDEX artifact_attempt_research_ix ON rss.artifact_production_attempt (research_attempt_id);
+
+CREATE TABLE rss.artifact_attempt_transition (
+  artifact_attempt_id uuid        NOT NULL REFERENCES rss.artifact_production_attempt (artifact_attempt_id),
+  transition_seq      integer     NOT NULL CHECK (transition_seq >= 1),
+  from_state          text,
+  to_state            text        NOT NULL CHECK (to_state IN ('CREATED','RUNNING','SUCCEEDED','FAILED','ABORTED')),
+  reason_code         rss.reason_code,
+  recorded_at         timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (artifact_attempt_id, transition_seq),
+  CHECK ((transition_seq = 1) = (from_state IS NULL)),
+  CHECK (to_state NOT IN ('FAILED','ABORTED') OR reason_code IS NOT NULL)
+);
+```
+
+**The matching rule (R37-R02), exactly:**
+
+| Slot `spec_binding` | Attempt `spec_id` | What the declared keys force |
+|---|---|---|
+| `SPEC_BOUND` (slot has SPEC *S*) | must be non-NULL (FK to `(artifact_key, spec_binding)` forces `spec_binding = 'SPEC_BOUND'`, CHECK then forces `spec_id IS NOT NULL`) and equal *S* | the research-execution parent must have `spec_id = S`, so an execution for SPEC A cannot publish a slot bound to SPEC B; a pre-SPEC (NULL-SPEC) execution cannot publish a SPEC-bound slot |
+| `SPEC_NOT_APPLICABLE` (slot has no SPEC) | NULL | only the existence of the research-execution parent is required; **no** SPEC equality is forced, because the kind says SPEC is not applicable |
+
+The exact-one-parent rule (DL-040), the 0..N relation and the distinct primary identities are unchanged. Attaching a later requester (§7.5, §7.5R) never alters this row. A replacement attempt (non-NULL `replacement_*` columns) still has exactly one research-execution parent, taken from the requester that created it; later requesters that attach are recorded on idempotency rows only.
+
+### 6.3 `artifact_generation` — immutable payload record with a guarded projection (R37-R05, R37-R08)
+
+```sql
+CREATE TABLE rss.artifact_generation (
+  artifact_generation_id             uuid              PRIMARY KEY DEFAULT uuidv7(),
+  artifact_key                       rss.digest_bytes  NOT NULL REFERENCES rss.artifact_publication_slot (artifact_key),
+  artifact_attempt_id                uuid              NOT NULL,
+  content_digest                     rss.digest_bytes  NOT NULL,
+  content_digest_alg                 rss.digest_alg_id NOT NULL,
+  byte_length                        bigint            NOT NULL CHECK (byte_length >= 0),
+  format_contract_id                 rss.opaque_ref    NOT NULL,
+  format_contract_version            rss.version_label NOT NULL,
+  payload_locator_ref                rss.opaque_ref    NOT NULL,
+  payload_storage_generation         rss.opaque_ref    NOT NULL,
+  completeness_class                 text              NOT NULL CHECK (completeness_class IN ('FULL','INCREMENTAL_SEGMENT','COMPOSED','PARTIAL')),
+  scope_interval                     tstzrange,
+  declared_parent_count              integer           NOT NULL CHECK (declared_parent_count >= 0),
+  seam_policy_version                rss.version_label,
+  seam_reconciliation_result         text              CHECK (seam_reconciliation_result IN ('RECONCILED','MISMATCH','UNRESOLVED')),
+  adopted_payload_from_generation_id uuid,
+  recovers_generation_id             uuid,                              -- recovery predecessor; shape provisional (P-17)
+  verified_at                        timestamptz       NOT NULL,
+  generation_state                   text              NOT NULL DEFAULT 'DRAFT'
+                                       CHECK (generation_state IN ('DRAFT','FINALIZED','SUPERSEDED','INVALIDATED','QUARANTINED')),
+  created_at                         timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (artifact_attempt_id),
+  UNIQUE (artifact_generation_id, artifact_key),
+  UNIQUE (artifact_generation_id, content_digest),
+  UNIQUE (artifact_generation_id, artifact_key, content_digest),
+  FOREIGN KEY (artifact_attempt_id, artifact_key) REFERENCES rss.artifact_production_attempt (artifact_attempt_id, artifact_key),
+  FOREIGN KEY (adopted_payload_from_generation_id, artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),   -- same slot
+  FOREIGN KEY (recovers_generation_id, artifact_key)             REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),   -- same slot
+  CHECK (adopted_payload_from_generation_id IS DISTINCT FROM artifact_generation_id),
+  CHECK (recovers_generation_id             IS DISTINCT FROM artifact_generation_id),
+  CHECK ((completeness_class = 'COMPOSED') = (seam_policy_version IS NOT NULL AND seam_reconciliation_result IS NOT NULL)),
+  CHECK (completeness_class = 'COMPOSED' OR (seam_policy_version IS NULL AND seam_reconciliation_result IS NULL)),
+  CHECK (generation_state <> 'FINALIZED'
+         OR (completeness_class <> 'PARTIAL' AND (completeness_class <> 'COMPOSED' OR seam_reconciliation_result = 'RECONCILED')))
+);
+CREATE UNIQUE INDEX artifact_generation_one_finalized_ux ON rss.artifact_generation (artifact_key) WHERE generation_state = 'FINALIZED';
+CREATE UNIQUE INDEX artifact_generation_payload_owner_ux
+  ON rss.artifact_generation (payload_locator_ref, payload_storage_generation) WHERE adopted_payload_from_generation_id IS NULL;
+CREATE INDEX artifact_generation_key_state_ix ON rss.artifact_generation (artifact_key, generation_state);
+CREATE INDEX artifact_generation_adopted_ix   ON rss.artifact_generation (adopted_payload_from_generation_id) WHERE adopted_payload_from_generation_id IS NOT NULL;
+CREATE INDEX artifact_generation_recovers_ix  ON rss.artifact_generation (recovers_generation_id)            WHERE recovers_generation_id IS NOT NULL;
+```
+
+**P-20 is withdrawn.** There is **no** unique index on `adopted_payload_from_generation_id`. R20 imposes no permanent one-adopter rule, and such a rule would block a later current-fence retry after an earlier adopter failed before finalization. The only adoption-related uniqueness kept is the payload-owner index (one *non-adopting* generation per immutable payload object), which does not restrict how many later generations may reference an eligible DRAFT source. Simultaneous adoption is prevented by the slot lock, the fence and the source-row lock (§7.10), and at most one generation per key can ever be FINALIZED.
+
+**Recovery link (R37-R08).** R20 §6.2 requires a new generation that replaces a restore-QUARANTINED generation to carry an explicit recovery/supersession link; that requirement is source-backed. `recovers_generation_id` is one candidate shape for it (P-17). It is **mandatory** exactly when, after the restore barrier closed, the slot holds a generation whose latest transition is `QUARANTINED` with a non-NULL `restore_operation_id` and that no later generation already recovers; it must then point to that generation (F2 check, §7.6). It is **forbidden** (NULL) otherwise. It differs from (a) ordinary lineage — `artifact_parent` never says "this replaces that" and has different keys — and (b) ordinary supersession — which moves a FINALIZED generation to SUPERSEDED with a successor named on the **old** row's transition, whereas recovery names the old (quarantined) row on the **new** row and the old row stays QUARANTINED forever.
+
+### 6.4 Conflict incident and append-only slot history (R37-R09)
+
+`slot_state` is a projection of `artifact_slot_event`. The public incident reference is **generated by the database** (`DEFAULT rss.new_public_incident_ref()`); no writer function accepts a caller-supplied public reference.
+
+```sql
+CREATE TABLE rss.artifact_conflict_incident (
+  incident_id               uuid             PRIMARY KEY DEFAULT uuidv7(),
+  public_incident_ref       rss.public_ref   NOT NULL UNIQUE DEFAULT rss.new_public_incident_ref(),
+  artifact_key              rss.digest_bytes NOT NULL REFERENCES rss.artifact_publication_slot (artifact_key),
+  reason_code               rss.reason_code  NOT NULL CHECK (reason_code IN ('IDENTITY_CONFLICT','CONTENT_DIGEST_MISMATCH')),   -- P-12
+  observed_generation_id    uuid,
+  reference_generation_id   uuid,
+  private_evidence_ref      rss.opaque_ref,                           -- PRIVATE; never exposed by any public view
+  opened_at                 timestamptz      NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (incident_id, artifact_key),
+  CHECK (reason_code <> 'CONTENT_DIGEST_MISMATCH' OR (observed_generation_id IS NOT NULL AND reference_generation_id IS NOT NULL)),
+  FOREIGN KEY (observed_generation_id,  artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),
+  FOREIGN KEY (reference_generation_id, artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key)
+);
+
+CREATE TABLE rss.artifact_slot_event (
+  slot_event_id            uuid             PRIMARY KEY DEFAULT uuidv7(),
+  artifact_key             rss.digest_bytes NOT NULL,
+  event_seq                integer          NOT NULL CHECK (event_seq >= 1),
+  event_kind               text             NOT NULL CHECK (event_kind IN ('CONFLICT_HOLD_ENTERED','CONFLICT_HOLD_RELEASED')),
+  incident_id              uuid             NOT NULL,
+  resolution_reason_code   rss.reason_code,
+  resolution_disposition   text             CHECK (resolution_disposition IN ('IDENTITY_DEFECT_CORRECTED_NEW_KEY','NONDETERMINISM_RESOLVED','DOCUMENTED_EXCEPTION')),   -- P-12
+  authority_ref            rss.opaque_ref,
+  actor_ref                rss.opaque_ref,
+  recorded_at              timestamptz      NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (artifact_key, event_seq),
+  UNIQUE (incident_id, event_kind),
+  FOREIGN KEY (incident_id, artifact_key) REFERENCES rss.artifact_conflict_incident (incident_id, artifact_key),
+  CHECK ((event_kind = 'CONFLICT_HOLD_RELEASED') =
+         (resolution_reason_code IS NOT NULL AND resolution_disposition IS NOT NULL AND authority_ref IS NOT NULL AND actor_ref IS NOT NULL)),
+  CHECK (event_kind = 'CONFLICT_HOLD_RELEASED'
+         OR (resolution_reason_code IS NULL AND resolution_disposition IS NULL AND authority_ref IS NULL AND actor_ref IS NULL))
+);
+```
+
+**Incident/FK ordering rule (R38-R02).** An incident with `reason_code = 'CONTENT_DIGEST_MISMATCH'` requires two **existing** generation rows (both FKs are immediate). Therefore every writer that opens such an incident must have **inserted the candidate DRAFT generation earlier in the same transaction** ("register-then-hold", §7.6 step 8, §7.9 F5). No schema change is needed; `IDENTITY_CONFLICT` incidents (no generation yet) leave both columns NULL.
+
+### 6.5 `artifact_generation_transition` and `artifact_parent` (R37-R01, R37-R04)
+
+The transition table is the historical authority for the R18 generation state machine and for the R20 "never FINALIZED" test. It now carries `artifact_key`, so that a supersession successor is **declaratively** in the same slot.
+
+```sql
+CREATE TABLE rss.artifact_generation_transition (
+  artifact_generation_id  uuid             NOT NULL,
+  artifact_key            rss.digest_bytes NOT NULL,
+  transition_seq          integer          NOT NULL CHECK (transition_seq >= 1),
+  from_state              text,
+  to_state                text             NOT NULL CHECK (to_state IN ('DRAFT','FINALIZED','SUPERSEDED','INVALIDATED','QUARANTINED')),
+  reason_code             rss.reason_code,
+  evidence_ref            rss.opaque_ref,
+  successor_generation_id uuid,
+  incident_id             uuid,
+  restore_operation_id    uuid,
+  recorded_at             timestamptz      NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (artifact_generation_id, transition_seq),
+  FOREIGN KEY (artifact_generation_id, artifact_key)  REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),
+  FOREIGN KEY (successor_generation_id, artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),
+  FOREIGN KEY (incident_id, artifact_key) REFERENCES rss.artifact_conflict_incident (incident_id, artifact_key),
+  CHECK ((transition_seq = 1) = (from_state IS NULL)),
+  CHECK ((to_state = 'SUPERSEDED') = (successor_generation_id IS NOT NULL)),
+  CHECK (successor_generation_id IS DISTINCT FROM artifact_generation_id),
+  CHECK (to_state NOT IN ('INVALIDATED','QUARANTINED','SUPERSEDED') OR reason_code IS NOT NULL)
+);
+CREATE INDEX artifact_generation_transition_hist_ix
+  ON rss.artifact_generation_transition (artifact_generation_id, to_state) WHERE to_state IN ('FINALIZED','QUARANTINED');
+CREATE INDEX artifact_generation_transition_succ_ix
+  ON rss.artifact_generation_transition (successor_generation_id) WHERE successor_generation_id IS NOT NULL;
+
+CREATE TABLE rss.artifact_parent (               -- resolved concrete parents of one generation
+  child_generation_id    uuid             NOT NULL,
+  artifact_key           rss.digest_bytes NOT NULL,
+  parent_ordinal         integer          NOT NULL CHECK (parent_ordinal >= 1),
+  parent_role            rss.opaque_ref   NOT NULL,
+  parent_generation_id   uuid             NOT NULL,
+  parent_artifact_key    rss.digest_bytes NOT NULL,
+  parent_content_digest  rss.digest_bytes NOT NULL,
+  PRIMARY KEY (child_generation_id, parent_ordinal),
+  CHECK (parent_generation_id <> child_generation_id),
+  FOREIGN KEY (child_generation_id, artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key),
+  FOREIGN KEY (artifact_key, parent_ordinal, parent_role, parent_artifact_key, parent_content_digest)
+    REFERENCES rss.artifact_slot_parent (artifact_key, parent_ordinal, parent_role, parent_artifact_key, parent_content_digest),
+  FOREIGN KEY (parent_generation_id, parent_artifact_key, parent_content_digest)
+    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest)
+);
+CREATE INDEX artifact_parent_parent_ix ON rss.artifact_parent (parent_generation_id);
+```
+
+Generation-level parents therefore cannot differ from the slot's parents in ordinal, role, key or digest (declarative). A deferred trigger requires that, at commit, every generation has exactly `parent_count` rows (one per slot parent) and that each resolved parent generation was FINALIZED when F2 ran. Rows are immutable and written only by F2/F7 in the child's creating transaction.
+
+### 6.6 Restore audit (R20 §6, §15) — local, non-authoritative
+
+```sql
+CREATE TABLE rss.restore_barrier (
+  restore_operation_id     uuid           PRIMARY KEY DEFAULT uuidv7(),
+  external_checkpoint_ref  rss.opaque_ref NOT NULL,       -- opaque audit reference handed in by the external selector
+  external_selection_ref   rss.opaque_ref NOT NULL,       -- opaque audit reference; neither is ever read to choose a checkpoint
+  opened_at                timestamptz    NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE TABLE rss.restore_barrier_event (
+  restore_operation_id uuid           NOT NULL REFERENCES rss.restore_barrier (restore_operation_id),
+  event_seq            integer        NOT NULL CHECK (event_seq >= 1),
+  event_kind           text           NOT NULL CHECK (event_kind IN ('DATABASE_RESTORE_COMPLETE','ARTIFACT_RESTORE_COMPLETE','RECONCILIATION_CLOSED')),
+  evidence_ref         rss.opaque_ref,
+  recorded_at          timestamptz    NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (restore_operation_id, event_seq),
+  UNIQUE (restore_operation_id, event_kind)
+);
+
+CREATE TABLE rss.restore_reconciliation_item (
+  item_id                 uuid           PRIMARY KEY DEFAULT uuidv7(),
+  restore_operation_id    uuid           NOT NULL REFERENCES rss.restore_barrier (restore_operation_id),
+  artifact_generation_id  uuid           REFERENCES rss.artifact_generation (artifact_generation_id),
+  orphan_object_ref       rss.opaque_ref,
+  outcome                 text           NOT NULL CHECK (outcome IN ('MATCH','MISSING','LENGTH_MISMATCH','DIGEST_MISMATCH','ORPHAN_OBJECT')),
+  recorded_at             timestamptz    NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (restore_operation_id, artifact_generation_id),
+  UNIQUE (restore_operation_id, orphan_object_ref),
+  CHECK ((artifact_generation_id IS NULL) = (orphan_object_ref IS NOT NULL)),
+  CHECK ((outcome = 'ORPHAN_OBJECT') = (orphan_object_ref IS NOT NULL))
+);
+
+ALTER TABLE rss.artifact_generation_transition
+  ADD FOREIGN KEY (restore_operation_id) REFERENCES rss.restore_barrier (restore_operation_id);
+```
+
+**What these relations are and are not (R38 §K, R37 review §5).** They record only the *local* restore operation and its reconciliation work, and they gate local writers and reuse until reconciliation is closed. They do **not** mirror journal status, do **not** copy any journal payload, do **not** select a checkpoint, do **not** establish recoverability, do **not** advance or verify the external journal head, and do **not** replace DL-035 or DL-042. No view or function reads them to decide recoverability. The external references are opaque audit strings.
+
+**Limits of database enforcement.** The barrier blocks writers only because every writer function checks `barrier_open()` under the slot lock. That cannot stop a writer already in flight, nor application code that bypasses the functions with a privileged role. The control design must therefore require, as an explicit **procedural** step, that all application writers are stopped before the barrier is opened and are re-enabled only after `RECONCILIATION_CLOSED`. This procedure is an operational control outside the schema and is NOT VERIFIED here.
+
+### 6.7 `idempotency_record` (R18 §8, R20 §4; R37-R10, R37-R11)
+
+One relation serves research creates and artifact reservations. It stores the full canonical request with its digest, so same-key/different-payload is a byte comparison. For artifact reservations `requesting_research_attempt_id` records **who asked** and **never changes computation provenance**: the artifact attempt keeps its single original research-execution parent (P-13, DL-040).
+
+```sql
+CREATE TABLE rss.idempotency_record (
+  idempotency_scope              text             NOT NULL CHECK (idempotency_scope IN
+      ('CYCLE_CREATE','CELL_CREATE','SPEC_CREATE','RESEARCH_ATTEMPT_CREATE','OUTCOME_CREATE',
+       'ARTIFACT_RESERVE','ARTIFACT_REPLACE_RESERVE')),   -- P-13; ARTIFACT_REPLACE_RESERVE is P-33 (distinct scope: a replacement key can never alias an ordinary key)
+  idempotency_key                rss.opaque_ref   NOT NULL,
+  request_alg                    rss.digest_alg_id NOT NULL,
+  request_digest                 rss.digest_bytes NOT NULL,
+  canonical_request              bytea            NOT NULL,
+  -- result references (exactly the columns of the scope are non-NULL; see CHECK):
+  cycle_id                       uuid             REFERENCES rss.research_cycle (cycle_id),
+  cell_id                        uuid             REFERENCES rss.candidate_cell (cell_id),
+  spec_id                        rss.digest_bytes REFERENCES rss.research_spec (spec_id),
+  research_attempt_id            uuid             REFERENCES rss.research_execution_attempt (research_attempt_id),
+  outcome_id                     uuid             REFERENCES rss.research_outcome (outcome_id),
+  artifact_key                   rss.digest_bytes REFERENCES rss.artifact_publication_slot (artifact_key),
+  requesting_research_attempt_id uuid             REFERENCES rss.research_execution_attempt (research_attempt_id),
+  artifact_result_kind           text             CHECK (artifact_result_kind IN ('NEW_ATTEMPT','ATTACHED_ACTIVE_ATTEMPT','REUSED_FINALIZED_GENERATION',
+                                  'NEW_REPLACEMENT_ATTEMPT','ATTACHED_REPLACEMENT_ATTEMPT')),
+  artifact_attempt_id            uuid,
+  artifact_generation_id         uuid,
+  recorded_at                    timestamptz      NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (idempotency_scope, idempotency_key),
+  CHECK (request_digest = sha256(canonical_request)),
+  CHECK (idempotency_scope <> 'CYCLE_CREATE' OR
+         (cycle_id IS NOT NULL AND num_nonnulls(cell_id, spec_id, research_attempt_id, outcome_id, artifact_key,
+            requesting_research_attempt_id, artifact_result_kind, artifact_attempt_id, artifact_generation_id) = 0)),
+  CHECK (idempotency_scope <> 'CELL_CREATE' OR
+         (cell_id IS NOT NULL AND num_nonnulls(cycle_id, spec_id, research_attempt_id, outcome_id, artifact_key,
+            requesting_research_attempt_id, artifact_result_kind, artifact_attempt_id, artifact_generation_id) = 0)),
+  CHECK (idempotency_scope <> 'SPEC_CREATE' OR
+         (spec_id IS NOT NULL AND num_nonnulls(cycle_id, cell_id, research_attempt_id, outcome_id, artifact_key,
+            requesting_research_attempt_id, artifact_result_kind, artifact_attempt_id, artifact_generation_id) = 0)),
+  CHECK (idempotency_scope <> 'RESEARCH_ATTEMPT_CREATE' OR
+         (research_attempt_id IS NOT NULL AND num_nonnulls(cycle_id, cell_id, spec_id, outcome_id, artifact_key,
+            requesting_research_attempt_id, artifact_result_kind, artifact_attempt_id, artifact_generation_id) = 0)),
+  CHECK (idempotency_scope <> 'OUTCOME_CREATE' OR
+         (outcome_id IS NOT NULL AND num_nonnulls(cycle_id, cell_id, spec_id, research_attempt_id, artifact_key,
+            requesting_research_attempt_id, artifact_result_kind, artifact_attempt_id, artifact_generation_id) = 0)),
+  CHECK (idempotency_scope <> 'ARTIFACT_RESERVE' OR
+         (artifact_key IS NOT NULL AND requesting_research_attempt_id IS NOT NULL AND artifact_result_kind IS NOT NULL
+          AND num_nonnulls(cycle_id, cell_id, spec_id, research_attempt_id, outcome_id) = 0
+          AND ((artifact_result_kind IN ('NEW_ATTEMPT','ATTACHED_ACTIVE_ATTEMPT')
+                 AND artifact_attempt_id IS NOT NULL AND artifact_generation_id IS NULL)
+            OR (artifact_result_kind = 'REUSED_FINALIZED_GENERATION'
+                 AND artifact_generation_id IS NOT NULL AND artifact_attempt_id IS NULL)))),
+  CHECK (idempotency_scope <> 'ARTIFACT_REPLACE_RESERVE' OR       -- exact shape of the replacement scope (R38-R04)
+         (artifact_key IS NOT NULL AND requesting_research_attempt_id IS NOT NULL
+          AND artifact_result_kind IN ('NEW_REPLACEMENT_ATTEMPT','ATTACHED_REPLACEMENT_ATTEMPT')
+          AND artifact_attempt_id IS NOT NULL AND artifact_generation_id IS NULL
+          AND num_nonnulls(cycle_id, cell_id, spec_id, research_attempt_id, outcome_id) = 0)),
+  CHECK (idempotency_scope = 'ARTIFACT_REPLACE_RESERVE' OR artifact_result_kind IS NULL
+         OR artifact_result_kind IN ('NEW_ATTEMPT','ATTACHED_ACTIVE_ATTEMPT','REUSED_FINALIZED_GENERATION')),
+  FOREIGN KEY (artifact_attempt_id,    artifact_key) REFERENCES rss.artifact_production_attempt (artifact_attempt_id, artifact_key),
+  FOREIGN KEY (artifact_generation_id, artifact_key) REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key)
+);
+CREATE INDEX idempotency_artifact_ix ON rss.idempotency_record (artifact_key) WHERE artifact_key IS NOT NULL;
+```
+
+The row is immutable. An ordinary reservation row points to **either** an active (or newly created) attempt **or** a finalized generation, never both; a replacement reservation row (scope `ARTIFACT_REPLACE_RESERVE`) always points to a replacement attempt and never to a generation. On replay of the same key after the attempt has finalized, F1 returns the recorded attempt and resolves the generation through the one-generation-per-attempt `UNIQUE (artifact_attempt_id)`; the row is not rewritten. Different keys with the same canonical request converge on the same slot and therefore on the same attempt or finalized generation, each with its own record.
+
+### 6.8 Views (read surfaces)
+
+```sql
+CREATE VIEW rss.reusable_generation WITH (security_barrier = true) AS
+SELECT g.*
+FROM rss.artifact_generation g JOIN rss.artifact_publication_slot s ON s.artifact_key = g.artifact_key
+WHERE g.generation_state = 'FINALIZED' AND s.slot_state = 'OPEN' AND NOT rss.barrier_open();
+-- Does NOT perform R18 §5 steps 7–9 (byte verification, reader contract, independent authorization); those stay outside.
+
+CREATE VIEW rss.orphan_draft_generation AS
+SELECT g.artifact_generation_id, g.artifact_key, g.artifact_attempt_id, g.created_at
+FROM rss.artifact_generation g JOIN rss.artifact_production_attempt a ON a.artifact_attempt_id = g.artifact_attempt_id
+WHERE g.generation_state = 'DRAFT' AND NOT a.is_current;
+
+CREATE VIEW rss.artifact_generation_provenance AS
+SELECT g.artifact_generation_id,
+       a.research_attempt_id                AS publication_research_attempt_id,
+       g.artifact_attempt_id                AS publication_attempt_id,
+       g.adopted_payload_from_generation_id AS adoption_source_generation_id,
+       src_a.research_attempt_id            AS adoption_source_research_attempt_id,
+       (SELECT count(*) FROM rss.artifact_parent p WHERE p.child_generation_id = g.artifact_generation_id) AS parent_count,
+       g.recovers_generation_id             AS recovery_predecessor_generation_id,
+       (SELECT t.successor_generation_id FROM rss.artifact_generation_transition t
+         WHERE t.artifact_generation_id = g.artifact_generation_id AND t.to_state = 'SUPERSEDED') AS supersession_successor_generation_id
+FROM rss.artifact_generation g
+JOIN rss.artifact_production_attempt a ON a.artifact_attempt_id = g.artifact_attempt_id
+LEFT JOIN rss.artifact_generation src ON src.artifact_generation_id = g.adopted_payload_from_generation_id
+LEFT JOIN rss.artifact_production_attempt src_a ON src_a.artifact_attempt_id = src.artifact_attempt_id;
+
+-- PUBLIC view: only the database-generated reference and allow-listed coarse fields. No keys, digests, values, locators, evidence refs.
+CREATE VIEW rss.artifact_conflict_public_summary AS
+SELECT i.public_incident_ref, i.reason_code, i.opened_at,
+       CASE WHEN EXISTS (SELECT 1 FROM rss.artifact_slot_event e
+                         WHERE e.incident_id = i.incident_id AND e.event_kind = 'CONFLICT_HOLD_RELEASED')
+            THEN 'RELEASED' ELSE 'HOLD' END AS coarse_status
+FROM rss.artifact_conflict_incident i;
+
+CREATE VIEW rss.cell_current_status AS
+SELECT c.cell_id, c.cycle_id, COALESCE(d.disposition, 'UNDISPOSITIONED') AS disposition
+FROM rss.candidate_cell c LEFT JOIN rss.cell_disposition d ON d.cell_id = c.cell_id;
+
+-- Historical evidence stays; its CURRENT standing is shown separately (never mutates the outcome).
+CREATE VIEW rss.outcome_evidence_current_standing AS
+SELECT e.outcome_id, e.evidence_ordinal, g.generation_state, s.slot_state,
+       (g.generation_state = 'FINALIZED' AND s.slot_state = 'OPEN') AS evidence_currently_eligible
+FROM rss.outcome_evidence e
+JOIN rss.artifact_generation g ON g.artifact_generation_id = e.artifact_generation_id
+JOIN rss.artifact_publication_slot s ON s.artifact_key = g.artifact_key;
+```
+
+**Public-safety claim, exactly:** public views expose only the generated `public_incident_ref`, allow-listed reason codes, a coarse status and timestamps. Private references (`private_evidence_ref`, `payload_locator_ref`, `evidence_ref`, `authority_ref`, `actor_ref`, external restore references) are never selected by a public view. The DDL does **not** guarantee that the *contents* of a private reference are free of private identifiers; that remains a writer obligation (§2).
+
+## 7. Triggers and controlled writer functions
+
+### 7.0 Level of detail — which enforcement path is specified how (R37-R06)
+
+Three levels, used literally in the rest of this section and in the report:
+
+- **DECLARATIVE** — a PRIMARY KEY, UNIQUE, FK, CHECK or index in §§4–6.
+- **CANDIDATE PL/pgSQL (NOT PARSED)** — a function body is written out in full in §7.1, but has never been parsed or run; it is a candidate, not a tested mechanism.
+- **CONTRACT ONLY — NOT IMPLEMENTED** — the signature, locks, predicates, mutations and result behavior are specified as an algorithm, but **no function body is supplied**. Each such path is an **implementation blocker** (IB-nn, §12.A). The algorithm text in this state is pseudocode, **not** executable DDL, and no database-enforcement claim is made for it until a later, separately authorized task implements and tests it.
+
+| Enforcement point | Level | Blocker |
+|---|---|---|
+| Immutable / append-only guard (`deny_mutation`) and its attachment | CANDIDATE PL/pgSQL (NOT PARSED) | IB-15 |
+| State-edge table (`edge_allowed`), transition-chain guard | CANDIDATE PL/pgSQL (NOT PARSED) | IB-15 |
+| Projection guard, projection-equals-history checks, cycle header guard, first-disposition freeze, `barrier_open` | CANDIDATE PL/pgSQL (NOT PARSED) | IB-15 |
+| Deferred completeness checks (slot parent count, generation parent completeness, supersession successor FINALIZED at commit, disposition ⇒ frozen header) | CONTRACT ONLY — NOT IMPLEMENTED | IB-12 |
+| F1 `reserve_artifact_attempt`, F1R `reserve_replacement_attempt` (§7.5R), F2 `register_generation`, F3 `finalize_generation`, F3R `replace_finalized_generation`, F4 `transition_artifact_attempt`, F5 `open_conflict`, F6 `release_conflict_hold`, F7 `adopt_orphan_payload`, F8 `transition_generation`, F9 restore functions | CONTRACT ONLY — NOT IMPLEMENTED | IB-01 to IB-10 |
+| F1R `reserve_replacement_attempt` | CONTRACT ONLY — NOT IMPLEMENTED; **not grantable** until P-26 and its authorization are decided | IB-16 |
+| Research-lifecycle writers R1–R9 including `record_outcome` | CONTRACT ONLY — NOT IMPLEMENTED | IB-11 |
+| Trusted canonicalizer (external component) | CONTRACT ONLY — outside the database | IB-13 |
+| Privilege grants | DECLARATIVE text, untested | IB-14 |
+
+### 7.1 Candidate guard functions (CANDIDATE PL/pgSQL — NOT PARSED, NOT EXECUTED)
+
+```sql
+-- (a) Append-only / immutable.
+CREATE FUNCTION rss.deny_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'rss: % on %.% is not permitted (append-only)', TG_OP, TG_TABLE_SCHEMA, TG_TABLE_NAME
+    USING ERRCODE = 'integrity_constraint_violation';
+END $$;
+
+-- (b) Allowed state edges: the ONLY place edges are written down (R18 §13.2 preserved; no edge added or removed).
+CREATE FUNCTION rss.edge_allowed(p_family text, p_from text, p_to text) RETURNS boolean
+LANGUAGE sql IMMUTABLE AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM (VALUES
+      ('cycle',    NULL,'OPEN'), ('cycle','OPEN','CONFIRMATORY'), ('cycle','OPEN','CLOSED'),
+      ('cycle','CONFIRMATORY','CLOSED'), ('cycle','OPEN','ABORTED'), ('cycle','CONFIRMATORY','ABORTED'),
+      ('attempt',  NULL,'CREATED'), ('attempt','CREATED','RUNNING'), ('attempt','RUNNING','SUCCEEDED'),
+      ('attempt','CREATED','FAILED'), ('attempt','CREATED','ABORTED'),
+      ('attempt','RUNNING','FAILED'), ('attempt','RUNNING','ABORTED'),
+      ('generation',NULL,'DRAFT'), ('generation','DRAFT','FINALIZED'), ('generation','DRAFT','QUARANTINED'),
+      ('generation','DRAFT','INVALIDATED'), ('generation','FINALIZED','SUPERSEDED'),
+      ('generation','FINALIZED','INVALIDATED'), ('generation','FINALIZED','QUARANTINED')
+    ) AS e(fam, f, t)
+    WHERE e.fam = p_family AND e.f IS NOT DISTINCT FROM p_from AND e.t = p_to)
+$$;
+
+-- (c) Transition-chain guard. BEFORE INSERT, row level, on each history table.
+--     TG_ARGV[0] = family ('cycle'|'attempt'|'generation'); TG_ARGV[1] = parent-id column name.
+--     Concurrent inserts for one parent are serialized by the (parent, transition_seq) primary key (the loser
+--     gets unique_violation, which is retryable); no advisory lock is used.
+CREATE FUNCTION rss.guard_transition_chain() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+  v_family text := TG_ARGV[0];
+  v_idcol  text := TG_ARGV[1];
+  v_parent uuid := (to_jsonb(NEW) ->> TG_ARGV[1])::uuid;
+  v_seq    int;
+  v_state  text;
+BEGIN
+  EXECUTE format('SELECT transition_seq, to_state FROM %s WHERE %I = $1 ORDER BY transition_seq DESC LIMIT 1',
+                 TG_RELID::regclass, v_idcol) INTO v_seq, v_state USING v_parent;
+  IF NEW.transition_seq IS DISTINCT FROM COALESCE(v_seq, 0) + 1
+     OR NEW.from_state  IS DISTINCT FROM v_state
+     OR NOT rss.edge_allowed(v_family, v_state, NEW.to_state) THEN
+    RAISE EXCEPTION 'rss: illegal % transition % -> % (seq %)', v_family, v_state, NEW.to_state, NEW.transition_seq
+      USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+
+-- (d) Projection guard. BEFORE UPDATE on the three guarded-projection tables.
+--     Only the controlled functions (which carry SET rss.writer_ctx = 'controlled') may update; no role has table DML.
+CREATE FUNCTION rss.guard_projection() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF current_setting('rss.writer_ctx', true) IS DISTINCT FROM 'controlled' THEN
+    RAISE EXCEPTION 'rss: direct update of % is not permitted', TG_TABLE_NAME USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  IF TG_TABLE_NAME = 'artifact_publication_slot' THEN
+    IF (to_jsonb(NEW) - 'slot_state' - 'current_fence') <> (to_jsonb(OLD) - 'slot_state' - 'current_fence')
+       OR NEW.current_fence < OLD.current_fence THEN
+      RAISE EXCEPTION 'rss: slot identity is immutable' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+  ELSIF TG_TABLE_NAME = 'artifact_production_attempt' THEN
+    IF (to_jsonb(NEW) - 'is_current') <> (to_jsonb(OLD) - 'is_current') OR (NEW.is_current AND NOT OLD.is_current) THEN
+      RAISE EXCEPTION 'rss: attempt row is immutable except is_current true->false' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+  ELSIF TG_TABLE_NAME = 'artifact_generation' THEN
+    IF (to_jsonb(NEW) - 'generation_state') <> (to_jsonb(OLD) - 'generation_state') THEN
+      RAISE EXCEPTION 'rss: generation row is immutable except generation_state' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+  END IF;
+  RETURN NEW;
+END $$;
+
+-- (e) Deferred projection == history. Attached as DEFERRABLE INITIALLY DEFERRED constraint triggers (7.3).
+--     TG_ARGV: [0]=history table, [1]=parent table, [2]=id column, [3]=projection column (NULL for is_current rule).
+CREATE FUNCTION rss.check_generation_projection() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE v_hist text; v_proj text;
+BEGIN
+  -- Both attachment tables (artifact_generation, artifact_generation_transition) have a typed column
+  -- artifact_generation_id, so the typed NEW field is used directly (no jsonb round trip).
+  SELECT to_state INTO v_hist FROM rss.artifact_generation_transition
+   WHERE artifact_generation_id = NEW.artifact_generation_id ORDER BY transition_seq DESC LIMIT 1;
+  SELECT generation_state INTO v_proj FROM rss.artifact_generation WHERE artifact_generation_id = NEW.artifact_generation_id;
+  IF v_hist IS DISTINCT FROM v_proj THEN
+    RAISE EXCEPTION 'rss: generation projection % differs from history %', v_proj, v_hist USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NULL;
+END $$;
+
+CREATE FUNCTION rss.check_attempt_current_flag() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE v_hist text; v_cur boolean;
+BEGIN
+  -- artifact_production_attempt and artifact_attempt_transition both have a typed artifact_attempt_id.
+  SELECT to_state INTO v_hist FROM rss.artifact_attempt_transition WHERE artifact_attempt_id = NEW.artifact_attempt_id ORDER BY transition_seq DESC LIMIT 1;
+  SELECT is_current INTO v_cur FROM rss.artifact_production_attempt WHERE artifact_attempt_id = NEW.artifact_attempt_id;
+  IF v_cur IS DISTINCT FROM (v_hist IN ('CREATED','RUNNING')) THEN       -- is_current <=> latest state in {CREATED, RUNNING}
+    RAISE EXCEPTION 'rss: is_current disagrees with attempt history' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NULL;
+END $$;
+
+-- R38-R03: the R38 initializer decode(to_jsonb(NEW)->>'artifact_key','hex') is REMOVED. The typed NEW.artifact_key is used
+-- directly. Both attachment tables (artifact_slot_event, artifact_publication_slot) carry a typed column artifact_key,
+-- so one function serves both triggers and no per-table argument contract is needed.
+CREATE FUNCTION rss.check_slot_state() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE v_kind text; v_proj text;
+BEGIN
+  SELECT event_kind INTO v_kind FROM rss.artifact_slot_event WHERE artifact_key = NEW.artifact_key ORDER BY event_seq DESC LIMIT 1;
+  SELECT slot_state INTO v_proj FROM rss.artifact_publication_slot WHERE artifact_key = NEW.artifact_key;
+  IF v_proj IS DISTINCT FROM CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END THEN
+    RAISE EXCEPTION 'rss: slot_state disagrees with slot event history' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NULL;
+END $$;
+
+-- (f) Cycle header guard (R37-R07). BEFORE UPDATE on research_cycle.
+CREATE FUNCTION rss.guard_cycle_header() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF OLD.header_frozen_at IS NOT NULL THEN
+    RAISE EXCEPTION 'rss: cycle header is frozen' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF current_setting('rss.writer_ctx', true) IS DISTINCT FROM 'controlled'
+     OR NEW.cycle_id <> OLD.cycle_id OR NEW.created_at <> OLD.created_at THEN
+    RAISE EXCEPTION 'rss: direct update of research_cycle is not permitted' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  RETURN NEW;                       -- header columns may change pre-freeze (audited by amend_cycle_header); header_frozen_at NULL -> value allowed
+END $$;
+
+-- (g) First candidate evaluation freezes the header in the SAME transaction (BEFORE INSERT on cell_disposition).
+CREATE FUNCTION rss.freeze_cycle_on_first_disposition() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM 1 FROM rss.research_cycle WHERE cycle_id = NEW.cycle_id FOR UPDATE;
+  UPDATE rss.research_cycle SET header_frozen_at = clock_timestamp()
+   WHERE cycle_id = NEW.cycle_id AND header_frozen_at IS NULL;      -- runs under the caller's controlled context
+  RETURN NEW;
+END $$;
+
+-- (h) Restore gate is a function over audit rows, never a stored flag.
+CREATE FUNCTION rss.barrier_open() RETURNS boolean LANGUAGE sql STABLE AS $$
+  SELECT EXISTS (SELECT 1 FROM rss.restore_barrier b
+                 WHERE NOT EXISTS (SELECT 1 FROM rss.restore_barrier_event e
+                                   WHERE e.restore_operation_id = b.restore_operation_id AND e.event_kind = 'RECONCILIATION_CLOSED'))
+$$;
+```
+
+Known weaknesses of the candidates, stated so they are not mistaken for finished enforcement (R38-R03 update): the three `check_*` functions now read typed `NEW` fields, which depends on the column names `artifact_generation_id`, `artifact_attempt_id` and `artifact_key` existing, with those exact names, on **both** tables each function is attached to (re-checked against §§6.1–6.5 and the attachments in §7.3: they are); no executable `decode(..., 'hex')` of a `to_jsonb` value remains (only a code comment records its removal); `guard_transition_chain` and `guard_projection` still use `to_jsonb(NEW)` for generic column access (casting a uuid text is valid, but the code is unproven) and `guard_projection`'s column-diff comparison via `to_jsonb(...) - 'col'` is unproven; `guard_projection` depends on a session setting that only the `SECURITY DEFINER` functions set (no role has DML, so the setting is a second line of defence, not the primary one); none of them has been parsed.
+
+### 7.2 State edges
+
+The edge set is exactly the `edge_allowed` list above and the table below; terminal states never leave, except the single FINALIZED → {SUPERSEDED, INVALIDATED, QUARANTINED} disposition.
+
+| History relation | Allowed `(from → to)` |
+|---|---|
+| research / artifact attempt | NULL→CREATED; CREATED→RUNNING; RUNNING→SUCCEEDED; CREATED/RUNNING→FAILED; CREATED/RUNNING→ABORTED |
+| generation | NULL→DRAFT; DRAFT→FINALIZED; DRAFT→QUARANTINED; DRAFT→INVALIDATED; FINALIZED→SUPERSEDED; FINALIZED→INVALIDATED; FINALIZED→QUARANTINED |
+| cycle | NULL→OPEN; OPEN→CONFIRMATORY; OPEN→CLOSED; CONFIRMATORY→CLOSED; OPEN/CONFIRMATORY→ABORTED |
+| slot events | first CONFLICT_HOLD_ENTERED; then strictly alternating ENTERED / RELEASED; each RELEASED names the incident of the most recent ENTERED |
+
+### 7.3 Exact trigger attachments (timing, level, deferral)
+
+```sql
+-- 1. Immutable and append-only relations: BEFORE UPDATE OR DELETE (row) and BEFORE TRUNCATE (statement).
+DO $$ DECLARE t text; BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'cycle_header_amendment','candidate_cell','cell_disposition','research_spec','research_execution_attempt',
+    'research_outcome','outcome_evidence','outcome_review','artifact_kind_contract','artifact_slot_parent',
+    'artifact_parent','artifact_conflict_incident','restore_barrier','restore_reconciliation_item','idempotency_record',
+    'cycle_transition','research_attempt_transition','artifact_attempt_transition','artifact_generation_transition',
+    'artifact_slot_event','restore_barrier_event']
+  LOOP
+    EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE OR DELETE ON rss.%I FOR EACH ROW EXECUTE FUNCTION rss.deny_mutation()', t||'_immut_row', t);
+    EXECUTE format('CREATE TRIGGER %I BEFORE TRUNCATE ON rss.%I FOR EACH STATEMENT EXECUTE FUNCTION rss.deny_mutation()', t||'_immut_trunc', t);
+  END LOOP;
+END $$;
+
+-- 2. Transition-chain guards: BEFORE INSERT, row level.
+CREATE TRIGGER cycle_transition_chain      BEFORE INSERT ON rss.cycle_transition             FOR EACH ROW EXECUTE FUNCTION rss.guard_transition_chain('cycle','cycle_id');
+CREATE TRIGGER research_attempt_chain      BEFORE INSERT ON rss.research_attempt_transition  FOR EACH ROW EXECUTE FUNCTION rss.guard_transition_chain('attempt','research_attempt_id');
+CREATE TRIGGER artifact_attempt_chain      BEFORE INSERT ON rss.artifact_attempt_transition  FOR EACH ROW EXECUTE FUNCTION rss.guard_transition_chain('attempt','artifact_attempt_id');
+CREATE TRIGGER artifact_generation_chain   BEFORE INSERT ON rss.artifact_generation_transition FOR EACH ROW EXECUTE FUNCTION rss.guard_transition_chain('generation','artifact_generation_id');
+
+-- 3. Projection guards: BEFORE UPDATE (row); DELETE and TRUNCATE denied by deny_mutation attached as well.
+CREATE TRIGGER slot_projection_guard       BEFORE UPDATE ON rss.artifact_publication_slot   FOR EACH ROW EXECUTE FUNCTION rss.guard_projection();
+CREATE TRIGGER attempt_projection_guard    BEFORE UPDATE ON rss.artifact_production_attempt FOR EACH ROW EXECUTE FUNCTION rss.guard_projection();
+CREATE TRIGGER generation_projection_guard BEFORE UPDATE ON rss.artifact_generation        FOR EACH ROW EXECUTE FUNCTION rss.guard_projection();
+CREATE TRIGGER slot_no_delete       BEFORE DELETE ON rss.artifact_publication_slot   FOR EACH ROW EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER attempt_no_delete    BEFORE DELETE ON rss.artifact_production_attempt FOR EACH ROW EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER generation_no_delete BEFORE DELETE ON rss.artifact_generation        FOR EACH ROW EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER slot_no_trunc        BEFORE TRUNCATE ON rss.artifact_publication_slot   FOR EACH STATEMENT EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER attempt_no_trunc     BEFORE TRUNCATE ON rss.artifact_production_attempt FOR EACH STATEMENT EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER generation_no_trunc  BEFORE TRUNCATE ON rss.artifact_generation        FOR EACH STATEMENT EXECUTE FUNCTION rss.deny_mutation();
+
+-- 4. Cycle header: BEFORE UPDATE guard; no delete/truncate; first-disposition freeze BEFORE INSERT.
+CREATE TRIGGER cycle_header_guard   BEFORE UPDATE ON rss.research_cycle FOR EACH ROW EXECUTE FUNCTION rss.guard_cycle_header();
+CREATE TRIGGER cycle_no_delete      BEFORE DELETE ON rss.research_cycle FOR EACH ROW EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER cycle_no_trunc       BEFORE TRUNCATE ON rss.research_cycle FOR EACH STATEMENT EXECUTE FUNCTION rss.deny_mutation();
+CREATE TRIGGER disposition_freezes_cycle BEFORE INSERT ON rss.cell_disposition FOR EACH ROW EXECUTE FUNCTION rss.freeze_cycle_on_first_disposition();
+
+-- 5. Deferred projection-equals-history checks: constraint triggers, DEFERRABLE INITIALLY DEFERRED, AFTER, row level.
+--    Fired from BOTH the history table (AFTER INSERT) and the projection table (AFTER INSERT OR UPDATE),
+--    so that a projection changed without history, or history without projection, both fail at COMMIT.
+CREATE CONSTRAINT TRIGGER generation_hist_eq_proj  AFTER INSERT ON rss.artifact_generation_transition DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_generation_projection();
+CREATE CONSTRAINT TRIGGER generation_proj_eq_hist  AFTER INSERT OR UPDATE ON rss.artifact_generation DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_generation_projection();
+CREATE CONSTRAINT TRIGGER attempt_hist_eq_current  AFTER INSERT ON rss.artifact_attempt_transition DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_attempt_current_flag();
+CREATE CONSTRAINT TRIGGER attempt_current_eq_hist  AFTER INSERT OR UPDATE ON rss.artifact_production_attempt DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_attempt_current_flag();
+CREATE CONSTRAINT TRIGGER slot_event_eq_state      AFTER INSERT ON rss.artifact_slot_event DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_slot_state();
+CREATE CONSTRAINT TRIGGER slot_state_eq_event      AFTER INSERT OR UPDATE ON rss.artifact_publication_slot DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION rss.check_slot_state();
+
+-- 6. Deferred completeness checks (CONTRACT ONLY — NOT IMPLEMENTED, IB-12). Names and timing fixed here; bodies not supplied:
+--    slot_parent_count_complete        AFTER INSERT ON artifact_publication_slot / artifact_slot_parent   DEFERRED  count(slot_parent) = parent_count
+--    generation_parents_complete       AFTER INSERT ON artifact_generation / artifact_parent               DEFERRED  one resolved parent per slot parent
+--    supersession_successor_finalized  AFTER INSERT ON artifact_generation_transition (to_state='SUPERSEDED') DEFERRED  successor is FINALIZED and in the same slot at COMMIT
+--    disposition_implies_frozen        AFTER INSERT ON cell_disposition                                    DEFERRED  cycle.header_frozen_at IS NOT NULL
+```
+
+### 7.4 Catalogue and common prologue
+
+All writers are `SECURITY DEFINER`, owned by `rss_owner`, `SET search_path = pg_catalog, rss` and `SET rss.writer_ctx = 'controlled'`. None performs file I/O, none sleeps, none holds a lock across a caller's external step. Common prologue (P0), applied by every artifact-side function and every research writer that mutates artifact-visible state:
+
+1. `rss.barrier_open()` must be false, else return `REJECTED_RESTORE_BARRIER` (reads only; no mutation). Restore functions F9 are the sole exception.
+2. Acquire locks in the global order: slot, then attempt, then generations ascending by id, then barrier rows.
+3. Compare fences and states **after** locking, never before.
+4. Conflict outcomes are returned (and committed); only integrity violations RAISE.
+
+| # | Function | Signature (all return `rss.op_result` unless noted) | Callable by |
+|---|---|---|---|
+| F1 | `reserve_artifact_attempt` | §7.5 | `rss_writer` |
+| F1R | `reserve_replacement_attempt` | §7.5R | **no grant until P-26 is decided; grantee Owner-reserved (P-33)** |
+| F2 | `register_generation` | §7.6 | `rss_writer` |
+| F3 | `finalize_generation` | §7.7 | `rss_writer` |
+| F3R | `replace_finalized_generation` | §7.8 | `rss_writer` |
+| F4 | `transition_artifact_attempt` | §7.9 | `rss_writer` |
+| F5 | `open_conflict` | §7.9 | `rss_writer` |
+| F6 | `release_conflict_hold` | §7.9 | `rss_conflict_operator` |
+| F7 | `adopt_orphan_payload` | §7.10 | `rss_writer` |
+| F8 | `transition_generation` | §7.9 | `rss_writer` |
+| F9 | restore functions | §7.13 | `rss_restore_operator` |
+| R1–R9 | research-lifecycle writers | §7.11 | `rss_writer` |
+
+### 7.5 F1 — `reserve_artifact_attempt` (CONTRACT ONLY — NOT IMPLEMENTED, IB-01)
+
+```
+rss.reserve_artifact_attempt(
+  p_idempotency_key            rss.opaque_ref,
+  p_artifact_key               rss.digest_bytes,
+  p_canonical_request          bytea,
+  p_canonicalization_profile_id rss.opaque_ref,
+  p_identity_contract_version  rss.version_label,
+  p_artifact_kind_id           rss.opaque_ref,
+  p_kind_contract_version      rss.version_label,
+  p_inferential_stage          rss.opaque_ref,       -- NULL iff kind is not stage-bearing
+  p_spec_id                    rss.digest_bytes,     -- NULL iff kind is SPEC_NOT_APPLICABLE
+  p_parents                    jsonb,                -- ordered [{role, parent_artifact_key, parent_content_digest}], from the SAME canonical object as p_canonical_request (§7.12)
+  p_research_attempt_id        uuid                  -- the REQUESTER's research-execution attempt
+) RETURNS rss.op_result
+```
+
+Algorithm (pseudocode; each numbered step either returns or continues):
+
+1. **P0.** Barrier closed.
+2. `sha256(p_canonical_request) = p_artifact_key`, else `REJECTED_KEY_DIGEST_MISMATCH`.
+3. Kind contract `(p_artifact_kind_id, p_kind_contract_version)` exists; `p_inferential_stage IS NOT NULL` ⇔ `stage_bearing`; else `REJECTED_KIND_CONTRACT`.
+4. **SPEC rule (R37-R02).** Requester research attempt exists and its latest state is CREATED or RUNNING. If `spec_binding = 'SPEC_BOUND'`: `p_spec_id` non-NULL, the SPEC exists, and `research_execution_attempt.spec_id = p_spec_id`; else `REJECTED_SPEC_MISMATCH`. If `SPEC_NOT_APPLICABLE`: `p_spec_id` NULL, else `REJECTED_SPEC_MISMATCH`. The rule applies to **every requester**, including one that only attaches, so a requester for SPEC A can never attach to a SPEC-B slot.
+5. **Parents (new slot only).** For each parent in order: the parent slot exists and has a FINALIZED generation with exactly `(parent_artifact_key, parent_content_digest)`, else `REJECTED_PARENT_NOT_FINALIZED`. Validation is done **before** inserting the slot.
+6. `INSERT slot … ON CONFLICT (artifact_key) DO NOTHING`; if inserted also insert `artifact_slot_parent` rows with the validated list. `SELECT slot FOR UPDATE`.
+7. **Existing slot.** The stored `canonical_request` bytes, profile, contract version, kind, stage, SPEC, `parent_count` and the stored slot-parent list must **all equal** the supplied values; any inequality for the same `artifact_key` is an identity defect → run F5(`IDENTITY_CONFLICT`, no generation ids, no attempt to close) inline, **commit**, return `CONFLICT_HOLD`. (This catches two calls that disagree; it cannot catch a canonicalizer that is consistently wrong, §7.12.)
+8. `slot_state = 'CONFLICT_HOLD'` → `REJECTED_CONFLICT_HOLD` for **every** key; nothing is created.
+9. **Idempotency.** Look up `('ARTIFACT_RESERVE', p_idempotency_key)`. Present and canonical bytes equal → return its recorded result, resolving a finalized generation through `UNIQUE(artifact_attempt_id)` if the recorded attempt has since finalized. Present and bytes differ → `IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST` (no hold; it is not a content conflict).
+10. A FINALIZED generation exists → insert idempotency row `REUSED_FINALIZED_GENERATION`; return `REUSED_FINALIZED` (finalized wins over any DRAFT, R20 §4.1). A different key with the same request converges here. **F1 has no replacement mode, no flag and no parameter that can change this branch (R38-R04).** Replacement is only reachable through F1R (§7.5R), a different function with a different idempotency scope; an ordinary caller can never turn a repeated request into a replacement.
+11. A current attempt exists (≤1 by index) → insert idempotency row `ATTACHED_ACTIVE_ATTEMPT` with `requesting_research_attempt_id = p_research_attempt_id`; return `ATTACHED_TO_ACTIVE`. **The attempt row is not modified**; its research parent does not change (P-13).
+12. Otherwise: `current_fence := current_fence + 1`; insert attempt (`research_attempt_id = p_research_attempt_id`, `spec_binding` and `spec_id` copied from the slot, `fence_token = current_fence`, `is_current = true`); insert transition `CREATED`; insert idempotency row `NEW_ATTEMPT`; return `RESERVED` with the fence.
+
+Privilege: `rss_writer`. The caller then does file work **outside** any transaction. Stalled-attempt takeover is **not** designed here (P-19).
+
+### 7.5R F1R — `reserve_replacement_attempt` (CONTRACT ONLY — NOT IMPLEMENTED, IB-16; **candidate path, depends on unresolved P-26; no grantee**)
+
+**Why a separate function.** F1 step 10 returns the finalized generation for every ordinary request and must keep doing so (R20 §4.1: an eligible FINALIZED generation wins). A replacement needs a *new* current attempt next to an existing FINALIZED row. That is a different intent with different authority, different idempotency semantics and different failure behavior, so it is a different writer, not a flag on F1.
+
+```
+rss.reserve_replacement_attempt(
+  p_idempotency_key       rss.opaque_ref,
+  p_artifact_key          rss.digest_bytes,
+  p_canonical_request     bytea,                  -- must equal the slot's stored canonical_request (same identity; no new slot is ever created here)
+  p_target_generation_id  uuid,                   -- the slot's CURRENT FINALIZED generation being replaced (explicit, never inferred)
+  p_replacement_reason    rss.reason_code,        -- allow-listed (P-26): REPRESENTATION_REPLACEMENT | STORAGE_REPLACEMENT
+  p_authority_ref         rss.opaque_ref,         -- opaque audit reference; stored, never interpreted by the database
+  p_actor_ref             rss.opaque_ref,
+  p_research_attempt_id   uuid                    -- the REQUESTER's research-execution attempt (single research parent if a new attempt is created)
+) RETURNS rss.op_result
+```
+
+**Intent signal and authorization boundary.** The intent signal is *calling this function* with an explicit target generation, a reason, and non-NULL authority/actor references; no ordinary function accepts any of these. The database's only authorization boundary is **EXECUTE privilege**: in this draft the function is granted to **no role** (§9.2). Who may hold that privilege and what `authority_ref` must evidence are **Owner-reserved and unresolved (P-33)**; the database records the references as audit data and does **not** verify them, and no claim of authorization enforcement beyond the EXECUTE grant is made.
+
+**Algorithm (pseudocode, in order; each step returns or continues):**
+
+1. **P0** — barrier closed, else `REJECTED_RESTORE_BARRIER`.
+2. `sha256(p_canonical_request) = p_artifact_key`, else `REJECTED_KEY_DIGEST_MISMATCH`.
+3. `SELECT slot FOR UPDATE`. The slot must exist (F1R never creates one) and its stored `canonical_request` bytes must equal `p_canonical_request`; otherwise run F5(`IDENTITY_CONFLICT`, no generation ids, nothing to close) inline, **commit**, return `CONFLICT_HOLD`.
+4. `slot_state = 'CONFLICT_HOLD'` → `REJECTED_CONFLICT_HOLD` for **every** key.
+5. **Idempotency (before any state-dependent check, so a replay still works after the replacement completed).** Look up `('ARTIFACT_REPLACE_RESERVE', p_idempotency_key)`. Present, canonical bytes equal **and** the recorded attempt's `replacement_target_generation_id = p_target_generation_id` → return the recorded result (attempt; the generation, if any, is reached through `UNIQUE(artifact_attempt_id)`). Present but different → `IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST`. A replacement key can never alias an ordinary key (different scope).
+6. **Requester rule (same as F1 step 4):** the requester's research attempt is CREATED/RUNNING; for a SPEC-bound slot its `spec_id` equals the slot's; for a SPEC-not-applicable slot no SPEC equality is forced. Else `REJECTED_SPEC_MISMATCH`.
+7. **Reason and authority:** `p_replacement_reason` in the allow-list; `p_authority_ref` and `p_actor_ref` non-NULL; else `REJECTED_REPLACEMENT_INTENT`.
+8. **Target check.** Lock the target generation row. It belongs to this slot, its **latest history state is FINALIZED**, and it is the slot's unique FINALIZED row; otherwise `REJECTED_TARGET_NOT_FINALIZED` (covers: already superseded by a concurrent replacement, quarantined, invalidated, or never finalized). No mutation.
+9. **Existing current attempt.** If a current attempt exists: if its `replacement_target_generation_id = p_target_generation_id` → insert idempotency row (`ATTACHED_REPLACEMENT_ATTEMPT`, `requesting_research_attempt_id = p_research_attempt_id`), **leave the attempt row untouched**, return `ATTACHED_TO_ACTIVE_REPLACEMENT`. Otherwise (it is an ordinary attempt, or targets a different row) → `REJECTED_ACTIVE_ATTEMPT_NOT_REPLACEMENT`, no write.
+10. **New replacement attempt.** `current_fence := current_fence + 1`; insert the attempt with `research_attempt_id = p_research_attempt_id` (its **single** research-execution parent, DL-040), `spec_binding`/`spec_id` copied from the slot, `fence_token = current_fence`, `is_current = true`, and the four `replacement_*` columns set (immutable); insert transition `CREATED`; insert idempotency row `NEW_REPLACEMENT_ATTEMPT`; return `RESERVED_REPLACEMENT` with the fence.
+
+**Result shape.** `op_result.result_code ∈ {RESERVED_REPLACEMENT, ATTACHED_TO_ACTIVE_REPLACEMENT, REJECTED_*, CONFLICT_HOLD, IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST}`; `artifact_attempt_id` and `fence_token` set on the first two; `artifact_generation_id` always NULL (a replacement reservation never returns a generation).
+
+**Lock order.** slot → requester research-attempt read → target generation → (no other generation) — consistent with the global order (§7.4). **Transaction boundary:** one short transaction T1R; no file I/O inside; the caller then proceeds exactly as for an ordinary attempt.
+
+**Retry behavior.** The idempotency row is immutable. After a failed or aborted replacement attempt, the same key replays that terminal attempt; a retry therefore needs a **new** idempotency key (same rule as ordinary F1 step 9). No automatic retry, no takeover (P-19).
+
+**What F1R can never do:** create a slot, change a finalized row, return or finalize a generation, change `slot_state`, create an attempt while a hold is active, or create a second research parent.
+
+### 7.6 F2 — `register_generation` (CONTRACT ONLY — NOT IMPLEMENTED, IB-02)
+
+```
+rss.register_generation(
+  p_artifact_attempt_id uuid, p_fence_token bigint,
+  p_content_digest rss.digest_bytes, p_content_digest_alg rss.digest_alg_id, p_byte_length bigint,
+  p_format_contract_id rss.opaque_ref, p_format_contract_version rss.version_label,
+  p_payload_locator_ref rss.opaque_ref, p_payload_storage_generation rss.opaque_ref,
+  p_completeness_class text, p_scope_interval tstzrange,
+  p_seam_policy_version rss.version_label, p_seam_reconciliation_result text,
+  p_parent_generation_ids uuid[],        -- ordered; element i resolves slot parent ordinal i
+  p_recovers_generation_id uuid,         -- see steps 6-7
+  p_verified_at timestamptz              -- read-back verification completed by the caller before this call
+) RETURNS rss.op_result
+```
+
+1. **P0**; lock slot, attempt.
+2. Attempt is current, latest state RUNNING, `fence_token = p_fence_token = slot.current_fence`, slot OPEN; else `STALE_FENCE` / `REJECTED_*`.
+3. No generation yet for this attempt (UNIQUE would also fail).
+4. **Parents (R37-R04).** `cardinality(p_parent_generation_ids) = slot.parent_count`; for ordinal *i*, generation *g_i* has latest state FINALIZED, belongs to a slot with `parent_artifact_key_i` and `content_digest = parent_content_digest_i` of slot-parent row *i*. Insert one `artifact_parent` row per ordinal, copying role, key and digest **from the slot-parent row**, never from the caller. Mismatch → `REJECTED_PARENT_MISMATCH`.
+5. Representation/completeness predicates of the kind (PARTIAL never finalizable; COMPOSED needs seam fields) as declared by the CHECKs.
+6. **Replacement attempts (only if `replacement_target_generation_id IS NOT NULL`).** Let *O* be that target. *O* must still be the slot's FINALIZED row and `p_recovers_generation_id` must be NULL; otherwise `REJECTED_TARGET_NOT_FINALIZED` / `REJECTED_RECOVERY_LINK`, no write. At least one of {payload locator, payload storage generation, format contract id/version} must differ from *O* (the payload-owner index already refuses an identical object); else `REJECTED_NOT_A_REPLACEMENT`.
+7. **Recovery link (R37-R08).** Skipped for replacement attempts. Let *Q* = the generations of this slot whose latest transition is QUARANTINED with non-NULL `restore_operation_id` and that no later generation recovers. If *Q* is non-empty, `p_recovers_generation_id` is **mandatory** and must be the most recently quarantined element *q* of *Q*; if *Q* is empty it must be NULL. Violation → `REJECTED_RECOVERY_LINK`, no write.
+8. **Insert (always first), then decide (R38-R02 register-then-hold).** Insert the generation (`DRAFT`, `adopted_payload_from_generation_id` NULL, `recovers_generation_id` as validated), its `artifact_parent` rows and its first transition `DRAFT`; the payload-owner index prevents two non-adopting generations from claiming one payload object. Then, **in the same transaction**, evaluate the digest rules:
+   - *Recovery attempt* (*Q* non-empty): if the candidate `content_digest` equals *q*'s → continue (ordinary registration; finalization is F3's job). **If it differs → conflict branch** with reference = *q*.
+   - *Replacement attempt*: if the candidate `content_digest` and `byte_length` equal *O*'s → continue. **If either differs → conflict branch** with reference = *O* (a different-digest successor is a same-key/different-digest conflict, never a supersession).
+   - *Ordinary attempt, *Q* empty*: continue.
+   **Conflict branch** (policy undecided, P-26/P-29; this is only the fail-closed mechanics): call F5 inline with `reason = CONTENT_DIGEST_MISMATCH`, `observed = the generation inserted in this transaction`, `reference = q or O`, and `p_close_artifact_attempt_id = this attempt`. Because the candidate row already exists, both incident FKs `(generation, artifact_key)` are satisfied by construction. **Commit** and return `CONFLICT_HOLD`.
+9. Otherwise return `REGISTERED`. The caller has already verified the immutable bytes; PostgreSQL only records that it said so (`verified_at`, P-16).
+
+**What the conflict branch commits (exactly, one transaction):** the candidate generation row (state `DRAFT`) and its `DRAFT` transition; its parent rows; the incident (public reference generated, `observed` = candidate, `reference` = *q* or *O*); a `CONFLICT_HOLD_ENTERED` slot event; the slot projection `CONFLICT_HOLD`; the attempt transition `RUNNING → ABORTED` (reason `CONFLICT_HOLD_OPENED`) and `is_current = false`. **What it never does:** change *q* (it stays QUARANTINED) or *O* (it stays FINALIZED); finalize, adopt, delete, invalidate or rewrite anything; auto-recover. The DRAFT candidate stays as append-only evidence; it cannot be adopted (F7 refuses a source named in any incident, §7.10) and cannot be finalized while the hold lasts. Release of the hold (F6) does not finalize or promote it; any later finalization requires a fresh attempt. All of this is deadlock-safe under the global lock order because the slot lock is held before any generation row is touched.
+
+### 7.7 F3 — `finalize_generation` (CONTRACT ONLY — NOT IMPLEMENTED, IB-03; R37-R01)
+
+```
+rss.finalize_generation(p_artifact_generation_id uuid, p_fence_token bigint) RETURNS rss.op_result
+```
+
+R37's F3 stated "no other FINALIZED generation exists" and then described a branch for one. The corrected F3 is a **single decision tree evaluated in this order**; there is no "precondition" that makes a later branch unreachable:
+
+1. **P0**; lock slot, attempt, generation.
+2. Fence, attempt (RUNNING, current), slot OPEN, generation DRAFT, parents complete and FINALIZED, completeness eligible; else the matching rejection. **If the attempt has `replacement_target_generation_id IS NOT NULL`, return `REJECTED_USE_REPLACEMENT_PATH` and write nothing** (a replacement DRAFT can only be finalized by F3R, so F3's "same digest → REUSED_FINALIZED" branch can never strand a replacement attempt).
+3. Look up the slot's FINALIZED generation *F* (≤ 1 by index):
+   - **No *F*:** append `DRAFT → FINALIZED`, update projection, append attempt `RUNNING → SUCCEEDED`, set `is_current = false`; return `FINALIZED`.
+   - ***F* exists, same `content_digest`:** change nothing; return `REUSED_FINALIZED` (the new DRAFT stays for explicit disposition via F8). Replacement of *F* is **not** done here; it needs F3R, which the caller must call explicitly.
+   - ***F* exists, different `content_digest`:** run F5 inline (`CONTENT_DIGEST_MISMATCH`, observed = this generation, reference = *F*, close this attempt), **commit**, return `CONFLICT_HOLD`. Both generation ids already exist (the candidate was registered by F2), so the incident FKs hold. The candidate stays DRAFT; the attempt is ABORTED with `CONFLICT_HOLD_OPENED` (§7.9 F5).
+4. The partial unique index is the last line of defence: a concurrent path that passed step 3 fails with `unique_violation`, rolls back and is retried; two FINALIZED rows can never commit.
+
+### 7.8 F3R — `replace_finalized_generation` (CONTRACT ONLY — NOT IMPLEMENTED, IB-04; **candidate, depends on unresolved P-26; no grantee**)
+
+```
+rss.replace_finalized_generation(
+  p_new_generation_id uuid, p_fence_token bigint, p_evidence_ref rss.opaque_ref
+) RETURNS rss.op_result
+```
+
+(R38's `p_reason` parameter is removed: the reason, authority and actor are the **immutable `replacement_*` columns of the attempt created by F1R**, so an F3R caller cannot choose a different reason or invent intent.)
+
+**What supersession means here (design position, P-26 — OWNER DECISION REQUIRED).** The sources name SUPERSEDED as a terminal disposition of a FINALIZED generation with a linked successor (R18 §13.2; R20 §11.1) but do not enumerate when it is allowed. This draft would permit supersession only as an **identical-content** replacement: same `artifact_key` (same slot), same `content_digest`, same `byte_length`, representation/storage different. A different-digest successor is a same-key/different-digest conflict (R18 §5, R20 §3) and is routed by F2 to register-then-hold. The reason allow-list (`REPRESENTATION_REPLACEMENT`, `STORAGE_REPLACEMENT`) is a proposal only. If the Owner does not approve P-26, F3R and F1R stay ungranted and supersession is unavailable.
+
+**Preconditions (all checked after locking, else a returned rejection and no mutation):** P0; `slot_state = OPEN`; the new generation *N* is `DRAFT` and belongs to an attempt that **has `replacement_target_generation_id = O`**, is current, is `RUNNING`, and whose fence equals `slot.current_fence`; there is exactly one FINALIZED generation and it is *O*; `N.content_digest = O.content_digest` and `N.byte_length = O.byte_length` (F2 already routed any difference to conflict; F3R re-checks); `N` and `O` are different rows; parents complete and FINALIZED; completeness eligible. An attempt **without** replacement columns is refused with `REJECTED_NOT_A_REPLACEMENT_ATTEMPT` — F3R is not a general finalizer.
+
+**Ordered writes, one transaction, slot lock held throughout:**
+
+| Step | Write | State of FINALIZED rows for the key after the step | Index/guard check |
+|---|---|---|---|
+| 1 | `SELECT slot FOR UPDATE`; `SELECT O, N FOR UPDATE` in ascending id order; verify preconditions | 1 (*O*) | — |
+| 2 | INSERT transition on *O*: `FINALIZED → SUPERSEDED`, `successor_generation_id = N`, reason = the attempt's immutable `replacement_reason`, evidence | 1 (*O*) | chain guard: edge allowed; successor same slot (declarative FK incl. `artifact_key`); `N` is DRAFT at this instant |
+| 3 | UPDATE *O*.`generation_state = 'SUPERSEDED'` | **0** | partial unique index: nothing FINALIZED, OK |
+| 4 | INSERT transition on *N*: `DRAFT → FINALIZED` | 0 | chain guard: edge allowed |
+| 5 | UPDATE *N*.`generation_state = 'FINALIZED'` | **1** (*N*) | partial unique index: only *N* is FINALIZED, OK |
+| 6 | INSERT attempt transition `RUNNING → SUCCEEDED`; UPDATE attempt `is_current = false` | 1 (*N*) | chain guard; `is_current` rule |
+| 7 | COMMIT | 1 (*N*) | deferred checks run: generation projection = history for *O* and *N*; `supersession_successor_finalized` (the successor named on *O* is FINALIZED and in the same slot); exactly one FINALIZED row; attempt flag rule |
+
+**Why this never commits two FINALIZED rows.** The non-deferrable partial unique index is evaluated at each statement; the order *demote the old row (step 3) before promoting the new row (step 5)* means that at no statement are two rows FINALIZED, so no step can violate the index. Other sessions see only committed state (`READ COMMITTED`): they see *O* FINALIZED before the commit and *N* FINALIZED after it, **never** zero or two. The intermediate zero-FINALIZED state exists only inside the transaction and is invisible to others; the slot lock also stops any other writer on the key. The reversed order (promote *N* first) would be rejected by the index, which is exactly why R37's F8 rule ("successor already FINALIZED") was impossible.
+
+**Rollback behavior.** Any failure at any step (guard exception, unique violation, deadlock, lock timeout, connection loss before COMMIT) rolls the entire transaction back: *O* remains FINALIZED, *N* remains DRAFT, no history row and no projection change survives. The function never issues an intermediate COMMIT and never uses a sub-transaction that could leave a half-applied state; F5 inline calls are **only** in branches that return before any supersession write. Retry re-enters through F3R after re-reading state under the lock.
+
+**Reachability (R38-R01).** The ordered-writes proof above assumes a current RUNNING replacement attempt and its DRAFT generation exist next to the FINALIZED *O*. §7.8a proves that F1R → F4 → F2 produces exactly that state and that no other function does.
+
+**Successor references.** The `successor_generation_id` is stored on the **old** row's terminal transition (never on a generation column), declaratively in the same slot, and the deferred check proves the named successor is FINALIZED at commit. Recovery after quarantine is a different mechanism (§6.3, §7.6 rule 6) and does not use F3R.
+
+### 7.8a End-to-end replacement path and reachability proof (R38-R01)
+
+Notation: slot σ, FINALIZED generation *O* (attempt A₁ terminal SUCCEEDED, `is_current = false`), requester research attempt *Rq*.
+
+| State | Reached by | σ.state | FINALIZED rows | Current attempt | Generations |
+|---|---|---|---|---|---|
+| **S0** | prior F3 | OPEN | *O* (1) | none (A₁ SUCCEEDED, not current) | *O* |
+| **S1** | **F1R** step 10 | OPEN | *O* (1) | A₂: CREATED, current, `replacement_target = O`, fence k+1, parent *Rq* | *O* |
+| **S2** | **F4** CREATED→RUNNING (fence = k+1) | OPEN | *O* (1) | A₂ RUNNING | *O* |
+| *(external)* | compute, publish immutable object, read back and verify; **no PG transaction open** | | | | |
+| **S3** | **F2** step 8, continue branch (digest and length equal *O*'s) | OPEN | *O* (1) | A₂ RUNNING | *O*, *N* (DRAFT, attempt A₂) |
+| **S3c** | **F2** step 8, conflict branch (digest or length differs) | **CONFLICT_HOLD** | *O* (1) | none (A₂ ABORTED) | *O*, *N* (DRAFT, named in incident) — **terminal for this path** |
+| **S4** | **F3R** (7 ordered steps, §7.8) | OPEN | *N* (1); *O* SUPERSEDED with successor *N* | none (A₂ SUCCEEDED) | *O* (SUPERSEDED), *N* (FINALIZED) |
+
+**Reachability.** S1 is produced only by F1R; S2 only by F4; S3 only by F2 against a RUNNING current attempt; S4 only by F3R, which requires exactly S3. No other function creates a current attempt while a FINALIZED row exists: F1 returns at step 10 before step 12 (so ordinary requests can never reach S1), F7 requires an existing current ordinary attempt and cannot name a replacement target, and F3 refuses replacement attempts (`REJECTED_USE_REPLACEMENT_PATH`). Conversely F3R refuses non-replacement attempts. Hence **F3R is reachable from a defined controlled writer (F1R) and from nowhere else**, subject to the P-26 decision; the unique-index-safe F3R transaction (§7.8, demote-before-promote) is unchanged.
+
+**Races and failures (all re-read under the slot lock):**
+
+| Situation | Outcome |
+|---|---|
+| Ordinary F1 for the same request while A₂ is current (S1–S3) | step 10 precedes step 11: `REUSED_FINALIZED` of *O*; ordinary precedence unchanged; A₂ unaffected |
+| Second F1R, same target, different key | attaches to A₂ (`ATTACHED_REPLACEMENT_ATTEMPT`), requester on the idempotency row only; A₂'s research parent never changes (P-13, DL-040) |
+| Second F1R naming another generation, or an ordinary attempt is current | `REJECTED_ACTIVE_ATTEMPT_NOT_REPLACEMENT` |
+| F1R after F3R committed | target *O* is SUPERSEDED: `REJECTED_TARGET_NOT_FINALIZED`; same-key replay returns the recorded A₂ |
+| Conflict hold entered (S3c, or any F5) | F1R, F2, F3R all return `REJECTED_CONFLICT_HOLD`; *O* stays FINALIZED |
+| Stale A₂ (a newer fence exists) | `STALE_FENCE`; nothing written |
+| A₂ fails/aborts before F2 | F4 FAILED/ABORTED, `is_current = false`, state back to S0; retry = new F1R with new key |
+| A₂ fails after F2 (S3 then abort) | *N* remains an orphan DRAFT; a later replacement attempt may adopt it via F7 only if F7's predicates hold (never when named in an incident) |
+| *O* is quarantined/invalidated by F8 during S1–S3 | F3R returns `REJECTED_TARGET_NOT_FINALIZED`; *N* stays DRAFT; an ordinary F1 may then create an ordinary attempt that can adopt *N* (F7) or register a new generation |
+| F3R transaction fails mid-way | whole rollback: S3 is restored exactly; retry is idempotent |
+| Restore barrier open | F1R, F2, F3R refuse |
+
+**Transaction boundaries:** T1R (F1R), T2 (F4), external work with no PG transaction, T3 or T3C (F2), T4R (F3R); each short, none spanning file I/O.
+
+
+### 7.9 F4, F5, F6, F8 (CONTRACT ONLY — NOT IMPLEMENTED, IB-05, IB-06, IB-09)
+
+```
+rss.transition_artifact_attempt(p_artifact_attempt_id uuid, p_fence_token bigint, p_to_state text, p_reason rss.reason_code) RETURNS rss.op_result
+rss.open_conflict(p_artifact_key rss.digest_bytes, p_reason rss.reason_code, p_observed_generation_id uuid,
+                  p_reference_generation_id uuid, p_private_evidence_ref rss.opaque_ref,
+                  p_close_artifact_attempt_id uuid DEFAULT NULL) RETURNS rss.op_result
+rss.release_conflict_hold(p_artifact_key rss.digest_bytes, p_incident_id uuid, p_resolution_reason rss.reason_code,
+                  p_resolution_disposition text, p_authority_ref rss.opaque_ref, p_actor_ref rss.opaque_ref) RETURNS rss.op_result
+rss.transition_generation(p_artifact_generation_id uuid, p_to_state text, p_reason rss.reason_code,
+                  p_evidence_ref rss.opaque_ref, p_incident_id uuid) RETURNS rss.op_result
+```
+
+- **F4.** Locks slot, attempt. Allowed: CREATED→RUNNING (fence must equal `current_fence`); RUNNING→FAILED/ABORTED and CREATED→FAILED/ABORTED (`is_current := false`; reason required). RUNNING→SUCCEEDED is performed only inside F3/F3R. The `ABORTED` produced by F5's attempt closure (reason `CONFLICT_HOLD_OPENED`) is the same edge, written in F5's transaction. Appends the transition; a terminal state clears `is_current`. A stale fence returns `STALE_FENCE` and writes nothing.
+- **F5.** Lock slot. If a hold is already active for the slot, return the existing incident (idempotent) and still perform the attempt closure below if requested. Else insert the incident (public reference **generated by default**, never supplied), append `CONFLICT_HOLD_ENTERED` with the next `event_seq`, set `slot_state = 'CONFLICT_HOLD'`; **commit and return** `CONFLICT_HOLD`. It never changes any generation. **Incident FK rule (R38-R02):** for `CONTENT_DIGEST_MISMATCH`, `p_observed_generation_id` and `p_reference_generation_id` must name rows that **already exist when F5 runs**, so every caller that has only a candidate must have inserted it first in the same transaction (register-then-hold, §7.6 step 8); for `IDENTITY_CONFLICT` both ids are NULL. **Attempt closure:** when `p_close_artifact_attempt_id` is given and that attempt's latest state is CREATED or RUNNING, F5 appends `→ ABORTED` with reason `CONFLICT_HOLD_OPENED` and sets `is_current = false` in the same transaction, so a hold never leaves a current attempt behind. F5 never touches generations, never finalizes, never deletes. Called inline by F1 (step 7), F1R (step 3), F2 (step 8) and F3 (step 3); callable directly by `rss_writer`.
+
+- **F6.** Caller must be `rss_conflict_operator`. Lock slot, incident. Requires: slot in `CONFLICT_HOLD`; the incident's `ENTERED` event is the slot's latest event; no earlier `RELEASED` for the incident (unique index); non-NULL `authority_ref` and `actor_ref`; allow-listed disposition. Appends `CONFLICT_HOLD_RELEASED`, sets `slot_state = 'OPEN'` in the same transaction. A bare `UPDATE … slot_state` is impossible (guard + deferred equality). It does not alter generations; the conflicting generation must already have a terminal disposition via F8.
+- **F8.** Lock slot, then generation. Allowed: DRAFT→QUARANTINED / INVALIDATED; FINALIZED→INVALIDATED / QUARANTINED; **never** →SUPERSEDED (only F3R) and never any edge out of a terminal state. Requires reason (and `incident_id` where the reason is a conflict). Appends transition, updates projection. For a FINALIZED generation it verifies that the row is the slot's FINALIZED row. It does **not** cascade: it returns the set of descendants (from `artifact_parent`) and each descendant disposition is a separate explicit F8 call (R18 §13.4 downstream marking).
+
+### 7.10 F7 — `adopt_orphan_payload` (CONTRACT ONLY — NOT IMPLEMENTED, IB-08; R37-R05)
+
+```
+rss.adopt_orphan_payload(
+  p_artifact_attempt_id uuid, p_fence_token bigint, p_source_generation_id uuid,
+  p_expected_content_digest rss.digest_bytes, p_expected_byte_length bigint,
+  p_expected_format_contract_id rss.opaque_ref, p_expected_format_contract_version rss.version_label,
+  p_expected_completeness_class text, p_expected_scope_interval tstzrange,
+  p_expected_seam_policy_version rss.version_label, p_expected_seam_reconciliation_result text,
+  p_expected_declared_parent_count integer,
+  p_expected_payload_storage_generation rss.opaque_ref,
+  p_read_back_evidence_ref rss.opaque_ref, p_verified_at timestamptz
+) RETURNS rss.op_result
+```
+
+Procedure: P0; lock slot; lock the adopting attempt; `SELECT source FROM artifact_generation … FOR UPDATE`. The caller has, **before** the call and outside any transaction, read the orphan's bytes back and checked length and digest (that read-back evidence is referenced by `p_read_back_evidence_ref`). The source generation and attempt are never modified; a **new** generation is registered under the new attempt/fence (R20 §2.1).
+
+Every R20 §2.2 predicate, with its source of truth:
+
+| R20 §2.2 dimension | Compared with / inherited from | Check |
+|---|---|---|
+| Exact `artifact_key` and **full canonical identity** | source row's slot = adopting attempt's slot (same `artifact_key`); stored `canonical_request` bytes are the slot's, so identity is compared by bytes, not hash | source `artifact_key = attempt.artifact_key` |
+| Parent identities, digests, order, roles | slot-level `artifact_slot_parent` (identity, shared by every generation of the key); source's `artifact_parent` rows must be the same set; the new generation's parent rows are **copied from the slot-parent rows** and re-resolved | equal ordinals/roles/keys/digests; each resolved parent still FINALIZED |
+| Producer, semantic, dependency, environment and deterministic-settings identity | inside the canonical request, hence inside `artifact_key`; equality of key and bytes proves it | covered by the row above |
+| Exact `content_digest` and `byte_length` | **compared**: source row vs `p_expected_*` (the current request's verified read-back values) | both equal |
+| Artifact kind and representation/format contract | kind via slot (same); format id/version **compared** source row vs `p_expected_format_*` | equal |
+| Completeness metadata | class, `scope_interval`, seam policy version, seam result, declared parent count **compared** source row vs `p_expected_*`; PARTIAL refused; COMPOSED needs RECONCILED | equal |
+| Immutable storage generation | **compared** source `payload_storage_generation` vs `p_expected_payload_storage_generation`; locator is **inherited** (new generation shares the immutable object) | equal |
+| Current fence | adopting attempt current, RUNNING, `fence_token = p_fence_token = slot.current_fence` | equal |
+| No hold / invalidation / quarantine | slot `OPEN`; source latest state is **DRAFT**; source's history has **no** FINALIZED, QUARANTINED or INVALIDATED row | history lookup in `artifact_generation_transition` (authority), not the projection column |
+| Source is an orphan | source's attempt `is_current = false` and not the adopting attempt (fence advanced) | attempt row |
+| Source is not conflict evidence | the source generation is **not** the `observed_generation_id` or `reference_generation_id` of any `artifact_conflict_incident` (a candidate parked by register-then-hold can never be adopted, including after a hold release) | incident table |
+| Never adopt an orphan found at restore | `orphan_object_ref` items in `restore_reconciliation_item` are not generations and are never a valid `p_source_generation_id`; a source with any `restore_operation_id` transition is refused | FK shape + history |
+
+**Inherited vs compared, in one line:** inherited from the source are the locator and the immutable payload object; every other representation dimension is **compared** to explicit values supplied for the *current* request, and the parent list is re-derived from the slot, never from the source.
+
+**Effect.** Insert a new generation (`DRAFT`, `adopted_payload_from_generation_id = source`, fresh `artifact_attempt_id` = the adopting attempt, locator and storage generation shared) and its parent rows and first transition `DRAFT`; the source's row, state and attempt are untouched and **not revived**. Finalization then follows F3 (or F3R) under the new fence.
+
+**Retry semantics (P-20 withdrawn).** A failed or abandoned adopting attempt leaves no restriction: the source stays an eligible DRAFT orphan, and a later current-fence attempt can adopt it again. Two adopters never finalize because at most one generation per key can be FINALIZED and simultaneous adoption is serialized by the slot lock, the fence and the source-row lock. Adoption never applies during `CONFLICT_HOLD`.
+
+### 7.11 Research-lifecycle controlled writers R1–R9 (CONTRACT ONLY — NOT IMPLEMENTED, IB-11; R37-R03, R37-R06 / P-25 closed)
+
+Each follows the F1 pattern: P0 where it touches artifact-visible state, lock the parent row, check the idempotency record by `(scope, key)` comparing canonical bytes, insert, return an `rss.op_result`-style code. Signatures:
+
+```
+R1  rss.create_cycle(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_header jsonb) RETURNS uuid
+R2  rss.amend_cycle_header(p_cycle_id uuid, p_field text, p_new_value jsonb, p_reason rss.reason_code) RETURNS rss.op_result
+R3  rss.create_cell(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_cycle_id uuid, p_coordinates jsonb,
+                    p_evidence_window_ref rss.opaque_ref, p_generated_by_research_attempt_id uuid) RETURNS uuid
+R3b rss.dispose_cell(p_cell_id uuid, p_disposition text, p_reason rss.reason_code, p_sufficiency text,
+                    p_descriptive_results jsonb, p_evaluated_by_research_attempt_id uuid) RETURNS rss.op_result
+R4  rss.create_spec(p_idempotency_key rss.opaque_ref, p_canonical_spec bytea, p_cycle_id uuid, p_source_cell_id uuid, p_fields jsonb) RETURNS rss.digest_bytes
+R5  rss.create_research_attempt(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_cycle_id uuid, p_spec_id rss.digest_bytes,
+                    p_purpose text, p_retry_of uuid, p_is_audit_replay boolean, p_protocol_identity rss.opaque_ref, ...) RETURNS uuid
+R5b rss.transition_research_attempt(p_research_attempt_id uuid, p_to_state text, p_reason rss.reason_code) RETURNS rss.op_result
+R6  rss.record_outcome(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_research_attempt_id uuid, p_spec_id rss.digest_bytes,
+                    p_outcome_type rss.opaque_ref, p_outcome_status text, p_inferential_stage rss.opaque_ref, p_result_values jsonb,
+                    p_units_contract_version rss.version_label, p_validity_status text, p_supersedes_outcome_id uuid,
+                    p_evidence jsonb /* ordered [{role, artifact_generation_id}] */, ... ) RETURNS rss.op_result
+R7  rss.record_outcome_review(p_outcome_id uuid, p_review_state text, p_reviewer_ref rss.opaque_ref, p_reason rss.reason_code) RETURNS rss.op_result
+R8  rss.transition_cycle(p_cycle_id uuid, p_to_state text, p_alpha_allocation_ref rss.opaque_ref, p_reason rss.reason_code) RETURNS rss.op_result
+```
+
+- **R2 `amend_cycle_header`:** lock cycle; refuse if `header_frozen_at IS NOT NULL` (`REJECTED_HEADER_FROZEN`) or if any research-execution attempt of the cycle has latest state RUNNING (`REJECTED_RUN_IN_PROGRESS`); append `cycle_header_amendment` (prior and new value); update the column. Refuses after the freeze, so the R16 boundary is enforced by the function **and** by `guard_cycle_header`.
+- **R3b `dispose_cell`:** lock cycle, then cell; refuses if a disposition exists; inserts the disposition. The BEFORE INSERT trigger freezes the header in the **same transaction as the first disposition**: no commit exists in which a candidate was evaluated and the header is still amendable (R16 §3.1). If the disposition is `PROMOTED`, `create_spec` may follow.
+- **R4 `create_spec`:** lock the cell's disposition; requires `PROMOTED`, same cycle, no SPEC yet for the cell (UNIQUE), and `sha256(p_canonical_spec)` = returned `spec_id` (CHECK). The writer must have bound cycle and source cell into the canonical SPEC bytes (P-10, trusted writer).
+- **R5:** enforces purpose/SPEC/`attempt_no` CHECKs; allocates the per-SPEC `attempt_no` for `CONFIRMATION` under a lock on the SPEC row; typed purposes cannot be relabelled (immutable row, R36 §13.4).
+- **R6 `record_outcome` (R37-R03).** Checks, in one transaction after locking the research attempt and every evidence generation's slot, then generation, in global lock order:
+  1. P0 (barrier closed).
+  2. Research attempt exists, has a SPEC, `p_spec_id` equals it, and its latest state is `RUNNING` or `SUCCEEDED` (outcomes are SPEC-bound; P-11).
+  3. For each evidence element *k*: generation *g_k* exists; its **latest history state is FINALIZED** (DRAFT, SUPERSEDED, INVALIDATED and QUARANTINED are rejected: `REJECTED_EVIDENCE_NOT_FINALIZED`); its slot is `OPEN`; the stored `(artifact_key, content_digest)` come from the row, never from the caller.
+  4. **SPEC compatibility:** if the slot is `SPEC_BOUND`, `slot.spec_id = p_spec_id` (else `REJECTED_EVIDENCE_SPEC_MISMATCH`); the evidence row stores `spec_binding = 'SPEC_BOUND'` and `spec_id = p_spec_id` (declarative FKs then re-prove it). If the slot is `SPEC_NOT_APPLICABLE`, the kind contract must have `may_be_outcome_evidence = true` (P-27), else `REJECTED_EVIDENCE_KIND`.
+  5. **Stage compatibility:** if the slot is stage-bearing, the outcome's `p_inferential_stage` must be non-NULL and equal `slot.inferential_stage` (else `REJECTED_EVIDENCE_STAGE_MISMATCH`); a non-stage-bearing kind is accepted with any stage (P-27).
+  6. Insert the outcome and the evidence rows with the immutable `(artifact_generation_id, artifact_key, content_digest)` snapshot; insert the idempotency row `OUTCOME_CREATE`.
+  7. **Nothing else.** `record_outcome` never writes to any artifact relation: it does not change a generation's state, does not "promote" evidence, creates no recommendation, no economic evaluation and no approval. Outcome status, review acceptance, economic evaluation and production approval stay separate concepts and separate records. A later quarantine of an evidence generation does not alter the outcome; `outcome_evidence_current_standing` reports the changed standing.
+- **R7:** appends a review row; `ACCEPTED` means reviewer acceptance of the outcome record only.
+
+### 7.12 Trusted canonicalizer contract (R37-R04; IB-13)
+
+**The problem.** PostgreSQL stores `canonical_request` as opaque bytes and cannot parse them. Parent identities and content digests are part of that identity (R18 §13.1). The database therefore **cannot prove**, by itself, that the structured parent list stored in `artifact_slot_parent` is the list encoded in the bytes whose SHA-256 became `artifact_key`.
+
+**Contract (a trusted-writer obligation, NOT database-enforced):**
+
+1. A single **trusted canonicalizer** component builds one in-memory *canonical request object* for the artifact request, including its ordered, role-labelled parents `(role, parent_artifact_key, parent_content_digest)`.
+2. From that **same object** it derives (a) the canonical bytes and (b) the structured parent array passed to F1 as `p_parents`. It never accepts a separately supplied parent list. The canonical byte encoding and the canonicalization profile are **not selected here**; they are whatever the accepted R18 profile later defines.
+3. It computes `artifact_key = digest(bytes)` and passes the bytes and key to F1.
+
+**What the database does verify:** key = digest(bytes); the slot-parent list exists, is ordered/labelled, references real FINALIZED parents at creation, and has the declared count; every generation's parent rows equal the slot-parent rows; a **second** call for the same key must repeat the same bytes **and** the same structured list (F1 step 7), otherwise `IDENTITY_CONFLICT`.
+
+**What it cannot verify:** that the list equals the one inside the bytes when a canonicalizer is *consistently* wrong. Mitigations that do not need the database to parse bytes (all optional, none selected): an independent offline verifier that re-parses stored `canonical_request` bytes with the profile and compares them to `artifact_slot_parent`; a canonicalizer conformance test corpus. Both belong to a later task and are listed as IB-13. **No claim of database-enforced lineage identity is made anywhere in this document.**
+
+### 7.13 F9 — restore barrier functions (CONTRACT ONLY — NOT IMPLEMENTED, IB-10; local audit and gating only)
+
+```
+rss.open_restore_barrier(p_external_checkpoint_ref rss.opaque_ref, p_external_selection_ref rss.opaque_ref) RETURNS uuid
+rss.record_restore_side_complete(p_restore_operation_id uuid, p_event_kind text, p_evidence_ref rss.opaque_ref) RETURNS rss.op_result
+rss.record_reconciliation_item(p_restore_operation_id uuid, p_artifact_generation_id uuid, p_orphan_object_ref rss.opaque_ref, p_outcome text) RETURNS rss.op_result
+rss.quarantine_unverified_references(p_restore_operation_id uuid, p_batch_size integer DEFAULT 100) RETURNS rss.op_result
+rss.close_restore_barrier(p_restore_operation_id uuid) RETURNS rss.op_result
+```
+
+1. **Open** — after the database restore and before any application writer is enabled (procedural control, §6.6). While `barrier_open()` is true, F1, F2, F3, F3R, F7 and `record_outcome` refuse.
+2. **Both sides complete** — `DATABASE_RESTORE_COMPLETE` and `ARTIFACT_RESTORE_COMPLETE` must both exist before any quarantine (R20 §6). Quarantine is not allowed after only one side.
+3. **Enumerate and compare outside the database**, then `record_reconciliation_item` once per generation and once per orphan object. No transaction spans the reconciler's file reads or any backup.
+4. **Quarantine** — in batches (default 100, P-23), each its own short transaction: for every item whose outcome is not `MATCH`, append `→ QUARANTINED` with `restore_operation_id`. It never auto-invalidates, never deletes, never adopts an orphan, never changes a `MATCH` generation. DRAFT and FINALIZED generations without an item are treated as unreconciled and block close.
+5. **Close** — only when every generation present at opening has exactly one item and none is unresolved; appends `RECONCILIATION_CLOSED`.
+
+None of these functions reads any journal, selects a checkpoint, or decides recoverability; the external references are opaque strings recorded for audit.
+
+## 8. Transaction boundaries
+
+| Step | Where | PG transaction |
+|---|---|---|
+| Reserve | F1 | **T1**, short: slot upsert/lock, parents, idempotency lookup, attempt + CREATED + fence + idempotency row. Commit before any file I/O. |
+| Start work | F4 | **T2**: CREATED → RUNNING. |
+| Compute, write temporary object, fsync, verify, publish with no-replace rename, read back | external | **none open.** (R20 §1/§5; R34 evidence is process-level only; power-loss durability NOT VERIFIED.) |
+| Register | F2 | **T3**: generation + parent rows + DRAFT transition. |
+| Finalize | F3 | **T4**: fence re-check, FINALIZED transition, attempt SUCCEEDED, one transaction. |
+| Reserve replacement | F1R | **T1R**, short: slot lock, idempotency lookup, target check, replacement attempt + CREATED + fence + idempotency row. Commit before any file I/O. |
+| Register under conflict (register-then-hold) | F2 | **T3C**: candidate DRAFT + DRAFT transition + parent rows + incident + `CONFLICT_HOLD_ENTERED` + slot projection + attempt ABORTED, **one** transaction, committed. |
+| Replace (supersession) | F3R | **T4R**: the seven ordered steps of §7.8 in one transaction; all-or-nothing. |
+| Conflict | F5 | **T5**: incident + hold event + projection; **committed** even when the calling path reports the conflict. |
+| Release | F6 | **T6**: audited release only. |
+| Adopt | F7 | **T7**: after the caller verified the orphan outside any transaction. |
+| Record outcome | R6 | **T8**: outcome + evidence rows; no artifact write. |
+| Reconcile | F9 | one short transaction per batch; none spans file reads or backups. |
+| Backup / restore copy | external | **never inside a PG transaction opened by these functions** (R20 §5; R35). |
+
+No function sleeps, uses session advisory locks, or waits for the caller. `lock_timeout` is recommended (P-24; value not chosen).
+
+### 8.1 Concurrency review (reasoned, NOT RUN)
+
+| Race | Resolution by construction |
+|---|---|
+| Two callers reserve one key | One slot row; `FOR UPDATE` serializes; the second sees the attempt (F1 step 11) or the finalized generation (step 10). |
+| Two attempts believe they hold the fence | `UNIQUE (artifact_key, fence_token)`; F2/F3/F3R compare to `current_fence` under the lock → `STALE_FENCE`. |
+| Two finalizes, different digests | F3 decision tree → `CONFLICT_HOLD`; partial unique index is the backstop. |
+| Finalize racing a supersession | Both take the slot lock; the second re-reads state; at most one FINALIZED row can ever commit. |
+| Finalize racing `open_conflict` | Both take the slot lock; the later sees the hold. |
+| Adoption racing finalization of the source's own attempt | F7 requires the source attempt `is_current = false` and a history without FINALIZED, observed under the slot lock and `FOR UPDATE` on the source row; the source's attempt cannot finalize afterwards because it is no longer current: a newer attempt holds a larger fence (issued by F1 step 12), so the old attempt's F3 returns `STALE_FENCE`. |
+| Two adopters of one source | Serialized by the slot lock; at most one can finalize; the other stays DRAFT or aborts; **no** uniqueness blocks a later retry (P-20 withdrawn). |
+| Outcome recorded while evidence is quarantined | `record_outcome` locks slot then generation and checks the state; a quarantine after commit is reported by the standing view and never rewrites the outcome. |
+| Ordinary request during a replacement | F1 step 10 precedes step 11: the ordinary request gets `REUSED_FINALIZED` while the replacement attempt is current; ordinary precedence is unchanged. |
+| Two replacement requests | Slot lock; the second attaches (`ATTACHED_REPLACEMENT_ATTEMPT`, requester on the idempotency row only) when the current attempt targets the same *O*; otherwise `REJECTED_ACTIVE_ATTEMPT_NOT_REPLACEMENT`. |
+| Replacement request vs a completed replacement | After F3R commits, *O* is SUPERSEDED; a later F1R naming *O* returns `REJECTED_TARGET_NOT_FINALIZED` (a replay with the **same key** returns the recorded attempt instead). |
+| Replacement vs conflict hold | Every step re-reads `slot_state` under the lock; a hold rejects F1R, F2, F3R for all keys. |
+| Stale replacement attempt | Fence compare under lock → `STALE_FENCE`; the finalized *O* is untouched. |
+| Failed replacement attempt | F4 FAILED/ABORTED clears `is_current`; *O* stays FINALIZED; a DRAFT *N*, if registered, is an orphan; retry = new F1R with a **new** idempotency key. |
+| Restore barrier opened with a writer in flight | Not preventable by the database; handled by the procedural writer-stop step (§6.6); every function checks `barrier_open()` under the slot lock. |
+
+## 9. Privileges and immutability boundaries
+
+### 9.1 Table classes
+
+| Class | Relations | Guard |
+|---|---|---|
+| **Immutable after insert** | `candidate_cell`, `cell_disposition`, `research_spec`, `research_execution_attempt`, `research_outcome`, `outcome_evidence`, `outcome_review`, `artifact_kind_contract`, `artifact_slot_parent`, `artifact_parent`, `artifact_conflict_incident`, `restore_barrier`, `restore_reconciliation_item`, `idempotency_record`, `cycle_header_amendment` | `deny_mutation` (UPDATE/DELETE/TRUNCATE) |
+| **Append-only history** | `cycle_transition`, `research_attempt_transition`, `artifact_attempt_transition`, `artifact_generation_transition`, `artifact_slot_event`, `restore_barrier_event` | `deny_mutation` + `guard_transition_chain` on INSERT |
+| **Guarded projection** | `artifact_publication_slot` (`slot_state`, `current_fence`), `artifact_production_attempt` (`is_current` true→false), `artifact_generation` (`generation_state`), `research_cycle` (header columns before the freeze; `header_frozen_at` NULL→value) | projection guard + deferred equality to history; no DELETE/TRUNCATE |
+
+### 9.2 Grants (DECLARATIVE text, untested, IB-14)
+
+```sql
+REVOKE ALL ON ALL TABLES    IN SCHEMA rss FROM PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA rss FROM PUBLIC;
+GRANT USAGE ON SCHEMA rss TO rss_writer, rss_reader, rss_conflict_operator, rss_restore_operator;
+GRANT SELECT ON rss.artifact_conflict_public_summary, rss.cell_current_status TO rss_reader;        -- public views only
+GRANT SELECT ON rss.reusable_generation, rss.orphan_draft_generation, rss.artifact_generation_provenance,
+                rss.outcome_evidence_current_standing TO rss_writer;                                -- internal views (private references visible)
+GRANT EXECUTE ON FUNCTION rss.reserve_artifact_attempt, rss.register_generation, rss.finalize_generation,
+     rss.transition_artifact_attempt, rss.open_conflict, rss.adopt_orphan_payload,
+     rss.transition_generation, rss.create_cycle, rss.amend_cycle_header, rss.create_cell, rss.dispose_cell,
+     rss.create_spec, rss.create_research_attempt, rss.transition_research_attempt, rss.record_outcome,
+     rss.record_outcome_review, rss.transition_cycle TO rss_writer;
+-- rss.reserve_replacement_attempt and rss.replace_finalized_generation are deliberately NOT granted to any role:
+-- they depend on the unresolved P-26 decision and on an Owner-reserved authorization boundary (P-33).
+GRANT EXECUTE ON FUNCTION rss.release_conflict_hold TO rss_conflict_operator;
+GRANT EXECUTE ON FUNCTION rss.open_restore_barrier, rss.record_restore_side_complete, rss.record_reconciliation_item,
+     rss.quarantine_unverified_references, rss.close_restore_barrier TO rss_restore_operator;
+-- No table-level INSERT/UPDATE/DELETE is granted to any non-owner role.
+```
+
+### 9.3 What these boundaries do and do not claim
+
+They keep application code and unprivileged operators from rewriting history. They do **not** protect against a superuser, a table owner, or `ALTER TABLE … DISABLE TRIGGER`; the store is **not tamper-evident** and has no hash chain. Tamper-evidence or an independent audit copy of the history tables is an Owner decision outside this draft. Which actors hold `rss_conflict_operator` and `rss_restore_operator` is Owner-reserved (P-14). `search_path` is pinned in every `SECURITY DEFINER` function and the definer role has no login.
+
+## 10. Proposed creation order
+
+1. roles, schema, domains, public-ref function, type `op_result`
+2. `artifact_kind_contract`
+3. `research_cycle`, `cycle_transition`, `cycle_header_amendment`, `candidate_cell`, `cell_disposition`
+4. `research_execution_attempt`, `research_attempt_transition`, `research_spec`; then the three deferred `ALTER TABLE … ADD FOREIGN KEY` of §5.3
+5. `artifact_publication_slot`, `artifact_slot_parent`, `artifact_production_attempt`, `artifact_attempt_transition`
+6. `artifact_generation`, then the `ALTER` that adds `artifact_production_attempt.replacement_target_generation_id` FK (§6.2), then `artifact_conflict_incident`, `artifact_slot_event`, `artifact_generation_transition`, `artifact_parent`
+7. `research_outcome`, `outcome_review`, then `outcome_evidence` (references `artifact_generation` and the slot's two unique keys)
+8. `restore_barrier`, `restore_barrier_event`, `restore_reconciliation_item`, then the `ALTER` that adds `artifact_generation_transition.restore_operation_id`
+9. `idempotency_record`
+10. `barrier_open` and other functions, then views, then triggers (§7.3), then grants
+
+(Every FK that points forward in §§5–6 is added by `ALTER TABLE` in this order; the inline forms in the text are for readability.)
+
+## 11. Provisional choices (every one is a proposal; none is an Owner decision)
+
+Status vs R37: **kept**, **changed**, **withdrawn**, **new**.
+
+| ID | Choice | Status vs R37 | Note |
+|---|---|---|---|
+| P-01 | Schema `rss`; names | kept | Rename freely before any migration. |
+| P-02 | `uuid` keys by `uuidv7()`; order by explicit sequence columns | kept | PostgreSQL 18 provides `uuidv7()`. |
+| P-03 | Digests `bytea` + algorithm id; store-level allow-list `sha256` | kept | Does not select the journal digest. |
+| P-04 | Canonical bytes opaque; DB compares bytes only | kept | Encoding not selected. |
+| P-05 | `READ COMMITTED` + fixed lock order; retryable errors | kept | |
+| P-06 | Header freezes at the first `cell_disposition` (R16 §3.1); pre-freeze amendments audited | **changed** | R37's "immutable from creation" is withdrawn as default; the stricter rule is an open workflow choice. |
+| P-07 | Cell-disposition and outcome status vocabularies | kept | Not sourced from an accepted text. |
+| P-08 | Research purposes and `attempt_no` only for `CONFIRMATION` | kept | |
+| P-09 | SPEC `inferential_validity_status` as a label only | kept | |
+| P-10 | SPEC canonical bytes bind cycle and source cell | kept | Trusted writer. |
+| P-11 | Outcomes require a SPEC; discovery yields CELLs and artifacts | kept | Open. |
+| P-12 | Conflict reason codes and release dispositions | kept | R20 does not enumerate them. |
+| P-13 | Single idempotency relation; attach-to-active records requester only | kept, clarified | Preserved per R38 §K; never changes computation provenance. |
+| P-14 | Separate operator roles | kept | Who holds them is Owner-reserved. |
+| P-15 | Append-only scope = the §9.1 tables | kept | |
+| P-16 | `verified_at` one-time registration read-back; no verification cache | kept | R20 §12. |
+| P-17 | `recovers_generation_id` as one candidate shape of the R20 §6.2 recovery link; mandatory exactly after a restore-QUARANTINED generation, forbidden otherwise | **changed** | Existence of the link is source-backed (R20 §6.2); only the column shape is provisional. R37's "not in R18/R20" was wrong. |
+| P-18 | `scope_interval` descriptive only | kept | |
+| P-19 | Stalled-attempt lease/takeover not specified | kept | Owner-reserved. |
+| P-20 | One-adopter-per-source unique index | **withdrawn** | Not source-mandated; blocked legitimate retries. |
+| P-21 | No `ever_finalized` flag; history is authority | kept | |
+| P-22 | Supersession executed as one transaction with the successor's finalize | **changed** | Now F3R with proven ordering (§7.8); F3/F8 contradiction removed. |
+| P-23 | Reconciliation batch size default 100 | kept | |
+| P-24 | Recommended `lock_timeout` | kept | Value not chosen. |
+| P-25 | Research-lifecycle functions only listed | **closed** | Signatures and contracts in §7.11; bodies are IB-11. |
+| P-26 | **OWNER DECISION REQUIRED.** Supersession = identical-content replacement (same key, digest, length); allow-listed reasons `REPRESENTATION_REPLACEMENT`, `STORAGE_REPLACEMENT`; different digest is a conflict | **new** | Design position; sources define only the terminal state. |
+| P-26b | Kind contract carries `spec_binding` (`SPEC_BOUND` / `SPEC_NOT_APPLICABLE`) | **new** | Needed to state R37-R02 declaratively. |
+| P-27 | Evidence eligibility: kind flag `may_be_outcome_evidence` for SPEC-less kinds; stage rule for stage-bearing kinds | **new** | Provisional. |
+| P-28 | Parent list bound to bytes by a trusted canonicalizer; optional offline verifier | **new** | Not database-enforced. |
+| P-29 | Recovery replacement with a different digest routes to conflict until the Owner decides | new in R38; **path made coherent in R39** (register-then-hold, §7.6 step 8) | **OWNER DECISION REQUIRED**; the conservative conflict path is specified, the policy is not. |
+| P-30 | Public incident reference generated by the database (`INC-` + 32 hex) | **new** | Format is a proposal. |
+| P-31 | Identity-level parents stored on the slot (`artifact_slot_parent`) | **new** | Adds one relation. |
+| P-32 | `cycle_header_amendment` audit relation; freeze via `header_frozen_at` | **new** | Adds one relation. |
+| P-33 | Explicit replacement path: separate function F1R, separate idempotency scope `ARTIFACT_REPLACE_RESERVE`, four immutable `replacement_*` columns on the artifact attempt, no grantee | **new in R39** | Entire path is **dependent on P-26**; if P-26 is not approved F1R and F3R stay ungranted and supersession is unavailable. Authorization boundary and role are Owner-reserved. |
+| P-34 | Register-then-hold: the conflict candidate is inserted as DRAFT, then the incident; the attempt is ABORTED with `CONFLICT_HOLD_OPENED` | **new in R39** | Preserves append-only evidence; no schema change. |
+
+## 12. Unresolved items
+
+### 12.A Implementation blockers (enforcement paths not implemented)
+
+| ID | Blocked item |
+|---|---|
+| IB-01 | F1 `reserve_artifact_attempt` body |
+| IB-02 | F2 `register_generation` body |
+| IB-03 | F3 `finalize_generation` body |
+| IB-04 | F3R `replace_finalized_generation` body (ordering is specified and reasoned in §7.8; body not written) |
+| IB-05 | F4 `transition_artifact_attempt` body |
+| IB-06 | F5 `open_conflict`, F6 `release_conflict_hold` bodies |
+| IB-07 | R6 `record_outcome` body (eligibility checks specified in §7.11) |
+| IB-08 | F7 `adopt_orphan_payload` body (predicates specified in §7.10) |
+| IB-09 | F8 `transition_generation` body |
+| IB-10 | F9 restore functions' bodies |
+| IB-11 | Research-lifecycle writers R1–R8 bodies |
+| IB-12 | Deferred completeness checks listed in §7.3 item 6 |
+| IB-13 | Trusted canonicalizer and any offline parent-list verifier (external, undesigned) |
+| IB-14 | Privilege grants never tested against the actual roles |
+| IB-15 | No SQL in this document has been parsed or executed, including the candidate PL/pgSQL |
+| IB-16 | F1R `reserve_replacement_attempt` body, and the whole replacement path's grant/authorization (blocked on P-26 and P-33) |
+
+### 12.B Open or Owner-reserved matters (not decided here)
+
+1. Journal physical format, backend, digest algorithm, canonical encoding, cryptography, retention, RPO/RTO, failure domain: **NOT SELECTED**.
+2. Stalled-attempt lease/takeover policy (P-19).
+3. Tamper-evidence or an independent audit copy of history tables.
+4. Holders of `rss_conflict_operator` and `rss_restore_operator`; what a documented-exception release needs.
+5. Research-purpose and outcome vocabularies; whether pre-SPEC discovery may create outcomes (P-07, P-08, P-11).
+6. Whether a stricter-than-R16 header freeze is wanted (P-06).
+7. **Whether replacement/supersession is permitted at all**, what it legitimately covers beyond identical-content replacement, its reason allow-list (P-26), who may request it and what authority evidence is required (P-33). Until decided, F1R and F3R are ungranted and supersession is unavailable; nothing else depends on them.
+8. Whether a recovery replacement may have a different digest (P-29); exact recovery-link column shape (P-17).
+9. Per-kind incremental contracts and the relation shape of tombstones, revisions and ordered segment digests (R18 §13.3); this draft represents them only through contract references and role-labelled parent edges, which is **not** a semantic decision.
+10. Migration, rollout, version table: no migration plan exists.
+11. Production deployment, any database connection, Lab work, test cluster: **NOT AUTHORIZED**.
+12. Power-loss durability of publication: **NOT VERIFIED**.
+
+## 13. Traceability matrix
+
+| Relation / constraint / function | Source | Decision |
+|---|---|---|
+| `research_cycle` fields; freeze at first disposition; amendment audit | R16 §3.1 | DL-032 |
+| `cycle_transition`; `candidate_cell`; `cell_disposition`; `cell_current_status` | R16 §3.1, §3.2 | DL-032 |
+| `research_spec`: content address, `source_cell_id UNIQUE`, composite FK to PROMOTED CELL | R16 §3.3; R36 §13.4 | DL-040 |
+| `research_execution_attempt`: `cycle_id NOT NULL`, nullable SPEC, purpose CHECKs, per-SPEC `attempt_no`, retry, replay | R16 §3.4; R36 §13.1, §13.4 | DL-040 |
+| `research_outcome`, `outcome_evidence`, `record_outcome` | R16 §3.5, §4 item 12; R18 §13.1 (stage) | DL-040, DL-034 |
+| `artifact_kind_contract` incl. `spec_binding` | R18 §13.1, §13.3 | DL-034 (flag is P-26b) |
+| `artifact_publication_slot`, `artifact_slot_parent` | R18 §2.1, §3, §13.1; R20 §3, §4.1, §11.2 | DL-034, DL-036 |
+| `artifact_production_attempt` with SPEC FKs, NOT NULL execution parent | R18 §13.2; R36 §13.2 | DL-037, DL-040 |
+| `artifact_generation`, one-FINALIZED index, adoption edge, completeness gate | R18 §4, §5, §13.2; R20 §2 | DL-034, DL-036 |
+| `artifact_generation_transition`; F3, F3R, F8 | R18 §13.2; R20 §11.1 | DL-034, DL-036 |
+| F1R, `ARTIFACT_REPLACE_RESERVE`, `replacement_*` columns | R20 §4.1 (normal precedence preserved); R18 §13.2 (SUPERSEDED terminal) | **none — P-26/P-33 proposals** |
+| Register-then-hold; F5 attempt closure | R20 §3; R18 §5 | DL-036 (P-34 proposal) |
+| `artifact_parent` equal to slot parents | R18 §2, §13.1; R36 §13.2 | DL-034, DL-040 |
+| `recovers_generation_id`; F2 rule 6 | R20 §6.2 | DL-036 (shape P-17) |
+| `artifact_conflict_incident`, `artifact_slot_event`, F5, F6 | R20 §3, §11.2 | DL-036 |
+| `idempotency_record` exact shape; F1 precedence | R18 §8; R20 §4.1; R16 §4 item 4 | DL-034, DL-036 |
+| F7 adoption predicates | R20 §2.1, §2.2, §11.1 | DL-036 |
+| Restore audit relations; F9; quarantine-only | R20 §6, §15 | DL-036; journal authority DL-035, DL-042 (external) |
+| Exclusion of journal tables and status projection | R20 §13; R22-R1 | DL-035, DL-037, DL-041, DL-042 |
+| Artifact bytes outside PG; opaque locators | R18 §4; R20 §1 | DL-033, DL-038 |
+| Public views and generated public reference | R18 §13.4 | DL-034 |
+
+## 14. Static review performed (R38 items carried forward; R39 items added in §14b)
+
+Performed by reading this draft against R16/R18/R20/R36, DL-032 to DL-042 and the R37 review. No SQL was parsed or run.
+
+- **Supersession vs index (R37-R01):** the seven-step table in §7.8 was traced statement by statement against the partial unique index and the chain guard; the count of FINALIZED rows after each step is 1, 1, 0, 0, 1, 1, 1; no step has two. F3 and F3R no longer contradict each other: F3 only finalizes when no FINALIZED row exists, F3R only replaces.
+- **Lineage FKs traced:** attempt→slot (`artifact_key`, `spec_binding`, `spec_id`), attempt→research attempt (`spec_id`), evidence→slot and evidence→outcome (`spec_id`, `spec_binding`), `artifact_parent`→`artifact_slot_parent` (ordinal, role, key, digest), generation self FKs carry `artifact_key` (adoption, recovery), transition successor FK carries `artifact_key`. Each referenced column list has a matching PRIMARY KEY/UNIQUE in this document: slot `(artifact_key, spec_binding)` and `(artifact_key, spec_id)`; research attempt `(research_attempt_id, spec_id)`; outcome `(outcome_id, spec_id)`; generation `(artifact_generation_id, artifact_key)`, `(artifact_generation_id, artifact_key, content_digest)`; slot parent 5-column UNIQUE; incident `(incident_id, artifact_key)`; kind contract 5-column UNIQUE.
+- **MATCH SIMPLE reliance:** FKs on nullable `spec_id` are skipped when it is NULL; every such case is paired with a CHECK tying NULL-ness to `spec_binding`, so a SPEC-bound slot cannot be bypassed by a NULL.
+- **Idempotency shape:** each scope's CHECK was read for exact non-NULL/NULL columns; the artifact scope forbids attempt and generation together.
+- **No claim exceeds its level of detail:** every function without a body is labelled CONTRACT ONLY — NOT IMPLEMENTED with an IB-nn; the candidate PL/pgSQL is labelled NOT PARSED; the canonicalizer binding is labelled a trusted obligation.
+- **No journal/recoverability projection, no payloads, no paths or hosts, no access grants** in any relation or view; restore relations carry opaque audit references only.
+- `NOT RUN`: syntax check, `psql`, any server, tests, concurrency or performance runs, any Lab or Production activity.
+
+## 14b. R39 static review performed (paper review only; SQL NOT RUN)
+
+- **Reachability proof F1 → F2 → F3R (R38-R01).** §7.8a lists every state S0…S4 and S3c with its producer. Checked that: F1 cannot reach S1 (step 10 returns first; F1 has no mode); F1R is the only producer of a current attempt next to a FINALIZED row; F3 refuses replacement attempts and F3R refuses ordinary ones, so neither can finalize the other's DRAFT or strand an attempt; the S3→S4 transition is exactly F3R's precondition set.
+- **F3R unique-index check, statement by statement (unchanged from R38).** FINALIZED-row count after steps 1–7 of §7.8: 1, 1, 0, 0, 1, 1, 1; no statement sees two FINALIZED rows; the new `replacement_*` preconditions are read-only and add no write.
+- **P-29 incident FK proof (R38-R02).** Constraint: `artifact_conflict_incident (observed_generation_id, artifact_key)` and `(reference_generation_id, artifact_key)` → `artifact_generation (artifact_generation_id, artifact_key)`, both immediate row checks, plus `CHECK (reason_code <> 'CONTENT_DIGEST_MISMATCH' OR both ids NOT NULL)`. Order in §7.6 step 8: (1) INSERT candidate generation *N* with `artifact_key` = slot key; (2) INSERT its DRAFT transition and parent rows; (3) F5 INSERT incident with observed = *N* (exists, same key) and reference = *q* or *O* (exist, same slot — checked by the composite FK); (4) INSERT `CONFLICT_HOLD_ENTERED` (its FK `(incident_id, artifact_key)` is satisfied by step 3); (5) UPDATE slot projection; (6) INSERT attempt `ABORTED` transition, UPDATE `is_current = false`. At COMMIT the deferred equality triggers hold: generation projection = `DRAFT` = last transition; slot projection `CONFLICT_HOLD` = last event; `is_current = false` = latest state `ABORTED`. No FK or CHECK is violated at any statement. `IDENTITY_CONFLICT` incidents carry NULL ids and satisfy the CHECK.
+- **Idempotency shape re-read.** `ARTIFACT_RESERVE`: kinds {NEW_ATTEMPT, ATTACHED_ACTIVE_ATTEMPT} ⇒ attempt non-NULL, generation NULL; {REUSED_FINALIZED_GENERATION} ⇒ generation non-NULL, attempt NULL. `ARTIFACT_REPLACE_RESERVE`: kinds {NEW_REPLACEMENT_ATTEMPT, ATTACHED_REPLACEMENT_ATTEMPT} ⇒ attempt non-NULL, generation NULL; the other-scope CHECK forbids a replacement kind under any other scope and an ordinary kind under the replacement scope. Non-artifact scopes unchanged (R38).
+- **Signatures re-read.** F1 (no mode), F1R (8 params), F2 (unchanged signature; behavior steps 6–9), F3 (unchanged), F3R (`p_reason` removed, three params), F5 (+`p_close_artifact_attempt_id`), F7 (new incident predicate). Grants block updated: F1R and F3R granted to no role.
+- **Lock order re-read.** F1R: slot → requester attempt (read) → target generation. F2 conflict branch: slot → attempt → (insert candidate) → incident. F3R: slot → *O*, *N* ascending id. All consistent with slot → attempt → generations ascending → barrier.
+- **Trigger attachments re-read (§7.3).** `check_slot_state` is attached to `artifact_slot_event` (AFTER INSERT) and `artifact_publication_slot` (AFTER INSERT OR UPDATE); both have typed `artifact_key`. `check_generation_projection` is attached to `artifact_generation_transition` and `artifact_generation`; both have typed `artifact_generation_id`. `check_attempt_current_flag` is attached to `artifact_attempt_transition` and `artifact_production_attempt`; both have typed `artifact_attempt_id`. The immutable-trigger list is unchanged (the new attempt columns are immutable through the existing projection guard, which allows only `is_current` true→false).
+- **New FK order.** `artifact_production_attempt.replacement_target_generation_id` references `artifact_generation`, which references the attempt; the FK is added by `ALTER` after both exist (§6.2, §10).
+- **No claim exceeds its level of detail:** F1R, F3R and all other writers are CONTRACT ONLY — NOT IMPLEMENTED (IB-01…IB-16); candidate PL/pgSQL is NOT PARSED.
+- **No journal/recoverability projection, payloads, paths, hosts or access grants** were added; the replacement columns hold only opaque references and allow-listed codes.
+- `NOT RUN`: syntax check, `psql`, any server, tests, concurrency or performance runs, any Lab or Production activity.
