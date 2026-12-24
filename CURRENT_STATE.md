@@ -795,3 +795,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Recovery requires explicit auditable authorization, verification of the old committed prefix, a new recovery epoch, invalidation of prior writer tokens, and a durable recovery-decision record. Only complete CHECKPOINT_RECOVERABLE events within the verified old prefix may remain eligible, subject to normal binding/reconciliation checks.
 - The recovery-decision record is not a fifth successful-checkpoint event. Physical format/backend and implementation remain open.
 - D1 (DL-040) and D2 (DL-041) are accepted. D3 awaits Owner disposition. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.
+
+## 20AR. R36 D3 Owner decision recorded (2026-12-24)
+
+- Owner explicitly accepted the R36 §15 journal-ahead-of-head recovery policy. Recorded as DL-042.
+- On a complete journal event beyond the separately retained head, the system enters RECOVERY_HOLD, blocks writes and checkpoint selection, and preserves both journal and head unchanged. The prior verified head remains the commit frontier; ahead records are uncommitted evidence and are never auto-advanced, truncated, deleted or adopted.
+- Resumption requires explicit auditable authorization, preservation and verification of the old committed prefix, a new recovery_epoch, invalidation of prior writer-fencing tokens, and a durable recovery-decision record outside the four successful-checkpoint events. Only complete recoverable checkpoints inside the verified old prefix may remain eligible after normal binding/reconciliation checks.
+- D1/D2/D3 are OWNER-ACCEPTED by DL-040/DL-041/DL-042. The physical recovery-record representation, journal format/backend, storage placement, cryptography and implementation remain unselected. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.

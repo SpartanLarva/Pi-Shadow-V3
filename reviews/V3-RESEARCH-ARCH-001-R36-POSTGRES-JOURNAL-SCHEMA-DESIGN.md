@@ -527,3 +527,9 @@ The recovery-decision record is not a fifth successful-checkpoint event and does
 **Recommendation:** accept this fail-closed, preserve-both, verified-prefix policy. The previously committed head defines the maximum committed prefix; journal records beyond it are preserved but never promoted automatically. Recovery is an explicit authorized transition to a new epoch, with prior checkpoint eligibility limited to complete recoverable records inside the verified old prefix.
 
 This policy does not provide protection against joint rollback/loss of the journal and local head with the whole device; that limitation remains explicitly accepted by DL-037. It does not select a physical recovery-record format, journal backend, cryptographic mechanism or implementation. No automatic repair, DDL, journal writer or deployment is authorized.
+
+### 15.5 D3 Owner disposition (2026-12-24)
+
+**OWNER-ACCEPTED — DL-042.** The Owner accepted the fail-closed, preserve-both, verified-prefix policy in §§15.1–15.4.
+
+This acceptance settles the logical recovery policy only. The physical representation of the recovery-decision record, journal format/backend, storage placement, cryptographic mechanism and implementation remain open. No DDL, journal writer, adapter or deployment is authorized.
