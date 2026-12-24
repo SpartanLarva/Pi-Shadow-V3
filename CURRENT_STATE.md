@@ -802,3 +802,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - On a complete journal event beyond the separately retained head, the system enters RECOVERY_HOLD, blocks writes and checkpoint selection, and preserves both journal and head unchanged. The prior verified head remains the commit frontier; ahead records are uncommitted evidence and are never auto-advanced, truncated, deleted or adopted.
 - Resumption requires explicit auditable authorization, preservation and verification of the old committed prefix, a new recovery_epoch, invalidation of prior writer-fencing tokens, and a durable recovery-decision record outside the four successful-checkpoint events. Only complete recoverable checkpoints inside the verified old prefix may remain eligible after normal binding/reconciliation checks.
 - D1/D2/D3 are OWNER-ACCEPTED by DL-040/DL-041/DL-042. The physical recovery-record representation, journal format/backend, storage placement, cryptography and implementation remain unselected. No DDL, database, journal writer, adapter, runtime, Lab/Production or deployment activity occurred.
+
+## 20AS. R36 logical design closed; R37 DDL design opened (2026-12-24)
+
+- R36's three Owner-reserved logical decisions are accepted: D1 by DL-040, D2 by DL-041 and D3 by DL-042. R36 item 76 is closed as a completed logical-design task.
+- R36 §§9–10 were written before those Owner dispositions. Their earlier D1/D2/D3 blockers are superseded by the append-only status reconciliation in R36 §16; they remain historical design context, not current blocker status.
+- Opened R37 on branch `task/V3-RESEARCH-ARCH-001-R37-postgres-ddl-draft` from R36 HEAD `ebc1910925451eecb3366d4362c711f02f857894`.
+- R37 scope is a Markdown-hosted proposed PostgreSQL 18 DDL design for Research State Store metadata only. It must not be executed or applied. No DB connection, Lab, runtime, journal writer, adapter or Production activity.
+- The external checkpoint journal remains outside PostgreSQL and authoritative for checkpoint recoverability. R37 must not add an authoritative journal table/projection.
+- Next action: Claude prepares the R37 DDL draft and report; ChatGPT independently reviews the complete result before any later implementation proposal.
+- `main` and `development/v3-build` remain unchanged. No database or Lab activity occurred.

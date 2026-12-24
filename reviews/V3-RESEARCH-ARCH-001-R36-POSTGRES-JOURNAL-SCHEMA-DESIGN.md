@@ -533,3 +533,15 @@ This policy does not provide protection against joint rollback/loss of the journ
 **OWNER-ACCEPTED — DL-042.** The Owner accepted the fail-closed, preserve-both, verified-prefix policy in §§15.1–15.4.
 
 This acceptance settles the logical recovery policy only. The physical representation of the recovery-decision record, journal format/backend, storage placement, cryptographic mechanism and implementation remain open. No DDL, journal writer, adapter or deployment is authorized.
+
+## 16. Status reconciliation after Owner decisions (2026-12-24)
+
+Sections 9–10 record the DDL-readiness and Owner-decision status at the time R36 was first drafted. The subsequent Owner dispositions supersede only the then-open D1/D2/D3 blockers:
+
+- D1 relationship/cardinality semantics are **OWNER-ACCEPTED — DL-040** (§13.7).
+- D2 logical external-journal envelope and event payload semantics are **OWNER-ACCEPTED — DL-041** (§14.5).
+- D3 fail-closed journal-ahead-of-head recovery policy is **OWNER-ACCEPTED — DL-042** (§15.5).
+
+Accordingly, the earlier DDL-readiness rows for SPEC/CELL cardinality, research/artifact ATTEMPT relationship, journal envelope and journal-ahead recovery must no longer be read as unresolved Owner decisions. Their logical semantics are settled within the exact scope of DL-040–DL-042.
+
+This does **not** mean that exact PostgreSQL table/column names, SQL types, constraints, indexes, triggers, transaction functions or deployable migration have been approved. Those are the subject of the separate design-only R37 task. R37 may prepare a proposed DDL text artifact for review; it may not execute SQL, connect to a database, create a migration deployment, or introduce a journal table/projection in PostgreSQL. The external journal's physical format/backend, canonical byte encoding, digest algorithm, authentication, recovery-decision record representation, storage placement and operational policy remain unselected.
