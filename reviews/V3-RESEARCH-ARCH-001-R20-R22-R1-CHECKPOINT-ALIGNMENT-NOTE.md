@@ -55,3 +55,9 @@ Failed or abandoned checkpoint retry (checkpoint-ID reuse, event count and event
 ## 9. Reference clarification (appended 2026-12-24; R31)
 
 Failed or abandoned checkpoint retry details, including checkpoint-ID reuse, event count and event sequence, remain NOT SPECIFIED under R22-R1 §6. The separate physical and operational journal questions (format, serialization, fencing/recovery, retention and recovery arrangements) are listed in R22-R1 §14. NEXT_ACTIONS item 63 concerns the distinct Candidate C policy decisions on orphan retention/quarantine/collection, retry fairness/liveness and head-anchor failure-domain / rollback-loss risk; it does not specify failed-checkpoint retry semantics. This clarification changes no status, policy or decision.
+
+## 10. Status addendum after DL-037 (2026-12-24; R36)
+
+DL-037 subsequently accepted the four successful-checkpoint event names and their logical order: `CHECKPOINT_PREPARING`, `DATABASE_BACKUP_VERIFIED`, `ARTIFACT_BACKUP_VERIFIED`, then `CHECKPOINT_RECOVERABLE`; the two backup-verification events may occur in either order, and RECOVERABLE remains the sole positive selector. Therefore §5's earlier statement that the event names/count/order are only proposed is superseded to that extent.
+
+This acceptance does **not** freeze the event envelope, event-specific payload fields, binding schema, canonical serialization, hash algorithm, physical journal format/backend, failure-event vocabulary or journal recovery implementation. Those remain open under DL-035–DL-037. No historical text above is rewritten.

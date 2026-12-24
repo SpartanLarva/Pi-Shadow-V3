@@ -1,0 +1,320 @@
+# V3-RESEARCH-ARCH-001-R36 — PostgreSQL Research State Store and checkpoint-journal schema design
+
+**Date:** 2026-12-24  
+**Author:** ChatGPT — architectural design  
+**Status:** PROPOSED — NOT APPROVED; no DDL or implementation  
+**Base:** `eaecf17493a3f14700d1d742e93f610c95b91544`  
+**Scope:** schema-ready logical/relational design review after R35; no database connection, SQL execution, Lab, runtime, guarded-data or Production access.
+
+## 1. Executive conclusion
+
+R35 closes the bounded evidence gate for a coordinated PostgreSQL/artifact checkpoint on the approved data-volume target, with the limitations recorded in the R35 independent review. The next step is schema design, not implementation.
+
+The evidence supports a compact relational Research State Store in PostgreSQL plus a separate authoritative checkpoint journal outside the PostgreSQL PITR recovery boundary. It does **not** justify putting the journal authority into PostgreSQL, selecting a journal physical format/backend, or claiming power-loss/device-loss durability.
+
+The design has three parts:
+
+1. **Research and artifact metadata in PostgreSQL:** CYCLE, CELL, SPEC, research-execution ATTEMPT, OUTCOME, artifact publication slots, artifact-production ATTEMPTs, immutable artifact generations, parent lineage, append-only transitions and idempotency records.
+2. **Checkpoint journal outside PostgreSQL PITR:** four successful-checkpoint events, each with a common identity/binding envelope and append-only sequence/hash chain.
+3. **Local latest-head commitment:** a separately retained commitment to the journal head, checked before selection or writing. It may share the same host/device under DL-037; it is not an independent failure domain.
+
+**No SQL DDL is included.** The relational mapping is precise enough to review, while unresolved Owner choices remain explicit blockers to freezing the schema.
+
+## 2. Authority and status matrix
+
+| Requirement | Source/status | Consequence |
+|---|---|---|
+| Separate Research State Store; Ledger v3 remains access/claim ledger | DL-032 OWNER-ACCEPTED | Research state is not an access grant; Ledger v3 is unchanged. |
+| PostgreSQL metadata plus separately managed reusable file artifacts | DL-033 OWNER-ACCEPTED | PostgreSQL owns metadata/lineage; artifact bytes remain outside the database. |
+| R18 artifact identity, lifecycle, parent digests, fencing and exact-match reuse | DL-034 OWNER-ACCEPTED | Preserve distinct execution/publication states and immutable artifact generations. |
+| External append-only checkpoint journal outside PostgreSQL PITR | DL-035 OWNER-ACCEPTED | The journal, not a row in the restored database, is authoritative for checkpoint selection. |
+| R20 publication, conflict hold, idempotency precedence, restore barrier and topology | DL-036 OWNER-ACCEPTED for R20 §§2–6 and §§11–18 | Apply those invariants; do not infer an unselected physical backend or implementation. |
+| Separate research-execution and artifact-production ATTEMPT identities; four event names/order; checkpoint retry identity; local head policy | DL-037 OWNER-ACCEPTED | Keep ATTEMPT identities distinct and linked; use the accepted four-event path; do not invent cardinality or schema. |
+| Artifact filesystem target and R34/R35 bounded evidence | DL-038/DL-039 plus R33–R35 reports/reviews | Evidence is for target-volume tests only; it is not a power-loss guarantee or journal-location decision. |
+| Exact relational schema, ATTEMPT link cardinality, journal envelope/schema and journal-ahead-of-head recovery procedure | OWNER-RESERVED / NOT SELECTED | This document proposes a reviewable mapping only; no DDL or writer may rely on an unapproved interpretation. |
+
+### Status correction to earlier alignment wording
+
+The R30/R31 checkpoint alignment note predates DL-037. Its §5 says the four event names/count/order are only proposed. DL-037 subsequently accepted the **four logical event names and their successful-checkpoint order**, with the two side-verification events allowed in either order. The full event payload schema, envelope, serialization, physical journal format and failure-event vocabulary remain unselected. An append-only clarification is recorded alongside this design; the historical note is not rewritten.
+
+## 3. PostgreSQL responsibility boundary
+
+PostgreSQL is the source of truth for research lifecycle, artifact identity and publication metadata. It is not the authoritative checkpoint journal.
+
+The PostgreSQL schema must not:
+- duplicate the external journal as an authoritative event table;
+- make a PostgreSQL checkpoint row sufficient for recovery selection;
+- store bulk derived artifact payloads;
+- turn the Research State Store into a raw market-data store;
+- grant access to data or artifacts;
+- modify Ledger v3 or replace `get_observation_territory()`;
+- collapse scientific validation, economic evaluation and production approval.
+
+A non-authoritative operational projection of journal status is not needed for the initial design. Avoid it unless a demonstrated query/use case later requires one and its non-authoritative status is explicit.
+
+## 4. Proposed PostgreSQL relation map
+
+Names below are descriptive logical names, not frozen table names. The mapping follows R16/R18/R19/R20 and deliberately separates research execution from artifact publication.
+
+### 4.1 Research lifecycle
+
+| Logical relation | Key and principal references | Main constraints/invariants |
+|---|---|---|
+| `research_cycle` | PK `cycle_id` | One immutable cycle header; workflow/grammar version, objective, discovery boundary, code/environment identity, pre-cycle history reference and predeclared rules. Changes after evaluation require a new cycle or append-only transition, not header rewrite. |
+| `candidate_cell` | PK `cell_id`; FK `cycle_id` → cycle | Every enumerated candidate remains represented, including rejected/failed/insufficient cells. Candidate coordinates and disposition are explicit; absence is not a negative result. |
+| `research_spec` | PK/content identity `spec_id`; FK `cycle_id` → cycle | Immutable canonical specification identity; formal hypothesis, statistic, family, data/territory boundary, selected parameters/windows, code/protocol identity and validity status. A semantic change creates a new SPEC. |
+| `spec_source_cell` (relationship, if approved) | FKs `spec_id`, `cell_id` | R16 says source CELL(s), while Draft 09 describes exactly one source CELL. Cardinality is unresolved; do not freeze uniqueness or mandatory-count constraints until this discrepancy is decided. |
+| `research_execution_attempt` | PK `research_attempt_id`; proposed FK `spec_id` | A research computation/diagnostic/confirmatory execution. Keep immutable attempts and retries as new IDs. Purpose and status vocabulary need reconciliation between R16 and Draft 09 before DDL. |
+| `research_outcome` | PK `outcome_id`; FK to research attempt and SPEC | Immutable outcome/evidence record; the referenced SPEC must agree with the SPEC of the parent research attempt. Corrections create a new outcome with a supersession link. |
+
+**Research ATTEMPT qualification:** R16's proposed ATTEMPT has a SPEC parent and broad purposes (discovery diagnostic, calibration, confirmation, etc.). Draft 09 narrows its proposed ATTEMPT to a confirmatory run. R29 records that mismatch. Do not silently choose one scope. The logical relation is retained as a distinct research-execution identity under DL-037, but its final purpose vocabulary and parent/cardinality constraints need Owner review before DDL.
+
+### 4.2 Artifact publication and reuse
+
+| Logical relation | Key and principal references | Main constraints/invariants |
+|---|---|---|
+| `artifact_publication_slot` | PK `artifact_key` (or internal stable key digest); current fencing token; slot state | One serialization point per semantic artifact request. Slot state includes `OPEN` / `CONFLICT_HOLD` under R20. Fence advances atomically; stale token cannot finalize. |
+| `artifact_publication_attempt` | PK `artifact_attempt_id`; FK to publication slot | Separate identity from research-execution attempt. Records execution/publication state according to R18: `CREATED → RUNNING → SUCCEEDED`, or terminal `FAILED`/`ABORTED`. A successful execution does not imply finalized/reusable bytes. |
+| `artifact_generation` | PK `artifact_generation_id`; FK to slot and publication attempt | Immutable generation record: canonical request identity/digest, `artifact_key`, content digest/algorithm, byte length, format contract, opaque locator/generation, completeness, state and provenance. State transitions follow R18; terminal dispositions are irreversible. |
+| `artifact_parent` | FKs child generation → parent generation | Ordered/role-labelled parent links; store parent semantic identity and content digest used by the child. No inferred parent from filename/time. |
+| `artifact_transition` | PK transition ID; FK generation/slot/attempt as relevant | Append-only audit of DRAFT/FINALIZED and terminal disposition transitions; no in-place history rewrite. Slot CONFLICT_HOLD and its audited release are separate from an individual generation's lifecycle. |
+| `artifact_idempotency` | Unique operation/idempotency key within its declared scope; canonical request digest; result reference | Same key + same canonical payload returns the prior operation/result; same key + changed payload is a hard conflict. Different idempotency keys for the same identical artifact request resolve to one eligible generation/one active DRAFT under R20 precedence. |
+
+Additional representation fields must remain distinct from semantic request identity:
+- output `content_digest`, byte length and digest algorithm;
+- physical format/codec and reader contract version;
+- opaque locator and storage generation;
+- computing/payload-origin provenance and publication/finalization provenance;
+- verification result and completeness metadata.
+
+The output content digest is not part of the pre-computation `artifact_key`; parent content digests are part of child identity under R18. Private absolute paths/host addresses must not be stored in public project metadata.
+
+### 4.3 ATTEMPT separation — do not encode an unapproved cardinality
+
+DL-037 explicitly requires two distinct linked identities:
+- research-execution ATTEMPT;
+- artifact-production/publication ATTEMPT.
+
+It explicitly does **not** decide a 1:1 relationship or exact relationship cardinality/schema. R29 also identifies pre-SPEC discovery artifacts, one research execution touching multiple artifact keys, adoption by a later attempt and differing state vocabularies.
+
+The schema must therefore not:
+- use one ATTEMPT primary key for both lifecycles;
+- put a mandatory unique FK from each artifact attempt to exactly one research attempt;
+- assume one research attempt creates exactly one artifact;
+- assume every artifact attempt has a frozen SPEC parent;
+- conflate payload computation origin with the attempt that adopts/finalizes an immutable object.
+
+**Relationship alternatives requiring Owner disposition:**
+
+| Alternative | Relational shape | Consequence |
+|---|---|---|
+| A — one research execution to many artifact attempts | Nullable FK on artifact attempt to research attempt | Simple when each artifact-production attempt has one originating research execution; does not naturally represent shared/multi-origin derivation without extra provenance. |
+| B — explicit association relation | Separate link relation with relation kind/provenance; cardinality constraints selected explicitly | Can represent multiple inputs/outputs and adoption, but the permitted cardinality and link semantics must be chosen rather than assumed. |
+| C — provenance-only references for the first slice | Keep both identities distinct; store only the already-defined provenance edges needed by concrete producers; defer a generalized link relation | Avoids inventing a universal relationship before actual producer/consumer paths justify it, but must still satisfy DL-037 traceability. |
+
+**Recommendation:** do not freeze the ATTEMPT relationship DDL until the Owner selects/directs these semantics. Preserve separate primary identities in all options. Keep `computed_from`/payload-origin provenance distinct from the artifact attempt that publishes or adopts/finalizes the generation.
+
+## 5. Relational constraints and transaction boundaries
+
+The following are design requirements, not executable SQL:
+
+1. **Primary/foreign keys:** enforce all stable identities and parent references relationally. A row must not refer to a parent of the wrong lifecycle or mismatched SPEC.
+2. **Immutable records:** deny ordinary UPDATE/DELETE of immutable cycle/spec/attempt/outcome/artifact identity fields. Represent state changes through append-only transition rows and tightly scoped current-state projections where needed.
+3. **One active publication attempt per artifact key:** enforce transactionally at the publication slot, consistent with R20. Use a partial unique constraint/index only if the selected state model requires it; the slot row remains the serialization authority.
+4. **Fencing:** allocate/increment the slot fence in a short transaction. Finalization locks the same slot and compares the attempt's token to the current token in the same commit that makes the generation FINALIZED.
+5. **Idempotency:** unique operation identity plus canonical request digest and result reference. A changed payload under the same operation identity must conflict, not overwrite.
+6. **Artifact conflict:** same `artifact_key` with different verified output digest enters slot-level `CONFLICT_HOLD`; retries/adoption/finalization are blocked until an explicit audited resolution.
+7. **Adoption:** a current fenced artifact attempt may create a new generation referencing exact verified immutable bytes from an earlier payload origin. It must not revive or rewrite the old attempt/generation. QUARANTINED sources are never adoptable.
+8. **Append-only history:** artifact transition and conflict-resolution history is preserved. No destructive cleanup or automatic orphan collection is implied.
+9. **Short transactions:** do not hold PostgreSQL transactions open during artifact writes or backup operations. External bytes are verified/published before FINALIZED commits.
+10. **Research outcomes:** OUTCOME is immutable and references the research-execution ATTEMPT and same SPEC. A result cannot be relabelled as a stronger inferential stage.
+11. **Authorization:** access is checked independently; existence of a record/locator is not permission. Territory remains exclusively governed by `get_observation_territory()`.
+
+## 6. External checkpoint-journal event envelope
+
+The four logical event names and their successful-path order are OWNER-ACCEPTED by DL-037. The following field model is a proposal for review, not an accepted schema, serialization or physical journal format.
+
+### 6.1 Common event envelope
+
+Each committed event should carry or cryptographically bind:
+
+| Field | Purpose |
+|---|---|
+| `journal_id` | Stable identity of the journal stream. |
+| `recovery_epoch` | Journal epoch; sequence and stale-writer fencing are scoped to this epoch. |
+| `sequence` | Strictly increasing position within the epoch. |
+| `event_id` | Unique immutable event identity. |
+| `operation_id` | Stable append-operation identity for idempotent retry. |
+| `event_type` | One of the accepted four successful-path event names, unless a future Owner decision adds a failure vocabulary. |
+| `checkpoint_id` | Identity of the checkpoint lifecycle. |
+| `fencing_epoch` | Monotonic writer/checkpoint fence; stale writers cannot append a valid later event. |
+| `previous_event_hash` | Link to the prior committed event in the same epoch (genesis value explicitly defined by a future format). |
+| `payload_schema_version` | Version of the event payload contract, distinct from physical serialization. |
+| `canonical_payload_digest` / `event_hash` | Integrity binding over canonical envelope and payload; algorithm and canonicalization remain open. |
+| `created_at` | Informational audit timestamp only; never used as sequence or recovery anchor. |
+| `binding` | Shared database, anchor, consistency-cut, manifest and artifact-backup identity set. |
+
+The binding should include, at minimum:
+- PostgreSQL cluster/system identity;
+- database backup-set identity;
+- exact recovery anchor (restore-point name/identity, LSN and required timeline/WAL context);
+- consistency-cut/barrier epoch;
+- immutable artifact manifest identity and digest;
+- artifact backup identity;
+- explicit recovery profile/failure-domain label required by R22-R1 §9.
+
+Use stable IDs and exact digests, not private absolute paths or host-specific addresses. R35's names/identities are test fixtures, not a production naming scheme.
+
+### 6.2 Event-specific payload
+
+| Event | Required event-specific facts |
+|---|---|
+| `CHECKPOINT_PREPARING` | Declares the bound checkpoint prepared only after the consistent cut, exact recovery anchor and complete immutable manifest are established. Carries the binding and fence. It is not selectable. |
+| `DATABASE_BACKUP_VERIFIED` | References the same database backup identity and anchor; records verification outcome and an immutable/sanitized evidence reference or digest sufficient to audit what was verified. |
+| `ARTIFACT_BACKUP_VERIFIED` | References the same artifact backup and manifest identities; records inventory completeness and verification outcome/evidence reference. |
+| `CHECKPOINT_RECOVERABLE` | References the exact PREPARING and both side-verification events; records successful cross-store reconciliation evidence. It is the sole positive selector. |
+
+The two side-verification events may appear in either order. The final event must bind both event identities and the same common binding. No database row, manifest, single backup side or unverified journal tail can substitute for it.
+
+### 6.3 Checkpoint retry and idempotency
+
+Apply DL-037 exactly:
+- retry continuing the same checkpoint with the same bound anchor and manifest reuses its `checkpoint_id`;
+- a new/abandoned checkpoint, or one with a changed anchor or manifest, receives a new `checkpoint_id`;
+- re-appending an already committed event operation with the same operation identity and canonical payload returns the same logical event and adds no second event;
+- the same operation identity with a different canonical payload is a hard conflict;
+- sequence is strictly increasing within a recovery epoch.
+
+This does **not** define the number or vocabulary of events for failed/abandoned checkpoints. R22-R1 §6's broader failed-checkpoint retry details remain NOT SPECIFIED.
+
+## 7. Latest-head commitment and the journal-ahead crash window
+
+This is the most important unresolved physical boundary exposed by R35.
+
+### 7.1 Proposed publication order
+
+For one serialized writer:
+1. Verify the current recovery epoch, fence and last committed head.
+2. Construct the next canonical event with `sequence = head.sequence + 1` and the previous event hash.
+3. Append the event to the journal and complete the selected durable-publication operation.
+4. Update the separate local head commitment to the new epoch, sequence and event hash using an atomic replacement/publication operation and its required durability steps.
+5. Only after both sides verify may the caller report the append as committed.
+
+The journal and head commitment remain distinct records. DL-037 permits them to share the host/device; no second failure domain is implied. The actual journal/head file format, storage backend, cryptographic mechanism and physical placement remain unselected.
+
+### 7.2 Crash after journal append but before head update
+
+If the event exists in the journal but the head commitment still names the previous event, the journal is **ahead of its head**.
+
+Required safe behavior:
+- declare the journal/head pair inconsistent;
+- fail closed for checkpoint selection and all new journal writes;
+- do not silently advance the head to the journal's apparent tail;
+- do not truncate/delete the extra event or rewrite its history;
+- do not infer that the event is committed merely because its hash chain is valid;
+- preserve both records for investigation.
+
+This is consistent with the R35 selector's fail-closed behavior and DL-037's rule that an absent, stale or inconsistent head blocks selection and writing.
+
+### 7.3 Recovery from this state is not specified
+
+DL-037 states that no journal writer or checkpoint selection resumes until an authorized recovery procedure establishes a new recovery epoch and invalidates stale writer tokens. It does not specify the exact repair algorithm or whether the ahead event is adopted, superseded or left as uncommitted historical evidence.
+
+**Recommendation:** do not implement automatic repair. Treat the pair as read-only/blocked. A future Owner-authorized recovery procedure must:
+- preserve the old journal and head evidence;
+- establish a new recovery epoch;
+- invalidate all old writer/fencing tokens;
+- explicitly declare which prior checkpoints remain selectable under the new epoch;
+- record an auditable recovery decision without rewriting the prior event chain.
+
+The exact procedure is an Owner-reserved decision. This design does not select a repair rule.
+
+### 7.4 Other head states
+
+| Observed state | Required behavior |
+|---|---|
+| Journal and head match exactly | Continue only after verifying epoch, sequence, hash chain and bindings. |
+| Head missing | Fail closed; no selection or writer resumes. |
+| Head stale / journal ahead | Fail closed; no auto-advance. |
+| Head claims a sequence/hash absent from journal | Fail closed; no truncation repair. |
+| Journal internally corrupt or chain mismatch | Fail closed. |
+| Journal prefix truncated behind head | Fail closed. |
+| Journal and head jointly rolled back/lost with device | Not detectable from the local anchor alone; explicitly outside DL-037's accepted protection. |
+
+## 8. Recovery selection and restore barrier
+
+The recovery selector should follow the R20/R22-R1 contract and R35 evidence:
+
+1. Enter recovery/degraded mode; prevent artifact reuse and new finalization.
+2. Verify journal identity, epoch, event sequence, event chain and latest-head commitment.
+3. Select only a complete committed `CHECKPOINT_RECOVERABLE` event for the required failure-domain profile.
+4. Restore PostgreSQL to the exact bound database backup identity and recovery anchor.
+5. Restore the exact artifact backup identity and complete manifest.
+6. Reconcile every restored FINALIZED database reference against the exact artifact generation, digest and byte length.
+7. Confirm that post-anchor references are absent and that the restored DB/manifest binding matches the selected event.
+8. After both restore sides are complete, quarantine only missing/corrupt referenced generations; preserve lineage and evidence. Do not silently invalidate, recompute or delete.
+9. Release the restore barrier only after full reconciliation passes.
+
+The journal remains authoritative outside PITR. A PostgreSQL row or an artifact's mere presence never selects a checkpoint.
+
+## 9. DDL readiness map
+
+| Area | Design status | DDL readiness |
+|---|---|---|
+| CYCLE and CELL base identity | Logical requirements available in R16 | Candidate for detailed DDL after review of canonical field types/versions. |
+| SPEC and source CELL cardinality | R16 vs Draft 09 discrepancy | BLOCKED on explicit relationship resolution. |
+| Research-execution ATTEMPT purpose/parent | R16 vs Draft 09 scope difference | BLOCKED on contract reconciliation/Owner disposition. |
+| Research vs artifact ATTEMPT link | DL-037 says distinct and linked; cardinality/schema open | BLOCKED on D1 Owner decision. |
+| OUTCOME | R16 logical contract | Candidate after ATTEMPT/SPEC parent semantics are resolved. |
+| Artifact slot/fencing/conflict hold | R18/R20 logical/physical requirements | Relational mapping is clear; exact constraints/index/transaction DDL still needs detailed design. |
+| Artifact generation/parent/transition | R18 accepted; R20 accepted for specified physical rules | Relational mapping is clear; exact column/check/index design remains to be reviewed. |
+| Idempotency | R18/R20 | Relational mapping is clear; operation scope and canonical payload contract need explicit versioning. |
+| Four checkpoint event names/order | DL-037 OWNER-ACCEPTED | Logical vocabulary/order settled. |
+| Journal envelope/event payload schema | DL-035–DL-037 leave schema open | BLOCKED on D2 Owner decision. |
+| Journal/head crash recovery | Fail-closed policy is clear; repair procedure is not | BLOCKED on D3 Owner decision; no auto-repair. |
+| Journal physical backend, placement, cryptography, retention, RPO/RTO | Not selected | OUT OF SCOPE / NOT SELECTED. |
+
+## 10. Owner decisions required before freezing schema
+
+This review identifies three distinct Owner decisions. They should not be collapsed into one broad approval.
+
+### D1 — ATTEMPT relationship and adjacent logical cardinalities
+
+Choose/direct the relationship semantics for research-execution and artifact-production ATTEMPT identities, including:
+- whether a research execution may produce zero, one or many artifact-production attempts;
+- whether an artifact-production attempt can derive from multiple research executions;
+- how pre-SPEC discovery artifacts are represented;
+- how adoption of existing immutable bytes records source attempt versus current publishing attempt;
+- whether the R16 broad research-attempt purposes or Draft 09 confirmatory-only scope governs the first slice;
+- whether SPEC references one source CELL or multiple.
+
+DL-037 already settles that the two ATTEMPT identities are distinct and linked; it does not settle these details. The design must not assume 1:1.
+
+### D2 — journal event envelope/schema
+
+Approve or revise the proposed common envelope, event-specific payloads, binding set, operation idempotency identity and hash-chain fields in §6. This is separate from selecting a physical serialization or backend. The four successful event names/order are already settled by DL-037; this decision concerns their field contract and versioning.
+
+### D3 — journal-ahead-of-head recovery policy
+
+Choose/direct the recovery policy for a durable event append whose head-commitment update did not complete. The safe default is fail-closed, read-only preservation, no auto-advance/truncation, followed only by an authorized new-epoch recovery procedure. The exact method for retaining/selecting earlier checkpoints under the new epoch remains unresolved.
+
+## 11. Recommended sequence
+
+1. Owner reviews D1–D3 and accepts/revises the logical schema directions. No implementation is authorized by that review.
+2. After those decisions, prepare a detailed PostgreSQL DDL draft with exact types, PK/FK/unique/check constraints, indexes, transition guards and transaction boundaries.
+3. Independently review that DDL against DL-032–DL-037, R18/R20 and the selected D1–D3 answers.
+4. Only then define a separate non-production implementation/test task. Any Lab database activity or production-affecting action requires its own applicable authorization; no such action is authorized here.
+
+## 12. Explicit non-goals
+
+This design does not:
+- execute or generate deployable SQL;
+- connect to PostgreSQL, inspect Lab state or run migrations;
+- create a journal writer, storage adapter, service or runtime integration;
+- choose the journal format, backend, path, cryptographic algorithm or independent physical failure domain;
+- select backup/PITR products, retention, RPO/RTO or power-loss durability claims;
+- alter Ledger v3, access policy, observation territory or research protocols;
+- decide the ATTEMPT relationship or journal-ahead repair algorithm on the Owner's behalf;
+- authorize Lab or Production changes.
+
+**Disposition:** R36 design proposal prepared for Owner review. The next implementation gate remains closed pending the decisions in §10 and a later DDL-specific review.

@@ -745,3 +745,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Review finding R35-R01 (LOW): the table enumerates 27 non-control failure cases, not the report's stated 26. All listed cases have rejection results; this is a count/documentation error and does not require rerunning tests. R35-R02 records an inconsistency in the task wording (singular restore cluster vs. explicit two-restore layout/negative control); Claude followed the detailed layout. R35-R03–R05 document bounded evidence qualifications.
 - R35 does not establish power-loss/device-loss durability, an independent journal failure domain, production recoverability, scale, RPO/RTO, a journal format/backend, DDL, adapter or runtime integration. Journal-ahead-of-head repair, schema-level ATTEMPT relationships and journal schema remain open.
 - NEXT_ACTIONS item 75 is DONE — COMPLETE WITH DEVIATIONS; independent review PASS WITH LIMITATIONS. No new Owner decision was made and `DECISION_LOG.md` remains unchanged.
+
+## 20AL. R36 PostgreSQL and checkpoint-journal schema design prepared (2026-12-24)
+
+- R36 design branch `task/V3-RESEARCH-ARCH-001-R36-postgres-journal-schema-design` is based on R35 independent-review commit `eaecf17493a3f14700d1d742e93f610c95b91544`.
+- Prepared `reviews/V3-RESEARCH-ARCH-001-R36-POSTGRES-JOURNAL-SCHEMA-DESIGN.md` as a non-binding relational/journal schema proposal. It maps the Research State Store lifecycle and artifact-publication relations, the separate external journal's common envelope and four event payloads, DL-037 retry identity, the local head commitment and the journal-ahead-of-head crash window.
+- The design preserves PostgreSQL as the research metadata source of truth and the external journal as checkpoint authority outside PITR. It does not add a second authoritative journal copy to PostgreSQL.
+- Three Owner decisions remain explicit: D1 ATTEMPT identity relationship/cardinality and adjacent SPEC/CELL/purpose rules; D2 journal envelope/event payload schema; D3 recovery policy for journal-ahead-of-head after an interrupted head update. No choice was made for the Owner.
+- An append-only §10 addendum was added to the existing R20/R22-R1 alignment note: DL-037 supersedes the older wording that event names/order were only proposed; the complete event schema and physical format remain open.
+- NEXT_ACTIONS item 76 is DONE — design proposal prepared; Owner review of D1–D3 is the next action. No SQL DDL, database connection, Lab, runtime, guarded-data or Production activity occurred. DL-032–DL-039 are unchanged.
+- `main` and `development/v3-build` were not modified.
