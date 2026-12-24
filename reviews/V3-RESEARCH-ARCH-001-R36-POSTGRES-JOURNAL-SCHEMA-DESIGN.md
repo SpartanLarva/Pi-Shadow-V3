@@ -318,3 +318,77 @@ This design does not:
 - authorize Lab or Production changes.
 
 **Disposition:** R36 design proposal prepared for Owner review. The next implementation gate remains closed pending the decisions in §10 and a later DDL-specific review.
+
+## 13. D1 — source-traced relationship recommendation (2026-12-24)
+
+This section records a design recommendation based on direct inspection of the current tracked producer/consumer scripts and the accepted logical contracts. It is not an Owner decision and does not freeze schema.
+
+### 13.1 What the source actually demonstrates
+
+The R14 trace correctly found no implemented autonomous S0–S7 lifecycle or general research-state writer. The existing protocol scripts are separate experiment entry points, not a hidden unified ATTEMPT model. Their file operations nevertheless provide concrete cardinality evidence:
+
+- `protocols/exp0002_events.py` is one script execution that writes two distinct Parquet outputs: `EXP_0002_H1_events_discovery.parquet` and `EXP_0002_H1_eligibility_discovery.parquet` (lines 70–79).
+- `protocols/exp0002_a3_run.py` writes one NPZ accumulation artifact and a separate run-info record (lines 114–120).
+- `protocols/exp0002_a3_report.py` consumes both the A3 NPZ and the EXP-0002 events Parquet, and writes distinct calibration / primary-variant / secondary-analysis CSV outputs depending on mode (lines 7, 27, 39–41).
+- `protocols/exp0001_primary.py` consumes one events Parquet and writes multiple result artifacts: variants, profiles and (in real mode) by-symbol output (lines 44–51).
+- `protocols/exp0001_g_selection.py` writes a gate-by-symbol-day CSV and a separate G-selection result text file (lines 40–55).
+
+These are source-code facts, not claims that the scripts were run in this review. No experiment, data, runtime or Lab access was performed.
+
+**Direct implication:** a single research script execution can produce multiple independently identifiable output artifacts. Conversely, one artifact-producing execution can consume multiple upstream artifacts. The latter is already represented by R18's artifact-parent lineage; it is not evidence that multiple research-execution ATTEMPTs jointly own one artifact-production ATTEMPT.
+
+### 13.2 Keep three relationships separate
+
+1. **Execution → produced artifact publications.** This is the relationship between the research-execution ATTEMPT and artifact-production ATTEMPT.
+2. **Artifact → consumed parent artifacts.** This is R18's ordered/role-labelled `artifact_parent` lineage. It can point to outputs from multiple earlier research executions.
+3. **Adoption → prior immutable payload.** This is R20's `adopted_payload_from` provenance to the prior immutable generation/source attempt. The current publication attempt does not revive or replace the earlier attempt.
+
+Conflating these three edges would either lose lineage or force a false many-to-many ATTEMPT relationship.
+
+### 13.3 Recommended relationship and cardinality
+
+**Recommendation for the initial V3 model:**
+
+`research_execution_attempt 1 ─── 0..N artifact_production_attempt`
+
+- A research execution may produce zero artifacts (for example, it fails before publication), one artifact, or many artifacts.
+- Each artifact-production ATTEMPT belongs to exactly one research-execution ATTEMPT: it is the per-`artifact_key` publication attempt initiated for one executing run.
+- A retry of research computation is a new research-execution ATTEMPT. Each new per-artifact publication attempt has its own identity and points to that new execution.
+- A retry of publication under R18/R20 is a new artifact-production ATTEMPT under the same still-relevant research execution, with its own fence/attempt identity. If it adopts bytes, `adopted_payload_from` points to the earlier immutable generation/source publication attempt.
+- An artifact attempt's multiple consumed inputs are recorded as `artifact_parent` edges, not as multiple research-execution parents.
+- A research execution that emits no publishable artifact still remains a durable failed/partial execution record; absence of artifact attempts is not interpreted as absence of execution.
+
+This is a one-to-many relationship, **not** 1:1 and not many-to-many for the execution-to-publication edge. A relational FK from each artifact-production ATTEMPT to exactly one research-execution ATTEMPT is sufficient for this initial model; a generalized association table is not justified by the inspected paths. The artifact's parent-input graph already carries the multi-source provenance.
+
+### 13.4 Pre-SPEC discovery and the R16 / Draft 09 mismatch
+
+R16 §3.4 proposes an ATTEMPT with a mandatory SPEC parent but lists discovery diagnostics, calibration and confirmation as purposes. Draft 09 §3 and §5.1 narrow its ATTEMPT to a confirmatory run per frozen SPEC. Neither formulation adequately records an S1/S2 discovery scan execution before any SPEC exists.
+
+**Recommendation:** define the DL-037 research-execution ATTEMPT as the general run identity, cycle-bound and purpose-typed:
+- `cycle_id` is required;
+- `spec_id` is nullable for cycle-level discovery/scan execution, but required for a confirmatory execution;
+- a discovery execution may be linked to the CELL records it generated (or to a scan manifest whose CELL rows are all children of the same cycle);
+- calibration/diagnostic executions are explicitly typed and cannot be relabelled as confirmation;
+- confirmatory executions retain Draft 09's per-SPEC `attempt_no`, frozen-spec identity, confirmatory input manifest, sufficiency verdict and `statistic_computed` flag;
+- retries are new execution ATTEMPT identities; an audit replay is separately marked and cannot change a terminal outcome.
+
+This treats Draft 09's confirmatory ATTEMPT as a constrained kind of research execution rather than forcing every discovery execution to invent a SPEC parent. It requires a narrow reconciliation of the two proposed documents before DDL; neither R16 nor Draft 09 is an Owner-approved schema.
+
+### 13.5 Adjacent SPEC → CELL cardinality
+
+Draft 09 §5.1 and conservation rule C2 specify exactly one source CELL per SPEC, while R16 §3.3 allows source CELL(s). The current experiment scripts do not implement a general SPEC freeze and therefore do not establish a need for multiple source CELL parents.
+
+**Recommendation for the first slice:** one promoted CELL → zero or one SPEC; every SPEC has exactly one source CELL. If a future hypothesis genuinely combines multiple candidate cells, represent the composite as an explicit derived/promoted CELL with its own canonical coordinates and provenance, rather than silently making SPEC-to-CELL many-to-many. Revisit only when a concrete grammar requires it.
+
+### 13.6 D1 recommendation summary — Owner decision still required
+
+The proposed first-slice model is:
+
+- general research-execution ATTEMPT: one cycle parent, optional SPEC for discovery, mandatory SPEC for confirmation;
+- artifact-production ATTEMPT: exactly one research-execution ATTEMPT parent, one `artifact_key` slot per attempt;
+- one research execution may own zero-to-many artifact-production ATTEMPTs;
+- multi-input artifact lineage is represented by `artifact_parent`, not by multiple research-execution parents;
+- adoption provenance remains a separate edge to the prior immutable generation/source publication attempt;
+- one promoted CELL per SPEC for the initial bounded grammar.
+
+This recommendation resolves the cardinality question without adding a generic many-to-many registry or confusing computation, publication and data lineage. It remains **PROPOSED — OWNER DECISION REQUIRED**. No DDL or implementation is authorized by this analysis.

@@ -755,3 +755,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - An append-only §10 addendum was added to the existing R20/R22-R1 alignment note: DL-037 supersedes the older wording that event names/order were only proposed; the complete event schema and physical format remain open.
 - NEXT_ACTIONS item 76 is DONE — design proposal prepared; Owner review of D1–D3 is the next action. No SQL DDL, database connection, Lab, runtime, guarded-data or Production activity occurred. DL-032–DL-039 are unchanged.
 - `main` and `development/v3-build` were not modified.
+
+## 20AM. R36 D1 source trace and recommendation (2026-12-24)
+
+- Inspected the tracked EXP-0001/EXP-0002 producer and consumer scripts read-only at the R36 branch: `exp0001_events.py`, `exp0001_primary.py`, `exp0001_g_selection.py`, `exp0002_events.py`, `exp0002_primary.py`, `exp0002_a3_run.py`, `exp0002_a3_report.py`.
+- Source demonstrates one research execution can emit multiple independent artifacts; `exp0002_a3_report.py` also consumes more than one upstream artifact. No scripts, experiments, data, runtime, Lab or database were executed/accessed.
+- Recommendation appended to R36 §13: one research-execution ATTEMPT may own 0..N artifact-production ATTEMPTs; each artifact-production ATTEMPT belongs to exactly one research execution. Multiple input artifacts belong in R18 `artifact_parent` lineage, not a many-to-many ATTEMPT relation. Adoption provenance remains a separate edge.
+- Recommends a cycle-bound general research-execution ATTEMPT with optional SPEC for discovery and mandatory SPEC for confirmation, reconciling R16's broad purposes with Draft 09's confirmatory-only record; recommends one promoted CELL per SPEC in the first slice.
+- D1 remains PROPOSED — OWNER DECISION REQUIRED. No DDL, implementation or decision-log change. R36 remains on its task branch; main and development/v3-build remain untouched.
