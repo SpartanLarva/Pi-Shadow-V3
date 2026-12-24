@@ -812,3 +812,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The external checkpoint journal remains outside PostgreSQL and authoritative for checkpoint recoverability. R37 must not add an authoritative journal table/projection.
 - Next action: Claude prepares the R37 DDL draft and report; ChatGPT independently reviews the complete result before any later implementation proposal.
 - `main` and `development/v3-build` remain unchanged. No database or Lab activity occurred.
+
+## 20AT. R37 independent review and R38 correction task opened (2026-12-24)
+
+- Independently fetched R37 task branch and verified commit `7e1e98cecbae2b481d1a14d84d36e1eef1ee525b`, based on execution-start HEAD `de61db429cb82c8f54b5f0db4c95c429ea75a689`.
+- GitHub comparison verified exactly two added deliverables and no existing-file modifications. `main` and `development/v3-build` remained unchanged.
+- Independent review recorded on `review/V3-RESEARCH-ARCH-001-R37-independent-review`, commit `f4769f79a75975f84e917f9f6e2fa3f2078734ca`, verdict **FAIL — REVISION REQUIRED**.
+- Material findings: (1) supersession is impossible under the one-FINALIZED partial unique index and current F8 precondition; (2) artifact attempt/slot SPEC alignment is not enforced; (3) outcome evidence eligibility and same-SPEC compatibility are not enforced in the specified writer contract; (4) canonical parent list is not demonstrably bound to the opaque canonical request; (5) F7 omits explicit R20 adoption predicates and P-20 can block later retries; (6) guard trigger bodies/attachments and F1–F9 controlled function definitions are incomplete; (7) P-06 is stricter than R16; (8) P-17 misstates R20 recovery-link provenance; (9) `opaque_ref` does not enforce the claimed host/privacy exclusions; (10) P-13 attach-to-active semantics are compatible with DL-040 if requester identity remains separate from execution provenance; (11) idempotency scope CHECK permits ambiguous unrelated result columns.
+- Restore-barrier audit relations are acceptable in principle as local R20 restore-operation audit/gating, provided they never select checkpoints, mirror journal status or establish recoverability. External journal authority remains DL-035/DL-042.
+- Opened R38 on `task/V3-RESEARCH-ARCH-001-R38-postgres-ddl-corrections` from R37 commit `7e1e98cecbae2b481d1a14d84d36e1eef1ee525b`. R38 is design-only and must create an append-only corrected draft; R37 remains unchanged.
+- Next action: Claude addresses R37-R01–R37-R11; ChatGPT independently reviews the R38 result. No SQL parsing/execution, DB, Lab, runtime or Production activity occurred.
