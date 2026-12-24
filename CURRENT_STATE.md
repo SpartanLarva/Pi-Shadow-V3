@@ -619,3 +619,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Historical R28, R20 and R22-R1 documents are not to be edited. The R16 addendum must be appended at EOF only. Four deliverable paths including the Channel B report are expected.
 - R30 does not decide the OWNER-RESERVED ATTEMPT relationship (D1), failed-checkpoint retry policy, or journal schema/event vocabulary. No code, tests, external retrieval, Lab, runtime, database, guarded data or Production activity is authorized or required.
 - NEXT_ACTIONS item 68 is OPEN pending independent review of the four deliverables.
+
+
+## 20W. R30 independent review and R31 cross-reference correction (2026-12-24)
+
+- R30 execution HEAD `a741f7612716cd883ed8a1dc8312f1241b41af36` was independently compared with base `6e6f26cf88f4a11e9db8b19273fc9dcdfa4de757`: exactly four paths changed (three added, one modified). Main and `development/v3-build` remained at `44d82124b77f7e29da50e5b936c2f664dfe47c6e` and `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- R30 independent review verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R30-INDEPENDENT-REVIEW.md`. The R16 original content is a byte-identical prefix of the updated file; exactly 11 lines were appended. R28 report, R20, R22-R1, Draft 09 and DECISION_LOG.md have unchanged blob identities.
+- The disclosed privacy-scan self-match was corrected in a one-line report-only commit. A narrow independent scan of the final changed content against the six disclosed pattern literals found no matches; the full repository scanner and pre-commit hook were not independently rerun.
+- R30-R01 (LOW): alignment note §8 should separate failed-checkpoint retry details (R22-R1 §6), physical/open journal questions (R22-R1 §14), and the distinct Candidate C policy scope in NEXT_ACTIONS item 63. No underlying open status changes.
+- NEXT_ACTIONS item 68 is DONE — PASS WITH LIMITATIONS. Item 69 registers the bounded append-only R31 cross-reference correction. Item 63 remains untouched.
