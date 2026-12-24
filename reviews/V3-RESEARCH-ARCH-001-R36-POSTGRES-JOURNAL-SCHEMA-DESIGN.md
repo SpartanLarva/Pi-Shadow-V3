@@ -405,3 +405,74 @@ This recommendation resolves the cardinality question without adding a generic m
 - every initial-slice SPEC has exactly one PROMOTED CELL parent; one PROMOTED CELL produces at most one SPEC under the initial grammar.
 
 This accepts logical semantics only. It does not freeze SQL names/types/constraints/indexes/transactions or authorize DDL, database activity, journal writer, adapter, runtime integration, Lab/Production change or deployment. D2 and D3 remain Owner-reserved.
+
+## 14. D2 — recommended logical event-envelope and payload contract (2026-12-24)
+
+This section is a non-binding recommendation for the D2 Owner decision. It specifies logical identity, binding and evidence semantics only. It does not select JSON/CBOR/row encoding, file layout, hash algorithm, canonical byte encoding, signature scheme or physical journal backend.
+
+### 14.1 Common immutable envelope
+
+Every committed event should contain or unambiguously bind:
+
+| Field | Contract |
+|---|---|
+| `journal_id` | Stable identity of the journal stream. |
+| `recovery_epoch` | Current journal recovery generation. A new authorized recovery establishes a new epoch; all prior writer tokens are stale. |
+| `sequence` | Strictly increasing event position within `journal_id + recovery_epoch`; never inferred from timestamps. |
+| `event_id` | Unique identity allocated to the committed logical event. |
+| `operation_id` | Caller-stable identity of the append operation. Same operation identity plus same canonical payload returns the same event; same operation identity plus different payload is a hard conflict. |
+| `event_type` | Exactly one of the four DL-037 successful-path event names. No failure/abandonment event is added by D2. |
+| `checkpoint_id` | Identity of the checkpoint lifecycle; reuse/new-ID semantics remain exactly DL-037. |
+| `writer_fencing_token` | Monotonic token for serialized writer authority. A token from a prior recovery epoch is invalid. This is not the consistency-cut epoch. |
+| `previous_event_hash` | Hash link to the previous committed event in the same journal epoch; genesis handling remains a versioned format rule. |
+| `envelope_schema_version` | Version of the common envelope contract. |
+| `payload_schema_version` | Version of the event-type-specific payload contract. |
+| `canonicalization_profile_id` | Identifies the versioned canonical representation used for digest calculation; not a choice of physical storage encoding. |
+| `digest_algorithm_id` | Identifies the digest algorithm used for payload and event integrity. The algorithm itself remains unselected. |
+| `canonical_payload_digest` | Digest of the canonical event-specific payload. |
+| `event_hash` | Integrity digest over the canonical envelope fields and payload digest, including the previous-event link; excludes its own value. |
+| `created_at` | Audit timestamp only. It is not sequence, ordering, freshness or recovery authority. |
+| `binding` | The immutable common checkpoint binding described below. |
+
+The binding is identical across all events for one checkpoint and includes:
+- PostgreSQL cluster/system identity and database backup-set identity;
+- exact database recovery anchor: restore-point identity/name, LSN and required timeline/WAL context;
+- consistency-cut identity and barrier epoch;
+- immutable artifact manifest identity and digest, with completeness bound to the exact finalized-reference set;
+- artifact backup/snapshot identity;
+- explicit recovery profile/failure-domain label.
+
+**Keep three epochs/identities distinct:**
+1. `recovery_epoch` identifies the journal generation after an authorized recovery.
+2. `writer_fencing_token` orders/authorizes the current writer and rejects stale writers.
+3. `barrier_epoch` / `consistency_cut_id` identifies the database/artifact cut being backed up.
+
+They must not be collapsed into one integer or reused as interchangeable authority.
+
+### 14.2 Event-specific payloads
+
+| Event | Required payload semantics |
+|---|---|
+| `CHECKPOINT_PREPARING` | Exact common binding; evidence that the finalization barrier drained in-flight finalizations, the PostgreSQL recovery anchor was established, the complete immutable artifact manifest was derived and verified, and the manifest was durably published before this event. Carries the writer fence and barrier/cut identity. Not a recovery selector. |
+| `DATABASE_BACKUP_VERIFIED` | References the same checkpoint, database backup set and exact recovery anchor; records a successful restore-capability verification, verification method/version, and immutable sanitized evidence reference/digest. A mere backup-complete flag is insufficient. |
+| `ARTIFACT_BACKUP_VERIFIED` | References the same checkpoint, artifact backup and exact manifest identity/digest; records inventory completeness and successful verification of every referenced immutable generation by identity, digest and byte length, with verification method/version and immutable evidence reference/digest. |
+| `CHECKPOINT_RECOVERABLE` | References the exact PREPARING event and both exact side-verification event IDs; binds the same immutable checkpoint binding; records successful cross-store reconciliation evidence/reference/digest. It is the only positive recovery selector. |
+
+The two side-verification events may be appended in either order. The final event must reference both and verify that their checkpoint ID, recovery epoch, writer fence, anchor, consistency cut and manifest bindings agree exactly.
+
+### 14.3 Identity, append and chain constraints
+
+- Unique event identity: one `event_id` per committed logical event.
+- Unique order: `(journal_id, recovery_epoch, sequence)` is unique and sequence strictly increases within the epoch.
+- Idempotency: `(journal_id, recovery_epoch, operation_id)` identifies one append operation. Same identity/same canonical payload returns the existing event; same identity/different payload conflicts. It creates no second sequence/event.
+- Checkpoint continuation: preserve DL-037 checkpoint-ID reuse for the same bound anchor and manifest; use a new checkpoint ID for a new/abandoned checkpoint or changed anchor/manifest.
+- Chain: each event commits to its predecessor hash; event hash binds the common envelope and canonical payload digest. A chain alone does not establish latest-head freshness; the separately retained head commitment remains required by DL-037.
+- Append-only: no event update/delete, no timestamp-based reordering, and no last-write-wins.
+- Unknown event types, unsupported schema versions, invalid digests, duplicate operation IDs with changed payload, broken sequence/chain, or mismatched bindings fail closed.
+- The four successful-path event types remain exactly those accepted by DL-037. Failure/abandonment event vocabulary is outside D2 and requires a separate decision if needed.
+
+### 14.4 Versioning and implementation boundary
+
+D2 may accept the above field meanings and invariants while leaving the following open: physical serialization, canonical byte encoding details, digest algorithm choice, optional authentication/signatures, genesis representation, journal file/database format, storage path/backend, retention and backup method. These are separate physical-format and operational decisions; they must be versioned and tested before a writer is implemented.
+
+**Recommendation:** accept §§14.1–14.4 as the logical D2 contract, with the three epoch concepts kept distinct. Do not approve SQL DDL, a journal writer, physical format/backend or deployment as part of D2.

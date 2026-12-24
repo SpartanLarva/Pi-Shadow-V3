@@ -771,3 +771,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R36 §13.7 records the disposition. This is logical semantics only; exact SQL DDL and implementation remain unauthorized.
 - NEXT_ACTIONS item 76 remains the R36 design task; D1 is resolved, while D2 journal envelope/event payload schema and D3 journal-ahead-of-head recovery remain Owner-reserved.
 - No database, Lab, runtime, guarded-data or Production activity occurred. main and development/v3-build are unchanged.
+
+## 20AO. R36 D2 logical journal-envelope recommendation prepared (2026-12-24)
+
+- Prepared an append-only D2 recommendation in R36 §14, grounded in DL-035–DL-037 and R22-R1 §§4–8.
+- It defines common event identity, operation idempotency, sequence, hash-chain binding, versioned envelope/payload/canonicalization identifiers, exact shared checkpoint binding, and event-specific evidence for the four DL-037 successful-path events.
+- It explicitly separates journal recovery epoch, writer fencing token and database/artifact consistency-cut barrier epoch; timestamps remain informational and do not establish order or recoverability.
+- Recommendation is logical only. Physical serialization, canonical byte encoding, digest algorithm, authentication, journal format/backend, retention and implementation remain unselected. No failure/abandonment event vocabulary is added.
+- D1 is accepted and recorded in DL-040. D2 is PROPOSED for Owner decision; D3 journal-ahead-of-head recovery remains unresolved. No DDL, database, Lab, runtime, guarded-data or Production activity occurred.
