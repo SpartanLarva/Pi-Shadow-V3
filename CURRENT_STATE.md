@@ -686,3 +686,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R33 is issued on `task/V3-RESEARCH-ARCH-001-R33-provision-artifact-root` from R32 independent-review commit `e05bcbf046400c17b0fec45198f2bbd6eb75660c`. It authorizes exactly one new directory named `pi-shadow-v3-artifacts` at the root of that data-volume mount, owned by the Lab account and its primary group, mode `0700`, plus one disposable create/remove probe inside it. Narrowly scoped privilege use is authorized only for creating and setting ownership/mode on that exact new directory if needed.
 - No existing research-data directory may be inspected, reused or changed. If the target exists, mount identity is uncertain, parent traversal is unavailable, or safe creation cannot be completed within the task, Claude must stop without improvising.
 - R33 does not authorize POSIX publication/fsync/crash tests, backup/restore, database activity, DDL, adapter, journal writer, runtime integration, deployment or Production action. Those evidence gates remain open.
+
+## 20AE. R33 task publication checkpoint (2026-12-24)
+
+- R33 decision/task commit `38a8b54a7451f29ad84eb2b575989c4c370754b8` was published to `task/V3-RESEARCH-ARCH-001-R33-provision-artifact-root`; the branch ref was read back and matched that exact SHA.
+- The commit adds DL-038 (Owner selection of the R32 data volume and narrowly scoped artifact-root provisioning authorization), updates NEXT_ACTIONS items 71 and 72, and adds the R33 Channel A task. Comparison with R32 review commit `e05bcbf046400c17b0fec45198f2bbd6eb75660c` confirms exactly four changed paths.
+- No Lab command, host write, database, runtime or Production action occurred as part of task publication. The authorized host directory has not yet been created; R33 is awaiting Claude execution and independent review.
+- `main` remained `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remained `53e63f9bfcfd5bea0061885a1238e953abba37ad`. Neither branch was changed.
