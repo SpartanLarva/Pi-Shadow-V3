@@ -656,3 +656,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Candidate C itself remains **NOT SELECTED**. No journal physical format/location, DDL, adapter, implementation, deployment or Production action is authorized. R20/DL-036 actual-target filesystem and coordinated backup/restore evidence gates remain in force.
 - R32 is opened for read-only inspection of the actual artifact data filesystem/mount and installed backup/PITR tooling. It must not write to Lab or create a scratch directory. Any target-volume test write requires a separate explicit Owner authorization after a safe location is identified.
 - Task branch: `task/V3-RESEARCH-ARCH-001-R32-owner-decisions-and-target-discovery`; starting from the R31 independent-review commit `eaef26b083c9edecf45c2e3b8130ae321c94dad2`. NEXT_ACTIONS item 63 is closed as Owner-accepted; item 70 tracks R32.
+
+## 20AA. R32 Owner-decision record and task publication checkpoint (2026-12-24)
+
+- The R32 decision-recording/task commit `51b90c0f922aeed66c6bc2f61d98456284f5545b` was pushed to `task/V3-RESEARCH-ARCH-001-R32-owner-decisions-and-target-discovery`; the branch ref was read back and matched that exact SHA.
+- The commit changed exactly four paths relative to R31 review base `eaef26b083c9edecf45c2e3b8130ae321c94dad2`: appended DL-037; appended this state section 20Z; closed NEXT_ACTIONS item 63 and opened item 70; added the R32 Channel A task.
+- Immediately after publication, `main` remained `44d82124b77f7e29da50e5b936c2f664dfe47c6e` and `development/v3-build` remained `53e63f9bfcfd5bea0061885a1238e953abba37ad`. Neither branch was changed.
+- Publication was performed on the dedicated task branch under the routine repository authorization in DL-016. The Owner decision itself is recorded separately as DL-037. No Lab, database, runtime or Production action occurred.
