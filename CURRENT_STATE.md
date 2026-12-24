@@ -628,3 +628,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The disclosed privacy-scan self-match was corrected in a one-line report-only commit. A narrow independent scan of the final changed content against the six disclosed pattern literals found no matches; the full repository scanner and pre-commit hook were not independently rerun.
 - R30-R01 (LOW): alignment note §8 should separate failed-checkpoint retry details (R22-R1 §6), physical/open journal questions (R22-R1 §14), and the distinct Candidate C policy scope in NEXT_ACTIONS item 63. No underlying open status changes.
 - NEXT_ACTIONS item 68 is DONE — PASS WITH LIMITATIONS. Item 69 registers the bounded append-only R31 cross-reference correction. Item 63 remains untouched.
+
+
+## 20X. R31 checkpoint reference clarification opened (2026-12-24)
+
+- R30 independent review accepted the four-path task **PASS WITH LIMITATIONS** and recorded one LOW cross-reference precision finding (R30-R01). The issue is limited to alignment-note §8 grouping checkpoint retry details with R22-R1 §14 and NEXT_ACTIONS item 63.
+- R31 is published on `task/V3-RESEARCH-ARCH-001-R31-checkpoint-reference-clarification`. It appends a precise reference clarification only: checkpoint retry semantics to R22-R1 §6; physical/operational journal questions to §14; item 63 to its separate Candidate C policy scope.
+- R31 does not decide retry policy, D1, D2 or D3, and does not change item 63 or any source decision. Exactly two deliverable paths are expected: the alignment note with an EOF-only addendum and a Channel B report.
+- NEXT_ACTIONS item 69 is OPEN pending the two-path independent review. No tests, Lab, runtime, database, guarded-data or Production activity is authorized or required.
