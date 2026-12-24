@@ -728,3 +728,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Proposed execution, if Owner-authorized: one disposable PostgreSQL 18 cluster, one restore cluster, synthetic artifacts, manifest, test-only journal/head fixtures, all within one workspace beneath the R33 root. The test fixture is not a selected production journal format/backend and does not imply a separate physical failure domain.
 - No Lab write, PostgreSQL connection, backup, restore, cluster initialization, DDL or service interaction has been performed for R35. R35 requires explicit Owner approval of its exact scope before any such operation.
 - NEXT_ACTIONS item 75 is now PROPOSAL READY and awaits that Owner decision. DL-035–DL-039 are unchanged; no new decision is recorded.
+
+## 20AJ. R35 Owner authorization recorded (2026-12-24)
+
+- The Owner explicitly approved the exact bounded R35 coordinated PostgreSQL/artifact checkpoint and restore proof proposed on `task/V3-RESEARCH-ARCH-001-R35-coordinated-checkpoint-restore`.
+- Append-only authorization: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R35-2026-12-24-owner-execution-authorization.md`. Original proposal remains unchanged. Claude may execute only that task's stated disposable, synthetic, non-production scope and restrictions.
+- NEXT_ACTIONS item 75 is OWNER-AUTHORIZED and assigned to Claude for execution. Exact execution-start HEAD must be recorded by Claude.
+- This approval does not authorize production code/configuration, Research State Store DDL, adapter, journal writer, runtime integration, deployment, power-loss/device-fault testing, or any expansion beyond the R35 task. DL-035–DL-039 remain unchanged; no new architecture/policy decision was made.
