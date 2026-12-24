@@ -843,3 +843,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Remaining findings: (1) F1R's idempotency request is the slot canonical request and does not bind replacement reason/authority/actor; replay and active-attempt attach compare target only, allowing distinct replacement intents to collapse; (2) ARTIFACT_REPLACE_RESERVE CHECK lacks an explicit non-NULL result-kind test and is vulnerable to PostgreSQL CHECK three-valued logic; (3) §7.4 catalogue says F3R callable by rss_writer while §9.2 grants it to nobody; (4) target quarantine/invalidation after F2 leaves the replacement attempt current after F3R rejection, so ordinary F1 cannot create the attempt claimed in the race table until explicit abort.
 - Opened R40 on `task/V3-RESEARCH-ARCH-001-R40-replacement-idempotency-corrections` from R39 commit `cc2cc86341fd05b1a2766492aa85a0566d2d1f70`. R40 is design-only and must preserve P-26/P-29/P-33 as Owner-reserved.
 - Next action: Claude prepares R40 append-only design/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
+
+## 20AW. R40 independent review and R41 correction task opened (2026-12-25)
+
+- Independently fetched R40 task branch and verified commit `7fe5ff76c8ec0c61432a9b82c427047d7387c9ef`, based on execution-start HEAD `624c2ec961cea21c00d92ed2795b6aab15a5f564`.
+- GitHub comparison verified exactly two added deliverables and no existing-file modifications. `main` and `development/v3-build` remained unchanged.
+- Independent review recorded on `review/V3-RESEARCH-ARCH-001-R40-independent-review`, commit `422d33a564295bd655b41f8105a52971110504ef`, verdict **FAIL — REVISION REQUIRED**.
+- R40 resolves the four R39 findings at design-contract level: separate database-built ROR identity, typed intent and composite FK, NULL-safe replacement CHECK plus R40-N01, consistent no-grant F1R/F3R catalogue, and explicit F4 target-loss closure before ordinary F1 reservation. P-26/P-29/P-33 remain undecided.
+- R40-R01: F1R step 6 returns a same-key replay before step 7 validates the current requester. Since requester identity is excluded from ROR, a nonexistent, terminal or SPEC-incompatible requester can receive a prior attempt/fence. This contradicts F1's rule for every requester and F1R's stated requester rule.
+- R40-R02: ROR frame 3 says 16 raw UUID octets but does not state the exact canonical byte order/serialization.
+- Opened R41 on `task/V3-RESEARCH-ARCH-001-R41-requester-replay-validation-corrections` from R40 commit `7fe5ff76c8ec0c61432a9b82c427047d7387c9ef`. R41 remains design-only and must preserve P-19/P-26/P-29/P-33/P-36 as unresolved.
+- Next action: Claude prepares R41 append-only design/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
