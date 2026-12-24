@@ -645,3 +645,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Independent review verdict: **PASS WITH LIMITATIONS**, recorded in `reviews/V3-RESEARCH-ARCH-001-R31-INDEPENDENT-REVIEW.md`. §9 accurately distinguishes retry semantics in R22-R1 §6, physical/operational open matters in §14, and the separate Candidate C policy scope in item 63.
 - Privacy scan and hook results remain implementer-reported; they were not independently rerun. No tests were run or required. No source decision or Owner-reserved matter changed.
 - NEXT_ACTIONS item 69 is DONE — PASS WITH LIMITATIONS. D1, D2, D3 and item 63 remain unchanged. No further R31 follow-up is warranted.
+
+## 20Z. Owner approval of journal and ATTEMPT policy package; R32 target discovery opened (2026-12-24)
+
+- The Owner explicitly approved the complete six-part policy package in the 2026-12-24 conversation. The decision is recorded as **DL-037**.
+- D1: research-execution ATTEMPT and artifact-production ATTEMPT are distinct linked identities; exact relationship cardinality/schema remains to be specified.
+- D2: the initial successful checkpoint path has four mandatory append-only events: `CHECKPOINT_PREPARING`, `DATABASE_BACKUP_VERIFIED`, `ARTIFACT_BACKUP_VERIFIED`, and `CHECKPOINT_RECOVERABLE`. The latter remains the sole positive selector. This is not approval of the complete R22-R1 protocol or a physical journal schema.
+- D3: a retry of the same checkpoint with unchanged anchor and manifest reuses its checkpoint ID; a new/abandoned checkpoint or changed anchor/manifest receives a new ID. Same-operation/same-payload event re-append is idempotent; sequence remains monotonic within the recovery epoch.
+- Candidate C policy: preserve orphan candidates without automatic deletion/GC or a selected retention horizon; use simple serialized single-host retries without a fairness guarantee or separate fairness subsystem; retain a separate local latest-head anchor outside the journal copy, while explicitly accepting that joint whole-device rollback/loss is not detected/protected. Fail closed if the anchor cannot be trusted.
+- Candidate C itself remains **NOT SELECTED**. No journal physical format/location, DDL, adapter, implementation, deployment or Production action is authorized. R20/DL-036 actual-target filesystem and coordinated backup/restore evidence gates remain in force.
+- R32 is opened for read-only inspection of the actual artifact data filesystem/mount and installed backup/PITR tooling. It must not write to Lab or create a scratch directory. Any target-volume test write requires a separate explicit Owner authorization after a safe location is identified.
+- Task branch: `task/V3-RESEARCH-ARCH-001-R32-owner-decisions-and-target-discovery`; starting from the R31 independent-review commit `eaef26b083c9edecf45c2e3b8130ae321c94dad2`. NEXT_ACTIONS item 63 is closed as Owner-accepted; item 70 tracks R32.
