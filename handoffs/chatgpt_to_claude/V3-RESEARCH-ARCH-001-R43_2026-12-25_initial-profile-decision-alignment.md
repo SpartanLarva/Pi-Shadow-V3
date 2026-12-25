@@ -4,7 +4,8 @@
 **Date:** 2026-12-25  
 **Repository:** `SpartanLarva/Pi-Shadow-V3`  
 **Task branch:** `task/V3-RESEARCH-ARCH-001-R43-initial-profile-decision-alignment`  
-**Execution-start HEAD:** `a1ea10f0f2d2576be9ca2e0ee25aa00f381e29a9`  
+**Task setup base:** `a1ea10f0f2d2576be9ca2e0ee25aa00f381e29a9`  
+**Claude execution-start HEAD:** read the current branch HEAD immediately before beginning implementation and report that exact SHA; the setup commits are not the execution-start base.  
 **Owner decision:** [DL-044](../../DECISION_LOG.md)  
 **Base design:** [R42 corrected PostgreSQL DDL design](../../reviews/V3-RESEARCH-ARCH-001-R42-POSTGRES-DDL-SUMMARY-ORDER-CORRECTED-DRAFT.md)  
 **Independent review:** [R42 review](../../reviews/V3-RESEARCH-ARCH-001-R42-INDEPENDENT-REVIEW.md)
