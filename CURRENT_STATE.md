@@ -874,3 +874,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - This decision does not authorize SQL/DDL, implementation, database/Lab/runtime access, deployment or Production activity. No such activity was performed.
 - `main` and `development/v3-build` were not changed. The decision and state synchronization are on `decision/DL-044-initial-artifact-replacement-policy`.
 - Next action: continue with the highest-priority unblocked task after reconciling this decision branch into the canonical project state; do not implement replacement or automatic takeover in the initial profile.
+
+## 20AZ. R43 initial-profile design alignment task opened (2026-12-25)
+
+- Following Owner approval DL-044, opened R43 on `task/V3-RESEARCH-ARCH-001-R43-initial-profile-decision-alignment`, based on decision-branch HEAD `a1ea10f0f2d2576be9ca2e0ee25aa00f381e29a9`.
+- R43 is documentation/design only. Claude is assigned to produce a complete append-only successor to the R42 PostgreSQL DDL design and a Channel B report; ChatGPT will independently review.
+- Required alignment: no finalized-artifact replacement/supersession and no automatic lease takeover/reassignment in the initial profile; preserve ordinary R20 §4.1 finalized matching-artifact reuse and the P-29 same-key/different-digest conflict-hold path; keep replacement-only P-33/P-36 deferred and P-37 a proposal.
+- R43 must not invent a stalled-attempt recovery/override procedure, alter accepted decisions, or imply implementation approval. R42 and earlier historical records remain unchanged.
+- Restrictions: no source code, SQL parsing/execution, database, Lab, host/runtime, guarded data, external retrieval, deployment or Production activity. `main` and `development/v3-build` remain untouched.
+- Next action: Claude completes the two-file R43 deliverable; ChatGPT independently reviews the exact diff and all current references against DL-044.
