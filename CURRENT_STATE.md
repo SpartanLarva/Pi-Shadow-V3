@@ -933,3 +933,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R46 opened for documentation-only clarification: preserve ordinary non-terminal edge validation, explicitly leave the terminal-repeat branch unresolved while step (3) remains NOT DECIDED, and do not select `ALREADY_TRANSITIONED`, `REJECTED_ILLEGAL_EDGE` or another result for that case. Owner decision remains required before F4 implementation. No behavior, grant, algorithm, schema or accepted decision is changed.
 - No SQL, DB, Lab, runtime, tests, guarded data, external retrieval, deployment or Production activity occurred.
 - Next action: Claude publishes append-only R46 draft and Channel B report; ChatGPT independently reviews the exact diff and the complete F4 wording.
+
+## 20BF. R46 F4 terminal-repeat boundary clarification task published (2026-12-25)
+
+- R46 task published on `task/V3-RESEARCH-ARCH-001-R46-f4-terminal-repeat-boundary`, based on review-branch HEAD `07bb90534f4cdcecdeb8480758b87ec05f58534e`.
+- Scope is limited to R45-R01: §7.9 step (4)'s `REJECTED_ILLEGAL_EDGE` wording must not imply a result for the unresolved case where the latest state is already terminal and equals requested `p_to_state`, while step (3) remains NOT DECIDED.
+- Preserve ordinary F4 transitions, grant, fence checks and non-terminal invalid-edge behavior. Do not choose `ALREADY_TRANSITIONED`, `REJECTED_ILLEGAL_EDGE` or another result for the terminal-repeat case. Preserve the historical state-and-reason predicate without creating a reason-mismatch policy.
+- Claude is assigned a complete append-only R46 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
+- Documentation only; no SQL, DB, tests, Lab, runtime, guarded data, external retrieval or Production activity. No F4 implementation is authorized; Owner decision remains required before defining terminal-repeat behavior.
+- Next action: Claude completes R46; ChatGPT independently reviews the exact diff and every current F4 reference.
