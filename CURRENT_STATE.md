@@ -854,3 +854,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R40-R02: ROR frame 3 says 16 raw UUID octets but does not state the exact canonical byte order/serialization.
 - Opened R41 on `task/V3-RESEARCH-ARCH-001-R41-requester-replay-validation-corrections` from R40 commit `7fe5ff76c8ec0c61432a9b82c427047d7387c9ef`. R41 remains design-only and must preserve P-19/P-26/P-29/P-33/P-36 as unresolved.
 - Next action: Claude prepares R41 append-only design/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
+
+## 20AX. R41 independent review and R42 summary correction opened (2026-12-25)
+
+- Independently fetched R41 task branch and verified commit `8a2dfd352202452d8a8dd9b068372a8f3e5b6c42`, based on execution-start HEAD `d7682c7f294227fb0d1722f3d462b03d3ae0599a`.
+- GitHub comparison verified exactly two added deliverables and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- Independent review recorded on `review/V3-RESEARCH-ARCH-001-R41-independent-review`, commit `cdca42cdd746615bd5ab112c61c6fb0ef96dacad`, verdict **FAIL — REVISION REQUIRED**.
+- R41 correctly resolves R40-R01 in the normative F1R algorithm: requester validation step 6 precedes idempotency step 7; F5 identity-conflict hold is deferred to step 6b; invalid requesters receive no attempt ID/fence; valid replay after F3R completion remains possible. R40-R02 is specified as 16 RFC network-order UUID octets with a hand-worked frame example; `uuid_send` remains NOT VERIFIED.
+- R41-R01: current §7.0 F5 summary still says F1R calls F5 at step 3, while the actual R41 call is step 6b. Current §8 T1R transaction summary omits requester validation and describes ROR/idempotency immediately after the slot lock. Both summaries can mislead a later implementation toward the pre-validation ordering. §14d is correct, but does not cure the conflicting current summaries.
+- Opened R42 on `task/V3-RESEARCH-ARCH-001-R42-summary-order-consistency` from R41 commit `8a2dfd352202452d8a8dd9b068372a8f3e5b6c42`. R42 is limited to the two summary corrections, a focused consistency search, a complete corrected draft and report. Historical R40 records and all Owner-reserved decisions remain unchanged.
+- Next action: Claude prepares R42 append-only draft/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
