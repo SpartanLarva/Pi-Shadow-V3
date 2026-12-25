@@ -914,3 +914,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Opened R45 for documentation-only clarification of §7.9. Preserve ordinary F4 transitions/grant; mark replacement-specific reason/closure deferred; mark generic terminal replay NOT DECIDED. Do not select an alternative behavior or change any function, grant, schema or Owner decision.
 - Historical §14c/§14d grouping remains as disclosed in R44 §0; it is not rewritten. No SQL, DB, Lab, tests, runtime, guarded data, external retrieval or Production activity occurred.
 - Next action: Claude publishes append-only R45 draft and Channel B report; ChatGPT independently reviews the exact diff.
+
+## 20BD. R45 F4/P-36 contract-boundary clarification task published (2026-12-25)
+
+- R45 task published on `task/V3-RESEARCH-ARCH-001-R45-f4-p36-contract-boundary`, based on review-branch HEAD `982e59a273eb496d0ae1d9820c8f5c77ca83a7b6`.
+- Scope is limited to R44-R01: §7.9 must distinguish ordinary initial-profile F4 transitions from deferred P-36 `REPLACEMENT_TARGET_LOST` closure, and must mark generic terminal replay NOT DECIDED for the initial profile.
+- Preserve the ordinary F4 grant and transitions. Do not choose an alternative replay rule, general reason allow-list, or recovery behavior; no function, schema, grant, algorithm or accepted decision may change.
+- Claude is assigned a complete append-only R45 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
+- No SQL, DB, tests, Lab, runtime, guarded data, external retrieval or Production activity is authorized. `main` and `development/v3-build` remain untouched.
+- Next action: Claude completes R45; ChatGPT independently reviews the exact diff and current F4 references.
