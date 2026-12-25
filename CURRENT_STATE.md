@@ -864,3 +864,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R41-R01: current §7.0 F5 summary still says F1R calls F5 at step 3, while the actual R41 call is step 6b. Current §8 T1R transaction summary omits requester validation and describes ROR/idempotency immediately after the slot lock. Both summaries can mislead a later implementation toward the pre-validation ordering. §14d is correct, but does not cure the conflicting current summaries.
 - Opened R42 on `task/V3-RESEARCH-ARCH-001-R42-summary-order-consistency` from R41 commit `8a2dfd352202452d8a8dd9b068372a8f3e5b6c42`. R42 is limited to the two summary corrections, a focused consistency search, a complete corrected draft and report. Historical R40 records and all Owner-reserved decisions remain unchanged.
 - Next action: Claude prepares R42 append-only draft/report; ChatGPT independently reviews. No SQL parsing/execution, database, Lab, runtime or Production activity occurred.
+
+## 20AY. R42 independent review completed (2026-12-25)
+
+- Independently fetched R42 task branch and verified commit `d4c0ee26a5710213bab0d34a83ed2af28259c006`, based on execution-start HEAD `00a6334caa6f358ee9fd84e372ed8290a3deac04`.
+- GitHub comparison verified exactly two added deliverables and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- Independent review recorded on `review/V3-RESEARCH-ARCH-001-R42-independent-review`, commit `7cd81d895881c6548e143a7cf1254e18f07f47dc`, verdict **PASS**.
+- R42-A verified: §7.0 F5 caller list correctly says F1R step 6b.
+- R42-B verified: §8 T1R summary explicitly gives slot lock/byte comparison → requester validation (6) → conditional F5 (6b) → ROR/idempotency (7) → allow-list/target/current-attempt (8–10) → attach/reserve (11), with commit before file I/O.
+- Complete R41→R42 comparison found only the declared metadata, change-map heading, two summary, §14 heading and §14e changes. The complete §7.5R normative F1R section (114 lines) is byte-identical to R41. No current stale F1R order reference remains; historical R39/R40 records are preserved and classified.
+- R42 is accepted at design-document review level only. P-19/P-26/P-29/P-33/P-36 remain Owner-reserved; P-37 remains proposal only. F1R/F3R remain ungranted. `uuid_send` NOT VERIFIED; SQL/PostgreSQL/Lab/runtime/Production NOT RUN.
+- R42 is DONE. The only remaining OPEN P0 item in the inspected `NEXT_ACTIONS.md` is #52, an Owner decision on confirmation access authority (authoritative authorization source, trusted process identity, legacy registration handling, and loader source/role/purpose mapping). No guarded data access or policy wiring is authorized. No R43 technical task is opened pending that Owner decision.
