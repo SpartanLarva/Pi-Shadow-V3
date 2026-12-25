@@ -904,3 +904,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Claude is assigned a complete append-only R44 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
 - No SQL, database, tests, Lab, runtime, guarded data, external retrieval or Production activity is authorized. `main` and `development/v3-build` remain untouched.
 - Next action: Claude completes R44; ChatGPT independently reviews the exact diff and both corrected summaries.
+
+## 20BC. R44 independent review and R45 clarification opened (2026-12-25)
+
+- Independently fetched R44 branch and verified commit `31c90dd5e260b0218fc1e9706539537fee19e2b9`, based on actual execution-start HEAD `22faf42a5c71e9f7c7676a1196d900bcf4574e41`.
+- GitHub compare verified exactly two added deliverables and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- R44 independent review published on `review/V3-RESEARCH-ARCH-001-R44-independent-review`, verdict **PASS WITH LIMITATIONS**. Both assigned fixes pass: §9.2 distinguishes ordinary F4 grant from deferred P-36 closure without changing GRANT; §7.0 excludes F1R/F3R from the active writer inventory and preserves dedicated excluded rows.
+- R44-R01 (MEDIUM, inherited from R43): §7.9 still presents P-36's generic terminal-replay behavior as a numbered F4 check-order step and `REPLACEMENT_TARGET_LOST` as an allow-listed F4 reason. §1a and §9.2 say generic terminal replay is NOT DECIDED and target-loss closure is deferred; §8 and §8.1 label the replacement closure deferred, but §7.9 itself does not. R44 §14g incorrectly classifies §7.9 as current/consistent.
+- Opened R45 for documentation-only clarification of §7.9. Preserve ordinary F4 transitions/grant; mark replacement-specific reason/closure deferred; mark generic terminal replay NOT DECIDED. Do not select an alternative behavior or change any function, grant, schema or Owner decision.
+- Historical §14c/§14d grouping remains as disclosed in R44 §0; it is not rewritten. No SQL, DB, Lab, tests, runtime, guarded data, external retrieval or Production activity occurred.
+- Next action: Claude publishes append-only R45 draft and Channel B report; ChatGPT independently reviews the exact diff.
