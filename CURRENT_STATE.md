@@ -942,3 +942,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Claude is assigned a complete append-only R46 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
 - Documentation only; no SQL, DB, tests, Lab, runtime, guarded data, external retrieval or Production activity. No F4 implementation is authorized; Owner decision remains required before defining terminal-repeat behavior.
 - Next action: Claude completes R46; ChatGPT independently reviews the exact diff and every current F4 reference.
+
+## 20BG. R46 independent review completed; F4 terminal-repeat Owner decision remains open (2026-12-25)
+
+- Independently fetched R46 task branch deliverables and verified commit `b250c7b05a83162048091cd50c04fbf512e5ec96`, based on actual execution-start HEAD `f72dabfbab35b9654be33a8aaace8ee6e002478c`.
+- GitHub compare from the exact start HEAD verified exactly two added files and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- R46 independent review published on `review/V3-RESEARCH-ARCH-001-R46-independent-review`, verdict **PASS WITH LIMITATIONS**. §7.9 step (4) no longer decides the terminal-repeat outcome; notes (d) and (e) preserve the P-36 historical reason predicate without a new reason-mismatch policy and require Owner decision before F4 implementation.
+- Full R45/R46 draft comparison verified the bounded documentation-only changes. All six `GRANT EXECUTE` statements are byte-for-byte identical. P-36 target-loss closure remains deferred/inactive. §14i corrects the R45 consistency claim and classifies current, excluded and historical references; §14h is preserved.
+- Owner reports post-report privacy scans, staged-diff check and pre-commit hook passed. These local checks were not independently rerun. No SQL, DB, Lab, runtime, tests, guarded data, external retrieval, deployment or Production activity occurred.
+- R46 is complete as a documentation correction. The next blocker is an Owner decision on the terminal-repeat result and whether recorded-reason equality affects it. General F4 rejection policy and an ordinary F4 reason allow-list remain separate undecided matters. No implementation is authorized by this review.
+- Next action: Owner decides the terminal-repeat semantics before any F4 implementation task is opened.
