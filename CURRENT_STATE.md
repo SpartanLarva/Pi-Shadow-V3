@@ -952,3 +952,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Owner reports post-report privacy scans, staged-diff check and pre-commit hook passed. These local checks were not independently rerun. No SQL, DB, Lab, runtime, tests, guarded data, external retrieval, deployment or Production activity occurred.
 - R46 is complete as a documentation correction. The next blocker is an Owner decision on the terminal-repeat result and whether recorded-reason equality affects it. General F4 rejection policy and an ordinary F4 reason allow-list remain separate undecided matters. No implementation is authorized by this review.
 - Next action: Owner decides the terminal-repeat semantics before any F4 implementation task is opened.
+
+## 20BH. Owner decision DL-045 — F4 terminal-repeat is idempotent (2026-12-25)
+
+- Owner accepted the first recommendation for F4 terminal-repeat semantics. Decision recorded as DL-045 in `DECISION_LOG.md`.
+- After normal F4 fence/authority checks, an attempt already in the requested terminal state with exactly the same recorded/requested reason is treated as a successful idempotent replay. It creates no additional state/history event and changes neither state nor reason.
+- If the terminal state matches but the reason differs, reject as a reason mismatch without mutation. If the requested terminal state differs from the already-terminal state, reject as an illegal transition.
+- The semantic success is decided; the exact API status token/name is intentionally not prescribed. General F4 rejection taxonomy and any ordinary F4 reason allow-list remain separate and undecided (NEXT_ACTIONS item 89).
+- P-36 replacement-target-loss closure remains deferred/inactive under DL-044. No SQL, DDL, database, Lab, runtime, test, grant, deployment or Production authorization is implied.
+- NEXT_ACTIONS item 88 is DONE; item 89 tracks only the remaining general F4 rejection/ordinary reason-policy question.
+- Next action: resolve item 89 before assigning any F4 implementation work that depends on those boundaries.
