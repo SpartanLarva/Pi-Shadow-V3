@@ -923,3 +923,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Claude is assigned a complete append-only R45 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
 - No SQL, DB, tests, Lab, runtime, guarded data, external retrieval or Production activity is authorized. `main` and `development/v3-build` remain untouched.
 - Next action: Claude completes R45; ChatGPT independently reviews the exact diff and current F4 references.
+
+## 20BE. R45 independent review and R46 terminal-repeat clarification opened (2026-12-25)
+
+- Independently fetched R45 branch and verified commit `de496e935cdc9b17e3f3d6109694cd4b8cd6d46d`, based on actual execution-start HEAD `13d98f5b30b77fa6352935543fa75d02e984811c`.
+- GitHub compare verified exactly two added deliverables and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+- Independent review published on `review/V3-RESEARCH-ARCH-001-R45-independent-review`, verdict **FAIL — REVISION REQUIRED**. R45 correctly marks step (3) terminal replay NOT DECIDED and P-36 `REPLACEMENT_TARGET_LOST` deferred/inactive. Ordinary F4 transitions and all `GRANT EXECUTE` lines are unchanged; R37–R44 are untouched.
+- R45-R01 (MEDIUM): §7.9 step (4) still returns `REJECTED_ILLEGAL_EDGE` when the edge is disallowed and terminal states have no outgoing edge. If step (3) is not adopted, an exact repeat call (same terminal state and recorded reason) falls through to step (4), implicitly choosing rejection. This conflicts with R45's statement that this repeat-call outcome and rejection behavior are NOT DECIDED.
+- R46 opened for documentation-only clarification: preserve ordinary non-terminal edge validation, explicitly leave the terminal-repeat branch unresolved while step (3) remains NOT DECIDED, and do not select `ALREADY_TRANSITIONED`, `REJECTED_ILLEGAL_EDGE` or another result for that case. Owner decision remains required before F4 implementation. No behavior, grant, algorithm, schema or accepted decision is changed.
+- No SQL, DB, Lab, runtime, tests, guarded data, external retrieval, deployment or Production activity occurred.
+- Next action: Claude publishes append-only R46 draft and Channel B report; ChatGPT independently reviews the exact diff and the complete F4 wording.
