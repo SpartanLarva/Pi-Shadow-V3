@@ -886,7 +886,7 @@ A documentation update briefly included the exact Owner-provided local Windows a
 
 ## 20BA. R43 independent review and R44 clarification opened (2026-12-25)
 
-- Independently fetched R43 task branch and verified commit `d8c5244551b6e26a359501ff5707760449e66db9`, based on actual execution-start HEAD `f908f3cfde2220612b8ce92a8baa0e080694912b).
+- Independently fetched R43 task branch and verified commit `d8c5244551b6e26a359501ff5707760449e66db9`, based on actual execution-start HEAD `f908f3cfde2220612b8ce92a8baa0e080694912b`.
 - GitHub compare verified exactly two added deliverables and no existing-file modifications. `main` remains `44d82124b77f7e29da50e5b936c2f664dfe47c6e`; `development/v3-build` remains `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
 - Independent review published on `review/V3-RESEARCH-ARCH-001-R43-independent-review`, verdict **PASS WITH LIMITATIONS**. The substantive DL-044 alignment passes: ordinary R20 §4.1 reuse and P-29 conflict hold are preserved; replacement/supersession and automatic stalled-attempt takeover are excluded; no override/recovery mechanism is invented; P-33/P-36 deferred, P-35 inactive and P-37 proposal-only.
 - R43-R01 (MEDIUM): §9.2 still says granted `rss.transition_artifact_attempt` is the closure path of §7.8b without qualifying that this replacement-specific P-36 closure is deferred/inactive. F4 remains granted for ordinary transitions; clarify only the comment, do not remove the grant.
@@ -895,3 +895,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Opened R44 on `task/V3-RESEARCH-ARCH-001-R44-f4-p36-summary-clarification` for exactly the two documentary clarifications. No algorithm, schema, grant, generic F4 replay rule or policy decision may change.
 - No SQL parsing/execution, database, Lab, runtime, guarded data, external retrieval or Production activity was performed or authorized.
 - Next action: Claude publishes the append-only R44 correction and Channel B report; ChatGPT independently reviews the exact diff.
+
+## 20BB. R44 F4/P-36 summary clarification task published (2026-12-25)
+
+- R44 task published on `task/V3-RESEARCH-ARCH-001-R44-f4-p36-summary-clarification`, based on review-branch HEAD `c0991bae88cd8bbb6721283128a2ea1c15eb48d0`.
+- Scope is limited to R43-R01 and R43-R02: distinguish ordinary F4 grant from deferred P-36 `REPLACEMENT_TARGET_LOST` closure in §9.2, and remove/annotate F1R/F3R in the aggregate §7.0 writer inventory.
+- The ordinary F4 grant remains; no grant, function, algorithm, schema, lock, transaction, state edge, policy or Owner decision may change. The generic F4 terminal-replay question remains open.
+- Claude is assigned a complete append-only R44 draft and Channel B report. Exactly two deliverable files are expected relative to the actual execution-start HEAD.
+- No SQL, database, tests, Lab, runtime, guarded data, external retrieval or Production activity is authorized. `main` and `development/v3-build` remain untouched.
+- Next action: Claude completes R44; ChatGPT independently reviews the exact diff and both corrected summaries.
