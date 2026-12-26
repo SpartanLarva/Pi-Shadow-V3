@@ -5,7 +5,8 @@
 **Issued by:** ChatGPT (within the Owner-approved scope of DL-044–DL-046)  
 **Priority:** P0  
 **Task branch:** `task/V3-RESEARCH-ARCH-001-R47-C1-f4-policy-corrections`  
-**Execution-start HEAD:** `83a4871db90079f4591270a23dcd67f8b5f7d4e6`  
+**Task-branch creation base:** `83a4871db90079f4591270a23dcd67f8b5f7d4e6`  
+**Claude execution-start HEAD:** read the current task-branch HEAD immediately before beginning work and report that exact SHA; use it as the compare base for the exactly-two-deliverable acceptance check.  
 **Reviewed R47 task commit:** `eb78d7ed2563d9dad7797ba5ca995251cdc3d6fa`  
 **Independent review:** `reviews/V3-RESEARCH-ARCH-001-R47-INDEPENDENT-REVIEW.md` on `review/V3-RESEARCH-ARCH-001-R47-independent-review`, commit `83a4871db90079f4591270a23dcd67f8b5f7d4e6`
 
@@ -23,7 +24,7 @@ Read and apply:
 - R46 source draft and the specific R16/R18/R20 contract passages already cited by R47.
 - `CLAUDE.md` and `handoffs/templates/REPORT_TEMPLATE.md`.
 
-The execution-start HEAD for this correction task is exactly `83a4871db90079f4591270a23dcd67f8b5f7d4e6`. Before writing, verify that the task branch still points to this SHA. Stop and report if it differs; do not reset or overwrite concurrent work.
+Before writing, read the current remote HEAD of the task branch and report it as the actual execution-start SHA. The branch includes the task setup and state-tracking commits made after its creation base above. Use the actual execution-start SHA—not the task-branch creation base—as the compare base for the two deliverables. If the branch changes concurrently after execution begins, stop and report; do not reset or overwrite concurrent work.
 
 ## Scope
 
