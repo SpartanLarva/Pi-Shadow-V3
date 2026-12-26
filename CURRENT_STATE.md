@@ -1051,3 +1051,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - This does not change the F4 edge set, closing reason values/pairing (DL-047), result taxonomy (DL-048), replay-first order (DL-049), CONFLICT_HOLD behavior (DL-050), enforcement location (DL-051), F5 internal `CONFLICT_HOLD_OPENED`, grants or authority/fence checks. P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive.
 - The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** until updated to incorporate all six decisions and independently reviewed. No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
 - Next action: prepare the bounded documentation-only successor task to incorporate DL-047–DL-052 into the R47-C1 draft and report, then independently review the exact result. Do not open F4 implementation work without separate authorization.
+
+
+## 20BR. R47-C2 Owner-decision incorporation task issued (2026-12-26)
+
+- Owner accepted O-7 variant A and DL-052 was recorded; all six Owner choices O-1/O-2/O-3/O-5/O-6/O-7 are now accepted as DL-047–DL-052. NEXT_ACTIONS item 92 is DONE.
+- Created documentation-only task V3-RESEARCH-ARCH-001-R47-C2 on `task/V3-RESEARCH-ARCH-001-R47-C2-owner-decisions`, based on R47-C1 tracking branch HEAD `66886600f5cbbd6b8ef1330ed04fc3a693f19bfb`. Channel A task file: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R47-C2_2026-12-26_incorporate-owner-f4-decisions.md`, commit `8e9c1f503f12942c154183bf9c35018415907607`.
+- NEXT_ACTIONS item 93 tracks the task. Claude must read the actual remote task-branch HEAD immediately before work and use it as the execution-start HEAD; the later tracking commit is not presumed to be that execution-start HEAD.
+- Scope: create a complete append-only successor draft and a new Channel B report incorporating DL-047–DL-052, reconcile current normative text and cross-references, and independently review the result. Exactly two deliverable files are expected relative to the execution-start HEAD.
+- R47-C1 remains the accepted review baseline **PASS WITH LIMITATIONS**; its limitations remain in force. The new successor remains a proposal and must remain **PROPOSED — NOT APPROVED**. No SQL/DDL, implementation, database/Lab/runtime access, tests, guarded-data access, deployment or Production action is authorized.
+- Next action: Claude executes R47-C2 within the task's documentation-only restrictions; ChatGPT independently reviews the exact two-file result before treating the policy draft as internally reconciled.
