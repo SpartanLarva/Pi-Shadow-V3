@@ -51,6 +51,17 @@ The draft and report assert that repository searches across Python, SQL, shell a
 
 **Recommended correction:** Add a compact, reproducible search record (exact terms and search method; included path/file classes; exclusions; result count or explicit no-match result). Do not manufacture callsites or claim that a design-only reference is executable evidence. This does not require adding a new process or ledger.
 
+
+### R47-R04 — Final-check evidence in Channel B report is stale/incomplete
+
+**Severity:** MINOR — report correction required for evidence completeness.
+
+**Location:** Channel B report, “Tests and their actual results”.
+
+The report records the privacy scan of the R47 draft as PASS, but says the privacy scan of the report, staged diff, exactly-two-path check and pre-commit hook were “NOT YET RUN when this report was written.” The Owner's accompanying status message says the pre-commit hook subsequently passed without bypass and that privacy checks were clean. That later status is not reflected in the committed report, and no check output or post-report evidence is included in the repository record available for this review.
+
+**Required correction:** If these checks were run after the report was written, update the report with the actual results and evidence/commit context; if not, retain NOT RUN and do not treat the later summary as a recorded test result. Do not rerun checks merely to recreate already-existing evidence.
+
 ## 3. Checks that passed
 
 1. **Commit boundary:** comparison from Start HEAD `b24ed978250a2782cf0da50bc38d556e3a43313f` to R47 commit `eb78d7ed2563d9dad7797ba5ca995251cdc3d6fa` reports exactly one commit ahead, zero behind, and exactly two added files:
