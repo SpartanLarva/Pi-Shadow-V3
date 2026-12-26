@@ -1020,3 +1020,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-044–DL-048 remain unchanged; P-36 REPLACEMENT_TARGET_LOST remains deferred/inactive. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
 - No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
 - Next action: continue the bounded Owner decision sequence with O-5.
+
+
+## 20BO. Owner decision DL-050 — reject CREATED→RUNNING during CONFLICT_HOLD (2026-12-26)
+
+- Owner accepted O-5 variant A: ordinary F4 `CREATED→RUNNING` is rejected while the associated slot is in `CONFLICT_HOLD`, using the proposed `REJECTED_CONFLICT_HOLD` result (R8), with no write.
+- Closing transitions `CREATED/RUNNING→FAILED/ABORTED` remain permitted during the hold so an existing attempt is not stranded. Hold release remains subject to the existing audited F6 procedure.
+- Recorded as DL-050 in `DECISION_LOG.md`; NEXT_ACTIONS item 92 now marks O-5 resolved. O-6 and O-7 remain Owner-reserved/open.
+- DL-044–DL-049 remain unchanged; ordinary F4 edge set, reason vocabulary, grants and authority/fence checks are unchanged. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
+- No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
+- Next action: continue the bounded Owner decision sequence with O-6.
