@@ -1030,3 +1030,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-044–DL-049 remain unchanged; ordinary F4 edge set, reason vocabulary, grants and authority/fence checks are unchanged. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
 - No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
 - Next action: continue the bounded Owner decision sequence with O-6.
+
+
+## 20BP. Owner decision DL-051 — function-internal F4 allow-list enforcement (2026-12-26)
+
+- Owner accepted O-6 variant 1: enforce the ordinary initial-profile F4 caller-supplied reason allow-list inside F4 itself. No reference table or storage-level CHECK constraint is introduced at this stage.
+- Rationale: no implemented F4 callers or additional writers were identified in the repository evidence; function-local validation is the smallest justified mechanism and leaves F5's separate internal CONFLICT_HOLD_OPENED write unaffected.
+- This decides enforcement location only. The caller allow-list values/pairing, stored-set distinction (F5's internal reason included; deferred P-36 REPLACEMENT_TARGET_LOST excluded), result taxonomy, replay order, hold behavior, F4 edges, grants and authority/fence checks remain governed by their existing decisions.
+- Recorded as DL-051 in DECISION_LOG.md; NEXT_ACTIONS item 92 now marks O-6 resolved. O-7 remains Owner-reserved/open.
+- A future reference table or storage-level constraint requires separate evidence and decision. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
+- No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
+- Next action: decide O-7.
