@@ -1085,3 +1085,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - NEXT_ACTIONS update commit: `cac07df4677b42eca07e82a720177b4599818d2e`. The R1 task branch is based on F1 commit; Claude must read its actual remote HEAD immediately before work and use it as execution-start HEAD.
 - The F1 draft remains **PROPOSED — NOT APPROVED; NOT EXECUTED**. No SQL/DDL, implementation, database/Lab/runtime access, tests, guarded-data, deployment or Production action is authorized.
 - Next action: Claude completes the report-only R1 task; ChatGPT independently reviews the new Channel B report. Do not start F4 implementation.
+
+
+## 20BU. R47-C2-F1-R1 independent review — report command-evidence qualification required (2026-12-26)
+
+- Independently verified R1 commit `9752fac0dd81ec748fd234046c809fc51f1007cc` on `task/V3-RESEARCH-ARCH-001-R47-C2-F1-R1-report-evidence-correction`. Exact parent is `65280c1459992f141bd79e6c386a9d6074c9a17a`; GitHub compare reports one commit ahead, zero behind, exactly one added Channel B report and no modifications/deletions.
+- R1 report correctly reconciles F1 commit/parent/two paths, distinguishes the F1 review file from the earlier R47-C2 review lookup, states that the quiet fetch with filtered errors cannot establish remote absence, and does not claim a hook pass. Class B carefully states what was actually reviewed; the report preserves the F1 policy draft and all no-implementation boundaries.
+- Independent review published at `review/V3-RESEARCH-ARCH-001-R47-C2-F1-R1-independent-review`, commit `4a580b074699e1d81be09cddd821b0ce13c6dee5`, verdict **FAIL — CORRECTION REQUIRED**, limited to R47-C2-F1-R1-R01. The Class A table calls command strings exact/copied, but uses ellipses, omitted compound-command portions, shortened paths, `<SCRATCH>`, a placeholder grep-pattern list, and abbreviated messages/refs/output. The report must relabel these as sanitized/abbreviated representations and explicitly say full literal commands/raw output are unavailable; missing text must not be reconstructed.
+- NEXT_ACTIONS item 95 now records R1 DONE WITH DEVIATIONS; item 96 tracks the bounded report-only correction R47-C2-F1-R1-C1. Channel A task file: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R47-C2-F1-R1-C1_2026-12-26_qualify-command-evidence.md`, commit `37b2cbf240aa8058f716b445a1adaf3b6d6fcc7c`, on `task/V3-RESEARCH-ARCH-001-R47-C2-F1-R1-C1-command-evidence-qualification`.
+- NEXT_ACTIONS update commit: `bc4a209b1c1189497cb75e6bc74d4955bbc66d78`. Claude must read the actual remote task-branch HEAD immediately before work and use it as execution-start HEAD.
+- The F1 draft remains **PROPOSED — NOT APPROVED; NOT EXECUTED**. No SQL/DDL, implementation, database/Lab/runtime access, tests, guarded-data, deployment or Production action is authorized.
+- Next action: Claude completes the report-only C1 task; ChatGPT independently reviews the new Channel B report. Do not start F4 implementation.
