@@ -1041,3 +1041,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - A future reference table or storage-level constraint requires separate evidence and decision. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
 - No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
 - Next action: decide O-7.
+
+
+## 20BQ. Owner decision DL-052 — O-7 NULL-only reason on CREATED→RUNNING (2026-12-26)
+
+- Owner accepted O-7 variant A: ordinary initial-profile F4 `CREATED→RUNNING` requires `p_reason IS NULL`. A non-NULL `p_reason` is rejected as `REJECTED_REASON_NOT_ALLOWED` (R7), with no mutation.
+- Rationale: this non-closing edge records no reason; rejecting unexpected input exposes caller mistakes instead of silently ignoring the supplied value.
+- Recorded as DL-052 in `DECISION_LOG.md`. NEXT_ACTIONS item 92 is now DONE: all six Owner choices O-1/O-2/O-3/O-5/O-6/O-7 are resolved as DL-047–DL-052.
+- This does not change the F4 edge set, closing reason values/pairing (DL-047), result taxonomy (DL-048), replay-first order (DL-049), CONFLICT_HOLD behavior (DL-050), enforcement location (DL-051), F5 internal `CONFLICT_HOLD_OPENED`, grants or authority/fence checks. P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive.
+- The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** until updated to incorporate all six decisions and independently reviewed. No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
+- Next action: prepare the bounded documentation-only successor task to incorporate DL-047–DL-052 into the R47-C1 draft and report, then independently review the exact result. Do not open F4 implementation work without separate authorization.
