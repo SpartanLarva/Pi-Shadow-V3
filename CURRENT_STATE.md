@@ -1000,3 +1000,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-044–DL-046, DL-045 terminal-repeat semantics, ordinary F4 state edges, grants and authority/fence checks remain unchanged. F5's internal `CONFLICT_HOLD_OPENED` remains distinct from caller-supplied ordinary F4 reasons; P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive and excluded.
 - This decision does not authorize SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action. The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** pending the remaining Owner choices.
 - Next action: continue the bounded Owner decision sequence with O-2; do not open implementation work until the required choices and separate authorization are in place.
+
+## 20BM. Owner decision DL-048 — O-2 F4 result vocabulary accepted (2026-12-26)
+
+- Owner accepted the nine-token ordinary initial-profile F4 result vocabulary: `REJECTED_RESTORE_BARRIER`, `REJECTED_NO_SUCH_ATTEMPT`, `STALE_FENCE`, `REPLAYED_TERMINAL_STATE`, `REJECTED_REASON_MISMATCH`, `REJECTED_ILLEGAL_EDGE`, `REJECTED_REASON_NOT_ALLOWED`, `REJECTED_CONFLICT_HOLD`, and `TRANSITION_APPLIED` (R1–R9 respectively).
+- The taxonomy deliberately distinguishes successful replay of an already-recorded terminal state (R4, no new state/history event under DL-045) from a newly applied transition (R9).
+- Recorded as DL-048 in `DECISION_LOG.md`. Updated NEXT_ACTIONS item 92: O-1 and O-2 are resolved; O-3, O-5, O-6 and O-7 remain Owner-reserved and open.
+- DL-044–DL-047, ordinary F4 edges, grants and authority/fence checks remain unchanged. F5's internal `CONFLICT_HOLD_OPENED` remains distinct; P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive.
+- No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized. The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** pending the remaining Owner choices.
+- Next action: continue the bounded Owner decision sequence with O-3; no implementation work until the remaining required choices and separate authorization are in place.
