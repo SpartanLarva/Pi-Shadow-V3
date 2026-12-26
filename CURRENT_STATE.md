@@ -962,3 +962,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - P-36 replacement-target-loss closure remains deferred/inactive under DL-044. No SQL, DDL, database, Lab, runtime, test, grant, deployment or Production authorization is implied.
 - NEXT_ACTIONS item 88 is DONE; item 89 tracks only the remaining general F4 rejection/ordinary reason-policy question.
 - Next action: resolve item 89 before assigning any F4 implementation work that depends on those boundaries.
+## 20BI. Owner decision DL-046 — ordinary F4 rejection and reason policy required (2026-12-26)
+
+- Owner accepted both requirements for ordinary initial-profile F4: an explicit general rejection taxonomy and a bounded allow-list of permitted ordinary F4 reason codes. Recorded as DL-046 in DECISION_LOG.md.
+- This decides the requirement for both policy elements, not their exact vocabularies. R47 must derive proposed rejection outcomes and reason values from existing contracts and source-traced producers, callers and consumers; any unresolved Owner-reserved choice must remain explicit.
+- Keep caller-supplied ordinary F4 reasons distinct from internal F5's CONFLICT_HOLD_OPENED attempt-transition write. Do not include P-36 REPLACEMENT_TARGET_LOST in the ordinary F4 allow-list; P-36 remains deferred/inactive under DL-044.
+- DL-045 terminal-repeat semantics, ordinary F4 edges, grants and authority/fence checks remain unchanged.
+- NEXT_ACTIONS item 89 is DONE; item 90 opens R47 for the bounded source-traced contract proposal and independent review.
+- No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized by DL-046.
