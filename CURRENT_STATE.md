@@ -1009,3 +1009,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-044–DL-047, ordinary F4 edges, grants and authority/fence checks remain unchanged. F5's internal `CONFLICT_HOLD_OPENED` remains distinct; P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive.
 - No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized. The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** pending the remaining Owner choices.
 - Next action: continue the bounded Owner decision sequence with O-3; no implementation work until the remaining required choices and separate authorization are in place.
+
+
+## 20BN. Owner decision DL-049 — O-3 terminal replay precedes reason validation (2026-12-26)
+
+- Owner accepted replay-first ordering for ordinary initial-profile F4: after normal fence/authority checks, evaluate the DL-045 exact terminal-state + exact recorded-reason replay predicate before ordinary caller-supplied reason allow-list validation.
+- An exact replay succeeds without mutation, including a SUCCEEDED replay with NULL reason and a replay whose exact recorded reason is an internal F5 value such as CONFLICT_HOLD_OPENED. This does not make that internal reason valid for a new ordinary caller-supplied transition.
+- Non-replay requests continue to ordinary reason validation. The allow-list itself, F4 edges, grants and authority/fence checks are unchanged.
+- Recorded as DL-049 in DECISION_LOG.md; NEXT_ACTIONS item 92 now marks O-3 resolved. O-5, O-6 and O-7 remain Owner-reserved/open.
+- DL-044–DL-048 remain unchanged; P-36 REPLACEMENT_TARGET_LOST remains deferred/inactive. The corrected R47-C1 draft remains PROPOSED — NOT APPROVED.
+- No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized.
+- Next action: continue the bounded Owner decision sequence with O-5.
