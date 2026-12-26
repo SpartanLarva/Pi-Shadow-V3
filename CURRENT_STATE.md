@@ -970,3 +970,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-045 terminal-repeat semantics, ordinary F4 edges, grants and authority/fence checks remain unchanged.
 - NEXT_ACTIONS item 89 is DONE; item 90 opens R47 for the bounded source-traced contract proposal and independent review.
 - No SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action is authorized by DL-046.
+
+
+## 20BJ. R47 independent review failed; bounded R47-C1 correction opened (2026-12-26)
+
+- Independently reviewed R47 commit `eb78d7ed2563d9dad7797ba5ca995251cdc3d6fa`, based on execution-start HEAD `b24ed978250a2782cf0da50bc38d556e3a43313f`. GitHub compare confirmed exactly two new R47 deliverables and no other paths.
+- R47 independent review records **FAIL — CORRECTION REQUIRED** on `review/V3-RESEARCH-ARCH-001-R47-independent-review`, latest review commit `83a4871db90079f4591270a23dcd67f8b5f7d4e6`. Findings: (R47-R01) the draft narrows DL-045 terminal replay by excluding `SUCCEEDED`; (R47-R02) D-2 does not provide a feasible lookup/lock order because F4 receives an attempt ID but says to lock the slot before locating the attempt; (R47-R03) source-search evidence is not reproducible from the report; (R47-R04) the report's check status is incomplete relative to the Owner's later status statement and lacks preserved outputs.
+- Opened bounded documentation/evidence correction task R47-C1 on `task/V3-RESEARCH-ARCH-001-R47-C1-f4-policy-corrections`, based on review HEAD `83a4871db90079f4591270a23dcd67f8b5f7d4e6`. Task setup commit `bc317a61000fbab194e315cb52b63caf2429be78` contains the Channel A task file. It requires a complete append-only corrected draft and Channel B report, exactly two deliverables relative to its execution-start HEAD.
+- R47-C1 must preserve DL-044–DL-046, apply DL-045's exact state+reason replay rule to all terminal states without adding F4 success write edges, specify a safe slot/attempt lookup-lock-re-read sequence grounded in existing immutability and lock-order contracts, make source-search evidence reproducible, and accurately qualify any post-report checks. Original R47/R46 files and decisions remain unchanged.
+- No SQL/DDL, implementation, database, Lab, runtime, tests, guarded-data access, external retrieval, deployment or Production activity occurred or is authorized by this correction task. `main` and `development/v3-build` were not targeted.
+- Next action: Claude executes R47-C1 on its task branch; ChatGPT independently reviews the exact two-file result before any Owner decision on the proposed vocabulary or any implementation task.
