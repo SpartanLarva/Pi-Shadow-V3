@@ -991,3 +991,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - DL-044, DL-045 and DL-046 remain unchanged. The corrected draft remains **PROPOSED — NOT APPROVED**. No SQL/DDL, implementation, database, Lab, runtime, tests, guarded-data access, external retrieval, deployment or Production activity was performed or authorized.
 - NEXT_ACTIONS items 90 and 91 now record the historical R47 failure and R47-C1 independent-review result. Item 92 tracks the six remaining Owner choices; no choice is inferred.
 - Next action: present the bounded O-1/O-2/O-3/O-5/O-6/O-7 decision package to the Owner before any F4 implementation task.
+
+## 20BL. Owner decision DL-047 — O-1 minimal paired F4 reason vocabulary accepted (2026-12-26)
+
+- Owner accepted O-1 variant A: ordinary F4 `FAILED` accepts only `EXECUTION_FAILED`; ordinary F4 `ABORTED` accepts only `EXECUTION_ABORTED`; neither closing state accepts NULL. The non-closing `CREATED → RUNNING` transition carries no reason.
+- Finer-grained reason codes are not part of this decision; they may be proposed later only with an identified producer/consumer need and a separate Owner decision. The paired values prevent the recorded reason from contradicting the terminal outcome without inventing unsupported diagnostic categories.
+- Recorded as DL-047 in `DECISION_LOG.md`. Updated NEXT_ACTIONS item 92: O-1 is resolved; O-2, O-3, O-5, O-6 and O-7 remain Owner-reserved and open.
+- DL-044–DL-046, DL-045 terminal-repeat semantics, ordinary F4 state edges, grants and authority/fence checks remain unchanged. F5's internal `CONFLICT_HOLD_OPENED` remains distinct from caller-supplied ordinary F4 reasons; P-36 `REPLACEMENT_TARGET_LOST` remains deferred/inactive and excluded.
+- This decision does not authorize SQL/DDL, implementation, database/Lab/runtime access, tests, deployment or Production action. The corrected R47-C1 draft remains **PROPOSED — NOT APPROVED** pending the remaining Owner choices.
+- Next action: continue the bounded Owner decision sequence with O-2; do not open implementation work until the required choices and separate authorization are in place.
