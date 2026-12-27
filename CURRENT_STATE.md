@@ -1209,3 +1209,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The overall draft status remains **PROPOSED design text — NOT an executable migration**; deployment remains NOT APPROVED. DL-053, F4 semantics, R48 SQL and any database/cluster grants were not changed. R51 remains installation-sequence evidence only; F4 was not invoked and its runtime behavior was not retested in R51.
 - R52 diff verification from its start HEAD shows two commits ahead, zero behind, with exactly one existing file modified and no other path changed. The first commit `7fb3a67ef4e4c9b4465be18eb58399f36d047d51` made the §7.4a evidence update; `2a32f32e37987f3ac13a826ca086af6f55fea13f` corrected Markdown escaping. The complete final diff was inspected for scope and content.
 - NEXT_ACTIONS item 104 is DONE. No Lab, SQL execution, database, rollout, deployment or Production action occurred in R52.
+
+
+## 20CH. Next-action priority pointer reconciled (2026-12-27)
+
+- Session recovery found that the opening "Recommended next highest-priority task" paragraph in `NEXT_ACTIONS.md` incorrectly described R36 D1/D2/D3 as still awaiting Owner review. Direct evidence in R36 §§13.7, 14.5, 15.5 and §16, plus DECISION_LOG entries DL-040, DL-041 and DL-042, confirms all three were OWNER-ACCEPTED on 2026-12-24. The earlier open wording is historical and superseded.
+- Corrected the priority pointer to the only explicitly OPEN row in the current task table: item 52, the four Owner-reserved V3-ACCESS-001 confirmation-access decisions (authoritative authorization source; trustworthy loader-call identity; legacy registration/no-id caller handling; loader-function to policy-source/role/purpose mapping and authoritative quote-lock/month sources).
+- This correction changes no access policy, architecture decision, registry, loader, guarded data or runtime. No guarded-data access or policy wiring is authorized by the pointer correction.
