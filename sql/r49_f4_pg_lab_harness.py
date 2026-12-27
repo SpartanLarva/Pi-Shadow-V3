@@ -265,6 +265,16 @@ def guards():
                     + "\nUPDATE rss.artifact_production_attempt SET is_current=false WHERE artifact_attempt_id='%s';\nCOMMIT;" % att5)
     check('G13', rc == 0 and snap(att5).startswith('1:~>CREATED:~,2:CREATED>RUNNING:~,3:RUNNING>FAILED:EXECUTION_FAILED|cur=false'),
           'valid history append + is_current true->false commits')
+    # D-checks: the deferred constraint triggers exist, are DEFERRABLE INITIALLY DEFERRED, and run cleanly on the rss_writer path.
+    trg = q("SELECT string_agg(tgname || ':' || tgdeferrable || ':' || tginitdeferred, ',' ORDER BY tgname) FROM pg_trigger "
+            "WHERE tgname IN ('attempt_hist_eq_current','attempt_current_eq_hist') AND NOT tgisinternal")
+    check('D01', trg == 'attempt_current_eq_hist:true:true,attempt_hist_eq_current:true:true', 'deferred triggers present: ' + trg)
+    for name, state, to, reason, exp_code in (('D02', 'CREATED', 'RUNNING', None, 'R9'), ('D03', 'RUNNING', 'FAILED', 'EXECUTION_FAILED', 'R9'),
+                                             ('D04', 'FAILED', 'FAILED', 'EXECUTION_FAILED', 'R4'), ('D05', 'RUNNING', 'SUCCEEDED', None, 'R6')):
+        att = seed(state, **({'reason': 'EXECUTION_FAILED'} if state == 'FAILED' else {}))
+        rc, out, err = psql('SET ROLE rss_writer;\nBEGIN;\n%s\nSET CONSTRAINTS ALL IMMEDIATE;\nCOMMIT;' % call_sql(att, 1, to, reason))
+        code = json.loads([l for l in out.splitlines() if l.startswith('{')][0])['result_code'] if out else None
+        check(name, rc == 0 and code == CODES[exp_code], 'SET CONSTRAINTS ALL IMMEDIATE after %s -> %s on rss_writer path: %s, rc=%s' % (state, to, code, rc))
     # R48-L05: D-2 has no explicit is_current reread. The deferred check makes "latest state in {CREATED,RUNNING} with is_current=false" uncommittable:
     rc, o, e = psql("BEGIN;\nSET LOCAL rss.writer_ctx = 'controlled';\nUPDATE rss.artifact_production_attempt SET is_current=false WHERE artifact_attempt_id='%s';\nCOMMIT;" % seed('CREATED'))
     check('L05', rc != 0, 'inconsistent (RUNNING/CREATED, is_current=false) state cannot be committed')
