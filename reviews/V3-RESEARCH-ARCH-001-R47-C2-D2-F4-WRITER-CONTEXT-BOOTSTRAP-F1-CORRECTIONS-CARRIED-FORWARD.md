@@ -1400,12 +1400,12 @@ All writers are `SECURITY DEFINER`, owned by `rss_owner`, `SET search_path = pg_
 
 ### 7.4a Writer-context bootstrap prerequisite (R49-D01; Owner decision DL-053; PROPOSED design text — NOT an executable migration)
 
-**1. Why it exists (observed in R49, not re-tested here).** Every writer carries `SET rss.writer_ctx = 'controlled'` in its function configuration (§7.4), and the R48 F4 source does so. In R49, on PostgreSQL 18.7 in a disposable cluster, loading that function as the non-superuser `rss_owner` failed with `permission denied to set parameter "rss.writer_ctx"` (R49 report §5, run 1). The same load succeeded after `GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;` had been executed by the bootstrap superuser (run 2); that was the only resolution path R49 exercised. The R47-C2 text never established this privilege. DL-053 accepts it as the resolution.
+**1. Why it exists (failure observed in R49; installation sequence verified in R51).** Every writer carries `SET rss.writer_ctx = 'controlled'` in its function configuration (§7.4), and the R48 F4 source does so. In R49, on PostgreSQL 18.7 in a disposable cluster, loading that function as the non-superuser `rss_owner` failed with `permission denied to set parameter "rss.writer_ctx"` (R49 report §5, run 1). The same load succeeded after `GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;` had been executed by the bootstrap superuser (run 2). The R47-C2 text never established this privilege. DL-053 accepts it as the resolution. R51 subsequently verified the installation order on one newly initialized PostgreSQL 18.7 disposable Lab cluster using the unchanged R49 test fixtures: `rss_owner` existed as NOLOGIN/non-superuser before the exact grant; the bootstrap superuser executed the grant; and the unchanged R48 F4 function was then created with `rss_owner` as the effective role. R51 did not invoke F4 or retest its runtime behavior; see `handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R51-REPORT.md`.
 
 **2. The exact statement and who runs it.**
 
 ```sql
--- PROPOSED DRAFT — NOT EXECUTED — NOT APPROVED. Executed by the PostgreSQL bootstrap superuser.
+-- PROPOSED DESIGN TEXT — NOT AN EXECUTABLE MIGRATION; deployment remains NOT APPROVED. R51 executed this exact statement only on one disposable Lab cluster. Executor: PostgreSQL bootstrap superuser.
 GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;
 ```
 
@@ -1427,18 +1427,36 @@ Step 4 must not precede step 2 on the same cluster. A cluster that already carri
 
 **5. What the parameter and its ACL are, and are not.** `rss.writer_ctx` is not an authentication secret. A session can set a custom parameter of this kind for itself, and its value is not hidden from callers. The ACL above only allows the non-superuser `rss_owner` to persist the setting in a function's configuration. It does **not** authorize anyone to write data, and it does not replace the security boundary, which remains: (a) the functions are `SECURITY DEFINER` and owned by the `NOLOGIN` role `rss_owner` with a pinned `search_path`; (b) no application role holds table-level INSERT, UPDATE, DELETE or TRUNCATE (§9.2, last line; §9.1); (c) the guard triggers of §7.1 and §7.3. The guard functions' check for `'controlled'` (§7.1) is a defense against accidental or unprivileged writes by sessions that already have table privileges; it is not authentication. The fence F4 checks remains a staleness guard, not an authorization. As stated in §9.3, none of this protects against a superuser or a table owner.
 
-**6. Proposed read-only verification queries (PROPOSED — NOT RUN; no result is claimed).**
+**6. Read-only verification queries (executed under R51 on one disposable PostgreSQL 18.7 Lab cluster; not a production verification).**
 
-```sql
+The exact queries were executed after the grant and successful creation of the unchanged R48 F4 function as \`rss_owner\`:
+
+\`\`\`sql
 SELECT pg_catalog.has_parameter_privilege('rss_owner', 'rss.writer_ctx', 'SET');
--- expected: true after step 2
 SELECT parname, paracl FROM pg_catalog.pg_parameter_acl WHERE parname = 'rss.writer_ctx';
--- expected: one row whose ACL lists only rss_owner, with the SET privilege and no grant option, granted by the bootstrap superuser
-```
+\`\`\`
 
-No expected value is stated for `rss_writer` or `PUBLIC`: this draft does not establish what PostgreSQL reports for a role that has no entry in the ACL of a custom parameter, and the narrower check above (the catalog ACL itself) is the one proposed.
+**Observed R51 output — Query 1:**
 
-**7. Not covered.** Other resolution paths (superuser-created functions followed by an ownership change, or replacing the function-level setting) were not selected by DL-053 and are not specified here. Only PostgreSQL 18.7 and READ COMMITTED were exercised in R49. No real cluster, database or Lab action is authorized by this section.
+\`\`\`
+ has_parameter_privilege
+-------------------------
+ t
+(1 row)
+\`\`\`
+
+**Observed R51 output — Query 2:**
+
+\`\`\`
+    parname     |            paracl
+----------------+------------------------------
+ rss.writer_ctx | {bsu=sA/bsu,rss_owner=s/bsu}
+(1 row)
+\`\`\`
+
+In PostgreSQL ACL notation, \`s\` is the parameter \`SET\` privilege and \`A\` is \`ALTER SYSTEM\`. The row contains the bootstrap-superuser ACL entry \`bsu=sA/bsu\` and the intended owner-role entry \`rss_owner=s/bsu\`; the latter has SET without a grant-option marker and is granted by \`bsu\`. The bootstrap-superuser entry is not an additional grant to an application role. No PUBLIC or \`rss_writer\` entry appears in this returned row; R51 makes no further inference about either role's effective privileges. See the PostgreSQL 18 [privilege abbreviation reference](https://www.postgresql.org/docs/18/ddl-priv.html) and [pg_parameter_acl catalog](https://www.postgresql.org/docs/18/catalog-pg-parameter-acl.html).
+
+**7. Not covered.** R49 exercised the F4 behavior matrix and concurrency checks on PostgreSQL 18.7/READ COMMITTED using its test-only fixture. R51 separately verified only the DL-053 installation sequence on one newly initialized PostgreSQL 18.7 disposable cluster using those R49 fixtures; it did not invoke F4 or retest runtime behavior. Neither task verifies a production role layout or another PostgreSQL version. No real project cluster/database, schema rollout, deployment or Production action is authorized by this section.
 
 ### 7.5 F1 — `reserve_artifact_attempt` (CONTRACT ONLY — NOT IMPLEMENTED, IB-01)
 
