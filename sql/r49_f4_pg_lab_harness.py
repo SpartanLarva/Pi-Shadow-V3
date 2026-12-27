@@ -204,7 +204,7 @@ def check(name, ok, detail=''):
 
 def privileges():
     print('== ownership, definer, search_path, grants ==')
-    meta = q("SELECT p.proowner::regrole::text||'|'||p.prosecdef||'|'||coalesce(array_to_string(p.proconfig,';'),'')||'|'||p.provolatile "
+    meta = q("SELECT p.proowner::regrole::text||'|'||p.prosecdef||'|'||coalesce(array_to_string(p.proconfig,';'),'')||'|'||p.provolatile::text "
              "FROM pg_proc p WHERE p.oid = 'rss.transition_artifact_attempt(uuid,bigint,text,rss.reason_code)'::regprocedure")
     own, dfn, cfg, vol = meta.split('|')
     check('P01', own == 'rss_owner', 'proowner = ' + own)
