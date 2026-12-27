@@ -1429,32 +1429,32 @@ Step 4 must not precede step 2 on the same cluster. A cluster that already carri
 
 **6. Read-only verification queries (executed under R51 on one disposable PostgreSQL 18.7 Lab cluster; not a production verification).**
 
-The exact queries were executed after the grant and successful creation of the unchanged R48 F4 function as \`rss_owner\`:
+The exact queries were executed after the grant and successful creation of the unchanged R48 F4 function as `rss_owner`:
 
-\`\`\`sql
+```sql
 SELECT pg_catalog.has_parameter_privilege('rss_owner', 'rss.writer_ctx', 'SET');
 SELECT parname, paracl FROM pg_catalog.pg_parameter_acl WHERE parname = 'rss.writer_ctx';
-\`\`\`
+```
 
 **Observed R51 output — Query 1:**
 
-\`\`\`
+```
  has_parameter_privilege
 -------------------------
  t
 (1 row)
-\`\`\`
+```
 
 **Observed R51 output — Query 2:**
 
-\`\`\`
+```
     parname     |            paracl
 ----------------+------------------------------
  rss.writer_ctx | {bsu=sA/bsu,rss_owner=s/bsu}
 (1 row)
-\`\`\`
+```
 
-In PostgreSQL ACL notation, \`s\` is the parameter \`SET\` privilege and \`A\` is \`ALTER SYSTEM\`. The row contains the bootstrap-superuser ACL entry \`bsu=sA/bsu\` and the intended owner-role entry \`rss_owner=s/bsu\`; the latter has SET without a grant-option marker and is granted by \`bsu\`. The bootstrap-superuser entry is not an additional grant to an application role. No PUBLIC or \`rss_writer\` entry appears in this returned row; R51 makes no further inference about either role's effective privileges. See the PostgreSQL 18 [privilege abbreviation reference](https://www.postgresql.org/docs/18/ddl-priv.html) and [pg_parameter_acl catalog](https://www.postgresql.org/docs/18/catalog-pg-parameter-acl.html).
+In PostgreSQL ACL notation, `s` is the parameter `SET` privilege and `A` is `ALTER SYSTEM`. The row contains the bootstrap-superuser ACL entry `bsu=sA/bsu` and the intended owner-role entry `rss_owner=s/bsu`; the latter has SET without a grant-option marker and is granted by `bsu`. The bootstrap-superuser entry is not an additional grant to an application role. No PUBLIC or `rss_writer` entry appears in this returned row; R51 makes no further inference about either role's effective privileges. See the PostgreSQL 18 [privilege abbreviation reference](https://www.postgresql.org/docs/18/ddl-priv.html) and [pg_parameter_acl catalog](https://www.postgresql.org/docs/18/catalog-pg-parameter-acl.html).
 
 **7. Not covered.** R49 exercised the F4 behavior matrix and concurrency checks on PostgreSQL 18.7/READ COMMITTED using its test-only fixture. R51 separately verified only the DL-053 installation sequence on one newly initialized PostgreSQL 18.7 disposable cluster using those R49 fixtures; it did not invoke F4 or retest runtime behavior. Neither task verifies a production role layout or another PostgreSQL version. No real project cluster/database, schema rollout, deployment or Production action is authorized by this section.
 
