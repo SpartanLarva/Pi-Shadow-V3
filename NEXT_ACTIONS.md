@@ -61,7 +61,9 @@ Prioritized, actionable tasks with status and dependencies. Priority P0 is highe
 
 ## Recommended next highest-priority task
 
-The next active work is Owner review of R36's three reserved schema decisions (D1 ATTEMPT relationship/cardinality and adjacent parent rules; D2 journal event envelope/schema; D3 journal-ahead-of-head recovery policy). No DDL, journal writer, adapter or database implementation is authorized until these decisions are resolved and a later DDL-specific review is completed.
+The next active work is Owner review of the four unresolved V3-ACCESS-001 confirmation-access decisions in item 52: (1) authoritative authorization source; (2) trustworthy loader-call identity; (3) treatment of legacy registrations and protocol callers that pass no id; and (4) loader-function to policy-source/role/purpose mapping, including one authoritative source for quote-lock and month definitions. No policy wiring or fresh guarded-data read is authorized until these choices are resolved and a separate design/implementation review is completed.
+
+**R36 status correction:** D1, D2 and D3 are already OWNER-ACCEPTED as DL-040, DL-041 and DL-042. R36 §16 explicitly reconciles its earlier open-status text. Do not treat those three decisions as outstanding.
 
 ## Not scheduled
 
