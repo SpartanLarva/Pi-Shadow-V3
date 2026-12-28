@@ -1403,3 +1403,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - R55-C2-R1-C1 is SUPERSEDED BEFORE EXECUTION and must not be run; it was based on the withdrawn finding. Its task-only branch and Channel A artifact are preserved as history.
 - This is specification/contract approval only. No SQL, DB/Lab/runtime, implementation, operational-mechanism, rollout, deployment or Production work is authorized. Any future PostgreSQL behavioral verification requires separate explicit Owner authorization.
 - NEXT_ACTIONS item 112 now records DONE — OWNER-ACCEPTED (DL-060), PASS WITH LIMITATIONS; item 113 records SUPERSEDED BEFORE EXECUTION.
+
+
+## 20DB. R55-C2-R1-C2 explanatory drain erratum issued (2026-12-28)
+
+- Post-acceptance review found one internal explanatory inconsistency in accepted R55-C2-R1 §5(b): it says to drain every already-started **application-writer transaction**, while DL-059 and the accepted proposed replacements for §§6.6/8.1 require every already-started **writer transaction** to complete before opening the barrier. Admission stop and re-enable remain scoped to application writers.
+- This is a narrow explanatory-text consistency correction; it does not change DL-059, DL-060, the accepted R55-C2-R1 document/blob, or the normative §§6.6/8.1 replacement text. No mechanism, enforcement claim, non-F4 ordering or policy is selected.
+- Channel A: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R55-C2-R1-C2_2026-12-28_dl059-explanatory-drain-erratum.md`, commit `e9de6a46fa92825f6d1c63ebe442836a03e30372`.
+- Dedicated task branch: `task/V3-RESEARCH-ARCH-001-R55-C2-R1-C2-dl059-explanatory-drain-erratum`, created from the state-synchronized base `5cc5527789c14d9739a399cd73df8ebdd0c2118d`. Claude must verify the exact remote execution-start HEAD before beginning.
+- NEXT_ACTIONS item 114 is OPEN. Task scope: one append-only erratum plus one Channel B report. No SQL, tests, PostgreSQL, DB/Lab/runtime, sudo, deployment or Production activity.
+- State publication: Channel A task commit `e9de6a46fa92825f6d1c63ebe442836a03e30372`; NEXT_ACTIONS queue commit `cf124644bb868be13a4873dbcf82651d1fbc3a7e`. No main/development publication.
