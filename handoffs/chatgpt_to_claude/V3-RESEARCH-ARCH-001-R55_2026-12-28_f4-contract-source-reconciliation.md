@@ -5,7 +5,7 @@
 **Issued by:** ChatGPT  
 **Priority:** P0  
 **Execution branch:** task/V3-RESEARCH-ARCH-001-R55-f4-contract-source-reconciliation  
-**Base / execution-start HEAD:** to be resolved from the R54 task branch immediately before execution.
+**Base / execution-start HEAD:** `be8d60f1a9a73f224c10b49676268ae186d7a87f` (R55 task branch was created from this exact R54 reviewed task-branch HEAD).
 
 ## Objective
 
