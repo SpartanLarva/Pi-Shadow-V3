@@ -1233,3 +1233,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - NEXT_ACTIONS item 52 remains IN PROGRESS. Two Owner decisions remain open: (3) treatment of legacy registrations and protocol callers that pass no hypothesis id; and (4) loader-function to policy-source/role/purpose mapping, including authoritative quote-lock/month definitions.
 - DL-055 selects an architecture direction only. It does not specify or authorize a concrete broker implementation, API, service topology, launch mechanism, PID-lifetime/race protocol, loader wiring, registry changes, guarded-data reads, Lab/database/runtime activity, or Production action.
 - No code, tests, registry contents, guarded data, runtime or Production state were changed or accessed.
+
+
+## 20CK. Owner accepts legacy-evidence-only and no-ID unguarded-only policy (DL-056) (2026-12-28)
+
+- The Owner accepted the treatment of legacy hypothesis registrations as unchanged historical evidence only: they are never permission, are not automatically migrated or reinterpreted, and cannot authorize guarded reads. Supplying a legacy ID does not change this.
+- Protocol callers without a `hypothesis_id` may continue for periods outside the guarded boundary, subject to the unconditional observation-territory check. A no-ID request for guarded data must be explicitly denied and logged. Guarded access requires an applicable valid `registry/v2` registration (DL-054) and trusted broker-established identity (DL-055). Recorded as **DL-056**.
+- NEXT_ACTIONS item 52 remains IN PROGRESS; decisions 1–3 are accepted (DL-054 through DL-056). Only decision 4 remains open: loader-function to policy-source/role/purpose mapping and the authoritative quote-lock/month definitions.
+- DL-056 does not authorize implementation, loader policy wiring, registry migration/writes, caller changes, guarded-data reads, Lab/database/runtime activity, or Production activity.
+- No code, tests, registry contents, guarded data, runtime or Production state were changed or accessed.
