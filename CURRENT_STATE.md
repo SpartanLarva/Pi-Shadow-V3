@@ -1371,3 +1371,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The pinned baseline was independently fetched from GitHub at execution-start and task tip; both refs return blob `1f02e3888dd561fd379340296e2847f59d50dd1d`. Original R55-C2 proposal is unchanged at blob `b5406767971d1904bb250fbddfa40e4aaa238166`.
 - Report limitations: it does not record its own exact privacy-check result (the Owner message reports no match / exit 1); DL-059 scope was rechecked by quotation rather than read end-to-end in Claude's task; hook output was not observable and no hook pass is claimed.
 - NEXT_ACTIONS item 112 records R55-C2-R1 FAIL — CORRECTION REQUIRED; item 113 queues R55-C2-R1-C1 as a narrow wording correction. Preserve the current R55-C2-R1 proposal/report as historical evidence. Do not present this version to the Owner for acceptance.
+
+
+## 20CY. R55-C2-R1-C1 correction task issued (2026-12-28)
+
+- Following the R55-C2-R1 independent review, R55-C2-R1-C1 is active as NEXT_ACTIONS item 113.
+- Channel A: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R55-C2-R1-C1_2026-12-28_application-writer-drain-scope.md`, commit `91b37eb9ef6dfa194c95c187fc4ead75d574bcf0`.
+- Dedicated branch: `task/V3-RESEARCH-ARCH-001-R55-C2-R1-C1-application-writer-drain-scope`, created from the state-synchronized R55-C2 branch at `6bd73ee13bc515d009409ef63bf1dd6f222e1d66`. The branch currently contains only the Channel A task commit. Claude must resolve and record the actual remote execution-start HEAD immediately before work.
+- Scope is one append-only C1 successor proposal plus one Channel B report. Change only the §6.1 heading to “Application writers (procedural)” and specify already-started application-writer transactions in both proposed §6.1 and §8.1. Preserve all corrected non-F4 wording, F4 semantics, traceability, baseline and all other content.
+- No policy or drain requirement is introduced for F9 restore functions or other non-application writers. No SQL, DB/Lab/runtime/sudo, deployment or Production work.
+- Publication checkpoint: Channel A and dedicated branch published at commit `91b37eb9ef6dfa194c95c187fc4ead75d574bcf0`; no main/development publication occurred.
