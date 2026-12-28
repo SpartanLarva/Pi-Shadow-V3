@@ -8,6 +8,14 @@
 **Task branch base:** bbcca98cbc8f9bf6a9074fe7af0a4be27d13f09e (R55 independently reviewed and state-synchronized task tip).  
 **Claude execution-start HEAD:** 8d6779929d8e147fdaec804ee5724a0d10d9b548. This current branch tip includes the Channel A task plus ChatGPT's append-only DL-059 / NEXT_ACTIONS / CURRENT_STATE synchronization commits. Treat it as the immutable execution start; do not overwrite or amend those commits. The SQL source at this tip is unchanged from the R55 reviewed version (blob 12b193169ea1f2f18292cf64cbeb1372e73d4aab). Claude's task delta is measured from 8d67799.
 
+## Context
+
+R55's independent review (PASS WITH LIMITATIONS) identified two defects in the leading status comment: the R51 report path is abbreviated, and the R49 fixture provenance is not explicit enough. The underlying SQL function was already confirmed byte-identical across R55. The current R50-C1 contract remains pinned by DL-058; do not edit it. Owner has since accepted restore-barrier alternative A as DL-059, but that decision is outside this task's source-comment scope.
+
+## Scope
+
+One file only: `sql/rss_transition_artifact_attempt.sql`, leading comments only. One new Channel B completion report is required. No state-document updates by Claude; ChatGPT will independently review and then synchronize state records.
+
 ## Objective
 
 Correct two traceability defects in the leading comments of the R48 F4 SQL source, identified by the R55 independent review:
@@ -42,6 +50,21 @@ This is a comment-only correction. It does not revisit or alter any R55 technica
 - No SQL parse/execute, DB, PostgreSQL cluster, Lab, runtime, sudo, guarded data, deployment or Production activity.
 - Do not reopen or decide the restore-barrier A/B/C question. Owner has now accepted A in DL-059; this task must not implement or restate that decision in SQL source comments unless the existing comment directly requires no change. The restore-barrier contract amendment is a separate follow-on task after this correction.
 - No implementation or semantic source change is authorized by this task.
+
+## Expected deliverables
+
+1. One comment-only commit modifying `sql/rss_transition_artifact_attempt.sql`.
+2. One new Channel B report at `handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R55-C1-R1-REPORT.md`, following `handoffs/templates/REPORT_TEMPLATE.md`.
+3. No other paths in Claude's task delta. Do not edit NEXT_ACTIONS, CURRENT_STATE, DECISION_LOG, tests, specification or prior evidence.
+
+## Required verification
+
+- Fetch the immutable execution-start version and edited version of the SQL file; identify both blob SHAs.
+- Extract the complete executable body beginning at `CREATE OR REPLACE FUNCTION` through EOF from both versions and compare byte-for-byte. Report byte count and SHA-256 for both; they must match.
+- Inspect the complete diff and demonstrate that only comment lines changed.
+- Verify that both referenced R49 and R51 report paths exist on the task branch.
+- Do not run SQL, pytest, PostgreSQL, Lab, runtime or sudo; this task changes comments only and no test command is required. State explicitly that they were not run.
+- Run the repository's applicable privacy/publication check if it can be performed without expanding scope; inspect the full staged diff before committing. Do not claim a hook passed if it produces no observable result.
 
 ## Acceptance criteria
 
