@@ -1,8 +1,14 @@
 -- rss.transition_artifact_attempt  (ordinary initial-profile F4)
 -- Source contract: reviews/V3-RESEARCH-ARCH-001-R47-C2-D2-F4-WRITER-CONTEXT-BOOTSTRAP-F1-CORRECTIONS-CARRIED-FORWARD.md
---   (current R50-C1 specification, approved by DL-058; sections 6.2, 7.1, 7.4, 7.9, 7.9a C to F, 8 T2, 9.1 to 9.2)
+--   (current R50-C1 specification, approved by DL-058; sections 6.2, 7.1, 7.4, 7.4a, 7.9, 7.9a C to F, 8 T2, 9.1 to 9.2,
+--   9.2a and 10; sections 7.4a, 9.2a and 10 hold the DL-053 writer-context bootstrap prerequisite)
 --   and Owner decisions DL-044 to DL-053.
--- STATUS: source artifact only. NOT PARSED, NOT EXECUTED: no database was available for this task.
+-- STATUS (historical, as written by R48 on 2026-12-27): source artifact only. NOT PARSED, NOT EXECUTED: no database was available for this task.
+-- STATUS update (R55, 2026-12-28; comment only, no executable text changed). Later evidence is reported evidence and was not re-run here:
+--   R49 (2026-12-27) reports executing this unchanged function on one disposable PostgreSQL 18.7 cluster with a reduced test-only fixture
+--   (independent review: PASS WITH LIMITATIONS); R51 (2026-12-27) reports creating it as rss_owner on one such cluster after the DL-053
+--   parameter grant, without invoking it. Neither establishes the complete schema, the other writers (F1 to F3, F5), another PostgreSQL
+--   version or a production role layout. See handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R49-REPORT.md and ...-R51-REPORT.md.
 -- Scope: this one function. It creates no table, type, index, trigger, role, grant, constraint or reference table.
 --   Ownership by rss_owner and the EXECUTE grant to rss_writer are the existing declarations of section 9.2 of the
 --   contract; they are not repeated or changed here. The result type rss.op_result, the tables
