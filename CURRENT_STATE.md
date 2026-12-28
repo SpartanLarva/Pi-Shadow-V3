@@ -1348,3 +1348,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Report limitations: it does not record the actual privacy-check result for the Channel B report; Claude read the R55 and R55-C1-R1 independent reviews by keyword rather than end-to-end; hook output was not observable and no hook pass is claimed.
 - NEXT_ACTIONS item 111 records R55-C2 FAIL — CORRECTION REQUIRED; item 112 queues R55-C2-R1 as a narrow text-only correction. Preserve the current R55-C2 document/report as historical evidence. Do not present this version to the Owner for acceptance.
 - ACCESS status clarification from the current repository: V3-ACCESS-002 is DONE — ACCEPTED, PASS WITH LIMITATIONS; V3-ACCESS-002-R1 is DONE — ACCEPTED, F-01 RESOLVED. The duplicate 2026-12-28 issuance is marked SUPERSEDED BEFORE EXECUTION (NEXT_ACTIONS item 105). The four inherited V3-ACCESS-001 Owner decisions are OWNER-ACCEPTED as DL-054–DL-057. The real legacy registry compatibility remains UNKNOWN / NOT VERIFIED; this is a residual evidence risk, not an outstanding ACCESS-002 acceptance decision.
+
+
+## 20CW. R55-C2-R1 correction task issued (2026-12-28)
+
+- Following the R55-C2 independent review, R55-C2-R1 is active as NEXT_ACTIONS item 112.
+- Channel A: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R55-C2-R1_2026-12-28_preserve-non-F4-barrier-contract-text.md`, commit `2209a5cfb04d6eff156049ddff0273d3e09c95a0`.
+- Dedicated task branch: `task/V3-RESEARCH-ARCH-001-R55-C2-R1-preserve-non-F4-barrier-text`, created from the R55-C2 branch after independent review/state synchronization at `d5da46a923dd6d7dd520d04e566d1e4e83897297`. The branch currently contains only the Channel A task commit. Claude must resolve and record the actual remote execution-start HEAD immediately before work.
+- Scope is one new append-only R1 successor proposal plus one Channel B report. Do not edit the original R55-C2 proposal/report or the DL-058-pinned baseline.
+- R1 must explicitly retain the original generic under-slot-lock statement for non-F4 writers in both proposed replacement passages (§6.6 and §8.1), while marking its relationship to §7.4 common-prologue P0 as OPEN and undecided. F4 remains governed by DL-059's start-of-call D-1, R1 precedence and no-second-check rule. Correct traceability row 8 to cite DL-059 and exact source sections. No other change or non-F4 ordering decision.
+- No SQL, DB/Lab/runtime/sudo, operational mechanism, deployment or Production work.
+- Publication checkpoint: Channel A and dedicated task branch published to GitHub at commit `2209a5cfb04d6eff156049ddff0273d3e09c95a0`; branch was created from the state-synchronized R55-C2 tip. No main/development publication occurred.
