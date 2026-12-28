@@ -1224,3 +1224,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - NEXT_ACTIONS item 52 is now IN PROGRESS: decision 1 is resolved; three Owner-reserved decisions remain open — (2) trusted process identity; (3) legacy registration and no-id caller handling; (4) loader-function to policy-source/role/purpose mapping and the authoritative quote-lock/month definitions.
 - DL-054 is a source-of-authority choice only. It does not authorize loader policy wiring, registry migration/writes, broker implementation, guarded-data reads, Lab/database/runtime activity, or deployment. The existing unconditional observation-territory check and `get_observation_territory()` sole-authority invariant remain unchanged.
 - No code, tests, registry contents, guarded data, runtime or Production state were changed or accessed.
+
+
+## 20CJ. Owner accepts OS-authenticated broker as trusted loader identity boundary (DL-055) (2026-12-28)
+
+- The Owner accepted the OS-authenticated broker identity model for V3 loader calls: `SO_PEERCRED → PID → cgroup/systemd unit → active experiment`. The protocol caller does not self-supply or attest the trusted process identity; the broker establishes the verified identity used by the loader request. This is recorded as **DL-055**.
+- DL-054 and DL-055 together decide the authorization source and trusted identity input: `registry/v2` remains the authoritative authorization source; the broker-established identity is supplied to that authorization decision and does not replace the registry.
+- NEXT_ACTIONS item 52 remains IN PROGRESS. Two Owner decisions remain open: (3) treatment of legacy registrations and protocol callers that pass no hypothesis id; and (4) loader-function to policy-source/role/purpose mapping, including authoritative quote-lock/month definitions.
+- DL-055 selects an architecture direction only. It does not specify or authorize a concrete broker implementation, API, service topology, launch mechanism, PID-lifetime/race protocol, loader wiring, registry changes, guarded-data reads, Lab/database/runtime activity, or Production action.
+- No code, tests, registry contents, guarded data, runtime or Production state were changed or accessed.
