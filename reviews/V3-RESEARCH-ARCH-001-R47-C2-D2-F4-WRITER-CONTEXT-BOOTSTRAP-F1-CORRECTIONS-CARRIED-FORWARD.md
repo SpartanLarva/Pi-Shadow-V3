@@ -1,6 +1,8 @@
 # V3-RESEARCH-ARCH-001-R50-C1 — PostgreSQL Research State Store DDL: F4 contract with the writer-context bootstrap prerequisite (DL-053) and the R47-C2-F1 corrections R01 to R04 carried forward (proposal draft; successor of the R50 draft)
 
-**Status: PROPOSED — NOT APPROVED; NOT EXECUTED.**
+**Current status (DL-058, Owner approval 2026-12-28): OWNER-APPROVED PROJECT SPECIFICATION — NOT IMPLEMENTED; NOT EXECUTED.**
+
+**Historical publication status (2026-12-27): PROPOSED — NOT APPROVED; NOT EXECUTED.** The proposal-status wording carried in the original R50-C1 body records the status before DL-058. DL-058 approves this document as the current project specification for the ordinary initial-profile F4 contract only. It does not authorize implementation, SQL/DDL execution, database/Lab/runtime activity, guarded-data access, migration, rollout, deployment or Production activity. R48 remains an isolated source artifact; R51 verified only the bounded function-creation sequence on one disposable PostgreSQL 18.7 cluster and did not invoke F4.
 **Date:** 2026-12-27
 **Task:** V3-RESEARCH-ARCH-001-R50-C1 (documentation / design correction only)
 **Execution-start HEAD:** `d88c189aab1620677c3d76a78b212dca0cb5cad7` (remote R50-C1 task-branch tip containing the start-HEAD addendum, resolved from GitHub immediately before work). The immutable R50 base named by the task is `148d2d1b44cfc7ed6dc48a5531b5f332e855011b`; the commits between them add only the Channel A task, its addendum and two state-document synchronizations.
