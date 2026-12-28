@@ -1,6 +1,7 @@
 -- rss.transition_artifact_attempt  (ordinary initial-profile F4)
--- Source contract: reviews/V3-RESEARCH-ARCH-001-R47-C2-POSTGRES-DDL-F4-OWNER-DECISIONS-INCORPORATED-DRAFT.md
---   (sections 6.2, 7.1, 7.4, 7.9, 7.9a C to F, 8 T2, 9.1 to 9.2) and Owner decisions DL-044 to DL-052.
+-- Source contract: reviews/V3-RESEARCH-ARCH-001-R47-C2-D2-F4-WRITER-CONTEXT-BOOTSTRAP-F1-CORRECTIONS-CARRIED-FORWARD.md
+--   (current R50-C1 specification, approved by DL-058; sections 6.2, 7.1, 7.4, 7.9, 7.9a C to F, 8 T2, 9.1 to 9.2)
+--   and Owner decisions DL-044 to DL-053.
 -- STATUS: source artifact only. NOT PARSED, NOT EXECUTED: no database was available for this task.
 -- Scope: this one function. It creates no table, type, index, trigger, role, grant, constraint or reference table.
 --   Ownership by rss_owner and the EXECUTE grant to rss_writer are the existing declarations of section 9.2 of the
