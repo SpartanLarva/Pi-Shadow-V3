@@ -1278,3 +1278,16 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The R50-C1 specification header now distinguishes its historical 2026-12-27 publication status (**PROPOSED — NOT APPROVED; NOT EXECUTED**) from its current status after the Owner's DL-058 acceptance (**OWNER-APPROVED PROJECT SPECIFICATION — NOT IMPLEMENTED; NOT EXECUTED**).
 - The approval is specification-only. The clarification does not change F4 semantics, SQL, schema, grants, test behavior or any execution authorization. It explicitly states that R48 remains an isolated source artifact and R51 did not invoke F4.
 - The current specification blob is `1f02e3888dd561fd379340296e2847f59d50dd1d`; DL-058 points to this exact blob.
+
+
+## 20CP. R53 F4 implementation-readiness assessment completed (2026-12-28)
+
+- R53 assessment: `reviews/V3-RESEARCH-ARCH-001-R53-F4-IMPLEMENTATION-READINESS.md`. The current Owner-approved R50-C1 specification is blob `1f02e3888dd561fd379340296e2847f59d50dd1d` under DL-058.
+- Verdict: **specification approved; F4 is not ready to be treated as integrated or behaviorally verified**. R48 supplies an isolated F4 SQL source artifact and 19 reported source-level tests. R51 reports successful creation of the unchanged F4 function as `rss_owner` on one disposable PostgreSQL 18.7 cluster. R51 did not invoke F4; no R1–R9 runtime matrix, concurrency or trigger/deferred-constraint behavior has been verified.
+- R53-F01: both R48 SQL and offline tests still reference the superseded R47-C2 draft. The current R50-C1 and old R47-C2 files have matching extracted F4 signature and R1–R9 result tokens, but the old draft is not the current authority.
+- R53-F02: R50-C1 §12.A IB-05 still describes the F4 body as not implemented, although the isolated R48 source now exists. This status inventory needs factual reconciliation; complete-schema integration and runtime behavior remain unverified.
+- R53-F03/F04: R48-L04 restore-barrier wording conflict and R48-L05 omission of `is_current` from the D-2 re-read remain unresolved. Do not silently change F4 semantics.
+- R53-F05/F06: `op_result` payload population remains provisional; defensive integrity exception cases need schema/constraint verification.
+- R53-F07: no F4 runtime behavior evidence exists. R49/R51 Lab authorizations have ended and cannot be reused.
+- R54 is the next bounded task: change only the R48 SQL traceability comment and offline test contract path to the current R50-C1 spec; preserve SQL executable body and all test assertions; run the same 19-test offline command before/after. No DB/Lab/runtime activity. See NEXT_ACTIONS item 107 and the Channel A task.
+- No SQL body, test assertion, schema, role, grant, database, Lab, runtime or Production resource was changed or accessed during R53. No tests were run by ChatGPT.
