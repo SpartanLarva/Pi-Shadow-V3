@@ -4,11 +4,17 @@
 --   9.2a and 10; sections 7.4a, 9.2a and 10 hold the DL-053 writer-context bootstrap prerequisite)
 --   and Owner decisions DL-044 to DL-053.
 -- STATUS (historical, as written by R48 on 2026-12-27): source artifact only. NOT PARSED, NOT EXECUTED: no database was available for this task.
--- STATUS update (R55, 2026-12-28; comment only, no executable text changed). Later evidence is reported evidence and was not re-run here:
---   R49 (2026-12-27) reports executing this unchanged function on one disposable PostgreSQL 18.7 cluster with a reduced test-only fixture
---   (independent review: PASS WITH LIMITATIONS); R51 (2026-12-27) reports creating it as rss_owner on one such cluster after the DL-053
---   parameter grant, without invoking it. Neither establishes the complete schema, the other writers (F1 to F3, F5), another PostgreSQL
---   version or a production role layout. See handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R49-REPORT.md and ...-R51-REPORT.md.
+-- STATUS update (R55, 2026-12-28; R55-C1-R1 traceability correction; comment only, no executable text changed). Later evidence is reported evidence
+--   and was not re-run here:
+--   R49 (2026-12-27) reports executing this unchanged function, on one disposable PostgreSQL 18.7 cluster, against a reduced test-only fixture
+--   derived from the predecessor R47-C2 specification (before the R50-C1 approval under DL-058), covering the behavior matrix and concurrency
+--   checks (88 of 88 reported checks); its independent review is PASS WITH LIMITATIONS. This is not an execution of the complete current R50-C1
+--   design. Raw terminal output and harness JSON were not retained.
+--   R51 (2026-12-27) reports the DL-053 installation sequence and successful creation of this function as rss_owner after the DL-053 parameter
+--   grant; it did not invoke the function and did not retest runtime behavior.
+--   Neither establishes the complete schema, the other writers (F1 to F3, F5), another PostgreSQL version, another isolation level or a
+--   production role layout.
+--   Reports: handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R49-REPORT.md and handoffs/claude_to_chatgpt/V3-RESEARCH-ARCH-001-R51-REPORT.md
 -- Scope: this one function. It creates no table, type, index, trigger, role, grant, constraint or reference table.
 --   Ownership by rss_owner and the EXECUTE grant to rss_writer are the existing declarations of section 9.2 of the
 --   contract; they are not repeated or changed here. The result type rss.op_result, the tables
