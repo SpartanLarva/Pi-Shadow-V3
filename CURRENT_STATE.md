@@ -1266,8 +1266,15 @@ A documentation update briefly included the exact Owner-provided local Windows a
 
 ## 20CN. Owner approves R50-C1 as the current F4 project specification (DL-058) — 2026-12-28
 
-- The Owner explicitly accepted R50-C1 as the approved project specification for the ordinary initial-profile F4 writer contract. The accepted document is `reviews/V3-RESEARCH-ARCH-001-R47-C2-D2-F4-WRITER-CONTEXT-BOOTSTRAP-F1-CORRECTIONS-CARRIED-FORWARD.md`, blob `cb72562ad8f2c03c01398ae4adfd237d987a5bdb`.
+- The Owner explicitly accepted R50-C1 as the approved project specification for the ordinary initial-profile F4 writer contract. The accepted document is `reviews/V3-RESEARCH-ARCH-001-R47-C2-D2-F4-WRITER-CONTEXT-BOOTSTRAP-F1-CORRECTIONS-CARRIED-FORWARD.md`, blob `1f02e3888dd561fd379340296e2847f59d50dd1d`.
 - **DL-058** records this approval. R50-C1 is now the current Owner-approved F4 project specification, incorporating DL-044–DL-053, the F1 corrections R01–R04 and the R51 evidence reconciliation in §7.4a. Earlier R47-C2, F1 and R50 drafts remain preserved as historical predecessors; where they conflict with the current normative R50-C1 text, R50-C1 governs within its stated scope.
 - The independent review remains **PASS WITH LIMITATIONS**. Its two minor wording observations and evidence limitations are retained; Owner approval does not erase them or turn Claude-reported test/Lab evidence into independently reproduced evidence.
 - **Approval boundary:** this is specification/design approval only. It does not authorize implementation, SQL/DDL changes or execution, new writer creation, database/Lab/runtime activity, guarded-data access, migration, rollout, deployment or Production activity. R48 SQL remains unchanged and is not retroactively approved for deployment/execution. DL-053 remains in force; the R51 one-cluster result does not generalize to other clusters. Human Approval and `approve.py` remain the only Production approval gate.
 - NEXT_ACTIONS item 101 is updated to record Owner acceptance under DL-058. Any next implementation task requires its own explicit bounded authorization and must be based on the approved R50-C1 specification; no implementation task or execution permission is created by DL-058.
+
+
+## 20CO. R50-C1 approval status metadata clarified under DL-058 (2026-12-28)
+
+- The R50-C1 specification header now distinguishes its historical 2026-12-27 publication status (**PROPOSED — NOT APPROVED; NOT EXECUTED**) from its current status after the Owner's DL-058 acceptance (**OWNER-APPROVED PROJECT SPECIFICATION — NOT IMPLEMENTED; NOT EXECUTED**).
+- The approval is specification-only. The clarification does not change F4 semantics, SQL, schema, grants, test behavior or any execution authorization. It explicitly states that R48 remains an isolated source artifact and R51 did not invoke F4.
+- The current specification blob is `1f02e3888dd561fd379340296e2847f59d50dd1d`; DL-058 points to this exact blob.
