@@ -118,3 +118,17 @@ Do not update `CURRENT_STATE.md` or `NEXT_ACTIONS.md`; ChatGPT will independentl
 - Any Lab/DB, deployment, Production or service action.
 
 **Completion is not established by a commit alone.** ChatGPT will independently review the report, complete diff and acceptance evidence before marking this task done.
+
+
+---
+
+## Supersession notice — 2026-12-28
+
+**Status: SUPERSEDED BEFORE EXECUTION. Do not execute this Channel A task.**
+
+The requested implementation and synthetic test suite pre-existed this task in the branch ancestry:
+- implementation commit `10bf6b8b198f49813e2b18445195b88e9d08b0d0`;
+- blank-line correction commit `60814d856602bc0af847c7267d5baf08a0d63c68`;
+- the correction was independently accepted in `reviews/V3-ACCESS-002-R1-INDEPENDENT-REVIEW.md` as **ACCEPTED — F-01 RESOLVED; PASS WITH LIMITATIONS**.
+
+The current `data_contract/loader.py` and `data_contract/test_loader_legacy_registry.py` blobs exactly match those at the already-reviewed R1 commit. The newly issued task was a duplicate caused by a missed historical task/review during priority recovery. Claude correctly stopped before any code change. Preserve this Channel A file as historical evidence of the superseded duplicate; do not overwrite or delete it.
