@@ -1391,3 +1391,15 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Limitations: the committed Channel B report does not record its own exact privacy-check result (Owner message reports no matches / exit 1 for both files); hook output was not observable and no hook pass is claimed. No SQL, tests, PostgreSQL, Lab, runtime or sudo activity.
 - A separate task R55-C2-R1-C1 was issued from the incorrect interpretation: Channel A commit `91b37eb9ef6dfa194c95c187fc4ead75d574bcf0`, branch `task/V3-RESEARCH-ARCH-001-R55-C2-R1-C1-application-writer-drain-scope`. It was cancelled **SUPERSEDED BEFORE EXECUTION**; the branch contains only the Channel A task file. Do not execute it. Narrowing DL-059 to application-writer transactions would contradict its unqualified drain clause.
 - NEXT_ACTIONS item 112 records R55-C2-R1 PASS WITH LIMITATIONS; item 113 records R55-C2-R1-C1 SUPERSEDED BEFORE EXECUTION. No additional technical task is required before Owner consideration.
+
+
+## 20DA. Owner accepts R55-C2-R1 successor clarification — DL-060 (2026-12-28)
+
+- Owner explicitly accepted R55-C2-R1 as the successor clarification for §§6.6 and 8.1. Recorded as **DL-060 — OWNER-ACCEPTED** in `DECISION_LOG.md`.
+- Accepted document: `reviews/V3-RESEARCH-ARCH-001-R50-C1-DL059-RESTORE-BARRIER-CLARIFICATION-R1.md`, task branch `task/V3-RESEARCH-ARCH-001-R55-C2-R1-preserve-non-F4-barrier-text`, document blob `aa18e0b0ead23dc5264064fef6c0684be90bf619`; report commit `1181ef230b28c049955986f9f6ae74f51cf60c58`.
+- Independent review correction addendum: `reviews/V3-RESEARCH-ARCH-001-R55-C2-R1-INDEPENDENT-REVIEW-ADDENDUM.md`, review branch `review/V3-RESEARCH-ARCH-001-R55-C2-R1-independent-review`, commit `2846daa702e1e921fefb824fa738bc5d9fce9255`; corrected verdict **PASS WITH LIMITATIONS**. The initial R55-C2-R1-01 finding was withdrawn because the exact DL-059 text distinguishes stopping/re-enabling application writers from draining every already-started writer transaction.
+- The accepted composite contract is the unchanged DL-058-pinned R50-C1 baseline (blob `1f02e3888dd561fd379340296e2847f59d50dd1d`), governed by DL-059, with R55-C2-R1 supplying the accepted successor clarification for §§6.6 and 8.1. The original R55-C2 proposal remains historical and unaccepted.
+- Non-F4 under-slot-lock wording remains explicitly preserved; its relationship to §7.4 common-prologue P0 remains OPEN. No non-F4 check ordering is selected. Procedural mechanism and real enforcement remain NOT SELECTED / NOT VERIFIED.
+- R55-C2-R1-C1 is SUPERSEDED BEFORE EXECUTION and must not be run; it was based on the withdrawn finding. Its task-only branch and Channel A artifact are preserved as history.
+- This is specification/contract approval only. No SQL, DB/Lab/runtime, implementation, operational-mechanism, rollout, deployment or Production work is authorized. Any future PostgreSQL behavioral verification requires separate explicit Owner authorization.
+- NEXT_ACTIONS item 112 now records DONE — OWNER-ACCEPTED (DL-060), PASS WITH LIMITATIONS; item 113 records SUPERSEDED BEFORE EXECUTION.
