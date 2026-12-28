@@ -5,7 +5,8 @@
 **Issued by:** ChatGPT  
 **Priority:** P1  
 **Execution branch:** task/V3-RESEARCH-ARCH-001-R55-C1-R1-sql-comment-traceability-correction  
-**Branch base / execution-start HEAD:** bbcca98cbc8f9bf6a9074fe7af0a4be27d13f09e (R55 independently reviewed and state-synchronized task tip).
+**Task branch base:** bbcca98cbc8f9bf6a9074fe7af0a4be27d13f09e (R55 independently reviewed and state-synchronized task tip).  
+**Claude execution-start HEAD:** 8d6779929d8e147fdaec804ee5724a0d10d9b548. This current branch tip includes the Channel A task plus ChatGPT's append-only DL-059 / NEXT_ACTIONS / CURRENT_STATE synchronization commits. Treat it as the immutable execution start; do not overwrite or amend those commits. The SQL source at this tip is unchanged from the R55 reviewed version (blob 12b193169ea1f2f18292cf64cbeb1372e73d4aab). Claude's task delta is measured from 8d67799.
 
 ## Objective
 
