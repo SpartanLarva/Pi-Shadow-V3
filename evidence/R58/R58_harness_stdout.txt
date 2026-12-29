@@ -1,0 +1,94 @@
+server: PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+== ownership, definer, search_path, grants ==
+P01    proowner = rss_owner                                           PASS
+P02    prosecdef = true                                               PASS
+P03    proconfig = search_path=pg_catalog, rss;rss.writer_ctx=control PASS
+P04    rss_writer EXECUTE                                             PASS
+P05    PUBLIC has no EXECUTE                                          PASS
+P06    rss_writer table privileges on 25 tables: none                 PASS
+P07    direct INSERT as rss_writer: psql:<stdin>:2: ERROR:  permissio PASS
+P08    direct UPDATE as rss_writer: psql:<stdin>:2: ERROR:  permissio PASS
+P09    direct SELECT as rss_writer                                    PASS
+== matrix (R50-C1 section 7.9a F) ==
+M01a   row 1     exp R1  obs REJECTED_RESTORE_BARRIER     commit=True  mutated=False payload=True  PASS
+M01b   row 1     exp R1  obs REJECTED_RESTORE_BARRIER     commit=True  mutated=False payload=True  PASS
+M01c   row 1     exp R1  obs REJECTED_RESTORE_BARRIER     commit=True  mutated=False payload=True  PASS
+M01d   row 1x    exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M02    row 2     exp R2  obs REJECTED_NO_SUCH_ATTEMPT     commit=True  mutated=False payload=True  PASS
+M03a   row 3     exp R3  obs STALE_FENCE                  commit=True  mutated=False payload=True  PASS
+M03b   row 3     exp R3  obs STALE_FENCE                  commit=True  mutated=False payload=True  PASS
+M03c   row 3(D-8) exp R3  obs STALE_FENCE                  commit=True  mutated=False payload=True  PASS
+M03d   row 3(D-8 not for closing) exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M04    row 4     exp R3  obs STALE_FENCE                  commit=True  mutated=False payload=True  PASS
+M05    row 5     exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M05b   row 5     exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M05c   row 5     exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M05d   row 5     exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M06    row 6     exp R4  obs REPLAYED_TERMINAL_STATE      commit=True  mutated=False payload=True  PASS
+M06b   row 6     exp R4  obs REPLAYED_TERMINAL_STATE      commit=True  mutated=False payload=True  PASS
+M07    row 7     exp R5  obs REJECTED_REASON_MISMATCH     commit=True  mutated=False payload=True  PASS
+M08    row 8     exp R5  obs REJECTED_REASON_MISMATCH     commit=True  mutated=False payload=True  PASS
+M09    row 9     exp R4  obs REPLAYED_TERMINAL_STATE      commit=True  mutated=False payload=True  PASS
+M10    row 10    exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M11    row 11    exp R4  obs REPLAYED_TERMINAL_STATE      commit=True  mutated=False payload=True  PASS
+M11a   row 11a   exp R5  obs REJECTED_REASON_MISMATCH     commit=True  mutated=False payload=True  PASS
+M11b1  row 11b   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M11b2  row 11b   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M12a   row 12    exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M12b   row 12    exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13a   row 13    exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13b   row 13    exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13c   row 13x   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13d   row 13x   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13e   row 13x   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13f   row 13x   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M13g   row 13x   exp R6  obs REJECTED_ILLEGAL_EDGE        commit=True  mutated=False payload=True  PASS
+M14    row 14    exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M14b   row 14x   exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M15a   row 15    exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M15b   row 15    exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M15c   row 15a   exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M16    row 16    exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M16b   row 16x   exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M17    row 17    exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M18    row 18    exp R8  obs REJECTED_CONFLICT_HOLD       commit=True  mutated=False payload=True  PASS
+M18a   row 18a   exp R7  obs REJECTED_REASON_NOT_ALLOWED  commit=True  mutated=False payload=True  PASS
+M19    row 19    exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M19b   row 19x   exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+M20    row 20    exp R9  obs TRANSITION_APPLIED           commit=True  mutated=True  payload=True  PASS
+== guards: transition chain, projection, deferred current-flag, immutability ==
+G01    chain guard: seq gap rejected                                  PASS
+G02    chain guard: wrong from_state rejected                         PASS
+G03    chain guard: CREATED->SUCCEEDED rejected                       PASS
+G04    valid append + redundant is_current=true UPDATE without ctx re PASS
+G05    chain guard: seq 4 after RUNNING(2) rejected                   PASS
+G06    deferred check: history FAILED but is_current still true -> CO PASS
+G06b   G06 left committed state unchanged                             PASS
+G07    deferred check: is_current=false without history -> COMMIT fai PASS
+G08    projection guard: UPDATE without writer context rejected       PASS
+G09    projection guard: false->true rejected even in controlled ctx  PASS
+G10    projection guard: other column change rejected                 PASS
+G11    deny_mutation: DELETE on history rejected                      PASS
+G12    deny_mutation: UPDATE on history rejected                      PASS
+G13    valid history append + is_current true->false commits          PASS
+D01    deferred triggers present: attempt_current_eq_hist:true:true,a PASS
+D02    SET CONSTRAINTS ALL IMMEDIATE after CREATED -> RUNNING on rss_ PASS
+D03    SET CONSTRAINTS ALL IMMEDIATE after RUNNING -> FAILED on rss_w PASS
+D04    SET CONSTRAINTS ALL IMMEDIATE after FAILED -> FAILED on rss_wr PASS
+D05    SET CONSTRAINTS ALL IMMEDIATE after RUNNING -> SUCCEEDED on rs PASS
+L05    inconsistent (RUNNING/CREATED, is_current=false) state cannot  PASS
+== concurrency (separate sessions; overlap and lock wait observed) ==
+C1a    second session observed waiting on a lock (Lock:transactionid, PASS
+C1b    sessions overlapped; waiter finished after holder released     PASS
+C1c    winner R9, loser R6 (observed TRANSITION_APPLIED / REJECTED_IL PASS
+C1d    exactly one RUNNING append: 1:~>CREATED:~,2:CREATED>RUNNING:~  PASS
+C1e    both transactions committed without error                      PASS
+C1f    six callers: R6,R6,R6,R6,R6,R9                                 PASS
+C1g    six callers: one RUNNING append                                PASS
+C2a    caller waited behind held slot lock (Lock:transactionid, 0.07s PASS
+C2b    after release: R9, one append: TRANSITION_APPLIED              PASS
+C2c    waiter read post-lock slot state: REJECTED_CONFLICT_HOLD (Lock PASS
+C2d    duplicate closing request: TRANSITION_APPLIED / REPLAYED_TERMI PASS
+C3     shared slot: TRANSITION_APPLIED / REPLAYED_TERMINAL_STATE, wai PASS
+C4     negative control (attempt-then-slot order) deadlock detected b PASS
+== summary: 88 checks, 88 passed, 0 failed ==

@@ -1,0 +1,79 @@
+R58 evidence record (sanitized). Task V3-RESEARCH-ARCH-001-R58. Execution-start HEAD 7d7e9a9bfe295b2a303ec999e59ed03ef6c93a84.
+Placeholders: <DATA_VOLUME_MOUNT> = the dedicated V3 data volume mount; <LAB_USER> = the unprivileged Lab account.
+This file is a hand-assembled record of host outputs read on screen; it is not a verbatim copy of any host file, except where a SHA-256 below says a file is byte-identical by hash.
+
+== Preflight (read-only, before any host write)
+- Two ext4 mounts exist (OS volume, data volume), both rw,relatime. The data volume holds the R33 artifact root; its device number and filesystem identifier equal those of the mount and differ from the OS volume's. The numeric comparison with the R32-R35 values is NOT VERIFIED (those values are not published).
+- Target <DATA_VOLUME_MOUNT>/pi-shadow-v3-postgres: did not exist (existence test of that exact path only).
+- The account could not create it (mount root owned by root, mode 0755): the task's stop condition applied; the first execution attempt ended BLOCKED (commit deeb361a59f9ac2cac9602e183c4582bdb376dce).
+- After the Owner created the directory by administrator command, a read-only re-check: directory, owner <LAB_USER>, mode 0700, not a symlink, same device number and same filesystem identifier as the data-volume mount, 0 entries.
+- PostgreSQL 18.7 binaries present; port 55433 had no unix or TCP listener; ~1.5T available on the data volume.
+- No-touch boundary: the host's own PostgreSQL service (a separate service run by its own account) was never contacted; it was still running afterwards. No V2 resource was read or changed. No package, service file, systemd unit or host configuration was changed.
+
+== Source verification (on the host, git hash-object of the files at commit deeb361a..., fetched from the public repository)
+sql/rss_transition_artifact_attempt.sql          6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c  = task
+sql/test_rss_transition_artifact_attempt.py      547b5d9d5a60b6e41da056b916ff20c8f2ce03a2  = task
+sql/r56c2_f4_fixture_a_roles_schema.sql          c3f833d2489752a9c295fcb55e1591ccbe42c0ec  = task
+sql/r56c2_f4_fixture_b_tables_functions.sql      39d43406e6f38e826327f1badd3184533402f286  = task
+sql/r56c2_f4_fixture_c_grants.sql                68e4d234a213699701327270c081d47151d0515e  = task
+sql/r56_f4_fixture_3_helpers.sql                 7b7bb18d19bd2a28168ee2248b85a4fdbbd0c6b2  = task
+sql/r56_f4_pg_lab_harness.py                     7b91370585cf6b332db6275839308f58cff06926  = task
+sql/r56c2_catalog_checks.sql                     a5a651f2a6fe658c7a3e5585b9ef34aafda9e301  (read-only checks)
+
+== Cluster setup
+- Layout: <DATA_VOLUME_MOUNT>/pi-shadow-v3-postgres/{pgdata,socket}, created by the account with mkdir -m 700; all three directories owner <LAB_USER>, mode 0700.
+- initdb -U bsu --auth-local=trust --auth-host=reject (UTF8, en_US.UTF-8, data checksums enabled). Started manually with pg_ctl -w -l <parent>/pg.log -o "-c listen_addresses='' -c unix_socket_directories='<parent>/socket' -c unix_socket_permissions=0700 -c port=55433". No systemd unit, no autostart.
+- Database: pi_shadow_v3_f4_lab (CREATE DATABASE succeeded; it did not exist before).
+- Server version (SQL): PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu.
+- Isolation settings read back: listen_addresses=<empty>, port=55433, unix_socket_directories=<parent>/socket, unix_socket_permissions=0700. TCP listeners on port 55433 while running: 0.
+
+== Per-command exit statuses (runner with failure propagation; every .err file empty, 0 bytes)
+01_version 0; 02_initdb 0; 03_start 0; 04_version_sql 0; 05_isolation 0; 06_tcp 0; 07_createdb 0; 10_part_a 0; 11_dl053_grant 0; 12_part_b 0; 13_f4 0; 14_grants 0; 15_helpers 0; 16_catalog 0; 20_harness 0; 91_stop 0.
+
+== DDL load order (DL-053), statement tags observed
+10 part A (bootstrap superuser): 5 CREATE ROLE, 1 CREATE SCHEMA, 6 CREATE DOMAIN, 1 CREATE TYPE, 1 CREATE FUNCTION, 1 SET (no extra DDL beyond the file)
+11 GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;  -> GRANT (own session, bootstrap superuser, after rss_owner existed, before F4)
+12 part B as rss_owner: 25 CREATE TABLE, 17 CREATE INDEX, 4 ALTER TABLE, 23 CREATE TRIGGER, 10 CREATE FUNCTION, 1 DO, 1 SET
+13 F4 source as rss_owner: SET, CREATE FUNCTION
+14 grants: SET, REVOKE x2, GRANT x2, RESET
+15 r56t helper schema: CREATE SCHEMA, CREATE FUNCTION x4
+No R37-R39 DDL and no other writer or runtime component was loaded.
+
+== Catalog checks (sql/r56c2_catalog_checks.sql, read-only)
+- transition_artifact_attempt(p_artifact_attempt_id uuid, p_fence_token bigint, p_to_state text, p_reason rss.reason_code): owner rss_owner; SECURITY DEFINER true; volatility v; proconfig {"search_path=pg_catalog, rss",rss.writer_ctx=controlled}; md5(prosrc) 763d21621425918ebba67ad181785314.
+- EXECUTE: rss_writer true, PUBLIC false. rss_writer table privileges over the rss tables: 0.
+- Parameter ACL rss.writer_ctx: bsu SET, bsu ALTER SYSTEM, rss_owner SET (the two bsu rows were observed in the catalog output; the only grant issued by this run is the rss_owner SET, and I did not investigate where the bsu rows originate: NOT VERIFIED; the same three rows appear in the R56-C2 run output).
+- Schema rss: 25 tables, 12 functions, 65 non-internal triggers (counts only; not analysed).
+- Roles: rss_conflict_operator, rss_owner, rss_reader, rss_restore_operator, rss_writer: all rolcanlogin false, rolsuper false.
+
+== Harness (sql/r56_f4_pg_lab_harness.py, unchanged, run with python3 -I against this database)
+Summary line printed by the harness: "88 checks, 88 passed, 0 failed"; exit status 0. Results JSON: 88 entries, 88 passed.
+Server-log observation: 0 PANIC, 0 FATAL; 17 lines containing ERROR, all matching the intentional negative tests (guard rejections, permission-denied probes (3 lines), one deadlock from the C4 negative control, which the harness marks informational).
+Harness stdout: raw host file sha256 21e69ba48739b372c56706bdc11491d0a319c2a1fbff8bcee72b794994089eb8 (42 lines end in a trailing space); the copy stored here, R58_harness_stdout.txt, has trailing whitespace stripped, sha256 83697ec1ea699ada532cab5beb043b88af049ccf68612e6e19d16934499b2d66. The same two hashes were recorded for R56; the harness stdout carries no run-specific values, so identical text is consistent, and no stale file was reused (the R58 output directory was new).
+Harness results JSON (not committed; retained on the host): as written, sha256 61c635abffcfbe7f58959ea6bc302f04ef64468619baad5cff4e6874f37c0e7b; minified (json.dumps separators , :), 26995 bytes, sha256 7706fafa144a6897af14cfb4aab9299d4dc990f5dbc2e24342209f87f3639dae.
+Stale comment: the harness still carries its historical comment about the former absence of an is_current re-read; not altered, non-functional (task D5).
+
+== Raw host output hashes (sha256, host files, retained on the host and not committed)
+00_exit_codes.txt    2001f5dbb177d7368bf5c273f40c27fde7bf4498969cd20f6a253b3586cafc11
+01_version.out       79cb478754844d3ad2b0a52b980f827b1f1594f2f1e188ad2c28458220e3dbf4
+02_initdb.out        66d19c5c23fffb04f1a8a04f8abe62ff741a3da27ca5248a2711dfa706abe482
+03_start.out         66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad
+04_version_sql.out   d5ee31057d8d923dd0f76fe2539aba348c2aa4d68543deb6a6e47e077d532e6b
+05_isolation.out     afd2d6e06add45f11fc06e154268c3d7c22718de25b9e40cf23ca45c70d1660e
+06_tcp.out           9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+07_createdb.out      691e4b64d448c6cffd680247056c2f445e4fbf2dcbc9be821934064e906d1ce7
+10_part_a.out        ffcbfaf83a7e6078857b918478b001dc2d301f7f3c8be889f0c59a197e602def
+11_dl053_grant.out   ac5edd8ccc256e797590beae03179d7b9951c07f5e759f67d15b2259b87c49ce
+12_part_b.out        3d76926c6790ca84fdb9659faa776dbbbdf73f3c5be77b0365026b894c651c34
+13_f4.out            d2470ac7f30e831412cc1a3fda0be1cac3d32e98057cadad74a6a300ecf64ff2
+14_grants.out        39da6f86b94c13e7a18554cdbc2075577db83d99836a0eed513e0a85af32b495
+15_helpers.out       d7954e49a5658c07261caed46f7d47de1e68e932c0b22f797def81b1e46abe0e
+16_catalog.out       6f3635b4f025f87fae378a4c2bec4b070cd24433d1f1038d89b70a3160346c91
+20_harness.out       21e69ba48739b372c56706bdc11491d0a319c2a1fbff8bcee72b794994089eb8
+90_cleanup.txt       4f7e9490bdbf28295587aefb36f35f70df2a4e636a5442cf1ffdc28a72f7be9d
+91_stop.out          ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d
+(02_initdb.out and 03_start.out contain the private path and account name, so they are not published.)
+
+== Stop and persistence
+Postmaster PID before stop: 3306086. pg_ctl stop -m fast -w: "server stopped". The PID was gone afterwards (kill -0 failed). PG_VERSION present in pgdata: the cluster remains on disk, stopped. Only this cluster was stopped; the host's own PostgreSQL service (a different postmaster) was still running afterwards.
+Synthetic test rows from the harness remain in pi_shadow_v3_f4_lab (task D4); no cleanup, drop or truncate was run.
