@@ -1,0 +1,79 @@
+R59 harness stdout, evidence run (run 2). HAND-TRANSCRIBED from the tool output of the run; it is NOT a byte copy and is not claimed verbatim.
+The raw file stays on the execution host; its SHA-256 is 0127009b260ae823f2b4d01b6afc8e024d146a4d34141de73e22385c57001500.
+The harness itself cuts each note at 70 characters, so many lines end mid-word; they are shown here as printed, not completed.
+One printed value is shortened in this copy: the generated public incident reference on line B02b (shown as INC-<cut>).
+----
+server: PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+== catalog: ownership, definer, search_path, grants ==
+P01    proowner = rss_owner                                                   PASS
+P02    prosecdef = true                                                       PASS
+P03    proconfig = search_path=pg_catalog, rss;rss.writer_ctx=controlled      PASS
+P04    rss_writer EXECUTE                                                     PASS
+P05    PUBLIC has no EXECUTE                                                  PASS
+P06    no EXECUTE for reader/conflict_operator/restore_operator: {'rss_reader PASS
+P07    rss_writer table privileges on 25 tables: none                         PASS
+P08    direct INSERT of an incident as rss_writer: psql:<stdin>:2: ERROR:  pe PASS
+P09    rss_reader cannot call F5: psql:<stdin>:2: ERROR:  permission denied f PASS
+P10    denied calls left the slot unchanged                                   PASS
+== behavior (R59 scope section 6 and 7) ==
+B01a   barrier open, valid call with attempt closure -> REJECTED_RESTORE_BARR PASS
+B01b   barrier open, invalid reason (barrier precedes argument rules) -> REJE PASS
+B01c   barrier open, IDENTITY_CONFLICT with generation ids -> REJECTED_RESTOR PASS
+B01d   barrier open, slot does not exist (barrier precedes slot lock) -> REJE PASS
+B01e   barrier closed -> proceeds, hold opened inside the rolled-back txn ->  PASS
+B01f   rolled-back barrier scenarios left the committed attempt untouched     PASS
+B02a   first hold, no attempt: CONFLICT_HOLD                                  PASS
+B02b   incident: generated public reference INC-<cut> PASS
+B02c   event seq 1 ENTERED for the incident; slot_state = CONFLICT_HOLD       PASS
+B02d   no closure requested: attempt untouched                                PASS
+B03a   second call returns the existing incident: CONFLICT_HOLD               PASS
+B03b   second call wrote nothing (incident, event, slot, attempts, counts, ge PASS
+B03c   active hold, other reason with nonexistent generation ids: existing in PASS
+B03d   active hold, unsupported reason: argument rules still raise, nothing w PASS
+B04a   CREATED attempt closed with the hold                                   PASS
+B04b   history: 1:~>CREATED:~,2:CREATED>ABORTED:CONFLICT_HOLD_OPENED|cur=fals PASS
+B05    RUNNING attempt closed: 1:~>CREATED:~,2:CREATED>RUNNING:~,3:RUNNING>AB PASS
+B06a   hold already active: existing incident returned, no new rows           PASS
+B06b   attempt still closed under the existing hold: 1:~>CREATED:~,2:CREATED> PASS
+B07a   terminal FAILED attempt not mutated, hold opened: 1:~>CREATED:~,2:CREA PASS
+B07b   terminal ABORTED attempt not mutated, hold opened: 1:~>CREATED:~,2:CRE PASS
+B07c   terminal SUCCEEDED attempt not mutated, hold opened: 1:~>CREATED:~,2:C PASS
+B07d   terminal ABORTED attempt not mutated, hold opened: 1:~>CREATED:~,2:CRE PASS
+B08a   digest-mismatch hold with closure: CONFLICT_HOLD                       PASS
+B08b   incident names the observed and the reference generation               PASS
+B08c   observed attempt aborted, reference attempt untouched                  PASS
+B08d   no generation or generation transition row changed (count and content  PASS
+B08e   reference stays FINALIZED, candidate stays DRAFT                       PASS
+B09a   nonexistent generations rejected by the incident FK; nothing committed PASS
+B09b   generations of another slot rejected by the (generation, key) FK; noth PASS
+B10a   IDENTITY_CONFLICT o=True r=False -> rejected (both generation ids to b PASS
+B10b   IDENTITY_CONFLICT o=False r=True -> rejected (both generation ids to b PASS
+B10c   CONTENT_DIGEST_MISMATCH o=False r=False -> rejected (requires both gen PASS
+B10d   CONTENT_DIGEST_MISMATCH o=True r=False -> rejected (requires both gene PASS
+B10e   EXECUTION_FAILED o=False r=False -> rejected (is not an incident reaso PASS
+B10f   None o=False r=False -> rejected (is not an incident reason), no write PASS
+B11    slot does not exist -> integrity fault raised                          PASS
+B12a   closing a nonexistent attempt raises; the hold is not committed        PASS
+B12b   an attempt of another slot is not closed and no hold is committed (bot PASS
+B13    event_seq after ENTERED(1), RELEASED(2) is 3 with a new incident       PASS
+B14    IDENTITY_CONFLICT on a slot with a FINALIZED generation changes no gen PASS
+I01    F4 replay of the F5 closure (ABORTED, CONFLICT_HOLD_OPENED): REPLAYED_ PASS
+I02    F4 CREATED->RUNNING under the F5 hold: REJECTED_CONFLICT_HOLD          PASS
+== guards: deferred checks and caller path ==
+D01    SET CONSTRAINTS ALL IMMEDIATE after a hold with closure on the rss_wri PASS
+D02    deferred triggers present: attempt_current_eq_hist:true:true,attempt_h PASS
+G01    slot projection without an ENTERED event cannot commit (existing guard PASS
+G02    incident rows stay immutable (existing guard)                          PASS
+== concurrency (separate sessions; overlap and lock wait observed) ==
+C1a    second session observed waiting on a lock (Lock:transactionid, 0.07s)  PASS
+C1b    sessions overlapped; waiter finished after holder released             PASS
+C1c    both CONFLICT_HOLD, one incident, one event, same incident id          PASS
+C1d    both committed; the first writer's evidence reference stands           PASS
+C2     six callers: all CONFLICT_HOLD, one incident, one event, one incident  PASS
+C3     two closing callers: one ABORTED append (1:~>CREATED:~,2:CREATED>RUNNI PASS
+C4     F5 holder, waiting F4 close: CONFLICT_HOLD / REJECTED_REASON_MISMATCH  PASS
+C5     F5 holder, waiting F4 start: CONFLICT_HOLD / REJECTED_ILLEGAL_EDGE     PASS
+C6     F4 start, then waiting F5 closes: 1:~>CREATED:~,2:CREATED>RUNNING:~,3: PASS
+C7     different slots: the second call finished before the first holder rele PASS
+C8     negative control (attempt-then-slot order) deadlock detected by Postgr PASS
+== summary: 68 checks, 68 passed, 0 failed ==
