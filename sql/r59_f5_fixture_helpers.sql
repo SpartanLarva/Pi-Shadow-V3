@@ -3,10 +3,10 @@
 -- execution attempt, and touches no rss object. Seeding runs as the cluster superuser (the privileged fixture owner) with plain
 -- INSERTs so the contract's transition-chain guard and deferred checks still validate every seeded row. Synthetic values only.
 \set ON_ERROR_STOP on
-CREATE SCHEMA r59t;
+CREATE SCHEMA IF NOT EXISTS r59t;
 
 -- One new OPEN slot with a unique synthetic canonical request. Returns the slot key.
-CREATE FUNCTION r59t.slot(p_fence bigint DEFAULT 1) RETURNS bytea LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION r59t.slot(p_fence bigint DEFAULT 1) RETURNS bytea LANGUAGE plpgsql AS $$
 DECLARE v_req bytea := convert_to('r59-' || gen_random_uuid()::text, 'UTF8'); v_key bytea;
 BEGIN
   PERFORM r56t.ensure_base();
@@ -19,7 +19,7 @@ BEGIN
 END $$;
 
 -- One new OPEN slot whose history already holds a released hold: ENTERED(1) and RELEASED(2). Used to test the next event_seq.
-CREATE FUNCTION r59t.slot_after_release() RETURNS bytea LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION r59t.slot_after_release() RETURNS bytea LANGUAGE plpgsql AS $$
 DECLARE v_key bytea := r59t.slot(); v_inc uuid;
 BEGIN
   INSERT INTO rss.artifact_conflict_incident (artifact_key, reason_code) VALUES (v_key, 'IDENTITY_CONFLICT') RETURNING incident_id INTO v_inc;
@@ -30,7 +30,7 @@ BEGIN
 END $$;
 
 -- One attempt for a slot whose history ends in p_state (CREATED, RUNNING, SUCCEEDED, FAILED, ABORTED). is_current = state in (CREATED, RUNNING).
-CREATE FUNCTION r59t.attempt(p_key bytea, p_state text, p_fence bigint, p_reason text DEFAULT NULL) RETURNS uuid LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION r59t.attempt(p_key bytea, p_state text, p_fence bigint, p_reason text DEFAULT NULL) RETURNS uuid LANGUAGE plpgsql AS $$
 DECLARE v_ra uuid := r56t.ensure_base(); v_att uuid := uuidv7();
         v_reason text := coalesce(p_reason, CASE p_state WHEN 'FAILED' THEN 'EXECUTION_FAILED' WHEN 'ABORTED' THEN 'EXECUTION_ABORTED' END);
 BEGIN
@@ -48,7 +48,7 @@ BEGIN
 END $$;
 
 -- One generation of the attempt's slot: DRAFT, or FINALIZED when p_final. One generation per attempt (schema rule).
-CREATE FUNCTION r59t.generation(p_att uuid, p_digest bytea, p_final boolean DEFAULT false) RETURNS uuid LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION r59t.generation(p_att uuid, p_digest bytea, p_final boolean DEFAULT false) RETURNS uuid LANGUAGE plpgsql AS $$
 DECLARE v_key bytea; v_gen uuid := uuidv7(); v_tag text := gen_random_uuid()::text;
 BEGIN
   SELECT artifact_key INTO v_key FROM rss.artifact_production_attempt WHERE artifact_attempt_id = p_att;
@@ -69,7 +69,7 @@ END $$;
 
 -- Logical snapshot of everything F5 can reach for one slot, plus global row counts of the tables F5 can reach, and a content hash
 -- over ALL rows of the tables F5 must never change (generation, generation transition) and of those it may append to.
-CREATE FUNCTION r59t.snap(p_key bytea) RETURNS text LANGUAGE sql AS $$
+CREATE OR REPLACE FUNCTION r59t.snap(p_key bytea) RETURNS text LANGUAGE sql AS $$
   SELECT 'slot=' || coalesce((SELECT s.slot_state || '/' || s.current_fence FROM rss.artifact_publication_slot s WHERE s.artifact_key = p_key), 'NOSLOT')
       || '|inc=' || coalesce((SELECT string_agg(i.reason_code || ':' || (i.observed_generation_id IS NOT NULL) || ':' || (i.reference_generation_id IS NOT NULL)
                                                 || ':' || coalesce(i.private_evidence_ref, '~'), ',' ORDER BY i.opened_at, i.incident_id)

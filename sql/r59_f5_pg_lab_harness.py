@@ -255,6 +255,7 @@ def behavior():
     check('B09a', rc != 0 and 'foreign key' in err and snap(k) == pre, 'nonexistent generations rejected by the incident FK; nothing committed')
     other = new_slot(); oatt = new_attempt(other, 'RUNNING', 1); ogen = new_gen(oatt, '33' * 32)
     oatt2 = new_attempt(other, 'FAILED', 2); ogen2 = new_gen(oatt2, '44' * 32)
+    pre = snap(k)          # taken after the seeding above: the snapshot includes global row counts
     rc, p, err = run_call(k, 'CONTENT_DIGEST_MISMATCH', obs=ogen, ref=ogen2)
     check('B09b', rc != 0 and 'foreign key' in err and snap(k) == pre, 'generations of another slot rejected by the (generation, key) FK; nothing committed')
     # B10 argument rules
@@ -271,7 +272,8 @@ def behavior():
     k = new_slot(); pre = snap(k)
     rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=str(uuid.uuid4()))
     check('B12a', rc != 0 and 'does not exist' in err and snap(k) == pre, 'closing a nonexistent attempt raises; the hold is not committed')
-    other = new_slot(); oa = new_attempt(other, 'RUNNING', 1); opre = snap(other)
+    other = new_slot(); oa = new_attempt(other, 'RUNNING', 1)
+    pre = snap(k); opre = snap(other)   # both taken after all seeding
     rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=oa)
     check('B12b', rc != 0 and 'does not belong to the locked slot' in err and snap(k) == pre and snap(other) == opre,
           'an attempt of another slot is not closed and no hold is committed (both slots unchanged)')
