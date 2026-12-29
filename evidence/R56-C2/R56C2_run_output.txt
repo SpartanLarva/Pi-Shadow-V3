@@ -1,0 +1,238 @@
+R56-C2 run output. Verbatim command-tag and query output of the wrapper run; <SCRATCH> replaces the private scratch directory. The wrapper sanitizes the directory names itself; the account name was replaced by hand afterwards.
+Files ending in .out on the host are shown below under their names.
+
+===== 00_exit_codes.txt
+01_binary_version rc=0
+02_initdb rc=0
+03_start rc=0
+04_version_sql rc=0
+05_isolation rc=0
+06_tcp_listeners rc=0
+07_createdb rc=0
+10_part_a_roles_schema rc=0
+11_dl053_grant rc=0
+12_part_b_tables_functions rc=0
+13_install_f4 rc=0
+14_grants rc=0
+15_catalog_checks rc=0
+20_stop rc=0
+
+===== 01_binary_version.out
+postgres (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+
+===== 02_initdb.out (the operating-system account name is replaced by <ACCOUNT>)
+The files belonging to this database system will be owned by user "<ACCOUNT>".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.UTF-8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory <SCRATCH>/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /usr/lib/postgresql/18/bin/pg_ctl -D <SCRATCH>/data -l logfile start
+
+===== 03_start.out
+waiting for server to start.... done
+server started
+
+===== 04_version_sql.out
+PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+
+===== 05_isolation.out
+listen_addresses=<empty>
+port=55432
+unix_socket_directories=<SCRATCH>/sock
+unix_socket_permissions=0700
+
+===== 06_tcp_listeners.out (count of listeners on the port)
+0
+
+===== 07_createdb.out
+CREATE DATABASE
+
+===== 10_part_a_roles_schema.out
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+SET
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE DOMAIN
+CREATE FUNCTION
+CREATE TYPE
+
+===== 11_dl053_grant.out
+GRANT
+
+===== 12_part_b_tables_functions.out (81 lines)
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DO
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+
+===== 13_install_f4.out
+SET
+CREATE FUNCTION
+
+===== 14_grants.out
+SET
+REVOKE
+REVOKE
+GRANT
+GRANT
+RESET
+
+===== 15_catalog_checks.out
+== function attributes
+           proname           |   owner   | security_definer |                         proconfig                         | provolatile |                                        identity_args                                        |             body_md5             
+-----------------------------+-----------+------------------+-----------------------------------------------------------+-------------+---------------------------------------------------------------------------------------------+----------------------------------
+ transition_artifact_attempt | rss_owner | t                | {"search_path=pg_catalog, rss",rss.writer_ctx=controlled} | v           | p_artifact_attempt_id uuid, p_fence_token bigint, p_to_state text, p_reason rss.reason_code | 763d21621425918ebba67ad181785314
+(1 row)
+
+== execute privilege
+ rss_writer_execute | public_execute 
+--------------------+----------------
+ t                  | f
+(1 row)
+
+== table privileges of rss_writer (count of granted privileges over all rss tables, expected 0)
+ granted 
+---------
+       0
+(1 row)
+
+== parameter ACL
+    parname     |  grantee  | privilege_type 
+----------------+-----------+----------------
+ rss.writer_ctx | bsu       | SET
+ rss.writer_ctx | bsu       | ALTER SYSTEM
+ rss.writer_ctx | rss_owner | SET
+(3 rows)
+
+== object counts in schema rss
+ tables | functions | triggers 
+--------+-----------+----------
+     25 |        12 |       65
+(1 row)
+
+== roles
+        rolname        | rolcanlogin | rolsuper 
+-----------------------+-------------+----------
+ rss_conflict_operator | f           | f
+ rss_owner             | f           | f
+ rss_reader            | f           | f
+ rss_restore_operator  | f           | f
+ rss_writer            | f           | f
+(5 rows)
+
+===== 20_stop.out
+waiting for server to shut down.... done
+server stopped
+
+===== Empty files: every .err file of the run (01 to 20) had size 0; the 02_initdb and 03_start .err files were also empty.
+(none had content)
+
+===== 21_cleanup.txt
+postmaster_pid_before_stop=3144167
+postmaster_gone
+scratch_removed
+
+===== privacy grep on the run output directory on the host (standard forbidden-literal list)
+no match (grep exit 1) before copying; account name in initdb output replaced by hand as noted above
