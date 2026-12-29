@@ -1,0 +1,75 @@
+R58-R1 run record (sanitized, hand-assembled from host outputs read on screen; NOT a raw capture).
+Task V3-RESEARCH-ARCH-001-R58-R1. Execution-start branch HEAD: 7ae4ae37331b841b3fcaad858076f328dc7bf8bd.
+Placeholders: <DATA_VOLUME_MOUNT>, <SOCKET_DIR> (= <DATA_VOLUME_MOUNT>/pi-shadow-v3-postgres/socket), <OUT> (new per-run output directory in the Lab account's work area).
+RAW captures (kept on the host, never edited before hashing): the *.out, *.err, *.meta files and R58R1_harness_results.json listed with SHA-256 below. They were created by this invocation in a directory that did not exist before it (created with mkdir without -p; it aborts if present).
+
+== Pins verified (blobs of the task-branch files; the host copies re-hashed equal)
+sql/r56_f4_pg_lab_harness.py     7b91370585cf6b332db6275839308f58cff06926  = task
+sql/r56_f4_fixture_3_helpers.sql 7b7bb18d19bd2a28168ee2248b85a4fdbbd0c6b2  = task (helper not executed in this run)
+sql/r56c2_catalog_checks.sql     a5a651f2a6fe658c7a3e5585b9ef34aafda9e301  = task
+
+== Read-only preflight (before start)
+pgdata: exists, not a symlink; owner = the Lab account, mode 0700; same device number as the data-volume mount and as the artifact root (same volume); the PGDATA parent is a different directory from the artifact root; PG_VERSION = 18; no postmaster.pid (cluster stopped); socket directory empty; no TCP or unix listener on port 55433.
+Not inspected: any other directory, the host's own PostgreSQL service, any V2 resource.
+
+== Sequence, per-step UTC times and exit statuses (from the .meta files)
+01_start   pg_ctl -w start, options -c listen_addresses='' -c unix_socket_directories='<SOCKET_DIR>' -c unix_socket_permissions=0700 -c port=55433   2026-12-29T20:52:37Z..20:52:38Z  rc=0
+02_identity  version / database name / isolation settings          20:52:38Z  rc=0   PostgreSQL 18.7; database pi_shadow_v3_f4_lab present; listen_addresses empty, port 55433, socket directory <SOCKET_DIR>, permissions 0700
+03_tcp     TCP listeners on 55433: 0                               rc=0
+04_counts_before  per-table row counts of the 25 rss tables (read-only)  rc=0
+10_harness 20:52:38Z..20:52:53Z  rc=0  stderr 0 bytes
+11_counts_after  row counts again  rc=0
+12_catalog  sql/r56c2_catalog_checks.sql  rc=0
+13_tcp_after  TCP listeners: 0  rc=0
+21_stop    pg_ctl -D <PGDATA> stop -m fast -w  rc=0  "server stopped"
+
+== Harness command (exact, sanitized)
+environment: PGUSER=<bootstrap superuser role of this cluster> R56_PG_SOCKDIR=<SOCKET_DIR> R56_PG_PORT=55433 R56_PG_DB=pi_shadow_v3_f4_lab R56_OUT=<OUT>/R58R1_harness_results.json  PATH with the PostgreSQL 18 client binaries first
+command:     python3 -I <repository checkout>/sql/r56_f4_pg_lab_harness.py     (stdout and stderr each redirected directly to new files; no pipe, no filter)
+Exit status 0. stdout 8409 bytes, 94 lines, 42 lines end with a trailing space. stderr 0 bytes.
+Final stdout line: "== summary: 88 checks, 88 passed, 0 failed =="
+
+== Results JSON (raw file on host, 30944 bytes)
+Parses; 88 entries; 88 passed = true; 0 failed. This reconciles with the harness summary line.
+Minified form (json.dumps with separators , :) 27175 bytes, sha256 62ff47d0ea7a1cd989ae23f1120928d474495cbd10d8ccc4f382bbfea1e76243 (differs from the R58 value, as expected: the JSON holds run-specific state digests).
+
+== Row counts before and after (the same database, a second execution)
+artifact_attempt_transition 142 -> 284; artifact_conflict_incident 5 -> 10; artifact_production_attempt 66 -> 132; artifact_publication_slot 64 -> 128; artifact_slot_event 5 -> 10; artifact_kind_contract 1 -> 1; research_cycle 1 -> 1; research_execution_attempt 1 -> 1; the other 17 tables stayed 0. Each increased count doubled, consistent with one more full harness execution on top of the previous one (the same database as R58) and no cleanup; this is an observation of counts, not a proof of mechanism.
+
+== Catalog results (read-only; stdout hash equals the R58 catalog stdout hash)
+transition_artifact_attempt(p_artifact_attempt_id uuid, p_fence_token bigint, p_to_state text, p_reason rss.reason_code): owner rss_owner; security_definer t; proconfig {"search_path=pg_catalog, rss",rss.writer_ctx=controlled}; volatility v; body md5 763d21621425918ebba67ad181785314.
+EXECUTE: rss_writer t, PUBLIC f. rss_writer table privileges over the rss tables: 0.
+Parameter ACL rss.writer_ctx: bsu SET, bsu ALTER SYSTEM, rss_owner SET (origin of the two bsu rows not inferred).
+Schema rss: 25 tables, 12 functions, 65 non-internal triggers.
+Roles rss_conflict_operator, rss_owner, rss_reader, rss_restore_operator, rss_writer: rolcanlogin f, rolsuper f.
+
+== Stop and persistence
+postmaster PID before stop 3318399; postmaster gone after stop; PG_VERSION in PGDATA = 18 (PGDATA persists). The host's own PostgreSQL service was not contacted. Server log (cumulative, includes the R58 run): 0 PANIC/FATAL; ERROR lines 17 -> 34, i.e. 17 new, the same count as the intentional negative tests of one execution.
+
+== Raw host file hashes (SHA-256, in the order of the host SHA256SUMS file)
+01_start.err 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (the same empty-file hash applies to every .err file: 02,03,04,10,11,12,13,21)
+01_start.meta        0c0cde58e359755edf63734d7ddc6c5442b3fb67eeeeb2dff892046e0899cc8f
+01_start.out         66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad
+02_identity.meta     646b87587addeb301dbeb7911f0df766bf55c0d249f368519078721f7e72a061
+02_identity.out      f9b4db0996c4368b46455560a8d1e9bb4f0d66f16fa28bfa9c2d5d159ec24d3c
+03_tcp.meta          646b87587addeb301dbeb7911f0df766bf55c0d249f368519078721f7e72a061
+03_tcp.out           9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+04_counts_before.meta 646b87587addeb301dbeb7911f0df766bf55c0d249f368519078721f7e72a061
+04_counts_before.out 0b494fff62b94290ab298ed01fe55a974370b27f93a71a7db0c853edf19eb1ed
+10_harness.meta      06b3284ba47b61954bae6421e08762cc1b51bd62bd9886e7da52c033648d8c31
+10_harness.out       21e69ba48739b372c56706bdc11491d0a319c2a1fbff8bcee72b794994089eb8
+11_counts_after.meta ded8b5694457971b012181ca7deb79175cbfcc2a9d61a5673bc4ae0c017f2dee
+11_counts_after.out  d6b84a3f3b4d8ea4069745c80f1fe461563a8e1b32b71fe39aff3f23924e4d14
+12_catalog.meta      ded8b5694457971b012181ca7deb79175cbfcc2a9d61a5673bc4ae0c017f2dee
+12_catalog.out       6f3635b4f025f87fae378a4c2bec4b070cd24433d1f1038d89b70a3160346c91
+13_tcp_after.meta    ded8b5694457971b012181ca7deb79175cbfcc2a9d61a5673bc4ae0c017f2dee
+13_tcp_after.out     9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+20_cleanup.txt       288f638f601905ae09391fe60845b3c147de5677778b44280ec99341f4a0fe25
+21_stop.meta         ded8b5694457971b012181ca7deb79175cbfcc2a9d61a5673bc4ae0c017f2dee
+21_stop.out          ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d
+R58R1_harness_results.json  99bc43665997f7742d14bf87d39ff55efccf9c8e90097091f0143ee9e4896fea
+(The .meta hashes repeat for steps with identical second-resolution timestamps and the same two lines; each .meta file holds its own start_utc, end_utc and rc.)
+
+== Provenance of the published stdout text
+The raw stdout (10_harness.out, sha256 21e69ba4..., above) is byte-identical by hash to the raw stdout recorded for R56 and R58 (a host-side cmp against the earlier R58 raw file, run after this capture only to compare, reported identical). The harness prints no run-specific values (its line cells are truncated to fixed widths), so identical stdout from a new run is expected. It is not evidence of a copy: the new run is independently established by this run's own .meta start/end times, rc, the new results JSON and the doubled row counts.
+evidence/R58-R1/R58R1_harness_stdout_stripped_transcription.txt is a hand transcription, typed from this run's own stripped stdout shown on screen (trailing spaces removed). Its sha256 83697ec1ea699ada532cab5beb043b88af049ccf68612e6e19d16934499b2d66 equals the sha256 the host computed for this run's stripped stdout (sed removing trailing spaces) in the same session. No earlier output file was used as input or template. The published text, being the same content, has the same git blob as the R56 and R58 copies.
