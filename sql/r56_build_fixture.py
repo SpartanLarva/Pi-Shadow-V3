@@ -17,6 +17,11 @@ import sys
 # execution attempt failed with: relation "rss.artifact_generation" does not exist). Reordering moves whole fences; no text is edited.
 FENCES = [(387, 427), (433, 451), (461, 510), (516, 547), (555, 633), (710, 749), (759, 806), (819, 862), (642, 698),
           (872, 907), (915, 959), (965, 998), (1008, 1080), (1163, 1305), (1324, 1377)]
+# Declared substitution 2 (found on second execution): in rss.check_slot_state the spec writes
+#   IF v_proj IS DISTINCT FROM CASE WHEN ... THEN 'CONFLICT_HOLD' ELSE 'OPEN' END THEN
+# PL/pgSQL ends the IF condition at the first THEN, so this is a syntax error. The only change is parentheses around the CASE expression.
+CASE_OLD = "IF v_proj IS DISTINCT FROM CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END THEN"
+CASE_NEW = "IF v_proj IS DISTINCT FROM (CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END) THEN"
 GRANT = 'GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;'
 
 
@@ -32,6 +37,9 @@ def main(spec, out):
         if (a, b) == (387, 427):
             assert body.count(GRANT) == 1
             body = body.replace(GRANT, '-- (DL-053 GRANT omitted from this file; applied separately by the bootstrap superuser)')
+        if (a, b) == (1163, 1305):
+            assert body.count(CASE_OLD) == 1
+            body = body.replace(CASE_OLD, CASE_NEW + '   -- R56 declared substitution (parentheses added)')
         parts.append('-- ---- spec fence lines %d-%d ----' % (a, b))
         parts.append(body)
     open(out, 'w').write('\n'.join(parts) + '\n')

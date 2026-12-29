@@ -694,7 +694,7 @@ DECLARE v_kind text; v_proj text;
 BEGIN
   SELECT event_kind INTO v_kind FROM rss.artifact_slot_event WHERE artifact_key = NEW.artifact_key ORDER BY event_seq DESC LIMIT 1;
   SELECT slot_state INTO v_proj FROM rss.artifact_publication_slot WHERE artifact_key = NEW.artifact_key;
-  IF v_proj IS DISTINCT FROM CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END THEN
+  IF v_proj IS DISTINCT FROM (CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END) THEN   -- R56 declared substitution (parentheses added)
     RAISE EXCEPTION 'rss: slot_state disagrees with slot event history' USING ERRCODE = 'integrity_constraint_violation';
   END IF;
   RETURN NULL;
