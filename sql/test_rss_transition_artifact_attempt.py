@@ -172,6 +172,8 @@ def test_d2_lookup_then_slot_lock_then_attempt_lock_then_revalidation():
     assert "REJECTED_NO_SUCH_ATTEMPT" in a
     assert 'FROM rss.artifact_publication_slot s' in b and 'FOR UPDATE' in b
     assert 'FROM rss.artifact_production_attempt a' in c and 'FOR UPDATE' in c
+    assert 'SELECT a.artifact_key, a.fence_token, a.is_current INTO v_att_key, v_att_fence, v_att_is_current' in c
+    assert 'v_att_is_current boolean;' in BODY_NORM
     assert 'v_att_key IS DISTINCT FROM v_slot_key' in d and 'RAISE EXCEPTION' in d
     # no attempt-first row lock: the first FOR UPDATE in the body is the slot's
     first_lock = BODY_NORM.find('FOR UPDATE')

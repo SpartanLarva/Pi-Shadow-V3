@@ -44,6 +44,7 @@ DECLARE
   v_slot_fence   bigint;
   v_att_key      rss.digest_bytes;
   v_att_fence    bigint;
+  v_att_is_current boolean;
   v_cur_seq      integer;
   v_cur_state    text;
   v_cur_reason   rss.reason_code;
@@ -74,7 +75,7 @@ BEGIN
   END IF;
 
   -- D-2 (c): lock the attempt and re-read it under the slot lock, together with its latest transition.
-  SELECT a.artifact_key, a.fence_token INTO v_att_key, v_att_fence
+  SELECT a.artifact_key, a.fence_token, a.is_current INTO v_att_key, v_att_fence, v_att_is_current
     FROM rss.artifact_production_attempt a
    WHERE a.artifact_attempt_id = p_artifact_attempt_id
      FOR UPDATE;
