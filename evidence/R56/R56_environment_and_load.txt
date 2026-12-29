@@ -1,0 +1,44 @@
+R56 environment and load evidence. Path placeholders: <SCRATCH> is the private scratch directory (mode 700) that held the cluster.
+
+===== 01_cluster.txt (postgres --version, initdb, pg_ctl exit codes)
+postgres (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
+initdb=0
+start=0
+
+===== 02_version.txt (SELECT version())
+PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+
+===== 03_socket_only.txt (show listen_addresses; show unix_socket_directories; show port; TCP listeners on the port)
+
+<SCRATCH>/sock
+55431
+tcp_listeners_on_55431=0
+(first line is the empty value of listen_addresses)
+
+===== attempt 1, fixture 1 error (fixture generator at commit 707d35f2, before fence reordering)
+psql:src/r56_f4_fixture_1_schema.sql:264: ERROR:  relation "rss.artifact_generation" does not exist
+(helpers file then also failed: relation "rss.artifact_production_attempt" does not exist; reset afterwards: DROP DATABASE, REVOKE SET ON PARAMETER, DROP ROLE x5; 0 rss_ roles and 0 parameter ACL rows remained)
+
+===== attempt 2, fixture 1 error (commit 67934842, after fence reordering)
+psql:src/r56_f4_fixture_1_schema.sql:701: ERROR:  syntax error at end of input
+LINE 6: ...CT FROM CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CON...
+(reset afterwards: DROP DATABASE, DROP ROLE x5)
+
+===== final load, fixture generator at commit ec9c23c4 (exit codes 0, all error files empty)
+10_fixture1: 5x CREATE ROLE, CREATE SCHEMA, SET, 6x CREATE DOMAIN, CREATE FUNCTION, CREATE TYPE, 25 CREATE TABLE, indexes, 4 ALTER TABLE, 10 CREATE FUNCTION, DO, 23 CREATE TRIGGER (psql command tags; the raw .out was a plain list of these tags)
+11_grant_param (bootstrap superuser, own session, after roles exist): GRANT
+12_install_f4 (SET ROLE rss_owner; then the R57 SQL): SET / CREATE FUNCTION
+13_grants: SET REVOKE REVOKE GRANT GRANT RESET
+14_helpers: CREATE SCHEMA, 4x CREATE FUNCTION
+
+===== source hashes on the cluster host (sha256)
+fc6c3fca3ff5a359f0794c397b10affffaf9485b54a803c1fb9e627c5724fdf8  r56_f4_fixture_1_schema.sql
+991b567ef3ae94fda62ec4242e3413f753fbee95b0efcd521b986a44ce5b255a  r56_f4_fixture_2_grants.sql
+73e410a14d4432f4481cd562156487430222d55dd41f10128f67d9ee55dff20c  r56_f4_fixture_3_helpers.sql
+98605e35551526b2eec35c9e517794113febd0974fb615aee3df6696278d41af  r56_f4_pg_lab_harness.py
+fab2ad6ae4e4488fcc2889ef970f0b0fd17bba50c370128cabe7aa9ab762fe70  rss_transition_artifact_attempt.sql (git blob 6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c)
+
+===== evidence file hashes on the cluster host (sha256, before copying)
+65c32c61a131cb472421a0a1c4a2191560a8702c6d8bcb2ca187bd1e7c336089  harness results, minified JSON (stored byte-exact here, plus one trailing newline)
+21e69ba48739b372c56706bdc11491d0a319c2a1fbff8bcee72b794994089eb8  harness stdout as written (42 lines have a trailing space)
+83697ec1ea699ada532cab5beb043b88af049ccf68612e6e19d16934499b2d66  harness stdout with trailing whitespace stripped (this is the stored copy)
