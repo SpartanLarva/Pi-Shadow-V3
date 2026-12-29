@@ -1,0 +1,56 @@
+R56-C2 deterministic comparison: pinned baseline fences (A+B, original order) versus the generated fixture (A+B)
+Unified diff, zero context lines (lines starting "-" exist only in the baseline, "+" only in the fixture):
+--- baseline
++++ fixture
+@@ -12 +11,0 @@
+-GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;
+@@ -242,20 +240,0 @@
+-
+--- Evidence rows are written ONLY by record_outcome (§7.11 R6) in the outcome's own transaction.
+-CREATE TABLE rss.outcome_evidence (
+-  outcome_id              uuid             NOT NULL REFERENCES rss.research_outcome (outcome_id),
+-  evidence_ordinal        integer          NOT NULL CHECK (evidence_ordinal >= 1),
+-  evidence_role           rss.opaque_ref   NOT NULL,
+-  artifact_generation_id  uuid             NOT NULL,
+-  artifact_key            rss.digest_bytes NOT NULL,
+-  artifact_content_digest rss.digest_bytes NOT NULL,            -- immutable digest snapshot, verified by FK
+-  spec_binding            text             NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),
+-  spec_id                 rss.digest_bytes,                     -- the outcome's SPEC when the evidence kind is SPEC-bound
+-  PRIMARY KEY (outcome_id, evidence_ordinal),
+-  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
+-  FOREIGN KEY (artifact_generation_id, artifact_key, artifact_content_digest)
+-    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest),
+-  FOREIGN KEY (outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id),      -- skipped when spec_id IS NULL
+-  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),
+-  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id)   -- skipped when spec_id IS NULL
+-);
+-CREATE INDEX outcome_evidence_generation_ix ON rss.outcome_evidence (artifact_generation_id);
+@@ -400,0 +380,20 @@
++
++-- Evidence rows are written ONLY by record_outcome (§7.11 R6) in the outcome's own transaction.
++CREATE TABLE rss.outcome_evidence (
++  outcome_id              uuid             NOT NULL REFERENCES rss.research_outcome (outcome_id),
++  evidence_ordinal        integer          NOT NULL CHECK (evidence_ordinal >= 1),
++  evidence_role           rss.opaque_ref   NOT NULL,
++  artifact_generation_id  uuid             NOT NULL,
++  artifact_key            rss.digest_bytes NOT NULL,
++  artifact_content_digest rss.digest_bytes NOT NULL,            -- immutable digest snapshot, verified by FK
++  spec_binding            text             NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),
++  spec_id                 rss.digest_bytes,                     -- the outcome's SPEC when the evidence kind is SPEC-bound
++  PRIMARY KEY (outcome_id, evidence_ordinal),
++  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
++  FOREIGN KEY (artifact_generation_id, artifact_key, artifact_content_digest)
++    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest),
++  FOREIGN KEY (outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id),      -- skipped when spec_id IS NULL
++  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),
++  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id)   -- skipped when spec_id IS NULL
++);
++CREATE INDEX outcome_evidence_generation_ix ON rss.outcome_evidence (artifact_generation_id);
+@@ -693 +692 @@
+-  IF v_proj IS DISTINCT FROM CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END THEN
++  IF v_proj IS DISTINCT FROM (CASE WHEN v_kind = 'CONFLICT_HOLD_ENTERED' THEN 'CONFLICT_HOLD' ELSE 'OPEN' END) THEN
+
+Expected changes: (1) removed line: the DL-053 GRANT; (2) F01 unit of 19 lines moved; (3) one blank line moved with it; (4) F02: one IF line replaced.
+Multiset of lines equal after excluding the GRANT line and the one IF line: True
+Unit follows the last artifact_generation index immediately (blank line between): True
+research_outcome and outcome_review remain in their fence, order unchanged: True
