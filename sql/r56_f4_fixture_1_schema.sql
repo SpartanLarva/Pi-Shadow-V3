@@ -217,62 +217,6 @@ ALTER TABLE rss.candidate_cell
 ALTER TABLE rss.cell_disposition
   ADD FOREIGN KEY (evaluated_by_research_attempt_id, cycle_id)
       REFERENCES rss.research_execution_attempt (research_attempt_id, cycle_id);
--- ---- spec fence lines 642-698 ----
-CREATE TABLE rss.research_outcome (
-  outcome_id                  uuid              PRIMARY KEY DEFAULT uuidv7(),
-  research_attempt_id         uuid              NOT NULL,
-  spec_id                     rss.digest_bytes  NOT NULL,
-  outcome_type                rss.opaque_ref    NOT NULL,
-  outcome_status              text              NOT NULL CHECK (outcome_status IN ('VALID','INVALID','INCONCLUSIVE','FAILED')),   -- P-07
-  inferential_stage           rss.opaque_ref,                         -- stage this outcome is evidence for; NULL = not stage-specific (P-27)
-  result_values               jsonb             NOT NULL CHECK (jsonb_typeof(result_values) = 'object'),
-  uncertainty_summary         jsonb             CHECK (uncertainty_summary IS NULL OR jsonb_typeof(uncertainty_summary) = 'object'),
-  units_contract_version      rss.version_label NOT NULL,
-  inferential_method_id       rss.opaque_ref,
-  inferential_method_version  rss.version_label,
-  family_adjustment_ref       rss.opaque_ref,
-  validity_status             text              NOT NULL CHECK (validity_status IN ('NOT_ASSESSED','DIAGNOSTIC_ONLY','ASSUMPTIONS_UNRESOLVED','ASSUMPTIONS_DECLARED')),
-  assumptions                 jsonb             CHECK (assumptions IS NULL OR jsonb_typeof(assumptions) = 'object'),
-  supersedes_outcome_id       uuid,
-  created_at                  timestamptz       NOT NULL DEFAULT clock_timestamp(),
-  CHECK ((inferential_method_id IS NULL) = (inferential_method_version IS NULL)),
-  CHECK (supersedes_outcome_id IS DISTINCT FROM outcome_id),
-  UNIQUE (outcome_id, spec_id),
-  UNIQUE (supersedes_outcome_id),
-  FOREIGN KEY (research_attempt_id, spec_id) REFERENCES rss.research_execution_attempt (research_attempt_id, spec_id),
-  FOREIGN KEY (supersedes_outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id)
-);
-CREATE INDEX research_outcome_attempt_ix ON rss.research_outcome (research_attempt_id);
-
--- Evidence rows are written ONLY by record_outcome (§7.11 R6) in the outcome's own transaction.
-CREATE TABLE rss.outcome_evidence (
-  outcome_id              uuid             NOT NULL REFERENCES rss.research_outcome (outcome_id),
-  evidence_ordinal        integer          NOT NULL CHECK (evidence_ordinal >= 1),
-  evidence_role           rss.opaque_ref   NOT NULL,
-  artifact_generation_id  uuid             NOT NULL,
-  artifact_key            rss.digest_bytes NOT NULL,
-  artifact_content_digest rss.digest_bytes NOT NULL,            -- immutable digest snapshot, verified by FK
-  spec_binding            text             NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),
-  spec_id                 rss.digest_bytes,                     -- the outcome's SPEC when the evidence kind is SPEC-bound
-  PRIMARY KEY (outcome_id, evidence_ordinal),
-  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
-  FOREIGN KEY (artifact_generation_id, artifact_key, artifact_content_digest)
-    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest),
-  FOREIGN KEY (outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id),      -- skipped when spec_id IS NULL
-  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),
-  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id)   -- skipped when spec_id IS NULL
-);
-CREATE INDEX outcome_evidence_generation_ix ON rss.outcome_evidence (artifact_generation_id);
-
-CREATE TABLE rss.outcome_review (
-  outcome_id    uuid           NOT NULL REFERENCES rss.research_outcome (outcome_id),
-  review_seq    integer        NOT NULL CHECK (review_seq >= 1),
-  review_state  text           NOT NULL CHECK (review_state IN ('ACCEPTED','REJECTED','CHANGES_REQUESTED')),
-  reviewer_ref  rss.opaque_ref NOT NULL,
-  reason_code   rss.reason_code,
-  recorded_at   timestamptz    NOT NULL DEFAULT clock_timestamp(),
-  PRIMARY KEY (outcome_id, review_seq)
-);
 -- ---- spec fence lines 710-749 ----
 CREATE TABLE rss.artifact_publication_slot (
   artifact_key                rss.digest_bytes  PRIMARY KEY,
@@ -402,6 +346,62 @@ CREATE UNIQUE INDEX artifact_generation_payload_owner_ux
 CREATE INDEX artifact_generation_key_state_ix ON rss.artifact_generation (artifact_key, generation_state);
 CREATE INDEX artifact_generation_adopted_ix   ON rss.artifact_generation (adopted_payload_from_generation_id) WHERE adopted_payload_from_generation_id IS NOT NULL;
 CREATE INDEX artifact_generation_recovers_ix  ON rss.artifact_generation (recovers_generation_id)            WHERE recovers_generation_id IS NOT NULL;
+-- ---- spec fence lines 642-698 ----
+CREATE TABLE rss.research_outcome (
+  outcome_id                  uuid              PRIMARY KEY DEFAULT uuidv7(),
+  research_attempt_id         uuid              NOT NULL,
+  spec_id                     rss.digest_bytes  NOT NULL,
+  outcome_type                rss.opaque_ref    NOT NULL,
+  outcome_status              text              NOT NULL CHECK (outcome_status IN ('VALID','INVALID','INCONCLUSIVE','FAILED')),   -- P-07
+  inferential_stage           rss.opaque_ref,                         -- stage this outcome is evidence for; NULL = not stage-specific (P-27)
+  result_values               jsonb             NOT NULL CHECK (jsonb_typeof(result_values) = 'object'),
+  uncertainty_summary         jsonb             CHECK (uncertainty_summary IS NULL OR jsonb_typeof(uncertainty_summary) = 'object'),
+  units_contract_version      rss.version_label NOT NULL,
+  inferential_method_id       rss.opaque_ref,
+  inferential_method_version  rss.version_label,
+  family_adjustment_ref       rss.opaque_ref,
+  validity_status             text              NOT NULL CHECK (validity_status IN ('NOT_ASSESSED','DIAGNOSTIC_ONLY','ASSUMPTIONS_UNRESOLVED','ASSUMPTIONS_DECLARED')),
+  assumptions                 jsonb             CHECK (assumptions IS NULL OR jsonb_typeof(assumptions) = 'object'),
+  supersedes_outcome_id       uuid,
+  created_at                  timestamptz       NOT NULL DEFAULT clock_timestamp(),
+  CHECK ((inferential_method_id IS NULL) = (inferential_method_version IS NULL)),
+  CHECK (supersedes_outcome_id IS DISTINCT FROM outcome_id),
+  UNIQUE (outcome_id, spec_id),
+  UNIQUE (supersedes_outcome_id),
+  FOREIGN KEY (research_attempt_id, spec_id) REFERENCES rss.research_execution_attempt (research_attempt_id, spec_id),
+  FOREIGN KEY (supersedes_outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id)
+);
+CREATE INDEX research_outcome_attempt_ix ON rss.research_outcome (research_attempt_id);
+
+-- Evidence rows are written ONLY by record_outcome (§7.11 R6) in the outcome's own transaction.
+CREATE TABLE rss.outcome_evidence (
+  outcome_id              uuid             NOT NULL REFERENCES rss.research_outcome (outcome_id),
+  evidence_ordinal        integer          NOT NULL CHECK (evidence_ordinal >= 1),
+  evidence_role           rss.opaque_ref   NOT NULL,
+  artifact_generation_id  uuid             NOT NULL,
+  artifact_key            rss.digest_bytes NOT NULL,
+  artifact_content_digest rss.digest_bytes NOT NULL,            -- immutable digest snapshot, verified by FK
+  spec_binding            text             NOT NULL CHECK (spec_binding IN ('SPEC_BOUND','SPEC_NOT_APPLICABLE')),
+  spec_id                 rss.digest_bytes,                     -- the outcome's SPEC when the evidence kind is SPEC-bound
+  PRIMARY KEY (outcome_id, evidence_ordinal),
+  CHECK ((spec_binding = 'SPEC_BOUND') = (spec_id IS NOT NULL)),
+  FOREIGN KEY (artifact_generation_id, artifact_key, artifact_content_digest)
+    REFERENCES rss.artifact_generation (artifact_generation_id, artifact_key, content_digest),
+  FOREIGN KEY (outcome_id, spec_id) REFERENCES rss.research_outcome (outcome_id, spec_id),      -- skipped when spec_id IS NULL
+  FOREIGN KEY (artifact_key, spec_binding) REFERENCES rss.artifact_publication_slot (artifact_key, spec_binding),
+  FOREIGN KEY (artifact_key, spec_id)      REFERENCES rss.artifact_publication_slot (artifact_key, spec_id)   -- skipped when spec_id IS NULL
+);
+CREATE INDEX outcome_evidence_generation_ix ON rss.outcome_evidence (artifact_generation_id);
+
+CREATE TABLE rss.outcome_review (
+  outcome_id    uuid           NOT NULL REFERENCES rss.research_outcome (outcome_id),
+  review_seq    integer        NOT NULL CHECK (review_seq >= 1),
+  review_state  text           NOT NULL CHECK (review_state IN ('ACCEPTED','REJECTED','CHANGES_REQUESTED')),
+  reviewer_ref  rss.opaque_ref NOT NULL,
+  reason_code   rss.reason_code,
+  recorded_at   timestamptz    NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (outcome_id, review_seq)
+);
 -- ---- spec fence lines 872-907 ----
 CREATE TABLE rss.artifact_conflict_incident (
   incident_id               uuid             PRIMARY KEY DEFAULT uuidv7(),

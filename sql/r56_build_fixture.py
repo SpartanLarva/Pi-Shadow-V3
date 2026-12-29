@@ -12,7 +12,10 @@ Usage: python3 -I sql/r56_build_fixture.py <spec path> <output path>
 import hashlib
 import sys
 
-FENCES = [(387, 427), (433, 451), (461, 510), (516, 547), (555, 633), (642, 698), (710, 749), (759, 806), (819, 862),
+# Fence 642-698 (research_outcome, outcome_evidence, outcome_review) is emitted AFTER fence 819-862: outcome_evidence has FOREIGN KEYs to
+# rss.artifact_publication_slot and rss.artifact_generation, which the pinned blob defines in later fences (forward references; the first
+# execution attempt failed with: relation "rss.artifact_generation" does not exist). Reordering moves whole fences; no text is edited.
+FENCES = [(387, 427), (433, 451), (461, 510), (516, 547), (555, 633), (710, 749), (759, 806), (819, 862), (642, 698),
           (872, 907), (915, 959), (965, 998), (1008, 1080), (1163, 1305), (1324, 1377)]
 GRANT = 'GRANT SET ON PARAMETER rss.writer_ctx TO rss_owner;'
 
