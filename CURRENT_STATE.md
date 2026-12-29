@@ -1432,3 +1432,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - NEXT_ACTIONS item 115 is DONE — EXACT BLOB PRESERVED. The prior discoverability limitation recorded by R55-C2-R1-C2 review is resolved for the state-synchronized line.
 - R55-C2-R1-C2 remains DONE WITH DEVIATIONS / independent review PASS WITH LIMITATIONS. Review branch: `review/V3-RESEARCH-ARCH-001-R55-C2-R1-C2-independent-review`, commit `28090c2275299e239c063d28bc339257ae1bb6b2`.
 - Main publication recovery remains verified: main is at revert commit `3e350b1cd7ab77cb3b99c17b3ab59f1c9c2f4281`; its tree equals prior main `44d82124b77f7e29da50e5b936c2f664dfe47c6e` tree `62f4c66b86526d99c9fbfad31cc6d077312d8074`. Compare reports 2 commits ahead, 0 behind, zero changed files. No force-push or history rewrite. `development/v3-build` remains unchanged at `53e63f9bfcfd5bea0061885a1238e953abba37ad`.
+
+## 20DE. R57 D-2(c) is_current source-conformance correction issued (2026-12-29)
+
+- The Owner explicitly authorized a bounded R48 F4 source correction: re-read `is_current` under the existing slot lock as required by the Owner-approved R50-C1 §7.9a D-2(c), without using the value to alter behavior.
+- R57 Channel A: `handoffs/chatgpt_to_claude/V3-RESEARCH-ARCH-001-R57_2026-12-29_d2c-is-current-reread.md`, published in commit `a7a40a90a4a543f40e1cfc6160839c27a0e765e5`.
+- Dedicated Claude execution branch: `task/V3-RESEARCH-ARCH-001-R57-d2c-is-current-reread`, created from the exact Channel A commit `a7a40a90a4a543f40e1cfc6160839c27a0e765e5`. Claude must resolve and record the actual remote execution-start HEAD immediately before editing.
+- Task-issuance source identities: R48 SQL blob `e23ac080133ea2aa3d36e22dfc4bf2c5a1167a21`; offline source test blob `fa24aab4405594386629ad897567bb2b1815d624`. Both must be rechecked at execution start.
+- Scope: add `v_att_is_current boolean` and include `a.is_current` in the existing D-2(c) SELECT/INTO under the existing `FOR UPDATE`; add a focused assertion to the existing D-2 offline source-level test. No new test framework, no behavior branch, no result/lock/transition change, and no edit to the DL-058-pinned specification or DL-059/DL-060.
+- Verification required: existing offline pytest command before and after the edit, complete diff inspection, exact before/after blob identities, public-repository hygiene check. SQL parse/execute, PostgreSQL, DB, Lab, runtime, sudo and Production remain NOT AUTHORIZED.
+- NEXT_ACTIONS item 116 records R57 OPEN — OWNER AUTHORIZED. No implementation or test has yet been reported as run.
+- Publication checkpoint: Channel A task commit `a7a40a90a4a543f40e1cfc6160839c27a0e765e5` is published on the state branch and the dedicated task branch is created from it. State synchronization commit `080c58653f4dad0d02c7403bddb203b08bcd39b4` records NEXT_ACTIONS item 116. This checkpoint does not represent implementation completion.
