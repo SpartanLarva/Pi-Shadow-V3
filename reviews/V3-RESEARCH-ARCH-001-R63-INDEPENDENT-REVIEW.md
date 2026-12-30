@@ -97,3 +97,10 @@ R63 demonstrates substantial implementation and integration progress, but **F1 i
 4. The F1 replacement sub-branch remains excluded under DL-044; no Owner decision is needed for it in the initial profile.
 
 **Final verdict: FAIL — CORRECTION REQUIRED.** This is not a rejection of the integration work or a request to repeat the whole task. The next work is limited to the two findings above, plus the stale ACCESS-002 report correction.
+
+
+## Owner decision addendum (2026-12-30)
+
+The Owner approved the proposed initial-profile F1 public API contract. The decision is recorded as **DL-070** in the R63-C1 task branch. It accepts the F1 result-code set and exact `rss.op_result` field mapping; the parent JSON shape and lowercase 64-character hexadecimal representation; named malformed parent inputs raising 22023 after P0 and before writes; and no new slot/parent-row side effect on a sequential new-key idempotency mismatch. It preserves existing-slot identity/hold precedence and the class-23 unique-key concurrency boundary.
+
+Accordingly, R63-IR-02 is **resolved by Owner decision**; R63-IR-01 and R63-IR-03 remain implementation findings to be corrected and independently verified. The correction task is R63-C1, branch `task/V3-RESEARCH-ARCH-001-R63-C1-f1-contract-correction`, Channel A commit `1f78a63286e91a152bbf4b2213a403da358525f9`. The original verdict above remains **FAIL — CORRECTION REQUIRED** until the corrected implementation is independently reviewed. No F1 acceptance or F2/F3 work is implied by DL-070 alone.
