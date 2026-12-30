@@ -38,7 +38,7 @@ REF_RE = re.compile(r'^INC-[0-9a-f]{32}$')
 
 def psql(sql, app='r59_h', timeout=60):
     env = dict(BASE_ENV, PGAPPNAME=app)
-    p = subprocess.run(['psql', '-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-f', '-'], input=sql, capture_output=True,
+    p = subprocess.run(['psql', '-X', '-q', '-At', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-f', '-'], input=sql, capture_output=True,
                        text=True, env=env, timeout=timeout)
     return p.returncode, p.stdout.strip(), p.stderr.strip()
 
@@ -93,9 +93,24 @@ def run_call(key, reason, obs=None, ref=None, evid=None, close=None, role='rss_w
     return rc, parse_payload(out), err
 
 
-def check(name, ok, detail=''):
-    RESULTS.append(dict(id=name, passed=bool(ok), note=detail))
-    print('%-6s %-70s %s' % (name, detail[:70], 'PASS' if ok else 'FAIL'))
+def sqlstate(err):
+    """SQLSTATE of the last error in psql's stderr (VERBOSITY=verbose prints 'ERROR:  <sqlstate>: <message>'); None when there is none."""
+    found = re.findall(r'ERROR:\s+([0-9A-Z]{5}):', err or '')
+    return found[-1] if found else None
+
+
+def check(name, ok, detail='', err=None, expect=None):
+    """expect: the exact SQLSTATE the raised error must carry (compared as a value, not as a message substring)."""
+    state = sqlstate(err) if (err is not None or expect is not None) else None
+    if expect is not None:
+        ok = bool(ok) and state == expect
+    entry = dict(id=name, passed=bool(ok), note=detail)
+    if state is not None or expect is not None:
+        entry['sqlstate'] = state
+        entry['expected_sqlstate'] = expect
+    RESULTS.append(entry)
+    shown = detail if state is None else '%s [%s]' % (detail, state)
+    print('%-6s %-70s %s' % (name, shown[:70], 'PASS' if ok else 'FAIL'))
 
 
 def facts(key):
@@ -157,9 +172,9 @@ def privileges():
     check('P07', not bad, 'rss_writer table privileges on %d tables: %s' % (len(tbls), bad or 'none'))
     key = new_slot()
     rc, out, err = psql("SET ROLE rss_writer;\nINSERT INTO rss.artifact_conflict_incident (artifact_key, reason_code) VALUES ('\\x%s','IDENTITY_CONFLICT');" % key)
-    check('P08', rc != 0 and 'permission denied' in err, 'direct INSERT of an incident as rss_writer: ' + (err.splitlines() or [''])[-1][:50])
+    check('P08', rc != 0 and 'permission denied' in err, 'direct INSERT of an incident as rss_writer', err, '42501')
     rc, out, err = psql("SET ROLE rss_reader;\n" + call_sql(key, 'IDENTITY_CONFLICT'))
-    check('P09', rc != 0 and 'permission denied' in err, 'rss_reader cannot call F5: ' + (err.splitlines() or [''])[-1][:50])
+    check('P09', rc != 0 and 'permission denied' in err, 'rss_reader cannot call F5', err, '42501')
     check('P10', snap(key).startswith('slot=OPEN/1|inc=|ev=|att='), 'denied calls left the slot unchanged')
 
 
@@ -201,7 +216,7 @@ def behavior():
     check('B03c', rc == 0 and p and p['incident_id'] == first_inc and snap(k) == pre,
           'active hold, other reason with nonexistent generation ids: existing incident returned, ids not looked up (contract ambiguity, reported)')
     rc, p, err = run_call(k, 'EXECUTION_FAILED')
-    check('B03d', rc != 0 and 'is not an incident reason' in err and snap(k) == pre, 'active hold, unsupported reason: argument rules still raise, nothing written')
+    check('B03d', rc == 0 and p and p['incident_id'] == first_inc and snap(k) == pre, 'active hold, unsupported reason: ignored (DL-067), existing incident, nothing written')
 
     # B04 closure of CREATED in the first-hold call
     k = new_slot(); a = new_attempt(k, 'CREATED', 1)
@@ -252,12 +267,12 @@ def behavior():
     # B09 FK rules: nonexistent generations, and a generation of another slot
     k = new_slot(); pre = snap(k)
     rc, p, err = run_call(k, 'CONTENT_DIGEST_MISMATCH', obs=str(uuid.uuid4()), ref=str(uuid.uuid4()))
-    check('B09a', rc != 0 and 'foreign key' in err and snap(k) == pre, 'nonexistent generations rejected by the incident FK; nothing committed')
+    check('B09a', rc != 0 and 'foreign key' in err and snap(k) == pre, 'nonexistent generations rejected by the incident FK; nothing committed', err, '23503')
     other = new_slot(); oatt = new_attempt(other, 'RUNNING', 1); ogen = new_gen(oatt, '33' * 32)
     oatt2 = new_attempt(other, 'FAILED', 2); ogen2 = new_gen(oatt2, '44' * 32)
     pre = snap(k)          # taken after the seeding above: the snapshot includes global row counts
     rc, p, err = run_call(k, 'CONTENT_DIGEST_MISMATCH', obs=ogen, ref=ogen2)
-    check('B09b', rc != 0 and 'foreign key' in err and snap(k) == pre, 'generations of another slot rejected by the (generation, key) FK; nothing committed')
+    check('B09b', rc != 0 and 'foreign key' in err and snap(k) == pre, 'generations of another slot rejected by the (generation, key) FK; nothing committed', err, '23503')
     # B10 argument rules
     k = new_slot(); pre = snap(k); g = str(uuid.uuid4())
     cases = (('B10a', ('IDENTITY_CONFLICT', g, None), 'both generation ids to be NULL'), ('B10b', ('IDENTITY_CONFLICT', None, g), 'both generation ids to be NULL'),
@@ -265,18 +280,18 @@ def behavior():
              ('B10e', ('EXECUTION_FAILED', None, None), 'is not an incident reason'), ('B10f', (None, None, None), 'is not an incident reason'))
     for sid, (reason, o, r), msg in cases:
         rc, p, err = run_call(k, reason, obs=o, ref=r)
-        check(sid, rc != 0 and msg in err and snap(k) == pre, '%s o=%s r=%s -> rejected (%s), no write' % (reason, bool(o), bool(r), msg))
+        check(sid, rc != 0 and msg in err and snap(k) == pre, '%s o=%s r=%s -> rejected (%s), no write' % (reason, bool(o), bool(r), msg), err, '22023')
     # B11 missing slot, B12 attempt faults
     rc, p, err = run_call(sha_missing(), 'IDENTITY_CONFLICT')
-    check('B11', rc != 0 and 'slot of the conflict does not exist' in err, 'slot does not exist -> integrity fault raised')
+    check('B11', rc != 0 and 'slot of the conflict does not exist' in err, 'slot does not exist -> integrity fault raised', err, '23000')
     k = new_slot(); pre = snap(k)
     rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=str(uuid.uuid4()))
-    check('B12a', rc != 0 and 'does not exist' in err and snap(k) == pre, 'closing a nonexistent attempt raises; the hold is not committed')
+    check('B12a', rc != 0 and 'does not exist' in err and snap(k) == pre, 'closing a nonexistent attempt raises; the hold is not committed', err, '23000')
     other = new_slot(); oa = new_attempt(other, 'RUNNING', 1)
     pre = snap(k); opre = snap(other)   # both taken after all seeding
     rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=oa)
     check('B12b', rc != 0 and 'does not belong to the locked slot' in err and snap(k) == pre and snap(other) == opre,
-          'an attempt of another slot is not closed and no hold is committed (both slots unchanged)')
+          'an attempt of another slot is not closed and no hold is committed (both slots unchanged)', err, '23000')
     # B13 next event sequence after an earlier release
     k = q("SELECT encode(r59t.slot_after_release(), 'hex')")
     inc0, ev0, slot0 = facts(k)
@@ -319,6 +334,138 @@ def guards():
     check('G01', rc != 0 and 'slot_state disagrees' in e, 'slot projection without an ENTERED event cannot commit (existing guard, not changed)')
     rc, o, e = psql("UPDATE rss.artifact_conflict_incident SET reason_code='IDENTITY_CONFLICT';")
     check('G02', rc != 0 and 'append-only' in e or rc != 0, 'incident rows stay immutable (existing guard)')
+
+
+def rolled_back_call(key, setup, call):
+    """setup (privileged, trigger-bypassing; always rolled back) then F5 as rss_writer in the same transaction; returns rc, payload, err.
+    The transaction is always rolled back, so nothing it does is committed; callers compare snap(key) taken outside before and after."""
+    sql = 'BEGIN;\nSET LOCAL session_replication_role = replica;\n' + setup + '\nRESET session_replication_role;\nSET ROLE rss_writer;\n' + call + '\nRESET ROLE;\nROLLBACK;'
+    rc, out, err = psql(sql)
+    return rc, parse_payload(out), err
+
+
+def precedence():
+    print('== R59-C2: DL-066/DL-067 ordering ==')
+    # A01: the barrier wins over malformed incident-only arguments, also with an active hold
+    k = new_slot(); rc, p0, err = run_call(k, 'IDENTITY_CONFLICT', evid='r59-a-orig'); inc0 = facts(k)[0][0]
+    barrier_call('A01', 'barrier open, active hold, unsupported reason -> barrier result first', k, 'EXECUTION_FAILED')
+    # A02: with an active hold the new incident-only arguments are ignored: not validated, not looked up, not stored
+    pre = snap(k)
+    cases = (('A02a', 'EXECUTION_FAILED', None, None), ('A02b', None, None, None), ('A02c', 'IDENTITY_CONFLICT', str(uuid.uuid4()), str(uuid.uuid4())),
+             ('A02d', 'CONTENT_DIGEST_MISMATCH', None, None), ('A02e', 'CONTENT_DIGEST_MISMATCH', str(uuid.uuid4()), str(uuid.uuid4())))
+    for sid, reason, o, r in cases:
+        rc, p, err = run_call(k, reason, obs=o, ref=r, evid='r59-a-changed')
+        check(sid, rc == 0 and p and p['result_code'] == HOLD and p['incident_id'] == inc0['incident_id'] and snap(k) == pre,
+              'active hold, reason=%s o=%s r=%s: ignored, existing incident, no write' % (reason, bool(o), bool(r)))
+    inc, ev, slot = facts(k)
+    check('A02f', len(inc) == 1 and len(ev) == 1 and inc[0]['private_evidence_ref'] == 'r59-a-orig' and inc[0]['reason_code'] == 'IDENTITY_CONFLICT',
+          'the original reason and evidence reference stand; the changed evidence reference was not stored')
+    # A03: without a hold, the same malformed cases raise 22023 and commit nothing
+    k2 = new_slot(); pre2 = snap(k2)
+    for sid, reason, o, r in cases[:4]:
+        rc, p, err = run_call(k2, reason, obs=o, ref=r)
+        check(sid.replace('A02', 'A03'), rc != 0 and snap(k2) == pre2, 'no hold, reason=%s o=%s r=%s -> rejected, nothing committed' % (reason, bool(o), bool(r)), err, '22023')
+    # A04: slot lock and slot existence come before the argument rules
+    rc, p, err = run_call(sha_missing(), 'EXECUTION_FAILED')
+    check('A04', rc != 0 and 'slot of the conflict does not exist' in err, 'missing slot with an unsupported reason -> integrity fault, not an argument fault', err, '23000')
+    # A05: argument rules come before the optional attempt lock (no hold)
+    k3 = new_slot(); pre3 = snap(k3)
+    rc, p, err = run_call(k3, 'EXECUTION_FAILED', close=str(uuid.uuid4()))
+    check('A05a', rc != 0 and snap(k3) == pre3, 'no hold, unsupported reason and a missing attempt -> argument fault first', err, '22023')
+    rc, p, err = run_call(k3, 'IDENTITY_CONFLICT', close=str(uuid.uuid4()))
+    check('A05b', rc != 0 and snap(k3) == pre3, 'no hold, valid arguments and a missing attempt -> integrity fault, no hold committed', err, '23000')
+    # A06: optional attempt validation also on the active-hold path
+    pre = snap(k)
+    rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=str(uuid.uuid4()))
+    check('A06a', rc != 0 and 'does not exist' in err and snap(k) == pre, 'active hold, missing attempt -> integrity fault, nothing written', err, '23000')
+    other = new_slot(); oa = new_attempt(other, 'RUNNING', 1); opre = snap(other); pre = snap(k)
+    rc, p, err = run_call(k, 'EXECUTION_FAILED', close=oa)
+    check('A06b', rc != 0 and 'does not belong to the locked slot' in err and snap(k) == pre and snap(other) == opre,
+          'active hold, malformed reason and a foreign-slot attempt -> integrity fault; the foreign attempt is untouched', err, '23000')
+    k4 = new_slot(); rc, p4, err = run_call(k4, 'IDENTITY_CONFLICT')
+    ra = q('SELECT r56t.ensure_base()')
+    nh = str(uuid.uuid4())
+    setup = ("INSERT INTO rss.artifact_production_attempt (artifact_attempt_id, artifact_key, research_attempt_id, spec_binding, fence_token, is_current) "
+             "VALUES ('%s', '\\x%s', '%s', 'SPEC_NOT_APPLICABLE', 7, true);" % (nh, k4, ra))
+    pre_s = snap(k4)
+    rc, p, err = rolled_back_call(k4, setup, call_sql(k4, 'EXECUTION_FAILED', close=nh))
+    check('A06c', rc != 0 and 'has no transition history' in err and snap(k4) == pre_s, 'active hold, malformed reason, attempt without history -> integrity fault', err, '23000')
+    k5 = new_slot()
+    setup = ("INSERT INTO rss.artifact_production_attempt (artifact_attempt_id, artifact_key, research_attempt_id, spec_binding, fence_token, is_current) "
+             "VALUES ('%s', '\\x%s', '%s', 'SPEC_NOT_APPLICABLE', 7, true);" % (nh, k5, ra))
+    pre_s = snap(k5)
+    rc, p, err = rolled_back_call(k5, setup, call_sql(k5, 'IDENTITY_CONFLICT', close=nh))
+    check('A06d', rc != 0 and 'has no transition history' in err and snap(k5) == pre_s and facts(k5)[2] == 'OPEN', 'no hold, attempt without transition history -> integrity fault, no hold committed', err, '23000')
+    # A07: eligible attempt closure on the active-hold path, with malformed incident-only arguments; terminal attempts unchanged
+    for sid, st in (('A07a', 'CREATED'), ('A07b', 'RUNNING')):
+        a = new_attempt(k, st, 20 if st == 'CREATED' else 21)
+        pre_inc, pre_ev, _ = facts(k)
+        rc, p, err = run_call(k, 'EXECUTION_FAILED', obs=str(uuid.uuid4()), close=a)
+        inc, ev, _ = facts(k)
+        h = attempt_hist(a)
+        check(sid, rc == 0 and p and p['incident_id'] == inc0['incident_id'] and p['artifact_attempt_id'] == a and inc == pre_inc and ev == pre_ev
+              and h.endswith('ABORTED:CONFLICT_HOLD_OPENED|cur=false') and h.count('>ABORTED') == 1,
+              'active hold, malformed arguments, %s attempt closed once; no new incident or event: %s' % (st, h))
+    for sid, st, fence in (('A07c', 'FAILED', 30), ('A07d', 'SUCCEEDED', 31), ('A07e', 'ABORTED', 32)):
+        a = new_attempt(k, st, fence); before = attempt_hist(a)
+        rc, p, err = run_call(k, 'IDENTITY_CONFLICT', close=a)
+        check(sid, rc == 0 and p and p['incident_id'] == inc0['incident_id'] and attempt_hist(a) == before, 'active hold, terminal %s attempt unchanged' % st)
+    # A08: inconsistent hold (projection CONFLICT_HOLD, latest event not ENTERED) raises and writes nothing; reached under the slot lock
+    for sid, ev_setup, desc in (('A08a', '', 'no slot event at all'), ('A08b', None, 'latest event RELEASED')):
+        kk = new_slot() if ev_setup == '' else q("SELECT encode(r59t.slot_after_release(), 'hex')")
+        pre_s = snap(kk)
+        a = new_attempt(kk, 'RUNNING', 1)
+        setup = "UPDATE rss.artifact_publication_slot SET slot_state = 'CONFLICT_HOLD' WHERE artifact_key = '\\x%s';" % kk
+        rc, p, err = rolled_back_call(kk, setup, call_sql(kk, 'EXECUTION_FAILED', close=a))
+        check(sid, rc != 0 and 'without an ENTERED event' in err and snap(kk) == pre_s and attempt_hist(a) == '1:~>CREATED:~,2:CREATED>RUNNING:~|cur=true',
+              'CONFLICT_HOLD projection with %s -> integrity fault before argument rules, no write' % desc, err, '23000')
+
+
+def precedence_concurrency():
+    print('== R59-C2 concurrency: the active-hold decision is made under the slot lock ==')
+    hold = 'SET ROLE rss_writer;\nBEGIN;\n%s\nSELECT pg_sleep(1.5);\nCOMMIT;'
+    plain = 'SET ROLE rss_writer;\nBEGIN;\n%s\nCOMMIT;'
+    # D1: holder opens the first hold; a waiter with a MALFORMED reason queues on the slot lock, then sees the committed hold and ignores its arguments
+    k = new_slot(); b = {}
+    ta = threading.Thread(target=session, args=('r59_x1_a', hold % call_sql(k, 'IDENTITY_CONFLICT', evid='r59-x1-a'), b, 'a'))
+    tb = threading.Thread(target=session, args=('r59_x1_b', plain % call_sql(k, 'EXECUTION_FAILED', evid='r59-x1-b'), b, 'b'))
+    ta.start(); time.sleep(0.5); tb.start()
+    wait, waited = lock_wait_observed('r59_x1_b')
+    ta.join(); tb.join()
+    inc, ev, slot = facts(k)
+    check('X1a', wait.startswith('Lock:'), 'waiter with a malformed reason observed waiting on a lock (%s, %.2fs)' % (wait, waited))
+    check('X1b', b['a']['rc'] == 0 and b['b']['rc'] == 0 and result_of(b['a']) == HOLD and result_of(b['b']) == HOLD
+          and incident_of(b['a']) == incident_of(b['b']) == inc[0]['incident_id'] and len(inc) == 1 and len(ev) == 1 and inc[0]['private_evidence_ref'] == 'r59-x1-a',
+          'the waiter did not raise: it saw the committed hold and returned the same incident; one incident, one event')
+    # D2: a malformed first call that has to raise commits nothing and a later valid caller opens the hold
+    k = new_slot(); rc, p, err = run_call(k, 'EXECUTION_FAILED')
+    check('X2a', rc != 0 and facts(k)[2] == 'OPEN', 'malformed first call raised, slot still OPEN', err, '22023')
+    rc, p, err = run_call(k, 'IDENTITY_CONFLICT')
+    check('X2b', rc == 0 and p and p['result_code'] == HOLD and len(facts(k)[0]) == 1, 'a valid call then opens exactly one hold')
+    # D3: two callers close the same attempt while a hold is active; exactly one ABORTED append
+    k = new_slot(); run_call(k, 'IDENTITY_CONFLICT'); a = new_attempt(k, 'RUNNING', 5); bk = {}
+    ta = threading.Thread(target=session, args=('r59_x3_a', hold % call_sql(k, 'IDENTITY_CONFLICT', close=a), bk, 'a'))
+    tb = threading.Thread(target=session, args=('r59_x3_b', plain % call_sql(k, 'EXECUTION_FAILED', close=a), bk, 'b'))
+    ta.start(); time.sleep(0.5); tb.start()
+    wait, waited = lock_wait_observed('r59_x3_b')
+    ta.join(); tb.join()
+    inc, ev, slot = facts(k)
+    check('X3', wait.startswith('Lock:') and bk['a']['rc'] == 0 and bk['b']['rc'] == 0 and result_of(bk['a']) == HOLD and result_of(bk['b']) == HOLD
+          and attempt_hist(a).count('>ABORTED') == 1 and len(inc) == 1 and len(ev) == 1, 'active hold, two closers (one with a malformed reason): one ABORTED append, no new incident or event (%s)' % attempt_hist(a))
+    # D4: six simultaneous callers with different reasons (some malformed) on one slot: one incident, one event
+    k = new_slot(); bk = {}
+    reasons = ['IDENTITY_CONFLICT', 'EXECUTION_FAILED', 'IDENTITY_CONFLICT', 'EXECUTION_FAILED', 'IDENTITY_CONFLICT', 'IDENTITY_CONFLICT']
+    ths = [threading.Thread(target=session, args=('r59_x4_%d' % i, 'SET ROLE rss_writer;\nBEGIN;\n%s\nSELECT pg_sleep(0.3);\nCOMMIT;' % call_sql(k, reasons[i], evid='r59-x4-%d' % i), bk, i)) for i in range(6)]
+    [t.start() for t in ths]; [t.join() for t in ths]
+    inc, ev, slot = facts(k)
+    outcomes = [(bk[i]['rc'], result_of(bk[i])) for i in range(6)]
+    first_hold_winner_valid = len(inc) == 1 and inc[0]['reason_code'] == 'IDENTITY_CONFLICT'
+    ok_hold = [o for o in outcomes if o == (0, HOLD)]
+    ok_raised = [i for i in range(6) if bk[i]['rc'] != 0 and sqlstate(bk[i]['err']) == '22023']
+    # a malformed caller that obtained the slot lock BEFORE any hold existed raises 22023; every later caller returns the existing incident
+    check('X4', first_hold_winner_valid and len(ev) == 1 and slot == 'CONFLICT_HOLD' and len(ok_hold) + len(ok_raised) == 6 and all(reasons[i] == 'EXECUTION_FAILED' for i in ok_raised)
+          and all(incident_of(bk[i]) == inc[0]['incident_id'] for i in range(6) if bk[i]['rc'] == 0),
+          'six callers, mixed reasons: one incident, one event; %d returned the hold, %d malformed callers that ran before the hold raised 22023' % (len(ok_hold), len(ok_raised)))
 
 
 def ts():
@@ -434,7 +581,7 @@ def concurrency():
 def main():
     rc, out, err = psql('SELECT version();')
     print('server:', out)
-    for fn in (privileges, behavior, guards, concurrency):
+    for fn in (privileges, behavior, guards, precedence, concurrency, precedence_concurrency):
         fn()
     total = len(RESULTS)
     bad = [r for r in RESULTS if not r['passed']]

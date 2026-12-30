@@ -9,6 +9,8 @@ them on the Lab database; they were NOT re-run for R59-C1 because no source chan
 
 It is a new file; the R59 test file is unchanged.
 
+R59-C2 update: the argument-rule order assertion follows DL-067 (after the slot lock); the F5 blobs changed by R59-C2 are no longer pinned.
+
 Run: python3 -m pytest -q -p no:cacheprovider sql/test_rss_open_conflict_c1.py"""
 import hashlib
 import os
@@ -31,8 +33,8 @@ UNCHANGED_BLOBS = {
     os.path.join('reviews', 'V3-RESEARCH-ARCH-001-R56-C1-F4-SPEC-DDL-ERRATUM-PROPOSAL.md'): '7c601dc4570cbf35a7ed01d72b0acbc0cbee8d70',
     os.path.join('sql', 'rss_transition_artifact_attempt.sql'): '6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c',
     os.path.join('sql', 'test_rss_transition_artifact_attempt.py'): '547b5d9d5a60b6e41da056b916ff20c8f2ce03a2',
-    os.path.join('sql', 'rss_open_conflict.sql'): '91b5a4f3ec0cd9536b3eb296f7d7136cfe05d5f7',
-    os.path.join('sql', 'test_rss_open_conflict.py'): 'df0f31014f1b9398b70b47ffb3b6307e3f6d1ad0',
+    # R59-C2 intentionally changed sql/rss_open_conflict.sql and sql/test_rss_open_conflict.py; their R59 blobs
+    # (91b5a4f3ec0cd9536b3eb296f7d7136cfe05d5f7 and df0f31014f1b9398b70b47ffb3b6307e3f6d1ad0) are no longer pinned.
 }
 
 
@@ -135,11 +137,13 @@ def test_p0_barrier_precedes_every_raise_every_lock_and_every_write():
     assert first.startswith("IF rss.barrier_open() THEN RETURN ROW('REJECTED_RESTORE_BARRIER', NULL, NULL, NULL, NULL, NULL)::rss.op_result;")
 
 
-def test_argument_raises_precede_every_lock_and_write():
-    lock = BODY_NORM.index('FOR UPDATE')
+def test_argument_raises_follow_the_slot_lock_and_precede_the_attempt_lock_and_every_write():
+    """Order changed by R59-C2 (DL-067): the three argument-only rules run on the no-hold path only, after the slot lock."""
+    slot_lock = BODY_NORM.index('FOR UPDATE')
+    attempt_lock = BODY_NORM.index('FOR UPDATE', slot_lock + 1)
     write = BODY_NORM.index('INSERT INTO')
     for frag in ARG_RAISES:
-        assert _raise_pos(frag) < lock and _raise_pos(frag) < write, frag
+        assert slot_lock < _raise_pos(frag) < attempt_lock and _raise_pos(frag) < write, frag
 
 
 def test_integrity_raises_follow_the_slot_lock_and_are_reads_of_persisted_state():

@@ -136,13 +136,23 @@ def test_lock_order_slot_then_attempt():
     assert att < _pos('UPDATE rss.')
 
 
-def test_argument_rules_precede_the_slot_lock():
+def test_argument_rules_follow_the_slot_lock_and_the_hold_decision_and_run_only_without_an_active_hold():
+    """R59-C2 (DL-067): the incident-only argument rules are checked only on the no-hold path, after the slot lock and the hold decision,
+    and before the optional attempt lock. Static source-order check; it does not prove PL/pgSQL runtime behavior."""
     slot = _pos('FOR UPDATE')
-    for token in ("p_reason = 'IDENTITY_CONFLICT'", "p_reason = 'CONTENT_DIGEST_MISMATCH'"):
-        assert _pos(token) < slot, token
+    hold_decision = _pos("IF v_slot_state = 'CONFLICT_HOLD' THEN")
+    attempt_lock = _pos('FOR UPDATE', start=slot + 1)
+    for token in ("p_reason = 'IDENTITY_CONFLICT'", "p_reason = 'CONTENT_DIGEST_MISMATCH'", 'IS DISTINCT FROM \'IDENTITY_CONFLICT\''):
+        assert slot < hold_decision < _pos(token) < attempt_lock, token
     assert "invalid_parameter_value" in BODY
     assert 'p_observed_generation_id IS NOT NULL OR p_reference_generation_id IS NOT NULL' in BODY_NORM
     assert 'p_observed_generation_id IS NULL OR p_reference_generation_id IS NULL' in BODY_NORM
+    m = re.search(r"IF v_slot_state = 'CONFLICT_HOLD' THEN (.*?) ELSE v_hold_active := false; (.*?) END IF; -?\s*(?:--)?\s*(?:IF p_close|$)", BODY_NORM)
+    assert m, 'hold decision block not found'
+    active, no_hold = m.group(1), m.group(2)
+    for token in ('p_reason', 'p_observed_generation_id', 'p_reference_generation_id', 'p_private_evidence_ref', 'RAISE EXCEPTION \'rss: open_conflict reason'):
+        assert token not in active.replace("RAISE EXCEPTION 'rss: slot is in CONFLICT_HOLD without an ENTERED event as its latest event' USING ERRCODE = 'integrity_constraint_violation';", ''), token
+    assert no_hold.count('invalid_parameter_value') == 3
 
 
 def test_incident_insert_never_supplies_the_public_reference():
@@ -162,21 +172,41 @@ def test_event_and_slot_projection_written_together():
 
 
 def test_active_hold_returns_the_existing_incident_without_new_rows():
-    branch = re.search(r"IF v_slot_state = 'CONFLICT_HOLD' THEN(.*?)ELSE(.*?)END IF; -?\s*(?:--)?", BODY_NORM)
-    assert branch, 'hold branch not found'
-    active, first = branch.group(1), branch.group(2)
-    assert 'v_incident_id := v_last_inc' in active
+    active = re.search(r"IF v_slot_state = 'CONFLICT_HOLD' THEN (.*?) ELSE v_hold_active := false;", BODY_NORM).group(1)
+    assert 'v_incident_id := v_last_inc' in active and 'v_hold_active := true' in active
     assert 'INSERT' not in active and 'UPDATE' not in active
+    first = re.search(r"IF NOT v_hold_active THEN (.*?) END IF;", BODY_NORM).group(1)
     assert 'INSERT INTO rss.artifact_conflict_incident' in first
     assert "slot_state = 'CONFLICT_HOLD'" in first
+    # nothing but the guarded block writes an incident, a slot event or the slot projection
+    assert BODY_NORM.count('INSERT INTO rss.artifact_conflict_incident') == 1
+    assert BODY_NORM.count('INSERT INTO rss.artifact_slot_event') == 1
+    assert BODY_NORM.count('UPDATE rss.artifact_publication_slot') == 1
+
+
+def test_active_hold_consistency_check_is_made_under_the_slot_lock():
+    slot = _pos('FOR UPDATE')
+    last_event = _pos('FROM rss.artifact_slot_event')
+    consistency = _pos("v_last_kind IS DISTINCT FROM 'CONFLICT_HOLD_ENTERED'")
+    assert slot < last_event < _pos("IF v_slot_state = 'CONFLICT_HOLD' THEN") < consistency
+    assert re.search(r"IF NOT FOUND OR v_last_kind IS DISTINCT FROM 'CONFLICT_HOLD_ENTERED' THEN RAISE EXCEPTION [^;]*? USING ERRCODE = 'integrity_constraint_violation';", BODY_NORM)
+
+
+def test_optional_attempt_validation_runs_in_both_paths_before_any_first_hold_write():
+    attempt_block = _pos("IF p_close_artifact_attempt_id IS NOT NULL THEN")
+    assert _pos("IF v_slot_state = 'CONFLICT_HOLD' THEN") < attempt_block
+    assert attempt_block < _pos('IF NOT v_hold_active THEN') < _pos('INSERT INTO rss.artifact_conflict_incident')
+    # the attempt block is not nested in either branch of the hold decision
+    decision_end = _pos("IF p_close_artifact_attempt_id IS NOT NULL THEN")
+    assert BODY_NORM[:decision_end].count('IF ') - BODY_NORM[:decision_end].count('END IF;') == 0
 
 
 def test_attempt_closure_is_conditional_fixed_reason_and_clears_is_current():
     assert "p_close_artifact_attempt_id IS NOT NULL AND v_cur_state IN ('CREATED', 'RUNNING')" in BODY_NORM
     assert re.search(r"VALUES \(p_close_artifact_attempt_id, v_cur_seq \+ 1, v_cur_state, 'ABORTED', 'CONFLICT_HOLD_OPENED'\)", BODY_NORM)
     assert re.search(r"UPDATE rss\.artifact_production_attempt SET is_current = false WHERE artifact_attempt_id = p_close_artifact_attempt_id", BODY_NORM)
-    # the closure is not inside the first-hold branch: it also runs when a hold was already active
-    assert _pos("IF p_close_artifact_attempt_id IS NOT NULL AND v_cur_state") > _pos("END IF;", start=_pos("v_incident_id := v_last_inc"))
+    # the closure is not inside the first-hold block: it also runs when a hold was already active
+    assert _pos("IF p_close_artifact_attempt_id IS NOT NULL AND v_cur_state") > _pos("UPDATE rss.artifact_publication_slot")
     assert 'p_fence_token' not in CODE
 
 
