@@ -10,6 +10,9 @@ Status: governance baseline established by BOOTSTRAP-001 (2026-12-16). Changes t
 - **Compute once, persist once, reuse downstream.** One source of truth per kind of knowledge; no parallel authority structures. Derived knowledge is never presented as primary evidence.
 - **Evidence and lineage are preserved.** Nothing is deleted merely because it is no longer needed. Superseded material goes to `archive/`.
 - **Minimal change over new architecture.** Check that a capability does not already exist, and whether the gap is configuration or a data-contract gap, before proposing a new layer.
+- **Evidence-based adaptation.** Keep governing principles stable while allowing research models and methods to evolve when evidence demonstrates necessity. Market behavior can repeat while market conditions change; distinguish temporary deviations from structural changes and do not react to every short-lived fluctuation. Preserve proven qualities and evidence lineage through the smallest justified adaptation.
+- **Evidence over test volume.** Tests protect specific contracts and material risks; their number alone does not prove real-world robustness. Combine relevant tests with observation and measurement of actual behavior. Diagnose, establish a baseline, adapt only when justified, and repeat the same measurement.
+
 - **One active architectural thread at a time.**
 - **Honesty about status.** Every claim carries its status: verified, owner-accepted, proposed, open, not proven. Unknown is written as unknown. No invented state, metrics or test results.
 
