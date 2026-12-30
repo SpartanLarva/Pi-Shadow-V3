@@ -1,0 +1,33 @@
+R59-C2 Lab run record (sanitized; raw per-step files stay on the host with SHA256SUMS.txt)
+Cluster: the same persistent V3-only PostgreSQL 18.7 cluster and database as R58, R58-R1 and R59 (socket only, no TCP listener).
+Runner: a host-side script (not committed) that starts the cluster, creates F5 as rss_owner, repairs the ACL if needed, loads helpers, runs the harness, takes
+read-only catalog checks, stops the cluster and hashes the output. Harness command: python3 -I sql/r59_f5_pg_lab_harness.py with socket directory, port and database in the environment.
+
+RUN 1 (kept, not the accepted run)
+  UTC 2026-12-30T15:39:57Z .. 15:40:19Z (harness), source commit c56ac129bf363333f2e38a35dbd089b628234cda
+  Harness exit status 1: 99 checks, 97 passed, 2 failed (A08a, A08b). SQLSTATE 23000 was observed and matched; the failure was in the harness:
+  the pre-snapshot was taken before seeding the attempt, so the snapshot comparison differed. No F5 source defect. Harness stdout SHA-256 103463cb037d9983e1857aa4766f6f35fb3eaf06b542754efed812b872e9073a.
+  Counts before run 1: attempt_transition 404, conflict_incident 54, generation 10, generation_transition 14, production_attempt 180, publication_slot 190, slot_event 56.
+
+RUN 2 (accepted run) source commit 6e045a9dd629017667a5376401ef8a660db65712 (fix in the harness only)
+  Source SHA-256: rss_open_conflict.sql a3c2cf2394fc249ee8a7a4c5026f7568998db4ccca6604a2a8944c757befe250
+                  test_rss_open_conflict.py 96eb7177c5bc95da08b2e367698b7d2b9f671c3674269762f4fd43000c497dbe
+                  r59_f5_fixture_helpers.sql ad5d02f8b34460189e92d5c9ab485d6efc04c70de785264483408017c6e22af8
+                  r59_f5_pg_lab_harness.py e7f8c67f16ed9d6c98783731ce349140f90366125dbf318f5bafeb3acc4c218f
+                  rss_transition_artifact_attempt.sql fab2ad6ae4e4488fcc2889ef970f0b0fd17bba50c370128cabe7aa9ab762fe70
+                  r56c2_catalog_checks.sql e76d96bb15d65df340ad5d668508ec93d97b9bab979e35b505e7065eea35e6c6
+  Cluster start 2026-12-30T15:41:15Z (rc 0). Harness 15:41:15Z .. 15:41:37Z, exit status 0. Cluster stop 15:41:37Z (rc 0).
+  Harness: 99 checks, 99 passed, 0 failed. stdout SHA-256 786ff9e2342c2df6e89b4a76cc1aa907a9514f1da81e2eba9451b3e8e53c95f7;
+  stderr empty (SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855); results JSON SHA-256 e21ff061df04d22ffe41cd106ea5d0a68abf41168377943168f86fdefbe1144d.
+  The JSON records, per negative check, the SQLSTATE actually observed and the one expected.
+  Before: f5 existed (from R59, replaced by CREATE OR REPLACE); F4 body md5 763d21621425918ebba67ad181785314; rss_owner may SET rss.writer_ctx; five rss_* roles, all NOLOGIN and non-superuser.
+  F5 after: owner rss_owner, SECURITY DEFINER, config search_path=pg_catalog, rss; rss.writer_ctx=controlled; ACL {rss_owner=X/rss_owner,rss_writer=X/rss_owner};
+            PUBLIC EXECUTE false, rss_writer EXECUTE true; body md5 0a3134e3590de4ad902a019627add563. F4 body md5 after: 763d21621425918ebba67ad181785314 (unchanged). 13 functions in schema rss.
+  Read-only catalog checks (the same file before and after): identical output.
+  TCP listeners on the cluster port: 0 before and 0 after.
+  Row counts (before run 2 = after run 1, then after run 2), synthetic rows only, none deleted:
+    artifact_attempt_transition 487 -> 570 (+83); artifact_conflict_incident 83 -> 112 (+29); artifact_generation 15 -> 20 (+5); artifact_generation_transition 21 -> 28 (+7);
+    artifact_production_attempt 213 -> 246 (+33); artifact_publication_slot 233 -> 276 (+43); artifact_slot_event 87 -> 118 (+31). All other rss tables unchanged (0 or 1 as before).
+    Delta from the R59 final counts (404/54/10/14/180/190/56) across both R59-C2 runs: transition +166, incident +58, generation +10, generation_transition +14, attempt +66, slot +86, event +62.
+  Active-hold retries add no incident or event: checked per scenario by the snapshot comparison in A02a-e and by the incident and event lists in A02f, A07a, A07b, X1b, X3 and X4; eligible attempt closure still happens (A07a, A07b, X3).
+  Cleanup: postmaster pid 116517 before stop; postmaster gone; pid file absent; PGDATA retained.
