@@ -1,0 +1,65 @@
+R62-F6 RUN RECORD (sanitized; assembled by hand from raw host-side output files kept on the Lab host and not committed)
+Task: V3-RESEARCH-ARCH-001-R62. Date: 2026-12-30. Times are UTC as recorded in the host-side .meta files (one-second resolution).
+
+1. Source (checked out on the Lab clone, git blob / sha256 of the working-tree file)
+   execution HEAD (harness commit)           62651b1a180134e86de400f2510cac78b8f8652c
+   sql/rss_release_conflict_hold.sql         a1b8447d3af65cd144fc22b50e033841464232f4  94e50a4ad6a218abbb9ad64b6f110c063c38cb5fd810a5d00d29d9f67ebcf26d
+   sql/test_rss_release_conflict_hold.py     a8e90553ac477fbb414076d70b4f3384827fe235  1e51cc67adb67ff47353fb9014b225d5c8a2d23fa27e5b48b8b5c9e990f8c6ba
+   sql/rss_open_conflict.sql                 e9504348b5602dccd86d15c4b954a7a1c3a7fbba  a3c2cf2394fc249ee8a7a4c5026f7568998db4ccca6604a2a8944c757befe250
+   sql/r59_f5_fixture_helpers.sql            a96ba91da927bda7ff033022d6e54379fd136dae  ad5d02f8b34460189e92d5c9ab485d6efc04c70de785264483408017c6e22af8
+   sql/r62_f6_pg_lab_harness.py              86adef9ac3a9db9780499242681ba654457ee371  46498547b9bd3cad421b9bcaa573134fdbe8895a366370690e8bdfd83ea6a3dc
+   sql/rss_transition_artifact_attempt.sql   6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c  fab2ad6ae4e4488fcc2889ef970f0b0fd17bba50c370128cabe7aa9ab762fe70
+
+2. Run (runner, host-side, not committed). Accepted run output directory content hashes are in section 7.
+   2026-12-30T20:34:45Z cluster start (existing persistent V3 cluster, socket-only, port 55433)            rc=0
+   identity: PostgreSQL 18.7; database pi_shadow_v3_f4_lab; listen_addresses empty; unix_socket_permissions 0700
+   listener check before: 0 TCP listeners on the cluster port; after: 0
+   prerequisites: F6 absent before install (f6_exists_before=false); F5 present; 5 r59t helper functions; rss_owner has SET on rss.writer_ctx
+   F6 install as rss_owner (SET ROLE rss_owner, the pinned SQL file)                                       rc=0, "CREATE FUNCTION"
+     installed F6: owner rss_owner, SECURITY DEFINER, config search_path=pg_catalog, rss;rss.writer_ctx=controlled
+   ACL before the F6-only ACL step: PUBLIC EXECUTE = true (function default), rss_conflict_operator EXECUTE = true (via PUBLIC), proacl = default NULL
+   ACL step (rss_owner, scoped to the F6 signature): "revoked PUBLIC", "granted rss_conflict_operator"       rc=0
+   ACL after: proacl {rss_owner=X/rss_owner,rss_conflict_operator=X/rss_owner}
+     EXECUTE: rss_conflict_operator true; PUBLIC, rss_writer, rss_reader, rss_restore_operator false
+     F6 body md5 on the Lab database: 2906c437c32cc2b5593f64be111ec319
+   harness run (python3 -I sql/r62_f6_pg_lab_harness.py), 20:34:45Z - 20:34:55Z                              rc=0
+   cluster stop (pg_ctl stop -m fast -w)                                                                     rc=0, postmaster gone, pid file absent
+
+3. Harness summary: 69 entries, 67 PASS, 0 FAIL, 2 NOT EXERCISED (H10c, H10d). Per-check lines are in R62-F6_harness_stdout_transcription.txt; SQLSTATE values are in the results JSON (hash below).
+   Negative cases and the SQLSTATE the server reported (compared as a value): C06, C07, C08, C09 -> 42501; V01..V07 -> 22023; E01..E04 -> 23000; H09 -> 23000; H10a, H10a2, H10b, H10b2 -> 23000.
+   H10c: the slot_state CHECK rejected the value at UPDATE time with SQLSTATE 23514; slot unchanged.
+   Lock waits observed in pg_stat_activity (wait_event_type Lock, wait_event transactionid): X12a, X12e, X13a, X14a, each seen after about 0.07 s of the second session's start.
+
+4. Row counts of the 25 rss tables (query on information_schema, exact count per table)
+   table                               before(= after install)   after harness
+   artifact_attempt_transition         570     573
+   artifact_conflict_incident          112     141
+   artifact_generation                  20      21
+   artifact_generation_transition       28      30
+   artifact_production_attempt         246     247
+   artifact_publication_slot           276     302
+   artifact_slot_event                 118     163
+   all other 18 rss tables             unchanged (artifact_kind_contract 1, research_cycle 1, research_execution_attempt 1, the rest 0; restore_barrier 0 and restore_barrier_event 0 before and after)
+   The counts after the F6 install equal the counts before it. All rows created by the harness are synthetic and were left in place; nothing was deleted or cleaned up.
+
+5. Catalog digest comparison (digest query over rss, r56t and r59t functions with proacl/proconfig/owner/secdef, rss relation ACLs and owners, column, constraint, trigger, index and type digests, rss_ roles, memberships, default ACLs, parameter ACLs, restore_barrier rows)
+   difference between before and after (diff exit status 1): exactly one added line, the new function
+     fn:rss.release_conflict_hold(rss.digest_bytes,uuid,rss.reason_code,text,rss.opaque_ref,rss.opaque_ref):8ab292745f3093292775b3ffb4c52acb
+   every other line is identical, including all F4 and F5 function digests, table ACLs and owners, columns, constraints, triggers, indexes, types, roles, memberships 0, default ACLs 0, parameter ACL (rss.writer_ctx), restore_barrier rows 0.
+
+6. Earlier aborted attempt: the first runner start (output directory 20261230T203420Z) stopped at the baseline digest step because of a SQL typing error in the digest query (operator is not unique: text || "char"). It stopped before any F6 install; the cluster was stopped by the runner's exit trap. The digest query was corrected in the host-side runner and the run above is the second start. The first output directory is kept on the host.
+
+7. SHA-256 of raw host-side files (accepted run)
+   00_source_hashes.txt   4ae8bc15fc2e64f978ded5a886f39ff8a73d5dad007111177ca230e10a8f7b2b
+   05_counts_before.out   e24093eab17f0c9d15dd95ca9b0f0ccabb2328896eaa051bbbee63dfcab34039
+   06_digest_before.out   50226b6d111a0557d109d15d3285407ad578cdf34b9d884f07e658484426dd93
+   10_install_f6.out      0f2cc0d5ab71f89ad76557b5427785b1a693e2732ca44ff4ad39f89ed709e796
+   13_acl_after.out       2f55871364538478af6b85b68233de0c83f6f00577ac5060877ff87f350a045c
+   20_harness.out         e2372f0122feb5a826f9ab9dc595058abda68d7a91e94ef2666dc429272d6932
+   20_harness.err         e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (empty)
+   R62_harness_results.json d6bf1963cc8cea33828ab38df8a15478b253e66c5fb0798734048606cd7b7e7e
+   21_counts_after.out    8d3e4fc6b4bb5b0818ec2046d582fd5762f14566535040c781e2146645f28790
+   22_digest_after.out    df63a3fdbcaec3cdae4e657865e44a8f4937a02e0402809806ef3d3795c338de
+   23_digest_diff.out     0d9957914bad087ae95f1f220e4b07353a276e72efca34e3375e089878fb8ad4
+   30_cleanup.txt         f1e1aeaf60134c53a3d50de851f5df44be3390f7a137b64f9c7b7ce27e3bafff
+   digest.sql             95571d20d56a71c2fca53dc25f4ab68ede759490847c384cbf71f9e7624f6d5a

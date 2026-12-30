@@ -1,0 +1,80 @@
+SANITIZED, HAND-ASSEMBLED TRANSCRIPTION of the harness standard output (host-side raw file 20_harness.out, sha256 e2372f0122feb5a826f9ab9dc595058abda68d7a91e94ef2666dc429272d6932).
+It is not the raw file. Each line is "<check id> <detail, cut to 72 characters by the harness> <status>". The server version line is omitted. No path or host name appears in it.
+Detail text is cut by the harness; the complete per-check notes are in the results JSON (sha256 d6bf1963cc8cea33828ab38df8a15478b253e66c5fb0798734048606cd7b7e7e).
+
+== catalog: ownership, definer, configuration, ACL ==
+C01 owner rss_owner, SECURITY DEFINER PASS
+C02 proconfig: search_path=pg_catalog, rss;rss.writer_ctx=controlled PASS
+C03 proacl: {rss_owner=X/rss_owner,rss_conflict_operator=X/rss_owner} PASS
+C04 EXECUTE: rss_conflict_operator t; public, rss_writer, rss_reader, rss_restore_operator f PASS
+C05 no table privileges of rss_conflict_operator and rss_writer over all rss tables PASS
+C06 rss_writer cannot call F6 [42501] PASS
+C07 rss_reader cannot call F6 [42501] PASS
+C08 rss_restore_operator cannot call F6 [42501] PASS
+C09 direct INSERT into the slot event table as rss_conflict_operator [42501] PASS
+== P0 and invocation-only validation ==
+B01a barrier open, valid active hold -> REJECTED_RESTORE_BARRIER; nothing committed PASS
+B01b barrier open, NULL reason (barrier precedes argument validation) -> REJECTED_RESTORE_BARRIER PASS
+B01c barrier open, unsupported disposition -> REJECTED_RESTORE_BARRIER PASS
+B01d barrier open, missing incident id on another slot, NULL actor -> REJECTED_RESTORE_BARRIER PASS
+B01e barrier closed again -> release proceeds (inside the rolled-back transaction) PASS
+V01 barrier closed, active hold, NULL resolution reason: raised, no write [22023] PASS
+V02 NULL disposition [22023] PASS
+V03 unsupported disposition [22023] PASS
+V04 NULL authority reference [22023] PASS
+V05 NULL actor reference [22023] PASS
+V06 invalid argument wins over a missing slot [22023] PASS
+V07 invalid argument wins over a missing incident [22023] PASS
+V08 the hold is intact after all invocation-only failures PASS
+== persisted-entity checks and ordinary refusals ==
+E01 missing slot [23000] PASS
+E02 missing incident on an existing slot [23000] PASS
+E03 incident of a different slot [23000] PASS
+E03b the other slot is untouched PASS
+E04 incident without an ENTERED event [23000] PASS
+R06 OPEN slot, supplied incident already released (latest event is its RELEASED) PASS
+R07pre fixture: ENTERED(a) RELEASED(a) ENTERED(b) RELEASED(b) PASS
+R07 OPEN slot, supplied incident released earlier; latest RELEASED belongs to another incident PASS
+R08 CONFLICT_HOLD owned by another incident PASS
+R08b the newer hold is still active PASS
+R08c refusal with other valid resolution fields: still no write PASS
+== case 9 and case 10: contradictions ==
+H09pre fixture committed with ordinary DML and every guard enabled: RELEASED(1), ENTERED(2), slot CONFLICT_HOLD PASS
+H09 latest ENTERED is the supplied incident which also has a RELEASED event [23000] PASS
+H10a OPEN projection, latest event ENTERED (rolled-back transaction only) [23000] PASS
+H10a2 the same state cannot be committed: deferred projection guard rejects it [23000] PASS
+H10b CONFLICT_HOLD projection, latest event RELEASED (rolled-back transaction only) [23000] PASS
+H10b2 the same state cannot be committed: deferred projection guard rejects it [23000] PASS
+H10c unknown projection state NOT EXERCISED
+H10d missing latest event although the incident has an ENTERED event NOT EXERCISED
+== successful release ==
+S11a CONFLICT_HOLD_RELEASED, incident_id = p_incident_id, other fields NULL PASS
+S11b exactly one RELEASED event with the supplied fields and the next sequence; earlier events identical PASS
+S11c slot projection is OPEN PASS
+S11d incident row unchanged PASS
+S11e no generation or generation transition row changed PASS
+S11f global row counts changed only by +1 event PASS
+S12a disposition IDENTITY_DEFECT_CORRECTED_NEW_KEY accepted and recorded PASS
+S12b disposition NONDETERMINISM_RESOLVED accepted and recorded PASS
+S12c disposition DOCUMENTED_EXCEPTION accepted and recorded PASS
+S13 slot with a FINALIZED generation: generation rows unchanged PASS
+S14 event_seq continues after an earlier hold cycle: 1,2,3,4 PASS
+S15 second release of the same incident: refusal, no write PASS
+S16 release inside a rolled-back transaction leaves the hold active PASS
+S17 SET CONSTRAINTS ALL IMMEDIATE after the release passes PASS
+== two-session serialization (lock wait observed in pg_stat_activity) ==
+X12a second session observed waiting on a lock (Lock:transactionid) PASS
+X12b first session RELEASED, waiter NOT_ACTIVE with the exact fields PASS
+X12c the waiter finished only after the holder ended PASS
+X12d exactly one committed RELEASED event (the first writer's), slot OPEN PASS
+X12e second session observed waiting on a lock (Lock:transactionid) PASS
+X12f rolled-back holder reported RELEASED inside its transaction; the waiter then also released PASS
+X12g exactly one committed RELEASED event, written by the waiter PASS
+X13a stale F6 observed waiting on the lock held by F5 (Lock:transactionid) PASS
+X13b F5 opened a newer incident; the stale F6 returned NOT_ACTIVE with its own incident id PASS
+X13c no stale release appended; newer hold active (events E,R,E) PASS
+X14a F5 observed waiting on the lock held by F6 (Lock:transactionid) PASS
+X14b F6 released; the waiting F5 opened a new, different incident PASS
+X14c one release then one separate ENTERED event; final slot state CONFLICT_HOLD PASS
+X15 six simultaneous callers: one RELEASED, five NOT_ACTIVE; one committed RELEASED event PASS
+== summary: 69 entries, 67 passed, 0 failed, 2 not exercised ==
