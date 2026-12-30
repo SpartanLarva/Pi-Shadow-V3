@@ -1,0 +1,127 @@
+R63-F1 harness stdout transcription. SANITIZED AND HAND-ASSEMBLED from the harness stdout capture (the capture itself stays on the Lab host; sha256 ef7715300e1fd9e4f776be4c07e33949ff3a32d689f2a3ca9de86953b5b8bedd).
+Lines are as displayed during review (the harness itself shortens each detail text to 78 characters). The first line (server banner) is shortened to the product and version; the C04 line is as the harness printed it (cut by the harness).
+server: PostgreSQL 18.7
+== catalog: ownership, definer, configuration, ACL ==
+C01      owner rss_owner, SECURITY DEFINER: rss_owner true                              PASS
+C02      proconfig: search_path=pg_catalog, rss;rss.writer_ctx=controlled               PASS
+C03      proacl: {rss_owner=X/rss_owner,rss_writer=X/rss_owner}                         PASS
+C04      EXECUTE: {"public": "f", "rss_conflict_operator": "f", "rss_reader": "f", "rss PASS
+C05      no write-class table privilege for any caller role over the rss tables: none   PASS
+C06      rss_conflict_operator cannot call F1; no write [42501]                         PASS
+C07      rss_reader cannot call F1; no write [42501]                                    PASS
+C08      rss_restore_operator cannot call F1; no write [42501]                          PASS
+C09      direct INSERT into the slot table as rss_writer [42501]                        PASS
+== P0 barrier and early rejections ==
+B01a     barrier open, valid new request -> REJECTED_RESTORE_BARRIER; nothing committed PASS
+B01b     barrier open, key does not match the bytes (barrier first) -> REJECTED_RESTORE PASS
+B01c     barrier open, unknown kind (barrier first) -> REJECTED_RESTORE_BARRIER; nothin PASS
+B01d     barrier open, nonexistent requester (barrier first) -> REJECTED_RESTORE_BARRIE PASS
+B01e     barrier closed again -> reservation proceeds inside the rolled-back transactio PASS
+K01      key differs from sha256(bytes): result_code only, no write, no slot            PASS
+K02      NULL canonical request bytes: result_code only, no write                       PASS
+KC01     unknown kind: result_code only, no write, no slot                              PASS
+KC02     unknown kind contract version: result_code only, no write, no slot             PASS
+KC03     inferential stage given for a non-stage kind: result_code only, no write, no s PASS
+KC04     inferential stage missing for a stage-bearing kind: result_code only, no write PASS
+SP01     nonexistent requester: result_code only, no write, no slot                     PASS
+SP02     NULL requester: result_code only, no write, no slot                            PASS
+SP03     requester in terminal state SUCCEEDED: result_code only, no write, no slot     PASS
+SP04     requester in terminal state FAILED: result_code only, no write, no slot        PASS
+SP05     requester in terminal state ABORTED: result_code only, no write, no slot       PASS
+SP06     SPEC_BOUND kind with NULL SPEC: result_code only, no write, no slot            PASS
+SP07     SPEC_BOUND kind with an unknown SPEC: result_code only, no write, no slot      PASS
+SP08     SPEC_BOUND kind, requester without SPEC: result_code only, no write, no slot   PASS
+SP09     SPEC_BOUND kind, requester of another SPEC: result_code only, no write, no slo PASS
+SP10     SPEC_NOT_APPLICABLE kind with a SPEC supplied: result_code only, no write, no  PASS
+SP11     a terminal requester that would only attach is rejected; no write              PASS
+== parents (new slot only) ==
+PA01     parent has only a DRAFT generation: no slot, no write                          PASS
+PA02     unknown parent slot: no slot, no write                                         PASS
+PA03     finalized parent, wrong content digest: no slot, no write                      PASS
+PA04     first parent valid, second not finalized: no slot, no write                    PASS
+PA05     parent element without the required fields: no slot, no write                  PASS
+PA06     two finalized parents: RESERVED; delta {'slot': 1, 'parent': 2, 'attempt': 1,  PASS
+PA07     slot-parent rows in order with role, key and digest; parent_count 2            PASS
+PA08     same parents again on the existing slot: attach; only an idempotency row is ad PASS
+PA09     stored parent list differs (reversed order): CONFLICT_HOLD; incident and event PASS
+PA10     stored parent list differs (one parent missing): CONFLICT_HOLD; incident and e PASS
+PA11     stored parent list differs (one parent added): CONFLICT_HOLD; incident and eve PASS
+PA12     stored parent list differs (a different role): CONFLICT_HOLD; incident and eve PASS
+PA13     stored parent list differs (a different parent digest): CONFLICT_HOLD; inciden PASS
+PA14     stored parent list differs (an empty parent list): CONFLICT_HOLD; incident and PASS
+== new slot and attempt, idempotency, attach ==
+N01      new slot: RESERVED fence 1; delta {'slot': 1, 'attempt': 1, 'trans': 1, 'idem' PASS
+N02      slot row holds the supplied identity values; OPEN; fence 1                     PASS
+N03      attempt row: current, fence 1, requester recorded, no retry link, no replaceme PASS
+N04      one CREATED transition                                                         PASS
+N05      idempotency row: scope, kind NEW_ATTEMPT, attempt, requester, request bytes an PASS
+I01      same key, same request, same requester: recorded result replayed; no write     PASS
+I02      same key replayed by another valid requester: recorded result; the first reque PASS
+I03      same key replayed by a terminal requester: rejected before the replay; no writ PASS
+I04      same key replayed by a nonexistent requester: rejected; no write               PASS
+A01      different key, same request: ATTACHED_TO_ACTIVE; only an idempotency row (requ PASS
+A02      attempt row, its history and the slot are unchanged by the attach              PASS
+A03      replay of the attach key returns the attach result                             PASS
+A04      a terminal requester cannot attach; no write                                   PASS
+I05      same key, different request: IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST; recorde PASS
+I05b     for a NEW artifact key the reference order inserts the slot (step 6) before th OBSERVED
+I05c     observed delta is exactly one slot row; no attempt, no idempotency row, no hol PASS
+N06      stage-bearing kind: stage stored on the slot                                   PASS
+N07      SPEC-bound slot: slot and attempt carry the SPEC                               PASS
+N08      a requester of another SPEC cannot attach to the SPEC-bound slot; no write     PASS
+N09      a second requester of the same SPEC attaches                                   PASS
+== identity conflict (F5 IDENTITY_CONFLICT), hold refusal ==
+IC01     differing profile id: CONFLICT_HOLD, one IDENTITY_CONFLICT incident and ENTERE PASS
+IC02     differing identity contract version: CONFLICT_HOLD, one IDENTITY_CONFLICT inci PASS
+IC03     differing artifact kind: CONFLICT_HOLD, one IDENTITY_CONFLICT incident and ENT PASS
+IC04     differing kind contract version: CONFLICT_HOLD, one IDENTITY_CONFLICT incident PASS
+IC05     differing inferential stage: CONFLICT_HOLD                                     PASS
+IC06     differing SPEC (requester of that SPEC): CONFLICT_HOLD                         PASS
+IC07     invalid requester with a divergent identity: rejected, no hold                 PASS
+IC08     differing parent count: CONFLICT_HOLD                                          PASS
+IC09     stored canonical bytes differ while the key equals sha256(bytes)               NOT EXERCISED
+H01      hold active, a new key: REJECTED_CONFLICT_HOLD, result_code only; nothing crea PASS
+H02      hold active, the key that originally reserved the attempt (replay): REJECTED_C PASS
+H03      identity defect while a hold is active reuses the existing incident; no new in PASS
+H04      terminal requester during a hold: rejected at step 4; no write                 PASS
+== finalized reuse, active attachment, new attempt after a terminal attempt ==
+F01      finalized generation exists: REUSED_FINALIZED with the generation id; only an  PASS
+F02      same key replay: REUSED_FINALIZED; no write                                    PASS
+F03      different key, same request converges on the same generation                   PASS
+F04      terminal requester: rejected before reuse; no write                            PASS
+F05      finalized generation wins over the still-current attempt (step 10 precedes ste PASS
+F06      replay of the original reservation key after finalization: RESERVED with the a PASS
+F06b     replay result code after finalization stays RESERVED (the recorded kind) and a OBSERVED
+F07      RUNNING attempt with a DRAFT generation: attached, the draft is not reused     PASS
+L01      previous attempt FAILED, no finalized generation: new attempt, fence 2; the ol PASS
+L02      previous attempt ABORTED, no finalized generation: new attempt, fence 2; the o PASS
+L03      previous attempt SUCCEEDED, no finalized generation: new attempt, fence 2; the PASS
+L04      F4 closes the attempt; a new key reserves fence 2; replay of the first key sti PASS
+L05      attempt moved to RUNNING by F4: a new key attaches                             PASS
+== native errors for inputs the reference does not classify (OBSERVED; no contract claim) ==
+X01      NULL p_parents: rc=3, no write=True                                            OBSERVED
+X02      p_parents is an object, not an array: rc=3, no write=True                      OBSERVED
+X03      malformed hexadecimal in a parent: rc=3, no write=True                         OBSERVED
+X04      NULL idempotency key: rc=3, no write=True                                      OBSERVED
+X05      domain-invalid idempotency key text is rejected before the function body: rc=3 OBSERVED
+== two-session serialization (lock wait observed in pg_stat_activity) ==
+Y01a     second session observed waiting on a lock (Lock:transactionid after 0.07s)     PASS
+Y01b     first RESERVED, waiter ATTACHED_TO_ACTIVE with the same attempt and fence; wai PASS
+Y01c     one slot, one attempt, two idempotency rows, fence 1                           PASS
+Y02a     second session observed waiting on a lock (Lock:transactionid after 0.06s)     PASS
+Y02b     rolled-back holder leaves nothing; the waiter reserved the one attempt (fence  PASS
+Y03a     second session observed waiting on a lock (Lock:transactionid after 0.07s)     PASS
+Y03b     same key from two sessions: one attempt, one idempotency row; the waiter repla PASS
+Y04a     second session observed waiting on the idempotency key (Lock:transactionid aft PASS
+Y04b     same key, two different requests concurrently: first rc=0 RESERVED; second rc= OBSERVED
+Y04c     exactly one idempotency row exists for the key and it belongs to the first req PASS
+Y05a     F1 observed waiting on the slot lock held by F5 (Lock:transactionid after 0.07 PASS
+Y05b     F5 opened the hold; the waiting F1 returned REJECTED_CONFLICT_HOLD and created PASS
+Y06a     F1 observed waiting on the slot lock held by F6 (Lock:transactionid after 0.07 PASS
+Y06b     F6 released the hold; the waiting F1 attached to the existing attempt          PASS
+Y07a     F1 observed waiting on the slot lock held by F4 (Lock:transactionid after 0.07 PASS
+Y07b     F4 closed the attempt; the waiting F1 reserved fence 2                         PASS
+Y08a     second session observed waiting on a lock (Lock:transactionid after 0.07s)     PASS
+Y08b     the divergent caller sees the committed slot, records the identity defect and  PASS
+Y09      six simultaneous callers: one RESERVED, five ATTACHED_TO_ACTIVE, one attempt,  PASS
+== summary: 115 entries, 106 passed, 0 failed, 1 not exercised, 8 observed ==

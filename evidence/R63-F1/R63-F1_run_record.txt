@@ -1,0 +1,36 @@
+R63-F1 run record (V3-RESEARCH-ARCH-001-R63). Sanitized, hand-assembled summary of a host-side run. Raw captures stay on the Lab host in the run output directory <OUT>
+(per-step .out/.err/.meta, R63_harness_results.json, SHA256SUMS.txt). Nothing here is a raw capture.
+
+Run: UTC 2026-12-30T21:15:43Z (cluster start) to 2026-12-30T21:16:03Z (harness end and cluster stop). Runner: host-side script, not committed. Every step exit status rc=0.
+Task branch tip checked out on the Lab clone for the run: 67ba94885cff9ec800ba2163052921a6dc5c879d.
+
+Source identity (git blob / sha256 of the files used):
+  sql/rss_reserve_artifact_attempt.sql        aa3d2e9329062dd947c331a1c1e5dee01aa414a0 / 0d442f013ca8a51d81d8b70fd46f04f9a3bad948bd197949b6e4f54f06bff3e5
+  sql/test_rss_reserve_artifact_attempt.py    59de1a0e8eac1bb2731ee24d3c02278d311ce686 / bd576c9687fcad251c44b3988b37feab0791d45794162c7ea7d555b7f2275193
+  sql/r63_f1_pg_lab_harness.py                87c582ad71c4afba78d467877b7f1d1ea511ab66 / ba9da405f664d646f52e6f1f15628d227b46d52fed1a33edff2d75c9b3e3defc
+  sql/rss_release_conflict_hold.sql (F6)      a1b8447d3af65cd144fc22b50e033841464232f4 (unchanged)
+  sql/rss_open_conflict.sql (F5)              e9504348b5602dccd86d15c4b954a7a1c3a7fbba (unchanged)
+  sql/rss_transition_artifact_attempt.sql (F4) 6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c (unchanged)
+
+Cluster: PostgreSQL 18.7, Unix socket only (listen_addresses empty, port 55433, socket permission 0700), database pi_shadow_v3_f4_lab, the existing persistent V3 cluster.
+  TCP listener count for the port: 0 before and 0 after. Postmaster stopped by the runner: process gone, pid file absent.
+
+Prerequisites before install: F1 absent; F5 present; helper schema r59t present (5 functions); rss_owner may SET rss.writer_ctx.
+Install: F1 source applied as rss_owner (CREATE FUNCTION succeeded). Owner rss_owner, SECURITY DEFINER, proconfig search_path=pg_catalog, rss;rss.writer_ctx=controlled.
+ACL before the F1-only ACL step: PUBLIC EXECUTE true (CREATE FUNCTION default), proacl default NULL. ACL step (as rss_owner): REVOKE ALL ... FROM PUBLIC; GRANT EXECUTE ... TO rss_writer; for the F1 signature only.
+ACL after: proacl {rss_owner=X/rss_owner,rss_writer=X/rss_owner}; EXECUTE for PUBLIC, rss_conflict_operator, rss_reader and rss_restore_operator false; rss_writer true. F1 body md5 f71812fa7498a784e01971283038a0b0.
+Catalog digest before versus after the run: the only difference is one added function line for rss.reserve_artifact_attempt (digest 82f1464b4e2955666fbe372483a02b9e); no table, constraint, trigger, index, type, role, membership or default-ACL difference.
+
+Row counts (rss base tables), before install versus after the harness: rows were only added; the pre-existing data (including the R62 contradictory synthetic slot) was neither modified nor removed.
+  attempt_transition 573->639, conflict_incident 141->158, generation 21->28, generation_transition 30->42, kind_contract 1->6, production_attempt 247->293,
+  publication_slot 302->344, slot_event 163->181, slot_parent 0->14, candidate_cell 0->6, cell_disposition 0->6, idempotency_record 0->52,
+  research_attempt_transition 0->48, research_cycle 1->7, research_execution_attempt 1->33, research_spec 0->6.
+
+Harness result (R63_harness_results.json, run id 67acd6ec0b66): 115 entries: 106 PASS, 0 FAIL, 1 NOT EXERCISED, 8 OBSERVED. Harness exit status 0, stderr empty.
+  sha256 of the harness stdout capture: ef7715300e1fd9e4f776be4c07e33949ff3a32d689f2a3ca9de86953b5b8bedd
+  sha256 of the results JSON:           9adbbd725d8be31fd6800cc106d4ec46762d782031abb3851b5f9a37ab064add
+  NOT EXERCISED: IC09 (stored bytes differ while the key equals sha256 of the supplied bytes: unreachable without a SHA-256 collision).
+  OBSERVED (not contract claims): I05b, F06b, X01 (NULL p_parents: 22004), X02 (non-array p_parents: 22023), X03 (malformed hex: 22023), X04 (NULL idempotency key: 23502),
+    X05 (domain-invalid key text: 23514), Y04b (same key, two requests concurrently: second session 23505, one idempotency row).
+  Lock waits were observed in pg_stat_activity (Lock:transactionid) in Y01a, Y02a, Y03a, Y04a, Y05a, Y06a, Y07a and Y08a.
+Synthetic data only. No V2 resource, guarded or raw data, Production, sudo, package, systemd unit or TCP listener was used. No cleanup, DELETE, TRUNCATE or session_replication_role was used.
