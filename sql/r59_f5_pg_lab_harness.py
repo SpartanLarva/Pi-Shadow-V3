@@ -413,8 +413,8 @@ def precedence():
     # A08: inconsistent hold (projection CONFLICT_HOLD, latest event not ENTERED) raises and writes nothing; reached under the slot lock
     for sid, ev_setup, desc in (('A08a', '', 'no slot event at all'), ('A08b', None, 'latest event RELEASED')):
         kk = new_slot() if ev_setup == '' else q("SELECT encode(r59t.slot_after_release(), 'hex')")
-        pre_s = snap(kk)
         a = new_attempt(kk, 'RUNNING', 1)
+        pre_s = snap(kk)   # after all seeding: the snapshot includes the attempts
         setup = "UPDATE rss.artifact_publication_slot SET slot_state = 'CONFLICT_HOLD' WHERE artifact_key = '\\x%s';" % kk
         rc, p, err = rolled_back_call(kk, setup, call_sql(kk, 'EXECUTION_FAILED', close=a))
         check(sid, rc != 0 and 'without an ENTERED event' in err and snap(kk) == pre_s and attempt_hist(a) == '1:~>CREATED:~,2:CREATED>RUNNING:~|cur=true',
