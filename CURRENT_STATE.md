@@ -1533,3 +1533,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Process deviation: Claude's report says only the staged stat and first 40 lines of the new test diff were displayed before commit. Full committed files were inspected during independent review, but this does not retroactively satisfy the pre-commit full-diff criterion.
 - R59-R02 (active-hold precedence) remains a separate unresolved Owner decision. Neither DL-064 nor R59-C1 decides it. R59/F5 remains unaccepted and is not a settled dependency.
 - NEXT_ACTIONS item 123 is **BLOCKED — OWNER DECISION REQUIRED / PASS WITH LIMITATIONS**; item 122 (R59 overall) remains blocked. Original R59 and R59-C1 artifacts/evidence are preserved. No Lab rerun, source change, Production action, V2 access or privileged operation occurred.
+
+
+## 20DM. Owner accepted DL-065 resolving R59-C1-O01 (2026-12-30)
+
+- Owner explicitly accepted the recommendation that three F5 `rss.open_conflict` cases are persisted-entity integrity violations with SQLSTATE `23000` (`integrity_constraint_violation`): missing slot for `p_artifact_key`; missing persisted attempt named by non-NULL `p_close_artifact_attempt_id`; and a named attempt belonging to a different slot. No new `rss.op_result` code is introduced. This is recorded as **DL-065 OWNER-ACCEPTED** in `DECISION_LOG.md` (commit `f40facc9b7d115b0ed648d9d658660b2409f9f79`).
+- Append-only incorporation: `reviews/V3-RESEARCH-ARCH-001-R59-C1-O01-DL065-OWNER-DECISION-INCORPORATION.md`, commit `6c8aec3a28eb7566d428bdce2cd2518154e63cb1`. The original R59-C1 clarification is preserved unchanged; DL-065 supersedes only its §5.1 / rows 4–6 OPEN classification.
+- F5 source remains unchanged at blob `91b5a4f3ec0cd9536b3eb296f7d7136cfe05d5f7`; no Lab or PostgreSQL rerun is required for this documentation-only decision.
+- Still open: the proposed “invalidity follows from invocation arguments alone” boundary for `22023` has not been separately accepted; R59-R02 active-hold precedence remains a separate Owner decision. F5/R59 is not accepted as a whole or a settled dependency.
+- NEXT_ACTIONS items 122 and 123 were updated to reflect DL-065 and the remaining blockers. No source, schema, Lab, runtime, Production or V2 activity occurred.
