@@ -71,9 +71,10 @@ All checks below run only if all earlier checks passed.
 | D-2 | Invocation-only validation: required `p_resolution_reason`, `p_resolution_disposition`, `p_authority_ref`, `p_actor_ref` are non-NULL; disposition is one of the three exact accepted values | Unsupported disposition or NULL required value → `RAISE invalid_parameter_value` (22023), no write |
 | D-3 | Lock the slot row by `p_artifact_key` | Missing slot → persisted-entity integrity violation, SQLSTATE 23000 |
 | D-4 | Lock the incident row by `p_incident_id`, then verify its `artifact_key` equals the locked slot key | Missing incident or incident belonging to another slot → persisted-entity integrity violation, SQLSTATE 23000 |
-| D-5 | Read slot state and latest slot event under the slot lock | If slot is not in `CONFLICT_HOLD` and latest event is `CONFLICT_HOLD_RELEASED` for this incident → `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED`; if slot is not in `CONFLICT_HOLD` otherwise → `REJECTED_NO_ACTIVE_CONFLICT_HOLD` |
-| D-6 | If slot is in `CONFLICT_HOLD`, require latest event to be `CONFLICT_HOLD_ENTERED` for the supplied incident | Different latest ENTERED incident → `REJECTED_INCIDENT_NOT_CURRENT`; a projection/history shape contradiction → integrity violation (23000), not a business refusal |
-| D-7 | Append one `CONFLICT_HOLD_RELEASED` event with the supplied resolution fields and the next `event_seq`; update slot projection to `OPEN` in the same transaction | `CONFLICT_HOLD_RELEASED` |
+| D-5 | Read slot state and latest slot event under the slot lock; first verify the projection/history shape | `OPEN` with no slot event is a valid never-held slot; `OPEN` with latest `CONFLICT_HOLD_RELEASED` is valid; `CONFLICT_HOLD` with latest `CONFLICT_HOLD_ENTERED` is valid. Any other state/latest-event combination is an integrity violation (23000), not a business refusal |
+| D-6 | Classify a valid `OPEN` slot | Latest `CONFLICT_HOLD_RELEASED` belongs to the supplied incident → `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED`; no event or latest release belongs to another incident → `REJECTED_NO_ACTIVE_CONFLICT_HOLD` |
+| D-7 | For a valid `CONFLICT_HOLD` slot, compare the latest `CONFLICT_HOLD_ENTERED` incident with `p_incident_id` | Different incident → `REJECTED_INCIDENT_NOT_CURRENT`; same incident → proceed |
+| D-8 | Append one `CONFLICT_HOLD_RELEASED` event with the supplied resolution fields and the next `event_seq`; update slot projection to `OPEN` in the same transaction | `CONFLICT_HOLD_RELEASED` |
 
 The slot lock serializes F5/F6 operations for that artifact key. The incident lock follows the slot lock. No lock is held across external work. A failed check writes nothing.
 
@@ -91,10 +92,11 @@ The slot lock serializes F5/F6 operations for that artifact key. The incident lo
 | 4 | Incident ID does not identify a persisted incident | SQLSTATE 23000 | None |
 | 5 | Incident exists but belongs to another slot | SQLSTATE 23000 | None |
 | 6 | Slot is OPEN; latest event is RELEASED for the supplied incident | `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED` | None |
-| 7 | Slot is OPEN; supplied incident is not the latest RELEASED event for this slot | `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | None |
-| 8 | Slot is OPEN but event/projection shape contradicts the expected history invariant | SQLSTATE 23000 | None |
-| 9 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to another incident | `REJECTED_INCIDENT_NOT_CURRENT` | None |
-| 10 | Slot is in CONFLICT_HOLD; projection does not agree with an ENTERED latest event | SQLSTATE 23000 | None |
+| 7 | Slot is OPEN; latest event is a RELEASED event for another incident | `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | None |
+| 8 | Slot is OPEN; latest event is ENTERED (projection/history contradiction) | SQLSTATE 23000 | None |
+| 9 | Slot is OPEN; there is no slot event (never held) | `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | None |
+| 10 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to another incident | `REJECTED_INCIDENT_NOT_CURRENT` | None |
+| 11 | Slot is in CONFLICT_HOLD; latest event is not ENTERED (projection/history contradiction) | SQLSTATE 23000 | None |
 | 11 | Slot is in CONFLICT_HOLD; supplied incident is the latest ENTERED event; all arguments valid | `CONFLICT_HOLD_RELEASED` | One RELEASED event; slot → OPEN |
 | 12 | Concurrent release requests for the same slot/incident | First serialized valid call succeeds; the later call observes the committed release and returns the already-released outcome | At most one RELEASED event |
 | 13 | F5 opens a newer incident before a stale F6 request obtains the slot lock | `REJECTED_INCIDENT_NOT_CURRENT` for the old incident | None |
