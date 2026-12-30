@@ -41,25 +41,17 @@ The gap is limited but material: the F6 prose does not name its `rss.op_result.r
 
 ## 3. Proposed F6 result taxonomy — Owner decision required
 
-The following names are proposals, not accepted result codes.
+The following F6-specific names are proposals, not accepted result codes. The recommendation is deliberately minimal: a single business-refusal code covers the three overlapping stale-state descriptions in the current prose (“no active hold”, “incident is not the latest ENTERED incident”, and “incident was already released”). Those conditions all mean that this invocation does not own the currently releasable hold; separate codes would duplicate one business outcome and make precedence depend on which description is checked first.
 
 | Proposed result_code | Exact meaning | Mutation |
 |---|---|---|
 | `REJECTED_RESTORE_BARRIER` | P0 barrier is open | None |
-| `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | The slot is not currently in `CONFLICT_HOLD`; the supplied incident is otherwise a real incident belonging to the slot | None |
-| `REJECTED_INCIDENT_NOT_CURRENT` | A hold is active, but the supplied incident's `CONFLICT_HOLD_ENTERED` event is not the latest slot event; a different incident owns the current hold | None |
-| `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED` | The slot's latest event is `CONFLICT_HOLD_RELEASED` for the supplied incident; this is a repeated/stale release request | None |
+| `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | The slot/incident pair does not identify the currently active hold eligible for release. This includes a slot with no active hold, a different incident owning the current hold, and a previously released incident. | None |
 | `CONFLICT_HOLD_RELEASED` | The supplied incident owns the currently active hold and all release arguments are valid; the release event and slot projection are written | Exactly one release event and slot projection update |
 
-**Result-field proposal:** for P0, return only `result_code`, with all other `rss.op_result` fields NULL. For the four non-P0 F6 results, set `incident_id = p_incident_id`; all other fields, including `detail_code`, are NULL. No free-text detail is returned. The successful result is still returned inside the caller's transaction; F6 does not issue COMMIT or ROLLBACK.
+**Result-field proposal:** for P0, return only `result_code`, with all other `rss.op_result` fields NULL. For the two non-P0 F6 results, set `incident_id = p_incident_id`; all other fields, including `detail_code`, are NULL. No free-text detail is returned. The successful result is still returned inside the caller's transaction; F6 does not issue COMMIT or ROLLBACK.
 
-### Why keep the three ordinary refusals distinct?
-
-- “No active hold” tells the caller that there is no release operation to perform on this slot.
-- “Incident not current” tells the caller that a different incident is the latest ENTERED event and owns the active hold.
-- “Already released” identifies an exact repeated release request for the incident whose RELEASED event is already the latest slot event.
-
-These are business-state outcomes, not malformed arguments and not integrity failures. They write nothing.
+**Why one refusal code:** “already released” and “not latest” are not independent business outcomes for F6. They are both instances of “the supplied incident does not own the current releasable hold”. The case matrix retains the factual distinctions for diagnosis without requiring distinct public result codes or a fragile check precedence between overlapping predicates.
 
 ## 4. Proposed check order
 
@@ -71,10 +63,9 @@ All checks below run only if all earlier checks passed.
 | D-2 | Invocation-only validation: required `p_resolution_reason`, `p_resolution_disposition`, `p_authority_ref`, `p_actor_ref` are non-NULL; disposition is one of the three exact accepted values | Unsupported disposition or NULL required value → `RAISE invalid_parameter_value` (22023), no write |
 | D-3 | Lock the slot row by `p_artifact_key` | Missing slot → persisted-entity integrity violation, SQLSTATE 23000 |
 | D-4 | Lock the incident row by `p_incident_id`, then verify its `artifact_key` equals the locked slot key | Missing incident or incident belonging to another slot → persisted-entity integrity violation, SQLSTATE 23000 |
-| D-5 | Read slot state and latest slot event under the slot lock; first verify the projection/history shape | `OPEN` with no slot event is a valid never-held slot; `OPEN` with latest `CONFLICT_HOLD_RELEASED` is valid; `CONFLICT_HOLD` with latest `CONFLICT_HOLD_ENTERED` is valid. Any other state/latest-event combination is an integrity violation (23000), not a business refusal |
-| D-6 | Classify a valid `OPEN` slot | Latest `CONFLICT_HOLD_RELEASED` belongs to the supplied incident → `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED`; no event or latest release belongs to another incident → `REJECTED_NO_ACTIVE_CONFLICT_HOLD` |
-| D-7 | For a valid `CONFLICT_HOLD` slot, compare the latest `CONFLICT_HOLD_ENTERED` incident with `p_incident_id` | Different incident → `REJECTED_INCIDENT_NOT_CURRENT`; same incident → proceed |
-| D-8 | Append one `CONFLICT_HOLD_RELEASED` event with the supplied resolution fields and the next `event_seq`; update slot projection to `OPEN` in the same transaction | `CONFLICT_HOLD_RELEASED` |
+| D-5 | Read slot state and latest slot event under the slot lock; first verify the projection/history shape | `OPEN` with no slot event is valid only when no incident is being asserted as previously entered; `OPEN` with latest `CONFLICT_HOLD_RELEASED` is valid; `CONFLICT_HOLD` with latest `CONFLICT_HOLD_ENTERED` is valid. Any contradictory state/latest-event combination is an integrity violation (23000), not a business refusal |
+| D-6 | Determine whether the supplied incident owns the currently active hold: slot must be `CONFLICT_HOLD`; its latest event must be `CONFLICT_HOLD_ENTERED` for `p_incident_id`; and that incident must have no `CONFLICT_HOLD_RELEASED` event | Any failed active-hold predicate → `REJECTED_CONFLICT_HOLD_NOT_ACTIVE`; all predicates true → proceed |
+| D-7 | Append one `CONFLICT_HOLD_RELEASED` event with the supplied resolution fields and the next `event_seq`; update slot projection to `OPEN` in the same transaction | `CONFLICT_HOLD_RELEASED` |
 
 The slot lock serializes F5/F6 operations for that artifact key. The incident lock follows the slot lock. No lock is held across external work. A failed check writes nothing.
 
@@ -91,17 +82,16 @@ The slot lock serializes F5/F6 operations for that artifact key. The incident lo
 | 3 | Slot key does not identify a persisted slot | SQLSTATE 23000 | None |
 | 4 | Incident ID does not identify a persisted incident | SQLSTATE 23000 | None |
 | 5 | Incident exists but belongs to another slot | SQLSTATE 23000 | None |
-| 6 | Slot is OPEN; latest event is RELEASED for the supplied incident | `REJECTED_CONFLICT_HOLD_ALREADY_RELEASED` | None |
-| 7 | Slot is OPEN; latest event is a RELEASED event for another incident | `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | None |
-| 8 | Slot is OPEN; latest event is ENTERED (projection/history contradiction) | SQLSTATE 23000 | None |
-| 9 | Slot is OPEN; there is no slot event (never held) | `REJECTED_NO_ACTIVE_CONFLICT_HOLD` | None |
-| 10 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to another incident | `REJECTED_INCIDENT_NOT_CURRENT` | None |
-| 11 | Slot is in CONFLICT_HOLD; latest event is not ENTERED (projection/history contradiction) | SQLSTATE 23000 | None |
-| 11 | Slot is in CONFLICT_HOLD; supplied incident is the latest ENTERED event; all arguments valid | `CONFLICT_HOLD_RELEASED` | One RELEASED event; slot → OPEN |
-| 12 | Concurrent release requests for the same slot/incident; first transaction commits | First serialized valid call succeeds; the later call observes the committed release and returns the already-released outcome | At most one RELEASED event |
-| 12a | Concurrent release requests; first transaction rolls back | Its event/projection writes disappear; the waiting call may then perform the release and succeed | At most one committed RELEASED event |
-| 13 | F5 opens a newer incident before a stale F6 request obtains the slot lock | `REJECTED_INCIDENT_NOT_CURRENT` for the old incident | None |
-| 14 | F6 wins the slot lock before a later F5 call | F6 releases the current hold; later F5 may open a new hold in its own serialized transaction | One release, then a separate new hold if F5 arguments are valid |
+| 6 | Slot is OPEN; supplied incident has already been released | `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | None |
+| 7 | Slot is OPEN; no active hold exists for the supplied incident | `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | None |
+| 8 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to a different incident | `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | None |
+| 9 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to supplied incident; that incident has an earlier RELEASED event (history contradiction) | SQLSTATE 23000 | None |
+| 10 | Slot projection contradicts the latest slot event (OPEN with latest ENTERED, or CONFLICT_HOLD with latest RELEASED/absent event) | SQLSTATE 23000 | None |
+| 11 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to supplied incident; no RELEASED event exists for that incident; all arguments valid | `CONFLICT_HOLD_RELEASED` | One RELEASED event; slot → OPEN |
+| 12 | Concurrent release requests for the same slot/incident; first transaction commits | First serialized valid call succeeds; later call returns `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | At most one committed RELEASED event |
+| 12a | Concurrent release requests; first transaction rolls back | Its event/projection writes disappear; waiting call may then perform the release and succeed | At most one committed RELEASED event |
+| 13 | F5 opens a newer incident before a stale F6 request obtains the slot lock | Stale request returns `REJECTED_CONFLICT_HOLD_NOT_ACTIVE` | None |
+| 14 | F6 obtains the slot lock first and commits; a later F5 call then executes | F6 releases the current hold; later F5 may open a new hold in its own serialized transaction | One release, then a separate new hold if F5 arguments are valid |
 
 ## 6. Important non-effects
 
@@ -117,7 +107,7 @@ The slot lock serializes F5/F6 operations for that artifact key. The incident lo
 
 Please accept or revise the following as one bounded F6 clarification:
 
-1. The five proposed result codes in §3, including the distinction between no active hold, a different current incident, and an already-released incident.
+1. The three proposed F6 result codes in §3, including the recommendation to use one business-refusal code for all valid stale/no-active/already-released cases rather than separate overlapping codes.
 2. The result-field population rule in §3.
 3. The check order and SQLSTATE classifications in §4.
 4. The case matrix in §5, including concurrency outcomes.
