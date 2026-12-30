@@ -98,7 +98,8 @@ The slot lock serializes F5/F6 operations for that artifact key. The incident lo
 | 10 | Slot is in CONFLICT_HOLD; latest ENTERED event belongs to another incident | `REJECTED_INCIDENT_NOT_CURRENT` | None |
 | 11 | Slot is in CONFLICT_HOLD; latest event is not ENTERED (projection/history contradiction) | SQLSTATE 23000 | None |
 | 11 | Slot is in CONFLICT_HOLD; supplied incident is the latest ENTERED event; all arguments valid | `CONFLICT_HOLD_RELEASED` | One RELEASED event; slot → OPEN |
-| 12 | Concurrent release requests for the same slot/incident | First serialized valid call succeeds; the later call observes the committed release and returns the already-released outcome | At most one RELEASED event |
+| 12 | Concurrent release requests for the same slot/incident; first transaction commits | First serialized valid call succeeds; the later call observes the committed release and returns the already-released outcome | At most one RELEASED event |
+| 12a | Concurrent release requests; first transaction rolls back | Its event/projection writes disappear; the waiting call may then perform the release and succeed | At most one committed RELEASED event |
 | 13 | F5 opens a newer incident before a stale F6 request obtains the slot lock | `REJECTED_INCIDENT_NOT_CURRENT` for the old incident | None |
 | 14 | F6 wins the slot lock before a later F5 call | F6 releases the current hold; later F5 may open a new hold in its own serialized transaction | One release, then a separate new hold if F5 arguments are valid |
 
