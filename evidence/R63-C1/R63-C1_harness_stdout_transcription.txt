@@ -1,0 +1,29 @@
+R63-C1 Lab harness result (TRANSCRIPTION by Claude of the harness stdout, ids and statuses only; the harness truncates its own detail text to about 78 characters on stdout,
+so full notes are in the raw results JSON on the host, sha256 9c30ee5d2befab1776982803b19b43b53087c440571e4c4955e08be17003db2b; raw stdout sha256 fcce5d2729936cf14335e8a21043e41dabae5d870c2c936f70c302ca2efa3852).
+Summary line of the harness: == summary: 179 entries, 175 passed, 0 failed, 1 not exercised, 3 observed ==   (exit code 0, stderr empty)
+
+Section / ids, all PASS unless a status is written after the id
+catalog:            C01 C02 C03 C04 C05 C06[42501] C07[42501] C08[42501] C09[42501]
+P0 and early:       B01a B01b B01c B01d B01e K01 K02 KC01 KC02 KC03 KC04 SP01 SP02 SP03 SP04 SP05 SP06 SP07 SP08 SP09 SP10 SP11
+parents:            PA01 PA02 PA03 PA04 PA05[22023, named case P_PARENTS_ELEMENT_FIELD_SET] PA06 PA07 PA08 PA09 PA10 PA11 PA12 PA13 PA14
+new slot/idem/attach: N01 N02 N03 N04 N05 I01 I02 I03 I04 A01 A02 A03 A04 I05 I05b(zero delta in every tracked table) I05c I05d I05e I05f N06 N07 N08 N09
+identity/hold:      IC01 IC02 IC03 IC04 IC05 IC06 IC07 IC08 IC09=NOT EXERCISED (unreachable without a SHA-256 collision) H01 H02 H03 H04
+finalized/lifecycle: F01 F02 F03 F04 F05 F06 F06b=OBSERVED (replay code after finalization stays RESERVED and adds the finalized generation id) F07 L01 L02 L03 L04 L05
+DL-070 named invalid p_parents cases (each: SQLSTATE 22023 observed, case name present in the server message, no write):
+                    V01 (P_PARENTS_NULL)
+                    V02a V02b V02c V02d V02e (P_PARENTS_NOT_ARRAY)
+                    V03a V03b V03c V03d V03e (P_PARENTS_ELEMENT_NOT_OBJECT)
+                    V04a V04b V04c V04d V04e V04f (P_PARENTS_ELEMENT_FIELD_SET)
+                    V05_role_{number,null,bool,object,array}, V05_parent_artifact_key_{...same five}, V05_parent_content_digest_{...same five} (P_PARENTS_FIELD_NOT_TEXT)
+                    V06_{empty,leading_hyphen,space_inside,slash,129_chars,trailing_newline} (P_PARENTS_ROLE_INVALID)
+                    V07_art_{63_chars,65_chars,empty,uppercase,non-hex,0x_prefix,leading_space,trailing_newline,odd_length_65} (P_PARENTS_KEY_NOT_HEX64)
+                    V07_con_{same nine} (P_PARENTS_DIGEST_NOT_HEX64)
+                    V08a V08b (case order)  V09a (empty array valid, RESERVED)  V09b (well-formed unknown parent -> REJECTED_PARENT_NOT_FINALIZED, no 22023)
+                    V10 (existing slot, malformed parents: 22023, no write, no hold)  V11a V11b (barrier open + malformed parents -> REJECTED_RESTORE_BARRIER, nothing committed)
+                    V12 (key mismatch + malformed parents -> REJECTED_KEY_DIGEST_MISMATCH)
+                    X04=OBSERVED (NULL idempotency key, outside DL-070: SQLSTATE 23502, no write)   X05=OBSERVED (domain-invalid idempotency key text: SQLSTATE 23514)
+concurrency:        Y01a Y01b Y01c Y02a Y02b Y03a Y03b Y04a Y04b(second session SQLSTATE 23505; its slot, parent and attempt writes not visible; one idempotency row) Y04c
+                    Y05a Y05b Y06a Y06b Y07a Y07b Y08a Y08b Y09
+Lock waits in the Y*a entries were observed through pg_stat_activity (wait event type Lock) as in the R63 harness.
+Limitations: the transcription carries ids and statuses; X04/X05 are outside the DL-070 contract and are only observed; IC09 is not exercised; the harness proves behaviour
+only for the synthetic cases listed; no claim is made for power loss, other PostgreSQL versions or any other database.

@@ -1,0 +1,59 @@
+R63-C1 Lab run record  (TRANSCRIPTION by Claude of the run captures; not a verbatim copy)
+Raw captures stay on the Lab host. Their SHA-256 values are listed at the end so a reviewer can compare them.
+Private host values are replaced by placeholders: <DATA_VOLUME_MOUNT>, <SOCKET_DIR>, <OUT>.
+
+Run window (UTC, from the .meta files): 2026-12-31T10:42:37Z .. 2026-12-31T10:43:01Z. Every step rc=0. Every .err file is empty (0 bytes).
+
+[00] Sources fetched from the task branch; fetched HEAD = expected HEAD 204ec50520891c884c923d0659327e0baa542996
+     git blob / sha256 of the file on the host
+     364c4c51768a1093b0d4489172a0c6277e64e022  83b5bdf295f6709b54fc491d5ed1e7d46281dc0697dd8e48708af0f07605ef2d  rss_reserve_artifact_attempt.sql
+     be780a086e1096c24840eecf513ca9047d431422  b2b9663c4dc08f115dff212dbf9878579a292929279f60e67078fe6c7e26d85f  test_rss_reserve_artifact_attempt.py
+     f56d288d1d3a9ac2a668658c96a3edc4b7e0063f  8622d128ca18f36ab30133c071d6230324a7af3401931fd5430ada70c1492437  r63_f1_pg_lab_harness.py
+     a1b8447d3af65cd144fc22b50e033841464232f4  rss_release_conflict_hold.sql        (F6, unchanged)
+     e9504348b5602dccd86d15c4b954a7a1c3a7fbba  rss_open_conflict.sql                (F5, unchanged)
+     6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c  rss_transition_artifact_attempt.sql  (F4, unchanged)
+     a96ba91da927bda7ff033022d6e54379fd136dae  r59_f5_fixture_helpers.sql           (unchanged)
+     The three C1 blobs equal `git hash-object` of the files in the repository commit above.
+
+[01-03] Target: the existing persistent V3 cluster, started by the runner with listen_addresses empty, socket directory <SOCKET_DIR> (mode 0700), port 55433.
+     PostgreSQL 18.7; database pi_shadow_v3_f4_lab present; TCP listeners on the port before the run: 0 and after the run: 0.
+     Before the start: no postmaster pid file; data directory not a symlink (runner checks).
+
+[04] F1 BEFORE (catalog): exists; owner rss_owner; SECURITY DEFINER; proconfig search_path=pg_catalog, rss;rss.writer_ctx=controlled; language plpgsql;
+     proacl {rss_owner=X/rss_owner,rss_writer=X/rss_owner}; identity arguments as in the F1 signature; result rss.op_result; body md5 f71812fa7498a784e01971283038a0b0;
+     EXECUTE: public f, rss_writer t, rss_conflict_operator f, rss_reader f, rss_restore_operator f.
+[05-06] Baseline: per-table row counts and a catalog digest (functions, relations, columns, constraints, triggers, indexes, types, roles, memberships, default ACLs, parameter ACLs, barrier rows).
+[10] Replace: `SET ROLE rss_owner` then the committed F1 source (CREATE OR REPLACE FUNCTION). Output: SET, CREATE FUNCTION. No grant or revoke was run.
+[11] F1 AFTER (catalog): owner, SECURITY DEFINER, proconfig, language, identity arguments, result type, proacl and the five EXECUTE answers are identical to [04];
+     only the body md5 changed: 36bbba878836201cc732396929fd0d6b.
+[14] Row counts right after the install equal the baseline counts (install changed no rows).
+[20] Harness: see R63-C1_harness_stdout_transcription.txt. rc=0. Summary line: 179 entries, 175 passed, 0 failed, 1 not exercised, 3 observed.
+     Run id inside the harness: 54527879d60f (keys and idempotency keys of the run are fresh and unique).
+[22-23] Catalog digest after vs before: diff rc=1 with exactly ONE changed line (132 digest lines), the function line for rss.reserve_artifact_attempt
+     (md5 82f1464b4e2955666fbe372483a02b9e -> 470e15aa3cbecb48e49aaf5c83f4e4af). No other function, relation, column, constraint, trigger, index, type, role,
+     membership, default ACL, parameter ACL or barrier-row line changed.
+     Row counts: before -> after (the harness inserts synthetic rows only; no count decreased; tables not listed were 0 and stayed 0 or are equal)
+       artifact_attempt_transition 639 -> 712   artifact_conflict_incident 158 -> 176   artifact_generation 28 -> 36   artifact_generation_transition 42 -> 56
+       artifact_kind_contract 6 -> 6   artifact_parent 0 -> 0   artifact_production_attempt 293 -> 344   artifact_publication_slot 344 -> 390
+       artifact_slot_event 181 -> 200   artifact_slot_parent 14 -> 28   candidate_cell 6 -> 12   cell_disposition 6 -> 12   cycle_header_amendment 0 -> 0
+       cycle_transition 0 -> 0   idempotency_record 52 -> 108   outcome_evidence 0 -> 0   outcome_review 0 -> 0   research_attempt_transition 48 -> 96
+       research_cycle 7 -> 13   research_execution_attempt 33 -> 65   research_outcome 0 -> 0   research_spec 6 -> 12   restore_barrier 0 -> 0
+       restore_barrier_event 0 -> 0   restore_reconciliation_item 0 -> 0
+[31] Cluster stopped with pg_ctl stop -m fast: postmaster gone; pid file absent. Final cluster state: STOPPED, as before the run.
+No cleanup, DELETE, TRUNCATE, reset or repair was run. Existing data, including the R62 contradictory synthetic fixture, was preserved and not used.
+
+SHA-256 of the raw captures on the host (file: sha256)
+ 00_source_hashes.txt 0ce5e47b3aae932292fdc6bad2b4ce552d69a8c508493924a8645d121cd827bd
+ 04_f1_before.out ddcbe11f5170ee58457b00edc9420e3988dfbeda9cb0b9e816604f50587f7ad2
+ 05_counts_before.out 38871278757b383af88fd0acbcf55faba4889d161026da6a570f64de49d6c655
+ 06_digest_before.out 1a0ebb297fdf56e21f98abdf57125a440ef0bd47c6054deeb78d176ff3639f58
+ 10_replace_f1.out d2470ac7f30e831412cc1a3fda0be1cac3d32e98057cadad74a6a300ecf64ff2
+ 11_f1_after.out 5a116deb51fafff70956eb46da3fde5027917ae3f06c155c3ecde7100cb14930
+ 14_counts_after_install.out 38871278757b383af88fd0acbcf55faba4889d161026da6a570f64de49d6c655
+ 20_harness.out fcce5d2729936cf14335e8a21043e41dabae5d870c2c936f70c302ca2efa3852
+ 21_counts_after.out 0f16aef20f24eae0b8b5b4bb73df3189bfdb3dcfe2fd6b03999211fedc54701e
+ 22_digest_after.out 6981c3e1da8359646f7f3715dcbb2cd97dfa43a7df4ce8176303e976f2b78b60
+ 23_digest_diff.out 3065f750c1bc6e1f210d54c6b75bf2df2a6bf52b89cda0ae9aed60969b6ce04b
+ 30_cleanup.txt 11e92149a5fd0cc016d6df217a0edf7547fd4c75103dc04825d464b779160d46
+ R63C1_harness_results.json 9c30ee5d2befab1776982803b19b43b53087c440571e4c4955e08be17003db2b
+The runner script (not committed) and the output directory <OUT> stay on the host.

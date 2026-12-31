@@ -1,0 +1,32 @@
+# R63-C1 offline mutation results. Output of an ephemeral, uncommitted script that applies one text mutation at a time to a temporary copy of the F1 source and runs the F1 offline test file against that copy. Copied unchanged from the script output; the script itself is not part of the repository.
+# Offline command (same suite as R63, plus the F1 file): python3 -m pytest -q -p no:cacheprovider <the five test files>
+CAUGHT  P0_after_digest_check  | 2 failed, 32 passed in 0.08s
+CAUGHT  remove_P_PARENTS_NULL  | 5 failed, 29 passed in 0.10s
+CAUGHT  remove_P_PARENTS_NOT_ARRAY  | 2 failed, 32 passed in 0.08s
+CAUGHT  remove_P_PARENTS_ELEMENT_NOT_OBJECT  | 3 failed, 31 passed in 0.09s
+CAUGHT  remove_P_PARENTS_ELEMENT_FIELD_SET  | 3 failed, 31 passed in 0.09s
+CAUGHT  remove_P_PARENTS_FIELD_NOT_TEXT  | 3 failed, 31 passed in 0.09s
+CAUGHT  remove_P_PARENTS_ROLE_INVALID  | 3 failed, 31 passed in 0.09s
+CAUGHT  remove_P_PARENTS_KEY_NOT_HEX64  | 3 failed, 31 passed in 0.09s
+CAUGHT  remove_P_PARENTS_DIGEST_NOT_HEX64  | 6 failed, 28 passed in 0.10s
+CAUGHT  role_regex_loose  | 1 failed, 33 passed in 0.08s
+CAUGHT  key_regex_uppercase  | 1 failed, 33 passed in 0.08s
+CAUGHT  digest_regex_32  | 1 failed, 33 passed in 0.08s
+CAUGHT  extra_field_allowed  | 1 failed, 33 passed in 0.08s
+CAUGHT  missing_field_allowed  | 1 failed, 33 passed in 0.08s
+CAUGHT  unnamed_22023  | 3 failed, 31 passed in 0.09s
+CAUGHT  wrong_sqlstate  | 1 failed, 33 passed in 0.08s
+CAUGHT  validation_after_slot_insert  | 5 failed, 29 passed in 0.10s
+CAUGHT  array_length_before_validation  | 2 failed, 32 passed in 0.08s
+CAUGHT  nonexistent_parent_raises  | 4 failed, 30 passed in 0.09s
+CAUGHT  newkey_lookup_removed  | 2 failed, 32 passed in 0.08s
+CAUGHT  newkey_lookup_after_slot_insert  | 2 failed, 32 passed in 0.08s
+CAUGHT  newkey_mismatch_other_code  | 2 failed, 32 passed in 0.08s
+CAUGHT  newkey_compares_key_not_bytes  | 1 failed, 33 passed in 0.08s
+CAUGHT  generic_handler  | 2 failed, 32 passed in 0.08s
+CAUGHT  detail_populated  | 2 failed, 32 passed in 0.08s
+CAUGHT  refusal_returns_incident  | 1 failed, 33 passed in 0.08s
+CAUGHT  hold_refusal_after_idempotency  | 3 failed, 31 passed in 0.09s
+CAUGHT  second_barrier_check  | 1 failed, 33 passed in 0.08s
+CAUGHT  replay_drops_finalized_generation  | 1 failed, 33 passed in 0.08s
+total 29 caught 29
