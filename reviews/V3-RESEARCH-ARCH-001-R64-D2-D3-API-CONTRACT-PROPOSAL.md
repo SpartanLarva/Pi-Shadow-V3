@@ -124,7 +124,7 @@ P-B covers only R1, R3, R3b, R4, R5, R5b and R8 needed for the initial research-
 - Signature proposal: rss.create_cycle(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_header jsonb) RETURNS uuid.
 - Validate the complete cycle header: workflow grammar, research objective, bounded discovery period, data contract, code/environment identities, pre-cycle history digest, candidate-generation rule/version and promotion rule/version.
 - Create the cycle and its first NULL → OPEN transition atomically.
-- Same idempotency key + same canonical bytes returns the same cycle ID without a second row/transition; same key + different bytes is a hard idempotency conflict. Canonical bytes are generated under D2.
+- Same idempotency key + same canonical bytes returns the same cycle ID without a second row/transition; same key + different bytes is a hard idempotency conflict, proposed as SQLSTATE 23000 with no new cycle/transition. Canonical bytes are generated under D2.
 - Cycle-defining fields remain amendable only before the first disposition, with any permitted correction separately audited. R2 is not included in this RS-0 package; therefore the RS-0 path does not amend headers after creation.
 
 ### 4.2 R3 — create candidate cell
@@ -132,7 +132,7 @@ P-B covers only R1, R3, R3b, R4, R5, R5b and R8 needed for the initial research-
 - Signature proposal: rss.create_cell(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_cycle_id uuid, p_coordinates jsonb, p_evidence_window_ref rss.opaque_ref, p_generated_by_research_attempt_id uuid) RETURNS uuid.
 - Require an OPEN cycle and a valid discovery attempt belonging to that same cycle; no caller-supplied cycle/attempt mismatch is accepted.
 - Coordinates are a canonical object and receive a content digest under the declared profile. A cycle cannot contain duplicate coordinate identity.
-- Same idempotency key + same bytes replays the cell ID; same key + different bytes is a hard conflict. The full enumerated candidate universe is recorded, not only promoted candidates.
+- Same idempotency key + same bytes replays the cell ID; same key + different bytes is a hard conflict, proposed as SQLSTATE 23000 with no new cell. The full enumerated candidate universe is recorded, not only promoted candidates.
 - The cell records the evidence-window reference and generating research attempt. It does not itself evaluate, promote or economically rank the candidate.
 
 ### 4.3 R3b — dispose candidate cell
@@ -151,14 +151,14 @@ P-B covers only R1, R3, R3b, R4, R5, R5b and R8 needed for the initial research-
 - Compute spec_id = SHA-256(p_canonical_spec); do not accept a caller-selected digest. The SPEC is immutable and content-addressed.
 - Preserve all required R16 identity fields: hypothesis family, statistic, data/source/territory contract, scope and periods, code/protocol/environment identities, selection rule, pre-confirmation history and explicit assumptions/validity status.
 - For RS-0, set inferential validity status to NOT_ASSESSED; creating a SPEC is not a statistical-validity claim.
-- Same idempotency key + same canonical SPEC bytes returns the same spec_id; same key + different bytes is a hard conflict.
+- Same idempotency key + same canonical SPEC bytes returns the same spec_id; same key + different bytes is a hard conflict, proposed as SQLSTATE 23000 with no new SPEC.
 
 ### 4.5 R5 — create research-execution attempt
 
-- Signature proposal retains the R43 candidate shape: rss.create_research_attempt(p_idempotency_key, p_canonical_request, p_cycle_id, p_spec_id, p_purpose, p_retry_of, p_is_audit_replay, p_protocol_identity, ...). The final typed signature must be pinned before implementation; the ellipsis in R43 is not an executable API.
+- Full typed signature proposal (field types follow the R43 research_execution_attempt record): rss.create_research_attempt(p_idempotency_key rss.opaque_ref, p_canonical_request bytea, p_cycle_id uuid, p_spec_id rss.digest_bytes, p_purpose text, p_retry_of_research_attempt_id uuid, p_is_audit_replay boolean, p_protocol_identity rss.opaque_ref, p_code_identity rss.opaque_ref, p_environment_identity rss.opaque_ref, p_requested_data_interval tstzrange, p_data_role_ref rss.opaque_ref, p_reproducibility_inputs jsonb) RETURNS uuid.
 - Require an OPEN cycle for RS-0 and purpose exactly DISCOVERY_SCAN; spec_id must be NULL under DL-040. No confirmation, calibration or outcome-producing attempt is admitted in RS-0.
 - Bind code, environment, protocol, requested interval and reproducibility inputs to the attempt. A retry is a new attempt with a new ID and an explicit same-cycle retry link; it never takes over or reassigns an existing attempt.
-- Same idempotency key + same canonical bytes returns the existing attempt; same key + different bytes is a hard conflict. Purpose is immutable and cannot be relabelled after creation.
+- Same idempotency key + same canonical bytes returns the existing attempt; same key + different bytes is a hard conflict, proposed as SQLSTATE 23000 with no new attempt. Purpose is immutable and cannot be relabelled after creation.
 
 ### 4.6 R5b — transition research-execution attempt
 
