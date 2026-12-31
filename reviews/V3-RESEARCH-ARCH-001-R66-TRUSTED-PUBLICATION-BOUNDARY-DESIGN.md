@@ -325,6 +325,6 @@ Questions that need an Owner decision before any implementation: D-1 to D-6. D-7
 
 ## 11. What this document does not do
 
-It creates no schema, table, column, role, grant, credential, service, adapter, registry or configuration; edits no F2/F3 signature, result code or accepted decision (DL-072, DL-073, DL-059, DL-063 untouched); changes no state or decision document; ran no code, SQL, database, Lab, runtime or test; read no payload bytes or private data; and does not mark O-2 closed or F2/F3 implementation-ready. It has not been independently reviewed.
+It creates no schema, table, column, role, grant, credential, service, adapter, registry or configuration; edits no F2/F3 signature, result code or accepted decision (DL-072, DL-073, DL-059, DL-063 untouched); changes no state or decision document; ran no code, SQL, database, Lab, runtime or test; read no payload bytes or private data; and does not mark O-2 closed or F2/F3 implementation-ready. The design has received independent review by ChatGPT (R66-R1 and R66-R1-C1, as recorded in the revision notes at the top); that review is not Owner acceptance, does not close O-2 and is not production approval. The recommendation stays PROPOSED and D-1 to D-7 stay Owner-reserved.
 
-**Recommended next action:** the Owner answers D-1 to D-6; then one bounded documentation task revises the F2 contract text (§7 row, if D-4 is approved) and records the sole-caller boundary. No implementation before then.
+**Recommended next action:** the Owner answers D-1 to D-6 and fixes the D-7 closing standard; then one bounded documentation task revises the F2 contract text (§7 row, if D-4 is approved) and records the sole-caller boundary. No implementation before then.

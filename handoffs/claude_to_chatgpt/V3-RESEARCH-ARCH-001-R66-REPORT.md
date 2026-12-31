@@ -60,10 +60,10 @@ Internal claims cite exact paths, line ranges and sections in the design documen
 - `NEXT_ACTIONS.md` item 135 remains stale (unrelated pre-commit link block; untouched by this task).
 
 ## Outstanding risks
-- O-2 BLOCKED; the design is PROPOSED only and not independently reviewed.
+- O-2 BLOCKED; the design is PROPOSED only. It has received independent review by ChatGPT (R66-R1, R66-R1-C1); that review is not Owner acceptance and does not close O-2.
 - Owner decisions D-1 to D-7 are open; D-3 (F2/F3 grant and sole-caller privilege) and D-6 (adapter identity) have no counterpart in the repository; D-1 now covers three separate pinning questions (allow-list, format definition, validator), of which the last two have no recommended location.
 - External evidence is summary-based; see NOT VERIFIED list in the design document section 10.
 - Actual-host no-replace publication and fsync behavior is not tested anywhere (R20 section 18.1 requirement).
 
 ## Recommended next step
-Independent review of the design document, then Owner decisions D-1 to D-6; after that one bounded documentation task to revise the F2 contract text and record the sole-caller boundary. No implementation before that.
+Independent review of the design document has occurred (R66-R1, R66-R1-C1, R66-R1-C2). The next step is Owner decisions D-1 to D-6 and the D-7 closing standard; after that one bounded documentation task to revise the F2 contract text and record the sole-caller boundary. No implementation before that.
