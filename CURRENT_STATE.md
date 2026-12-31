@@ -1770,3 +1770,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - O-8 is deliberately **NOT DECIDED**. The Owner did not accept the proposed current-truth replay behavior and requested discussion. Neither literal first-answer replay nor an alternative/persistence design is approved.
 - The append-only successor contract is [R65-R3 CONTRACT-4](reviews/V3-RESEARCH-ARCH-001-R65-R3-F2-F3-SUCCESSOR-CONTRACT-4.md). It remains proposed pending independent review; O-2 remains BLOCKED. No SQL, implementation, tests, PostgreSQL, Lab, runtime, data or Production activity was authorized or performed by this documentation update.
 - `main` and `development/v3-build` were not changed. The task branch is `task/V3-RESEARCH-ARCH-001-R65-R3-owner-decisions`; its starting point is R65-R2-C1 commit `81961b79855ffd8a5bbd18cda881f0a9438e29c2`.
+
+## 20EK. R65-R3 independent review — PASS WITH LIMITATIONS (2026-12-31)
+
+- Independently reviewed R65-R3 task HEAD `25accbd983455f5829041796e14aed772930cfbe` against its R65-R2-C1 base `81961b79855ffd8a5bbd18cda881f0a9438e29c2`; compare: 10 commits ahead, 0 behind, exactly four changed paths.
+- Verdict: PASS WITH LIMITATIONS for documentation/contract scope. DL-075 and CONTRACT-4 accurately record O-3, O-4a–d, O-5, O-6, O-7 and F2/F3 result mapping. O-8 remains NOT DECIDED; exact-repeat response cases are explicitly provisional/pending.
+- O-6's equality rule is Owner-accepted; mapping mismatch to the existing `REJECTED_COMPLETENESS` result is labelled a derived contract classification, not an extra Owner decision.
+- O-2 remains BLOCKED. No SQL/DDL, implementation, tests, PostgreSQL, Lab, runtime, data, merge or Production verification/authorization is present.
+- Review record: [R65-R3 independent review](reviews/V3-RESEARCH-ARCH-001-R65-R3-INDEPENDENT-REVIEW.md). Next action: discuss O-8 with the Owner; do not start implementation.
