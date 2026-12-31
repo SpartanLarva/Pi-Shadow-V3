@@ -1780,3 +1780,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - CONTRACT-5 is PROPOSED pending independent review; this documentation update does not establish implementation readiness. O-2 remains BLOCKED because DL-073's trusted-adapter/kind-contract evidence condition remains unmet.
 - No SQL/DDL, implementation, tests, PostgreSQL, Lab, runtime, real/guarded data or Production activity was authorized or performed. `main` and `development/v3-build` were not changed.
 - Active follow-up branch: `task/V3-RESEARCH-ARCH-001-R65-R3-C1-o8-current-truth-replay`, based on R65-R3 task commit `25accbd983455f5829041796e14aed772930cfbe`. `NEXT_ACTIONS.md` remains untouched; the known item-135/LINK001 synchronization issue is outside this bounded correction.
+
+
+## 20EL. R65-R3-C1 independent review — PASS WITH LIMITATIONS (2026-12-31)
+
+- Independently reviewed task HEAD `09278d05986fcdb59518c1f585fc9ddce6678374` and CONTRACT-5 blob `f7a711aad7cfd55686e024db48ef76805144e2a5` against DL-076, DL-075 and the unchanged CONTRACT-4 baseline.
+- Verdict: **PASS WITH LIMITATIONS — DOCUMENTATION CONTRACT CORRECTION ACCEPTED FOR THIS REVIEW SCOPE**. No defect was found in the bounded O-8 correction.
+- Confirmed current-truth replay mapping: incident observes generation → `CONFLICT_HOLD` with incident/attempt/generation ids; otherwise → `REGISTERED` with attempt/generation ids and the original attempt's own fence token. Exact replay is no-write; changed request remains `REJECTED_GENERATION_ALREADY_REGISTERED`.
+- Confirmed consistency across the result table, §0 summary, §§10.3–10.4, F2-RP-01/02/03/06/07 and §16. Historical R65-R1/R2 pending wording remains historical only. Earlier contracts and decisions are unchanged.
+- O-2 remains BLOCKED. No SQL, tests, PostgreSQL, Lab, runtime, real/guarded data or Production activity occurred. This review does not establish implementation readiness or authorize implementation/DDL/rollout/deployment.
+- Review record: [R65-R3-C1 independent review](reviews/V3-RESEARCH-ARCH-001-R65-R3-C1-INDEPENDENT-REVIEW.md). Review branch: `review/V3-RESEARCH-ARCH-001-R65-R3-C1-independent-review`.
