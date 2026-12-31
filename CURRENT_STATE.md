@@ -1688,3 +1688,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - NEXT_ACTIONS items 130 and 132 are closed as **DONE WITH DEVIATIONS — PASS WITH LIMITATIONS**. F1 is accepted at contract/source level under DL-070. F2/F3 may proceed as separately scoped contract work and must consume the DL-070 API without treating R50-C1 §7.5 as normative F1 authority.
 - DL-071 remains in force: synthetic Lab data is mechanics-validation evidence only. A separate milestone using real data actually collected by Pi Shadow V3 is mandatory before operational research completion. No real-data read, loader-root/configuration change, guarded-data access, new Lab scope, rollout, deployment or Production activity is authorized. Human Approval and `approve.py` remain the only Production gate.
 
+## 20EB. D2/D3 initial writer contract proposal issued for Owner decision (2026-12-31)
+
+- After the R63-C1 independent review, a single bounded proposal was prepared at `reviews/V3-RESEARCH-ARCH-001-R64-D2-D3-API-CONTRACT-PROPOSAL.md`, branch `decision/R64-D2-D3-writer-contract-proposals`, proposal commit `e475c5d955db6a27523c2b18d1bb92014de625ce`.
+- D2 recommends UTF-8 canonical JSON profile `rss-json-utf8-v1` with deterministic object-key ordering, Unicode/string rules, integer/decimal handling, array semantics, timestamp form, exact SHA-256 identity and versioning. The proposal keeps the trusted canonicalizer as the single source for both bytes and F1 parent input and explicitly states what PostgreSQL cannot prove.
+- D3-P-A proposes the F2 generation-registration and F3 finalization API/behavior contract, including F1/F4/F5 integration, parent resolution, recovery lineage, register-then-hold for different content digest, exact result fields and the unresolved F2 retry-identity gap.
+- D3-P-B proposes the bounded R1/R3/R3b/R4/R5/R5b/R8 research-lifecycle contract needed for RS-0, with the D4–D7 recommended defaults and explicit exclusion of R2/R6/R7/outcomes/confirmation/economic/Production workflows.
+- The proposal uses accepted R18 and R20 decisions as authority and treats R43 strictly as reference-only. It does not accept R43 DDL or authorize implementation, DDL, database/Lab execution, real-data reads, loader configuration changes, guarded-data access or Production activity.
+- NEXT_ACTIONS item 133 is **WAITING FOR OWNER — CONTRACT DECISION**. No new decision has been recorded in DECISION_LOG.md; D2/D3 remain proposals until the Owner accepts or revises them.
+
