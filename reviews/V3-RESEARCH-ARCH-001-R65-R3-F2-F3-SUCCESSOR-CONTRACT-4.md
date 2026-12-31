@@ -135,8 +135,8 @@ Source check **[S: `sql/r56c2_f4_fixture_a_roles_schema.sql` lines 17–21 for t
 | `REJECTED_FORMAT_CONTRACT` | refusal (no evaluable condition: O-2 evidence condition unmet, §7.2) | NULL | NULL | NULL | NULL | none |
 | `REJECTED_COMPLETENESS` | refusal | NULL | NULL | NULL | NULL | none |
 | `REJECTED_RECOVERY_LINK` | refusal | NULL | NULL | NULL | NULL | none |
-| `REGISTERED` | success; also exact replay | the attempt | the generation | the attempt's `fence_token` | NULL | first call: generation + first transition + parent rows; replay: none |
-| `CONFLICT_HOLD` | conflict committed; also exact replay of one | the attempt | the candidate generation | NULL | the incident | first call: see §11; replay: none |
+| `REGISTERED` | success; exact repeat is no-write (response O-8 pending) | the attempt | the generation | the attempt's `fence_token` | NULL | first call: generation + first transition + parent rows; replay: none |
+| `CONFLICT_HOLD` | conflict committed; exact repeat is no-write (response O-8 pending) | the attempt | the candidate generation | NULL | the incident | first call: see §11; replay: none |
 
 **OWNER-ACCEPTED mapping (Owner decision 2026-12-31; [T: DL-070]).** Every ordinary refusal returns `result_code` only; `artifact_attempt_id`, `artifact_generation_id`, `fence_token`, `incident_id` and `detail_code` are NULL. Success and conflict outcomes populate only the identifiers/tokens explicitly shown in the rows above. `detail_code` is always NULL. No F4-style identifier echo is used for refusals.
 
@@ -409,7 +409,7 @@ The following current-truth response is retained only as a **provisional draft**
 - If an incident exists with `observed_generation_id` = this generation → `CONFLICT_HOLD` with that incident id, the attempt id and the generation id; no write.
 - Otherwise → `REGISTERED` with attempt id, generation id and the attempt's `fence_token`; no write. This applies whatever the generation's current state is (for example `FINALIZED` after F3).
 
-Any other request for an attempt that already has a generation → `REJECTED_GENERATION_ALREADY_REGISTERED`, no mutation. This response is likewise provisional until O-8 is decided.
+Any other (non-identical) request for an attempt that already has a generation → `REJECTED_GENERATION_ALREADY_REGISTERED`, no mutation **[T: DL-072]**. This changed-request refusal is distinct from the unresolved exact-replay response under O-8.
 
 ### 10.4 O-8 — NOT DECIDED; discussion required
 There is no stored original answer for F2 (the idempotency table is scoped to F1 and other creators). The current-truth replay described in §10.3 is the existing draft proposal only; the Owner has explicitly declined to accept it pending discussion. Literal first-answer fidelity is also not selected. No persistence change, new column or table, or replay behavior is authorized by this unresolved item. The next design discussion must compare the exact observable semantics and the evidence/persistence implications before any contract choice is recorded.
@@ -591,12 +591,12 @@ Notation: S1/S2 = two sessions; "no-write" = no row inserted or updated in any t
 | F2-D-03 | **Fault-injection test, outside the DL-059 drain protocol.** The barrier state is made open after F2's P0 and before the nested F5 P0, conflict path. The test deliberately violates or bypasses the drain precondition (or injects the barrier state); it is **not** a supported two-session restore schedule and must not be described or used as one. | **No exception.** F2 returns `REJECTED_RESTORE_BARRIER`, result_code only; **no** new `artifact_generation`, `artifact_generation_transition` or `artifact_parent` row; no incident, no slot event; slot still `OPEN`; attempt still `RUNNING` and current; row counts of the touched tables equal to their values before the call. How the faulted state is produced is NOT VERIFIED here (an injection hook or a deliberate bypass of the drain); the test must state which and must record that it is fault injection. |
 | F2-D-03a | same injected state, non-conflict path (*D* empty) | the barrier is not consulted again after P0; `REGISTERED` (F5 not called) |
 | F2-D-03b | an unrelated error inside the sub-operation (for example 23505 from the payload-owner index) | propagates unchanged with its own SQLSTATE; the sentinel handler does not catch it |
-| F2-RP-01 | exact repeat after REGISTERED | `REGISTERED`, no-write |
-| F2-RP-02 | exact repeat after F3 finalized it | `REGISTERED`, no-write |
-| F2-RP-03 | exact repeat after the §11 hold | `CONFLICT_HOLD` with the same incident id, no-write |
+| F2-RP-01 | exact repeat after REGISTERED | no-write; response code/fields pending O-8 |
+| F2-RP-02 | exact repeat after F3 finalized it | no-write; response code/fields pending O-8 |
+| F2-RP-03 | exact repeat after the §11 hold | no-write; response code/fields pending O-8 |
 | F2-RP-04 | repeat with one field different — each of the 13 compared values and the parent array order/length | `REJECTED_GENERATION_ALREADY_REGISTERED`, no-write (one case per field) |
 | F2-RP-05 | repeat with a wrong fence | `STALE_FENCE` (fence precedes replay) |
-| F2-RP-06 | repeat after a later attempt advanced the slot fence | still `REGISTERED`, no-write |
+| F2-RP-06 | repeat after a later attempt advanced the slot fence | no-write; response code/fields pending O-8 |
 | F2-RP-07 | the O-8 limitation: REGISTERED, then F3 conflict, then repeat | **NOT DECIDED** — expected replay result is pending Owner discussion; do not treat current-truth behavior as accepted |
 | F2-X-01 | two different slots, same payload locator and storage generation, non-adopting | second commit raises 23505 (O-3); first unaffected |
 | F2-X-02 | S1, S2 both call F2 identically for one attempt | one inserts, the other replays (`REGISTERED`); exactly one generation |
