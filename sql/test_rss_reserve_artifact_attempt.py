@@ -1,4 +1,4 @@
-"""V3-RESEARCH-ARCH-001-R63 offline SOURCE-LEVEL tests for sql/rss_reserve_artifact_attempt.sql (F1).
+"""V3-RESEARCH-ARCH-001-R63-C1 (correcting R63) offline SOURCE-LEVEL tests for sql/rss_reserve_artifact_attempt.sql (F1).
 
 What this file is: static checks on the text of the SQL source and on the implementation-reference text of the R50-C1 document (section 7.5).
 It executes no SQL, starts no database, opens no connection and imports no database driver.
@@ -67,6 +67,11 @@ def _pos(token, text=EXEC, start=0):
     return i
 
 
+def _step9_pos():
+    # the idempotency lookup of step 9 is the LAST one (the first belongs to the new-key branch of step 5)
+    return EXEC.rindex("i.idempotency_scope = 'ARTIFACT_RESERVE'")
+
+
 def _contract_f1():
     i = CONTRACT.index('### 7.5 F1')
     j = CONTRACT.index('### 7.5R F1R')
@@ -74,6 +79,8 @@ def _contract_f1():
 
 
 F1 = _contract_f1()
+PARENT_CASES = ('P_PARENTS_NULL', 'P_PARENTS_NOT_ARRAY', 'P_PARENTS_ELEMENT_NOT_OBJECT', 'P_PARENTS_ELEMENT_FIELD_SET', 'P_PARENTS_FIELD_NOT_TEXT',
+                'P_PARENTS_ROLE_INVALID', 'P_PARENTS_KEY_NOT_HEX64', 'P_PARENTS_DIGEST_NOT_HEX64')
 RESULT_CODES = ('REJECTED_RESTORE_BARRIER', 'REJECTED_KEY_DIGEST_MISMATCH', 'REJECTED_KIND_CONTRACT', 'REJECTED_SPEC_MISMATCH',
                 'REJECTED_PARENT_NOT_FINALIZED', 'REJECTED_CONFLICT_HOLD', 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST', 'REUSED_FINALIZED',
                 'ATTACHED_TO_ACTIVE', 'RESERVED', 'CONFLICT_HOLD')
@@ -122,7 +129,8 @@ def test_barrier_is_the_first_statement_before_any_read_or_lock():
 def test_step_order_follows_the_reference():
     order = ['barrier_open', 'sha256(p_canonical_request) IS DISTINCT FROM p_artifact_key', 'FROM rss.artifact_kind_contract k WHERE k.artifact_kind_id',
              'FROM rss.research_execution_attempt r', 'FROM rss.research_attempt_transition t', "IF v_spec_binding = 'SPEC_BOUND'",
-             'jsonb_array_length(p_parents)', 'IF NOT v_slot_exists', 'INSERT INTO rss.artifact_publication_slot', 'INSERT INTO rss.artifact_slot_parent',
+             'P_PARENTS_NULL', 'P_PARENTS_DIGEST_NOT_HEX64', 'jsonb_array_length(p_parents)', 'IF NOT v_slot_exists',
+             "'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST'", 'INSERT INTO rss.artifact_publication_slot', 'INSERT INTO rss.artifact_slot_parent',
              'FOR UPDATE', 'rss.open_conflict(', "v_slot.slot_state = 'CONFLICT_HOLD'", "i.idempotency_scope = 'ARTIFACT_RESERVE'",
              "g.generation_state = 'FINALIZED'", 'AND a.is_current', 'UPDATE rss.artifact_publication_slot SET current_fence',
              'INSERT INTO rss.artifact_production_attempt', 'INSERT INTO rss.artifact_attempt_transition']
@@ -146,10 +154,14 @@ def test_exact_result_code_set_and_contract_names():
     assert 'REJECTED_ACTIVE_REPLACEMENT_ATTEMPT' not in CODE  # replacement sub-branch is not implemented (reported as a gap)
 
 
-def test_no_explicit_raise_and_no_22023():
-    assert 'RAISE' not in CODE
-    assert 'invalid_parameter_value' not in CODE and '22023' not in CODE
-    assert 'ERRCODE' not in CODE
+def test_raise_only_the_named_22023_cases_and_no_other_error_construct():
+    assert EXEC.count('RAISE ') == 8
+    assert EXEC.count("USING ERRCODE = '22023'") == 8
+    for case in PARENT_CASES:
+        assert "RAISE EXCEPTION 'rss: reserve_artifact_attempt %s' USING ERRCODE = '22023';" % case in EXEC, case
+    assert 'invalid_parameter_value' not in CODE and 'RAISE WARNING' not in CODE and 'RAISE NOTICE' not in CODE
+    assert re.findall(r"ERRCODE = '(\w+)'", CODE) == ['22023'] * 8
+    assert 'WHEN OTHERS' not in CODE and 'EXCEPTION WHEN' not in CODE
 
 
 def test_early_rejections_return_before_any_write():
@@ -217,9 +229,9 @@ def test_identity_conflict_uses_f5_without_generation_ids_or_attempt_to_close():
 
 def test_hold_refusal_is_before_idempotency_and_creates_nothing():
     i = _pos("v_slot.slot_state = 'CONFLICT_HOLD'")
-    assert i < _pos("i.idempotency_scope = 'ARTIFACT_RESERVE'")
+    assert i < _step9_pos()
     assert i > _pos('rss.open_conflict(')
-    seg = EXEC[i:_pos("i.idempotency_scope = 'ARTIFACT_RESERVE'")]
+    seg = EXEC[i:_step9_pos()]
     assert "'REJECTED_CONFLICT_HOLD', NULL, NULL, NULL, NULL, NULL" in seg and 'INSERT' not in seg and 'UPDATE' not in seg
 
 
@@ -231,7 +243,7 @@ def test_idempotency_replay_and_mismatch():
         assert re.search(r"WHEN '%s' THEN RETURN ROW\('%s'" % (kind, code), EXEC), kind
     assert 'ARTIFACT_REPLACE_RESERVE' not in CODE and 'replacement' not in CODE.lower()
     # the replay lookup does not write
-    seg = EXEC[_pos("i.idempotency_scope = 'ARTIFACT_RESERVE'"):_pos('-- Step 10') if '-- Step 10' in EXEC else _pos("g.generation_state = 'FINALIZED' ")]
+    seg = EXEC[_step9_pos():_pos("WHERE g.artifact_key = p_artifact_key AND g.generation_state = 'FINALIZED'", start=_step9_pos())]
     assert 'INSERT' not in seg and 'UPDATE' not in seg
 
 
@@ -270,14 +282,14 @@ def test_no_generation_row_is_locked_or_written_and_no_takeover():
         assert tok not in CODE.lower(), tok
 
 
-def test_parent_count_variable_rejects_a_null_parent_array_natively():
-    assert 'v_parent_count integer NOT NULL := 0' in BODY_NORM
+def test_parent_count_is_taken_only_after_the_explicit_validation():
     assert 'v_parent_count := jsonb_array_length(p_parents);' in EXEC
-    assert _pos('v_parent_count := jsonb_array_length(p_parents);') < _pos('INSERT INTO')
+    assert _pos('P_PARENTS_DIGEST_NOT_HEX64') < _pos('v_parent_count := jsonb_array_length(p_parents);') < _pos('INSERT INTO')
+    assert EXEC.count('jsonb_array_length') == 1
 
 
 def test_privilege_and_object_boundaries_not_in_the_source():
-    for tok in ('rss_writer', 'rss_owner', 'PUBLIC', 'ROLE'):
+    for tok in ('rss_writer', 'rss_owner', 'PUBLIC', 'CREATE ROLE', 'ALTER ROLE'):
         assert tok not in CODE, tok
 
 
@@ -314,3 +326,91 @@ def test_finalized_reuse_looks_only_for_a_finalized_generation_of_the_slot_and_p
     assert EXEC.count(q) == 1
     assert _pos(q) < _pos('AND a.is_current') < _pos('v_new_fence := v_slot.current_fence + 1')
     assert _pos(q) > _pos("v_idem.canonical_request IS DISTINCT FROM p_canonical_request")
+
+
+# ---- R63-C1 additions (DL-070) -------------------------------------------------------------------------------------------------------------
+
+def _validation_block():
+    return EXEC[_pos('IF p_parents IS NULL THEN'):_pos('v_parent_count := jsonb_array_length(p_parents);')]
+
+
+def test_c1_validation_follows_p0_and_precedes_every_write_and_lock():
+    v = _pos('IF p_parents IS NULL THEN')
+    assert _pos('barrier_open') < _pos("IF v_spec_binding = 'SPEC_BOUND'") < v
+    for tok in ('INSERT ', 'UPDATE ', 'FOR UPDATE', 'rss.open_conflict('):
+        assert _pos(tok) > v, tok
+    blk = _validation_block()
+    assert 'INSERT' not in blk and 'UPDATE' not in blk and 'FOR UPDATE' not in blk
+
+
+def test_c1_each_named_case_is_checked_in_the_documented_order():
+    last = -1
+    for case in PARENT_CASES:
+        pos = _pos("'rss: reserve_artifact_attempt %s'" % case)
+        assert pos > last, case
+        last = pos
+    assert _pos('IF p_parents IS NULL THEN') < _pos("jsonb_typeof(p_parents) IS DISTINCT FROM 'array'")
+
+
+def test_c1_exact_shape_predicates():
+    blk = _validation_block()
+    assert "jsonb_typeof(t.e) IS DISTINCT FROM 'object'" in blk
+    assert "NOT (t.e ?& ARRAY['role', 'parent_artifact_key', 'parent_content_digest'])" in blk
+    assert "(t.e - 'role' - 'parent_artifact_key' - 'parent_content_digest') <> '{}'::jsonb" in blk
+    for f in ('role', 'parent_artifact_key', 'parent_content_digest'):
+        assert "jsonb_typeof(t.e -> '%s') IS DISTINCT FROM 'string'" % f in blk, f
+    assert "(t.e ->> 'role') !~ '^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$'" in blk
+    assert "(t.e ->> 'parent_artifact_key') !~ '^[0-9a-f]{64}$'" in blk
+    assert "(t.e ->> 'parent_content_digest') !~ '^[0-9a-f]{64}$'" in blk
+    # no decode and no cast in the validation: a native error cannot leak from it
+    assert 'decode(' not in blk and '::' not in blk.replace("'{}'::jsonb", '')
+
+
+def test_c1_role_regex_equals_the_opaque_ref_domain_of_the_fixture():
+    fx = _read(os.path.join(HERE, 'r56c2_f4_fixture_a_roles_schema.sql'))
+    m = re.search(r"CREATE DOMAIN rss\.opaque_ref\s+AS text\s+CHECK \(VALUE ~ '([^']+)'\)", fx)
+    assert m and m.group(1) == '^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$'
+
+
+def test_c1_a_nonexistent_parent_is_a_business_result_not_22023():
+    blk = EXEC[_pos('IF NOT v_slot_exists'):_pos('INSERT INTO rss.artifact_publication_slot')]
+    assert "RETURN ROW('REJECTED_PARENT_NOT_FINALIZED'" in blk
+    assert 'RAISE' not in blk
+    assert _pos("RETURN ROW('REJECTED_PARENT_NOT_FINALIZED'") > _pos('P_PARENTS_DIGEST_NOT_HEX64')
+
+
+def test_c1_new_key_idempotency_lookup_precedes_the_slot_insert_and_creates_nothing():
+    i = _pos('IF NOT v_slot_exists')
+    j = _pos('INSERT INTO rss.artifact_publication_slot')
+    blk = EXEC[i:j]
+    assert "i.idempotency_scope = 'ARTIFACT_RESERVE' AND i.idempotency_key = p_idempotency_key" in blk
+    assert ("IF FOUND AND v_idem.canonical_request IS DISTINCT FROM p_canonical_request THEN RETURN ROW('IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST', "
+            "NULL, NULL, NULL, NULL, NULL)::rss.op_result; END IF;") in blk
+    assert 'INSERT' not in blk and 'UPDATE' not in blk and 'FOR UPDATE' not in blk
+    # it comes after the parent finalization check and is inside the new-slot branch only
+    assert blk.index("'REJECTED_PARENT_NOT_FINALIZED'") < blk.index("'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST'")
+    assert EXEC.count("'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST'") == 2
+
+
+def test_c1_existing_slot_order_is_unchanged_identity_then_hold_then_idempotency():
+    assert _pos('rss.open_conflict(') < _pos("v_slot.slot_state = 'CONFLICT_HOLD'") < _step9_pos()
+    assert _pos('FOR UPDATE') < _pos('rss.open_conflict(')
+
+
+def test_c1_result_population_is_exactly_dl070():
+    rows = re.findall(r"RETURN ROW\(([^;]*?)\)::rss\.op_result;", EXEC)
+    refusals = ('REJECTED_RESTORE_BARRIER', 'REJECTED_KEY_DIGEST_MISMATCH', 'REJECTED_KIND_CONTRACT', 'REJECTED_SPEC_MISMATCH',
+                'REJECTED_PARENT_NOT_FINALIZED', 'REJECTED_CONFLICT_HOLD', 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST')
+    for r in rows:
+        code = r.split(',')[0].strip()
+        if code.strip("'") in refusals:
+            assert r.replace(' ', '') == "'%s',NULL,NULL,NULL,NULL,NULL" % code.strip("'"), r
+    # the op_result column order is (result_code, attempt, generation, fence, incident, detail); detail is always NULL
+    for r in rows:
+        assert r.rstrip().endswith('NULL'), r
+    assert "RETURN ROW('RESERVED', v_attempt_id, NULL, v_new_fence, NULL, NULL)" in EXEC
+    assert "RETURN ROW('ATTACHED_TO_ACTIVE', v_attempt_id, NULL, v_fence, NULL, NULL)" in EXEC
+    assert "RETURN ROW('REUSED_FINALIZED', NULL, v_generation_id, NULL, NULL, NULL)" in EXEC
+    assert "RETURN ROW('RESERVED', v_idem.artifact_attempt_id, v_generation_id, v_fence, NULL, NULL)" in EXEC
+    assert "RETURN ROW('ATTACHED_TO_ACTIVE', v_idem.artifact_attempt_id, v_generation_id, v_fence, NULL, NULL)" in EXEC
+    assert "RETURN ROW('REUSED_FINALIZED', NULL, v_idem.artifact_generation_id, NULL, NULL, NULL)" in EXEC

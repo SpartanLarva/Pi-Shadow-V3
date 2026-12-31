@@ -1,4 +1,4 @@
-"""V3-RESEARCH-ARCH-001-R63 PostgreSQL Lab harness for F1 rss.reserve_artifact_attempt.
+"""V3-RESEARCH-ARCH-001-R63-C1 PostgreSQL Lab harness for F1 rss.reserve_artifact_attempt (DL-070 contract; corrects the R63 harness).
 
 Standalone. Drives psql by subprocess against an ALREADY RUNNING, already prepared V3 test database; it does not start, stop, create or clean
 anything (no cluster or database lifecycle) and creates no database object other than synthetic rows. Synthetic data only.
@@ -102,14 +102,20 @@ def idem(tag):
     return 'r63-%s-%s-%d' % (RUN, tag, COUNTER[0])
 
 
-def f1_sql(req, ik, requester, kind='r63.plain', kver='v1', profile='r63-canon', idver='v1', stage=None, spec=None, parents=None, key=None, data=None):
+RAW_NULL = object()
+
+
+def f1_sql(req, ik, requester, kind='r63.plain', kver='v1', profile='r63-canon', idver='v1', stage=None, spec=None, parents=None, key=None, data=None, raw=None):
+    """raw: a JSON text passed to p_parents as is (RAW_NULL passes SQL NULL); otherwise parents (default empty array) is serialized."""
     p = json.dumps(parents if parents is not None else [])
+    if raw is not None and raw is not RAW_NULL:
+        p = raw
     k = req['key'] if key is None else key
     b = req['bytes'] if data is None else data
-    return ("SELECT row_to_json(r) FROM rss.reserve_artifact_attempt(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s) r;"
+    return ("SELECT row_to_json(r) FROM rss.reserve_artifact_attempt(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) r;"
             % (lit(ik, 'rss.opaque_ref'), blit(k, 'rss.digest_bytes'), blit(b, 'bytea'), lit(profile, 'rss.opaque_ref'), lit(idver, 'rss.version_label'),
                lit(kind, 'rss.opaque_ref'), lit(kver, 'rss.version_label'), lit(stage, 'rss.opaque_ref'), blit(spec, 'rss.digest_bytes'),
-               "'" + p.replace("'", "''") + "'", lit(requester, 'uuid')))
+               'NULL::jsonb' if raw is RAW_NULL else "'" + p.replace("'", "''") + "'::jsonb", lit(requester, 'uuid')))
 
 
 def call_f1(req, ik, requester, role='rss_writer', **kw):
@@ -355,7 +361,10 @@ def parents():
     rej('PA02', 'unknown parent slot', [parent_json('input', hashlib.sha256(b'none' + RUN.encode()).hexdigest(), pd1)])
     rej('PA03', 'finalized parent, wrong content digest', [parent_json('input', pk1, pd2)])
     rej('PA04', 'first parent valid, second not finalized', [parent_json('a', pk1, pd1), parent_json('b', dk, dd)])
-    rej('PA05', 'parent element without the required fields', [dict(role='input')])
+    req = new_req('p'); a = state()
+    rc, p, err = call_f1(req, idem('p'), rq, parents=[dict(role='input')])
+    check('PA05', rc != 0 and p is None and state() == a and slot_row(req['key']) is None and 'P_PARENTS_ELEMENT_FIELD_SET' in (err or ''),
+          'parent element without the required fields: named 22023 case (DL-070), no write', err, '22023')
     req = new_req('p'); a = state(); ik = idem('p')
     plist = [parent_json('left', pk1, pd1), parent_json('right', pk2, pd2)]
     rc, p, err = call_f1(req, ik, rq, parents=plist)
@@ -427,13 +436,32 @@ def reserve_and_idempotency():
     a = state()
     rc, p4, err = call_f1(req, idem('n'), rq_t)
     check('A04', rc == 0 and result_is(p4, 'REJECTED_SPEC_MISMATCH') and state() == a, 'a terminal requester cannot attach; no write', err)
-    # same idempotency key, different request (new slot is created by the reference order)
+    # same idempotency key, different request, NEW artifact key: DL-070 -> refused before the slot insert; zero delta everywhere
     other = new_req('n'); a = state()
     rc, p5, err = call_f1(other, ik, rq)
     d = delta(a, state())
-    check('I05', rc == 0 and result_is(p5, 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST') and idem_rows(ik) == ir, 'same key, different request: IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST; recorded row unchanged', err)
-    observed('I05b', 'for a NEW artifact key the reference order inserts the slot (step 6) before the idempotency lookup (step 9): delta %s, no attempt, no hold' % d)
-    check('I05c', d == {'slot': 1} and slot_row(other['key'])['slot_state'] == 'OPEN' and attempts(other['key']) == [], 'observed delta is exactly one slot row; no attempt, no idempotency row, no hold')
+    check('I05', rc == 0 and result_is(p5, 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST') and idem_rows(ik) == ir, 'same key, different request, new artifact key: IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST; recorded row unchanged', err)
+    check('I05b', d == {} and state() == a and slot_row(other['key']) is None and parents_rows(other['key']) == [] and attempts(other['key']) == [],
+          'zero row delta in every tracked table (slot, parent, attempt, transition, idempotency, incident, event, generation): no slot and no parent rows were created; delta %s' % d)
+    # the same with finalized parents in the refused request (parent rows must not be created)
+    ppk, ppd = new_parent(True); other2 = new_req('n'); a = state()
+    rc, p5b, err = call_f1(other2, ik, rq, parents=[parent_json('input', ppk, ppd)])
+    check('I05c', rc == 0 and result_is(p5b, 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST') and state() == a and slot_row(other2['key']) is None and parents_rows(other2['key']) == [],
+          'same key, different request with a finalized parent: refused; no slot, no parent row, zero delta', err)
+    # key reuse where the second request's slot already exists: the established step order (identity, hold, then idempotency) applies; still no write
+    pre = new_req('n'); rc, pp0, err = call_f1(pre, idem('n'), rq)
+    a = state(); rc, p5c, err = call_f1(pre, ik, rq)
+    check('I05d', rc == 0 and result_is(p5c, 'IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST') and state() == a and idem_rows(ik) == ir,
+          'same key, different request whose slot already exists: IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST; no write', err)
+    # key reuse while the existing slot is on hold: the hold refusal precedes the idempotency handling
+    hold = new_req('n'); rc, ph0, err = call_f1(hold, idem('n'), rq)
+    rc, phc, err = call_f1(hold, idem('n'), rq, profile='r63-other-canon')
+    a = state(); rc, ph, err = call_f1(hold, ik, rq)
+    check('I05e', rc == 0 and phc and phc['result_code'] == 'CONFLICT_HOLD' and result_is(ph, 'REJECTED_CONFLICT_HOLD') and state() == a,
+          'slot on hold + used key of another request: REJECTED_CONFLICT_HOLD (hold precedes idempotency); no write', err)
+    # a valid-shape parent that is not finalized is a business result and wins over nothing else here: no 22023
+    a = state(); nreq = new_req('n'); rc, pnf, err = call_f1(nreq, idem('n'), rq, parents=[parent_json('input', hashlib.sha256(b'absent' + RUN.encode()).hexdigest(), ppd)])
+    check('I05f', rc == 0 and result_is(pnf, 'REJECTED_PARENT_NOT_FINALIZED') and state() == a, 'well-formed but unknown parent: REJECTED_PARENT_NOT_FINALIZED (not 22023); no write', err)
     # new slot with stage kind; stage stored
     sreq = new_req('s'); rc, ps, err = call_f1(sreq, idem('s'), rq, kind='r63.stage', stage='r63-stage')
     ss = slot_row(sreq['key'])
@@ -567,20 +595,74 @@ def finalized_and_lifecycle():
 
 
 # ---------------------------------------------------------------- native errors (observed, not contract-defined)
-def native_errors():
-    print('== native errors for inputs the reference does not classify (OBSERVED; no contract claim) ==')
+def invalid_parents():
+    print('== DL-070 named invalid p_parents cases (SQLSTATE 22023, after P0, before any write) ==')
     rq = new_requester()
-    for sid, desc, pj in (('X01', 'NULL p_parents', None), ('X02', 'p_parents is an object, not an array', '{"a":1}'), ('X03', 'malformed hexadecimal in a parent', '[{"role":"r","parent_artifact_key":"zz","parent_content_digest":"zz"}]')):
+    H64 = 'a1' * 32
+    ok = dict(role='input', parent_artifact_key=H64, parent_content_digest=H64)
+
+    def bad(sid, desc, case, raw):
         req = new_req('x'); a = state()
-        sql = ("SET ROLE rss_writer;\nBEGIN;\nSELECT row_to_json(r) FROM rss.reserve_artifact_attempt('%s', '\\x%s'::rss.digest_bytes, '\\x%s'::bytea, 'r63-canon', 'v1', 'r63.plain', 'v1', NULL, NULL, %s, '%s'::uuid) r;\nCOMMIT;"
-               % (idem('x'), req['key'], req['bytes'], 'NULL::jsonb' if pj is None else "'%s'::jsonb" % pj, rq))
-        rc, out, err = psql(sql)
-        observed(sid, '%s: rc=%s, no write=%s' % (desc, rc, state() == a and slot_row(req['key']) is None), err)
+        rc, p, err = call_f1(req, idem('x'), rq, raw=raw)
+        check(sid, rc != 0 and p is None and state() == a and slot_row(req['key']) is None and case in (err or ''),
+              '%s -> %s; no write' % (desc, case), err, '22023')
+
+    def j(**kw):
+        d = dict(ok); d.update(kw)
+        return json.dumps([d])
+
+    bad('V01', 'NULL p_parents', 'P_PARENTS_NULL', RAW_NULL)
+    for sid, desc, raw in (('V02a', 'JSON object', '{"a":1}'), ('V02b', 'JSON string', '"x"'), ('V02c', 'JSON number', '5'), ('V02d', 'JSON true', 'true'), ('V02e', 'JSON null', 'null')):
+        bad(sid, 'non-array ' + desc, 'P_PARENTS_NOT_ARRAY', raw)
+    for sid, desc, raw in (('V03a', 'string element', '["x"]'), ('V03b', 'number element', '[1]'), ('V03c', 'null element', '[null]'), ('V03d', 'array element', '[[1]]'),
+                           ('V03e', 'valid element then a string', json.dumps([ok, 'x']))):
+        bad(sid, desc, 'P_PARENTS_ELEMENT_NOT_OBJECT', raw)
+    for sid, desc, raw in (('V04a', 'empty object', '[{}]'), ('V04b', 'role missing', json.dumps([{k: v for k, v in ok.items() if k != 'role'}])),
+                           ('V04c', 'key missing', json.dumps([{k: v for k, v in ok.items() if k != 'parent_artifact_key'}])),
+                           ('V04d', 'digest missing', json.dumps([{k: v for k, v in ok.items() if k != 'parent_content_digest'}])),
+                           ('V04e', 'one extra field', j(extra='x')), ('V04f', 'misspelled field', json.dumps([dict(rol='input', parent_artifact_key=H64, parent_content_digest=H64)]))):
+        bad(sid, desc, 'P_PARENTS_ELEMENT_FIELD_SET', raw)
+    for f in ('role', 'parent_artifact_key', 'parent_content_digest'):
+        for n, v in (('number', 5), ('null', None), ('bool', True), ('object', {'a': 1}), ('array', ['x'])):
+            bad('V05_%s_%s' % (f, n), '%s is a JSON %s' % (f, n), 'P_PARENTS_FIELD_NOT_TEXT', j(**{f: v}))
+    for n, v in (('empty', ''), ('leading hyphen', '-x'), ('space inside', 'a b'), ('slash', 'a/b'), ('129 chars', 'a' * 129), ('trailing newline', 'a\n')):
+        bad('V06_' + n.replace(' ', '_'), 'role %s' % n, 'P_PARENTS_ROLE_INVALID', j(role=v))
+    for f, case in (('parent_artifact_key', 'P_PARENTS_KEY_NOT_HEX64'), ('parent_content_digest', 'P_PARENTS_DIGEST_NOT_HEX64')):
+        for n, v in (('63 chars', H64[:-1]), ('65 chars', H64 + 'a'), ('empty', ''), ('uppercase', H64.upper()), ('non-hex', 'zz' * 32), ('0x prefix', '0x' + H64[:62]),
+                     ('leading space', ' ' + H64[:63]), ('trailing newline', H64[:63] + '\n'), ('odd length 65', 'f' * 65)):
+            bad('V07_%s_%s' % (f[7:10], n.replace(' ', '_')), '%s: %s' % (f, n), case, j(**{f: v}))
+    # order of the cases: the first failing case in the documented order is reported
+    bad('V08a', 'two defects (non-object element after a bad role is irrelevant): element type before field text', 'P_PARENTS_ELEMENT_NOT_OBJECT', json.dumps([dict(ok, role='-x'), 1]))
+    bad('V08b', 'bad role and bad key: role first', 'P_PARENTS_ROLE_INVALID', j(role='-x', parent_artifact_key='zz'))
+    # valid inputs stay valid: empty array and a lowercase 64-hex parent that does not exist (business result)
     req = new_req('x'); a = state()
+    rc, p, err = call_f1(req, idem('x'), rq, raw='[]')
+    check('V09a', rc == 0 and result_is(p, 'RESERVED', attempt=True, fence=1) and delta(a, state()) == {'slot': 1, 'attempt': 1, 'trans': 1, 'idem': 1}, 'empty array is valid: RESERVED', err)
+    req = new_req('x'); a = state()
+    rc, p, err = call_f1(req, idem('x'), rq, raw=json.dumps([ok]))
+    check('V09b', rc == 0 and result_is(p, 'REJECTED_PARENT_NOT_FINALIZED') and state() == a, 'well-formed parent without a finalized generation: REJECTED_PARENT_NOT_FINALIZED, not 22023; no write', err)
+    # existing slot: malformed parents still raise 22023 before the slot is read; nothing changes
+    ex = new_req('x'); rc, pe, err = call_f1(ex, idem('x'), rq); a = state()
+    rc, p, err = call_f1(ex, idem('x'), rq, raw='{"a":1}')
+    check('V10', rc != 0 and p is None and state() == a and 'P_PARENTS_NOT_ARRAY' in (err or ''), 'malformed p_parents on an EXISTING slot: 22023; no write, no hold', err, '22023')
+    # precedence: P0 first (barrier open + malformed input -> REJECTED_RESTORE_BARRIER, no error); early business rejections (steps 2-4) precede the parent validation
+    req = new_req('x'); pre = state()
+    sql = ('BEGIN;\n' "INSERT INTO rss.restore_barrier (external_checkpoint_ref, external_selection_ref) VALUES ('r63c1-ckpt','r63c1-sel');\n"
+           'SET ROLE rss_writer;\n' + f1_sql(req, idem('x'), rq, raw=RAW_NULL) + '\nRESET ROLE;\nROLLBACK;')
+    rc, out, err = psql(sql)
+    check('V11a', rc == 0 and result_is(parse_payload(out), 'REJECTED_RESTORE_BARRIER') and state() == pre, 'barrier open + NULL p_parents: REJECTED_RESTORE_BARRIER (P0 precedes the parameter validation); nothing committed', err)
+    sql = ('BEGIN;\n' "INSERT INTO rss.restore_barrier (external_checkpoint_ref, external_selection_ref) VALUES ('r63c1-ckpt','r63c1-sel');\n"
+           'SET ROLE rss_writer;\n' + f1_sql(req, idem('x'), rq, raw='[1]') + '\nRESET ROLE;\nROLLBACK;')
+    rc, out, err = psql(sql)
+    check('V11b', rc == 0 and result_is(parse_payload(out), 'REJECTED_RESTORE_BARRIER') and state() == pre, 'barrier open + non-object element: REJECTED_RESTORE_BARRIER; nothing committed', err)
+    a = state()
+    rc, p, err = call_f1(req, idem('x'), rq, key=hashlib.sha256(b'other-x').hexdigest(), raw='[1]')
+    check('V12', rc == 0 and result_is(p, 'REJECTED_KEY_DIGEST_MISMATCH') and state() == a, 'key mismatch + malformed parents: the earlier business rejection (step 2) is returned; no write', err)
+    # other native errors outside DL-070 stay native (OBSERVED, no contract claim)
+    a = state()
     rc, out, err = psql("SET ROLE rss_writer;\nBEGIN;\nSELECT row_to_json(r) FROM rss.reserve_artifact_attempt(NULL::rss.opaque_ref, '\\x%s'::rss.digest_bytes, '\\x%s'::bytea, 'r63-canon', 'v1', 'r63.plain', 'v1', NULL, NULL, '[]'::jsonb, '%s'::uuid) r;\nCOMMIT;"
                         % (req['key'], req['bytes'], rq))
-    observed('X04', 'NULL idempotency key: rc=%s, no write=%s' % (rc, state() == a and slot_row(req['key']) is None), err)
-    # domain input checks run before function entry
+    observed('X04', 'NULL idempotency key (outside DL-070): rc=%s, no write=%s' % (rc, state() == a and slot_row(req['key']) is None), err)
     rc, out, err = psql("SET ROLE rss_writer;\nSELECT row_to_json(r) FROM rss.reserve_artifact_attempt('bad key!', '\\x%s'::rss.digest_bytes, '\\x%s'::bytea, 'r63-canon', 'v1', 'r63.plain', 'v1', NULL, NULL, '[]'::jsonb, '%s'::uuid) r;" % (new_req('x')['key'], new_req('x')['bytes'], rq))
     observed('X05', 'domain-invalid idempotency key text is rejected before the function body: rc=%s' % rc, err)
 
@@ -654,8 +736,10 @@ def concurrency():
     r1, r2 = new_req('c4'), new_req('c4'); ik = idem('c4')
     b, wait, waited = run_pair('r63_c4_a', txn('rss_writer', f1_sql(r1, ik, rq_a), 'COMMIT'), 'r63_c4_b', one('rss_writer', f1_sql(r2, ik, rq_b)))
     check('Y04a', wait.startswith('Lock:'), 'second session observed waiting on the idempotency key (%s after %.2fs)' % (wait, waited))
-    observed('Y04b', 'same key, two different requests concurrently: first rc=%s %s; second rc=%s sqlstate=%s; idempotency rows for the key: %d; slots created for the second request: %s'
-             % (b['a']['rc'], b['a']['payload'] and b['a']['payload']['result_code'], b['b']['rc'], sqlstate(b['b']['err']), len(idem_rows(ik)), slot_row(r2['key']) is not None), b['b']['err'])
+    check('Y04b', b['a']['rc'] == 0 and result_is(b['a']['payload'], 'RESERVED', attempt=True, fence=1) and b['b']['rc'] != 0 and sqlstate(b['b']['err']) == '23505'
+          and slot_row(r2['key']) is None and parents_rows(r2['key']) == [] and attempts(r2['key']) == [] and len(idem_rows(ik)) == 1,
+          'same key, two different requests concurrently: first RESERVED; second fails with the class-23 unique violation (sqlstate %s) and its slot, parent and attempt writes were rolled back (none visible); one idempotency row'
+          % sqlstate(b['b']['err']), b['b']['err'])
     check('Y04c', b['a']['rc'] == 0 and len(idem_rows(ik)) == 1 and idem_rows(ik)[0]['artifact_key'] == '\\x' + r1['key'], 'exactly one idempotency row exists for the key and it belongs to the first request')
     # X5: an F5 hold opened first; the waiting F1 is refused
     req = new_req('c5'); rc, p0, err = call_f1(req, idem('c5'), rq_a)
@@ -701,7 +785,7 @@ def main():
     rc, out, err = psql('SELECT version();')
     print('server:', out)
     seed_kinds()
-    for fn in (catalog, p0_and_early, parents, reserve_and_idempotency, identity_conflict, finalized_and_lifecycle, native_errors, concurrency):
+    for fn in (catalog, p0_and_early, parents, reserve_and_idempotency, identity_conflict, finalized_and_lifecycle, invalid_parents, concurrency):
         fn()
     passed = [r for r in RESULTS if r['status'] == 'PASS']
     failed = [r for r in RESULTS if r['status'] == 'FAIL']

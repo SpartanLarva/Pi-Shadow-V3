@@ -4,14 +4,15 @@
 --   AUTHORITY QUALIFICATION: DL-058 approves that document as the F4 specification only. The behaviors below rest on the accepted R18 (DL-034),
 --   R20 section 3 and 4.1 (DL-036), DL-040, DL-044, DL-053, DL-063, DL-064 and DL-066. The result-code names, the order of the early rejections, the
 --   result-field population and the encoding of byte values inside p_parents come from the implementation reference only; see the R63 report.
--- STATUS: task V3-RESEARCH-ARCH-001-R63 source. Parse and runtime behavior are reported only by the R63 report and its evidence.
+-- STATUS: task V3-RESEARCH-ARCH-001-R63-C1 source (correction of the R63 source to the Owner-approved API contract DL-070). Parse and runtime
+--   behavior are reported only by the R63-C1 report and its evidence.
 -- Scope: this one function. It creates no table, type, index, trigger, role, grant, constraint or reference table.
 --   Ownership by rss_owner and the EXECUTE grant to rss_writer are applied by the integration task, not by this file.
 -- Transaction: runs inside the caller's transaction (T1). There is no COMMIT, no ROLLBACK, no autonomous transaction, no advisory lock and no sleep.
 --   A hold opened by step 7 is committed by the caller's transaction, also when the call reports the conflict.
 -- P0: rss.barrier_open() is the first statement, before any argument check and before any lock. There is no second barrier check (DL-063).
--- Order: P0; 2 key digest; 3 kind contract; 4 requester and SPEC; (parse of p_parents); 5 parents of a NEW slot (reads only);
---   6 slot insert ON CONFLICT DO NOTHING, slot-parent rows, slot lock; 7 identity comparison of an existing slot and the F5 IDENTITY_CONFLICT call;
+-- Order: P0; 2 key digest; 3 kind contract; 4 requester and SPEC; 4b explicit p_parents validation (SQLSTATE 22023, DL-070); 5 parents of a NEW slot
+--   (reads only) and, for a NEW key, the idempotency lookup (reads only, DL-070); 6 slot insert ON CONFLICT DO NOTHING, slot-parent rows, slot lock; 7 identity comparison of an existing slot and the F5 IDENTITY_CONFLICT call;
 --   8 active hold refusal; 9 idempotency lookup; 10 finalized reuse; 11 attach to the current attempt; 12 new attempt.
 -- Lock order (P-05): slot first. The attempt row is not locked by F1 (it is only read and key-share locked by the idempotency foreign key
 --   after the slot lock is held); F1 never changes or locks a generation row.
@@ -23,10 +24,17 @@
 --   CONFLICT_HOLD: incident_id = the incident returned by F5. RESERVED: attempt id and fence. ATTACHED_TO_ACTIVE: attempt id and fence.
 --   REUSED_FINALIZED: generation id. An idempotent replay returns the code of the recorded kind with the recorded attempt and its fence, and the
 --   FINALIZED generation of that attempt when one exists. No free-text detail is returned.
--- Errors: nothing is caught or relabelled and no 22023 case is named. Native PostgreSQL errors (a NULL or non-array p_parents, malformed hexadecimal text,
---   a NULL idempotency key, a duplicate parent) propagate and abort the caller's transaction, so nothing is persisted.
--- p_parents: jsonb array of objects {role, parent_artifact_key, parent_content_digest}; the two byte values are hexadecimal text (an implementation
---   choice: the reference does not fix the encoding). The array position is the 1-based parent ordinal.
+-- Errors (DL-064, DL-066, DL-070): after P0 and the early rejections and before any write or lock, a malformed p_parents raises SQLSTATE 22023 through
+--   an explicit, NAMED case (step 4b). Nothing is caught or relabelled and there is no generic handler. Other native PostgreSQL errors (a NULL
+--   idempotency key, a duplicate parent, a persisted-integrity violation) still propagate and abort the caller's transaction, so nothing is persisted.
+-- p_parents (DL-070): a JSON array, possibly empty, of objects with EXACTLY the three JSON string fields role, parent_artifact_key and
+--   parent_content_digest. The two byte values are exactly 64 lowercase hexadecimal characters. The array position is the 1-based parent ordinal.
+--   Named invalid-argument cases, checked in this order: P_PARENTS_NULL, P_PARENTS_NOT_ARRAY, P_PARENTS_ELEMENT_NOT_OBJECT, P_PARENTS_ELEMENT_FIELD_SET
+--   (a missing or an extra field), P_PARENTS_FIELD_NOT_TEXT, P_PARENTS_ROLE_INVALID (not an rss.opaque_ref value), P_PARENTS_KEY_NOT_HEX64,
+--   P_PARENTS_DIGEST_NOT_HEX64. A syntactically valid parent that has no FINALIZED generation with that exact identity is NOT an invalid argument
+--   (REJECTED_PARENT_NOT_FINALIZED).
+-- New key and an already used idempotency key (DL-070): the lookup precedes the slot insert, so a sequential key reuse with a different request
+--   leaves no slot, no parent rows and no other row. A concurrent race stays protected by the unique idempotency constraint (class 23, rolled back).
 
 CREATE OR REPLACE FUNCTION rss.reserve_artifact_attempt(
   p_idempotency_key             rss.opaque_ref,
@@ -108,7 +116,42 @@ BEGIN
     RETURN ROW('REJECTED_SPEC_MISMATCH', NULL, NULL, NULL, NULL, NULL)::rss.op_result;
   END IF;
 
-  -- Declared parent count. The variable is NOT NULL, so a NULL p_parents stops here with a native error before any write.
+  -- Step 4b (DL-070): explicit validation of p_parents. Invocation-only invalid arguments raise 22023, each case named in its message.
+  -- Reads only; before any write and before any lock. Every query below runs only after the previous cases passed, so none can hit a native error.
+  IF p_parents IS NULL THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_NULL' USING ERRCODE = '22023';
+  END IF;
+  IF jsonb_typeof(p_parents) IS DISTINCT FROM 'array' THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_NOT_ARRAY' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e) WHERE jsonb_typeof(t.e) IS DISTINCT FROM 'object') THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_ELEMENT_NOT_OBJECT' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e)
+              WHERE NOT (t.e ?& ARRAY['role', 'parent_artifact_key', 'parent_content_digest'])
+                 OR (t.e - 'role' - 'parent_artifact_key' - 'parent_content_digest') <> '{}'::jsonb) THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_ELEMENT_FIELD_SET' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e)
+              WHERE jsonb_typeof(t.e -> 'role') IS DISTINCT FROM 'string'
+                 OR jsonb_typeof(t.e -> 'parent_artifact_key') IS DISTINCT FROM 'string'
+                 OR jsonb_typeof(t.e -> 'parent_content_digest') IS DISTINCT FROM 'string') THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_FIELD_NOT_TEXT' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e)
+              WHERE (t.e ->> 'role') !~ '^[A-Za-z0-9][A-Za-z0-9._:~-]{0,127}$') THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_ROLE_INVALID' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e)
+              WHERE (t.e ->> 'parent_artifact_key') !~ '^[0-9a-f]{64}$') THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_KEY_NOT_HEX64' USING ERRCODE = '22023';
+  END IF;
+  IF EXISTS (SELECT 1 FROM jsonb_array_elements(p_parents) AS t(e)
+              WHERE (t.e ->> 'parent_content_digest') !~ '^[0-9a-f]{64}$') THEN
+    RAISE EXCEPTION 'rss: reserve_artifact_attempt P_PARENTS_DIGEST_NOT_HEX64' USING ERRCODE = '22023';
+  END IF;
+
+  -- Declared parent count (the array is valid here).
   v_parent_count := jsonb_array_length(p_parents);
 
   -- Step 5: parents, for a NEW slot only, validated before the slot is inserted (reads only).
@@ -123,6 +166,17 @@ BEGIN
                           AND g.content_digest = decode(t.e ->> 'parent_content_digest', 'hex'));
     IF v_bad_parents > 0 THEN
       RETURN ROW('REJECTED_PARENT_NOT_FINALIZED', NULL, NULL, NULL, NULL, NULL)::rss.op_result;
+    END IF;
+
+    -- DL-070: for a NEW key, an already used idempotency key is looked up BEFORE the slot insert (reads only). A row whose request bytes differ
+    -- is refused here, so no slot and no parent row is created. (A row with identical bytes would imply an existing slot, so it cannot occur here;
+    -- the replay of that case stays in step 9.)
+    SELECT * INTO v_idem
+      FROM rss.idempotency_record i
+     WHERE i.idempotency_scope = 'ARTIFACT_RESERVE'
+       AND i.idempotency_key = p_idempotency_key;
+    IF FOUND AND v_idem.canonical_request IS DISTINCT FROM p_canonical_request THEN
+      RETURN ROW('IDEMPOTENCY_KEY_REUSED_DIFFERENT_REQUEST', NULL, NULL, NULL, NULL, NULL)::rss.op_result;
     END IF;
   END IF;
 
