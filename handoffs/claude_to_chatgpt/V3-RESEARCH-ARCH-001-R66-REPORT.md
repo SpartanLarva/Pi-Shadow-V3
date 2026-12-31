@@ -1,10 +1,12 @@
-# V3-RESEARCH-ARCH-001-R66 — Completion report
+# V3-RESEARCH-ARCH-001-R66 — Completion report (revised by R66-R1)
+
+**Revision R66-R1 (2026-12-31).** Edited in place on the R66-R1 task branch (base `732fc22adf88a8c1ab4619c1f02f61c7f8562729`); the original R66 report is preserved in git history. This revision corrects the F2/F3 grant claim, separates the format allow-list from the format definition and the validator, corrects the Iceberg evidence and updates source metadata. Sections below describe the revised state. The R66-R1 commit, parent and push checks are given in the Owner message.
 
 **Task ID:** V3-RESEARCH-ARCH-001-R66 (trusted publication boundary and artifact-kind format-contract design)
 **Execution status:** COMPLETE WITH DEVIATIONS
 **Date:** 2026-12-31
 
-Deviations: (1) commit authors and dates for the three pinned external commits could not be retrieved (UNKNOWN in the report); (2) external pages were read through a fetch tool that returns summaries, so external statements are NOT VERIFIED against raw text, and some pages were read through the raw-content host at the same pinned commit because the primary host was rate-limited; (3) the Iceberg spec page was truncated at 100000 of 322373 characters.
+Deviations: (1) Iceberg issue #15001's state and closure record, the Iceberg pinned commit's display name and timestamp, and the merge commit's own page/API entry could not be read in this session; the first two are taken from the R66-R1 task text and marked as such in the design document, and the merge-commit source was read through the raw-content host at that SHA; (2) external pages and API records were read through a fetch tool that returns summaries, so external statements are NOT VERIFIED against raw text; (3) the Iceberg spec page was truncated at 100000 of 322373 characters; (4) Iceberg PR #15126 test sources were read only as listed by the PR files API, not opened.
 
 ## Interpretation notes
 - **Start HEAD.** Remote task-branch tip at start: `2b699fbae941929c19e3f38610079ce8c60d7299`, parent `561b32db7fe3f6955f2e29ed1f2e6707d4e07920`, the base named in the task (the task file is the added commit).
@@ -12,10 +14,11 @@ Deviations: (1) commit authors and dates for the three pinned external commits c
 - **Recommendation scope.** The design recommends one path and lists seven Owner decisions (D-1 to D-7). Nothing in it is presented as accepted, and O-2 is not marked closed.
 
 ## Changes made
-1. New design/evidence document `reviews/V3-RESEARCH-ARCH-001-R66-TRUSTED-PUBLICATION-BOUNDARY-DESIGN.md`: executive finding, internal traceability matrix (11 rows), reproducible search table (11 searches), external evidence table (9 sources, classified), comparison matrix of four options with data-flow diagrams, recommended minimal design with answers to the task's required questions, threat analysis, Owner decision list, NOT VERIFIED list.
+1. Design/evidence document `reviews/V3-RESEARCH-ARCH-001-R66-TRUSTED-PUBLICATION-BOUNDARY-DESIGN.md` (original R66 content, revised by R66-R1): executive finding, internal traceability matrix, reproducible search table, external evidence table (10 sources, classified), comparison matrix, recommended minimal design, threat analysis, Owner decision list, NOT VERIFIED list.
+   - **R66-R1 corrections.** (a) F2/F3 grants: the fixtures grant only F4 to `rss_writer`; F2/F3 grants appear only in superseded drafts R37–R39 and the reference-only R43 catalogue; CONTRACT-5 states an intention; DL-072 approved no F2/F3 role/grant; no dedicated adapter identity or enforceable sole-caller boundary exists. (b) New section 6A separates L1 allow-list, L2 immutable format definition, L3 validator identity/version, and says what F2 can check without payload I/O (membership of the pair, and resolution to one recorded definition only if the Owner persists it) and what only the adapter can prove; locations are alternatives, undecided. (c) Iceberg: issue #15001 is a report with a maintainer comment rejecting the assertion; PR #15002 closed without merge; PR #15126 merged (`1d6c685c…`) as the adopted implementation. (d) Pinned-commit metadata updated. (e) A prior statement that the Iceberg issue was open with no maintainer reply was wrong and is removed.
 2. This report.
 
-Finding in one line: no adapter, caller, trusted identity, format authority or production producer of kind-contract rows exists in the repository, so O-2 stays BLOCKED; the smallest design that could meet DL-073 is an extended kind contract, an evaluable F2 format check, and a privilege-enforced sole-caller adapter, all reserved to the Owner.
+Revised finding in one line: no adapter, caller, trusted identity, format authority or production producer of kind-contract rows exists in the repository, so O-2 stays BLOCKED; the smallest design that could meet DL-073 is an extended kind contract (allow-list only), an evaluable F2 format-pair check, a separately decided pinning of the format definition and validator, and a privilege-enforced sole-caller adapter, all PROPOSED and reserved to the Owner.
 
 ## Changed file paths
 ```
@@ -37,7 +40,9 @@ No code, SQL, DDL, test, database, Lab, runtime or data step was run. Checks act
 | References to `rss.` in `.py`/`.sh` outside `sql/` | 0 files |
 | Source reads | F1 source lines 80–95 and 186–193; schema fixture B kind-contract, slot and generation tables and the immutability list; fixture roles and grants; R20 sections 2.1, 2.2, 18.1; CONTRACT-5 sections 1, 7, 7.2, 8, 16 |
 | External fetches (summaries) | lakeFS proposal and validator example, delta-rs metadata update and logstore, Iceberg spec (partial), REST protocol, reliability, issue 15001, PR 15002: all retrieved at least once; issue and PR authors, dates and states recorded |
-| Repository-API metadata for the pinned commits | NOT RUN to completion: access was not enabled; authors/dates UNKNOWN |
+| Pinned-commit metadata (R66-R1) | lakeFS `d373230b…`: Yiğitcan Öztürk, 2026-12-27T16:45:29Z; delta-rs `1ac7f082…`: R. Tyler Croy, 2026-12-31T15:00:55Z (both VERIFIED via the commit API); Iceberg `f7ea0116…`: author login `adiranjan25` VERIFIED via the commit page, name and timestamp from the task text only |
+| Iceberg lifecycle (R66-R1) | comments API for #15001 read (4 comments); PR #15002 and #15126 metadata read via the pull-request API; PR #15126 files list read; `RetryableValidationException.java`, `CatalogHandlers.java` and `TableMetadata.java` read at the merge SHA via the raw-content host; the issue record itself and the merge commit entry failed (client error / rate limit) |
+| Grant claims (R66-R1) | `git grep` for `GRANT EXECUTE` in `sql/`: three hits, all F4 to `rss_writer`, plus one test assertion naming F6 to `rss_conflict_operator`; F1/F4/F5/F6 source headers and R37–R39, R43 and CONTRACT-5 text re-read |
 | Privacy scan of the design document (private paths, addresses, host names) | no match |
 | Staged-diff privacy scan and pre-commit hook | run at commit; result in the Owner message |
 | Not run | SQL parsing, tests, PostgreSQL, Lab, runtime, any link checker beyond the pre-commit hook |
@@ -49,11 +54,12 @@ Internal claims cite exact paths, line ranges and sections in the design documen
 
 ## Discovered defects
 - No production path creates kind-contract rows, so F1 cannot be used with a real kind today without a fixture-style insert (design document I-4).
+- The original R66 text overstated the F2/F3 grant (corrected in R66-R1).
 - `NEXT_ACTIONS.md` item 135 remains stale (unrelated pre-commit link block; untouched by this task).
 
 ## Outstanding risks
 - O-2 BLOCKED; the design is PROPOSED only and not independently reviewed.
-- Owner decisions D-1 to D-7 are open; D-3 (sole-caller privilege) and D-6 (adapter identity) have no counterpart in the repository.
+- Owner decisions D-1 to D-7 are open; D-3 (F2/F3 grant and sole-caller privilege) and D-6 (adapter identity) have no counterpart in the repository; D-1 now covers three separate pinning questions (allow-list, format definition, validator), of which the last two have no recommended location.
 - External evidence is summary-based; see NOT VERIFIED list in the design document section 10.
 - Actual-host no-replace publication and fsync behavior is not tested anywhere (R20 section 18.1 requirement).
 
