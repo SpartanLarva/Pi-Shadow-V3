@@ -1704,3 +1704,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - D3-P-A explicitly identifies the F2 no-idempotency-key gap and proposes exact replay by immutable artifact-attempt identity, with changed request rejected without mutation. This requires Owner acceptance; it is not claimed to be an existing R43 decision.
 - No project decision has been recorded for D2 or D3. The proposal remains Owner-pending and no implementation or Lab work is authorized by it.
 
+## 20ED. D2/D3 contracts Owner-accepted; R65 F2/F3 traceability issued (2026-12-31)
+
+- Owner explicitly accepted the R64 proposal in the current conversation. The acceptance is recorded as **DL-072**; the exact proposal blob is `e7d1b6de67a46313be880a9ad3a74eb1fe8d5985`.
+- D2 `rss-json-utf8-v1`, D3-P-A F2/F3, D3-P-B R1/R3/R3b/R4/R5/R5b/R8, and D4–D7 are OWNER-ACCEPTED as contract/specification decisions. D2 includes the exact encoding rules and trusted-canonicalizer boundary in R64 §2. D3-P-A includes F2 replay by immutable artifact-attempt identity. D3-P-B includes the accepted RS-0 lifecycle defaults.
+- Acceptance does not authorize DDL, PostgreSQL/Lab execution, real-data reads, loader-root/configuration changes, registry/broker wiring, guarded data, rollout, deployment or Production. R43 remains reference-only; DL-071 continues to restrict synthetic data to test/mechanics validation and requires a later real-data milestone using data actually collected by V3.
+- NEXT_ACTIONS item 133 is closed as DONE — OWNER-ACCEPTED (DL-072). Item 134 / R65 is issued to Claude for documentation-only D3-P-A F2/F3 contract traceability and closure. No code, SQL, tests, database or Lab execution is authorized by R65.
+- R65 must resolve or explicitly evidence-block the exact F2 replay comparison boundary, artifact-kind metadata predicates, R20 recovery lineage, complete result/SQLSTATE mappings, and caller/producer/consumer traceability before any F2/F3 implementation task.
