@@ -16,7 +16,7 @@ Deviation: `NEXT_ACTIONS.md` item 135 was NOT updated. The task allows that only
 2. O-1 (DL-074): §11.2 defines the conflict predicate once (set D = other generations of the key, any state, with a different digest; non-empty D means hold). The reference is the smallest id in D only. Worked example g1=A, g2=B, candidate A gives reference g2. The "flagged reading" note is removed. F2-13, F2-14 and the cases use the same set.
 3. §11.1: the second digest test and the "if the digests are equal, continue" branch are removed; the no-conflict path is F2-14 only.
 4. §13.2: states the DL-059 drain and DL-063 P0 as the normal guarantee; no compliant schedule opens the barrier while F2 is in flight. The rollback boundary and exact `REJECTED_RESTORE_BARRIER` result (result_code only, no SQLSTATE, no OTHERS) are kept as a defensive fail-safe. Test case F2-D-03 is now a fault-injection test outside the drain protocol; F2-D-03a and F2-D-02c adjusted; F2-D-02f added.
-5. Unchanged: both signatures, result codes, SQLSTATE rows, O-2 BLOCKED (§7.2), O-3 to O-8 and the field mapping Owner-pending, F3, F4/F6 text. DL-059, DL-063 and the decision log are not touched.
+5. Unchanged: both signatures, result codes, SQLSTATE rows, O-2 BLOCKED (§7.2), O-3 to O-8 and the field mapping Owner-pending, F3 behavior and decision tree, F4/F6 text. The only F3-related textual change is the §12.5 wording correction described in Interpretation notes (behavior unchanged). DL-059, DL-063 and the decision log are not touched.
 6. `CURRENT_STATE.md`: section 20EI appended. This report.
 
 ## Changed file paths
