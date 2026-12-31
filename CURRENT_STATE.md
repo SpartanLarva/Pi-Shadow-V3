@@ -1770,3 +1770,13 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - O-8 is deliberately **NOT DECIDED**. The Owner did not accept the proposed current-truth replay behavior and requested discussion. Neither literal first-answer replay nor an alternative/persistence design is approved.
 - The append-only successor contract is [R65-R3 CONTRACT-4](reviews/V3-RESEARCH-ARCH-001-R65-R3-F2-F3-SUCCESSOR-CONTRACT-4.md). It remains proposed pending independent review; O-2 remains BLOCKED. No SQL, implementation, tests, PostgreSQL, Lab, runtime, data or Production activity was authorized or performed by this documentation update.
 - `main` and `development/v3-build` were not changed. The task branch is `task/V3-RESEARCH-ARCH-001-R65-R3-owner-decisions`; its starting point is R65-R2-C1 commit `81961b79855ffd8a5bbd18cda881f0a9438e29c2`.
+
+
+## 20EK. R65-R3-C1 — Owner decision O-8 and successor contract revision 5 (2026-12-31)
+
+- The Owner accepted current-persisted-truth semantics for exact F2 replay. This is recorded append-only as [DL-076](DECISION_LOG.md): replay returns `CONFLICT_HOLD` with the existing incident when that incident observes the generation; otherwise it returns `REGISTERED` with the attempt, generation and that attempt's own fence token.
+- Exact replay is read-only. It does not repeat registration, create another incident or persist the original first response. The behavior remains valid after F3 finalization and after a later attempt advances the slot fence; the replay's fence comparison is against the original attempt's persisted fence token. A non-identical request remains `REJECTED_GENERATION_ALREADY_REGISTERED`.
+- The append-only successor [R65-R3 CONTRACT-5](reviews/V3-RESEARCH-ARCH-001-R65-R3-F2-F3-SUCCESSOR-CONTRACT-5.md) applies O-8 consistently in §§0, 2, 10, 15 and 16, including explicit F2-RP-01/02/03/06/07 expected outcomes. CONTRACT-4 and all earlier contract/decision history remain unchanged.
+- CONTRACT-5 is PROPOSED pending independent review; this documentation update does not establish implementation readiness. O-2 remains BLOCKED because DL-073's trusted-adapter/kind-contract evidence condition remains unmet.
+- No SQL/DDL, implementation, tests, PostgreSQL, Lab, runtime, real/guarded data or Production activity was authorized or performed. `main` and `development/v3-build` were not changed.
+- Active follow-up branch: `task/V3-RESEARCH-ARCH-001-R65-R3-C1-o8-current-truth-replay`, based on R65-R3 task commit `25accbd983455f5829041796e14aed772930cfbe`. `NEXT_ACTIONS.md` remains untouched; the known item-135/LINK001 synchronization issue is outside this bounded correction.
