@@ -21,7 +21,7 @@ Status vocabulary is used literally: OWNER-ACCEPTED, PROPOSED, NOT DECIDED, VERI
 | 2 | §2, §16 | **F2/F3 `rss.op_result` mapping accepted.** Ordinary refusals populate only `result_code`; all other fields NULL. Success/conflict rows return only the IDs/tokens shown in the tables. `detail_code` is always NULL. | Owner decision 2026-12-31; DL-070 pattern |
 | 3 | §5, §9, §16 | **O-4a–d accepted.** A recovery link is mandatory when an unrecovered restore-origin quarantine exists; the caller names the target explicitly; only one successor may link to a target; only restore-origin quarantines are eligible. | Owner decision 2026-12-31 |
 | 4 | §3.3, §7, §16 | **O-5 accepted.** Scope interval null/empty/unbounded rules are normative per completeness class; invalid invocation combinations raise named 22023. | Owner decision 2026-12-31; DL-066 |
-| 5 | §7, §16 | **O-6 accepted.** For COMPOSED, seam policy version must equal the slot kind's `incremental_contract_version`; mismatch is `REJECTED_COMPLETENESS`. | Owner decision 2026-12-31 |
+| 5 | §7, §16 | **O-6 accepted.** For COMPOSED, seam policy version must equal the slot kind's `incremental_contract_version`. The draft maps a mismatch to the existing `REJECTED_COMPLETENESS` result as a derived classification, not a separate Owner decision. | Owner decision (equality); contract interpretation (result mapping) |
 | 6 | §5, §16 | **O-7 accepted.** NULL/unknown generation id returns `REJECTED_NO_SUCH_ATTEMPT` as an ordinary refusal. | Owner decision 2026-12-31 |
 | 7 | §10, §16 | **O-8 remains NOT DECIDED.** The Owner rejected adopting the proposed current-truth replay default and requested discussion; no literal first-answer replay or alternative is selected here. | Owner decision 2026-12-31 |
 
@@ -637,7 +637,7 @@ Notation: S1/S2 = two sessions; "no-write" = no row inserted or updated in any t
 | **O-3** | Payload-owner index violation classification | **DECIDED** — native index 23505 propagates; no pre-check/catch. |
 | **O-4a–d** | Recovery link mandatory, explicit target, single successor, restore-origin only | **DECIDED** — §9.3. |
 | **O-5** | `scope_interval` rules per class | **DECIDED** — §7.1; invalid input raises 22023. |
-| **O-6** | `seam_policy_version` vs the kind's `incremental_contract_version` | **DECIDED** — equality required for COMPOSED; mismatch → `REJECTED_COMPLETENESS`. |
+| **O-6** | `seam_policy_version` vs the kind's `incremental_contract_version` | **DECIDED** — equality required for COMPOSED; the draft maps mismatch to existing `REJECTED_COMPLETENESS` as a derived classification. |
 | **O-7** | F3 result for an unknown generation id | **DECIDED** — `REJECTED_NO_SUCH_ATTEMPT`, ordinary refusal. |
 | **O-8** | Literal first-answer replay for F2 | **NOT DECIDED** — Owner requested discussion; no replay option selected. |
 | **Field mapping** | `rss.op_result` field mapping for F2/F3 (§2) | **DECIDED** — DL-070 pattern; §2. |
