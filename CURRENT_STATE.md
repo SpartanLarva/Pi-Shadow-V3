@@ -1759,3 +1759,14 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The F2/F5 atomic rollback boundary and the exact `REJECTED_RESTORE_BARRIER` result are retained as a defensive fail-safe; the nested-F5 barrier refusal and case F2-D-03 are classified as fault injection outside the DL-059 drain protocol. DL-059 and DL-063 are unchanged.
 - O-2 remains BLOCKED; O-3 to O-8 and the F2/F3 result-field mapping remain Owner-pending. No SQL, database, Lab, test, runtime or data activity took place.
 - NEXT_ACTIONS.md was not edited: item 135 remains stale because the pre-commit hook still blocks that file (14 pre-existing dead links, LINK001); the hook was not bypassed and no unrelated link was changed.
+
+## 20EJ. R65-R3 Owner decisions recorded (2026-12-31)
+
+- The Owner accepted O-3, O-4a–O-4d, O-5, O-6, O-7 and the F2/F3 `rss.op_result` field mapping from the R65-R3 decision package. These decisions are recorded in [DL-075](DECISION_LOG.md).
+- O-3 keeps the payload-owner unique index as the native enforcement point: SQLSTATE 23505 propagates unchanged; no F2 pre-check, catch or business result is introduced.
+- O-4a–d now require an explicit recovery link to an unrecovered restore-origin quarantine when one exists; the caller names the target; only one successor is allowed per target; non-restore quarantines are ineligible.
+- O-5 defines the scope-interval matrix; invalid interval shape is an invocation-only 22023 case under DL-066. O-6 requires COMPOSED seam-policy version equality with the kind incremental contract version; mismatch returns REJECTED_COMPLETENESS. O-7 maps a NULL/unknown F3 generation id to REJECTED_NO_SUCH_ATTEMPT.
+- The F2/F3 result mapping follows DL-070: ordinary refusals return result_code only; success/conflict outcomes return only their specified identifiers/tokens; detail_code remains NULL.
+- O-8 is deliberately **NOT DECIDED**. The Owner did not accept the proposed current-truth replay behavior and requested discussion. Neither literal first-answer replay nor an alternative/persistence design is approved.
+- The append-only successor contract is [R65-R3 CONTRACT-4](reviews/V3-RESEARCH-ARCH-001-R65-R3-F2-F3-SUCCESSOR-CONTRACT-4.md). It remains proposed pending independent review; O-2 remains BLOCKED. No SQL, implementation, tests, PostgreSQL, Lab, runtime, data or Production activity was authorized or performed by this documentation update.
+- `main` and `development/v3-build` were not changed. The task branch is `task/V3-RESEARCH-ARCH-001-R65-R3-owner-decisions`; its starting point is R65-R2-C1 commit `81961b79855ffd8a5bbd18cda881f0a9438e29c2`.
