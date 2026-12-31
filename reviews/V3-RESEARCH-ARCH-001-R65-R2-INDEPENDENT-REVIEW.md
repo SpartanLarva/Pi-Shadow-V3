@@ -97,3 +97,21 @@ This finding is non-blocking for the substantive R65-R2 contract correction but 
 One low-severity documentation traceability correction remains (R65-R2-IR-01). No implementation-ready acceptance is granted. After that wording correction, the next architectural gate remains Owner decisions on O-3–O-8 and the F2/F3 `rss.op_result` field mapping, while O-2 stays blocked until its strict evidence condition is positively met.
 
 No main/development merge or Production approval is made.
+
+
+## 7. R65-R2-C1 follow-up — R65-R2-IR-01 closed
+
+**Reviewed task HEAD:** `81961b79855ffd8a5bbd18cda881f0a9438e29c2`  
+**Follow-up commit:** `81961b79855ffd8a5bbd18cda881f0a9438e29c2` (parent `071bfa50cf38d7fefc5f28ac79f8473cf34c21f7`)
+
+The follow-up compare from the R65-R2 task tip `4f0f7a89a173c3d266b8fad698685037ec8b0727` to `81961b79855ffd8a5bbd18cda881f0a9438e29c2` confirms **2 commits ahead, 0 behind** from the original R65-R2 execution-start HEAD, with the C1 commit changing exactly three paths:
+
+- CONTRACT-3 successor: +2 / -1 lines; adds §12.5 as change-record row 4 and precisely describes F3 behavior/decision tree as unchanged while §12.5 wording differs.
+- R65-R2 Channel B report: +1 / -1 line; makes the same distinction in item 5, consistent with the existing Interpretation Notes disclosure.
+- New R65-R2-C1 Channel B report: 28 lines.
+
+The commit patch was independently inspected. It contains only the two intended traceability edits and the new report. It does not modify §12 or §13, DL-059/DL-063, decision records, F3 decision logic, signatures, result codes, SQLSTATE mapping or test cases. The R65-R1 historical change record remains untouched. The C1 report's exact changed-path list matches the compare result.
+
+**Finding R65-R2-IR-01: CLOSED.** The change record and report now distinguish textual correction from unchanged F3 behavior. No residual issue remains within this finding. The prior **PASS WITH LIMITATIONS** verdict for the R65-R2 documentation contract is therefore retained and the audit-trail correction is accepted within the documentation-only scope.
+
+**Limits unchanged:** no SQL parse, tests, PostgreSQL, Lab, runtime, concurrency, real-data or Production verification was performed. PL/pgSQL rollback behavior in the exact schema, lock/deferred-trigger effects and sentinel SQLSTATE uniqueness remain NOT VERIFIED. O-2 remains BLOCKED; O-3–O-8 and F2/F3 `rss.op_result` field mapping remain Owner-pending. No implementation-ready acceptance, merge or Production approval is granted.
