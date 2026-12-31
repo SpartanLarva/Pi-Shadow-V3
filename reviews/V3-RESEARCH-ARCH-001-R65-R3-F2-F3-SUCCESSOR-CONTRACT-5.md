@@ -74,7 +74,7 @@ Nothing in this revision is accepted or implementation-ready: it has not been in
 | F1/F4/F5/F6 interaction | Specified without changing any of their contracts (§13). The F5-after-F2-writes finding is corrected: atomic rollback with an ordinary public result, no SQLSTATE (§13.2); the barrier refusal at that point is a fault-injected state, not a supported schedule under DL-059. |
 | Traceability matrix | §14. |
 | Case matrix | §15. |
-| Owner items | §16: O-1/O-2 decided (O-2 evidence-blocked); O-3, O-4a–d, O-5, O-6, O-7 and field mapping decided by DL-075; O-8 remains open. |
+| Owner items | §16: O-1/O-2 decided (O-2 evidence-blocked); O-3–O-7 and field mapping decided by DL-075; O-8 decided by DL-076. |
 
 **What is blocked and what is not.** Under DL-063 only the affected behavior stops. Blocked: format-contract validation (O-2 condition unmet, §7.2). O-3–O-8 and the F2/F3 result-field mapping are decided by DL-075/DL-076. F2 replay is a no-write projection of current persisted state; no original-response persistence mechanism is required or authorized.
 
@@ -136,8 +136,8 @@ Source check **[S: `sql/r56c2_f4_fixture_a_roles_schema.sql` lines 17–21 for t
 | `REJECTED_FORMAT_CONTRACT` | refusal (no evaluable condition: O-2 evidence condition unmet, §7.2) | NULL | NULL | NULL | NULL | none |
 | `REJECTED_COMPLETENESS` | refusal | NULL | NULL | NULL | NULL | none |
 | `REJECTED_RECOVERY_LINK` | refusal | NULL | NULL | NULL | NULL | none |
-| `REGISTERED` | success; exact repeat is no-write (response O-8 pending) | the attempt | the generation | the attempt's `fence_token` | NULL | first call: generation + first transition + parent rows; replay: none |
-| `CONFLICT_HOLD` | conflict committed; exact repeat is no-write (response O-8 pending) | the attempt | the candidate generation | NULL | the incident | first call: see §11; replay: none |
+| `REGISTERED` | success; exact repeat is no-write and returns current-truth `REGISTERED` when no incident observes the generation (§10.3) | the attempt | the generation | the attempt's `fence_token` | NULL | first call: generation + first transition + parent rows; replay: none |
+| `CONFLICT_HOLD` | conflict committed; exact repeat is no-write and returns current-truth `CONFLICT_HOLD` with the existing incident (§10.3) | the attempt | the candidate generation | NULL | the incident | first call: see §11; replay: none |
 
 **OWNER-ACCEPTED mapping (Owner decision 2026-12-31; [T: DL-070]).** Every ordinary refusal returns `result_code` only; `artifact_attempt_id`, `artifact_generation_id`, `fence_token`, `incident_id` and `detail_code` are NULL. Success and conflict outcomes populate only the identifiers/tokens explicitly shown in the rows above. `detail_code` is always NULL. No F4-style identifier echo is used for refusals.
 
