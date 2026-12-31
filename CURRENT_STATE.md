@@ -1769,3 +1769,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Non-blocking finding R65-R2-IR-01: CONTRACT-3 change-record rows at lines 23 and 37 say F3 text/interaction is unchanged, and the Channel B report line 19 says F3 text is unchanged, although §12.5 wording was also corrected. The report line 12 correctly notes the extra textual change. Reconcile this audit-trail wording only: state that F3 behavior is unchanged while §12.5 wording was corrected for DL-059 consistency. No F3 behavior change is indicated.
 - O-2 remains BLOCKED; O-3–O-8 and F2/F3 `rss.op_result` field mapping remain Owner-pending. PL/pgSQL rollback behavior in the exact schema, lock/deferred-trigger effects and sentinel SQLSTATE uniqueness remain NOT VERIFIED. No SQL, tests, PostgreSQL, Lab, runtime, real-data or Production activity occurred.
 - NEXT_ACTIONS item 135 remains stale because of the reported LINK001 pre-commit blocker (14 pre-existing dead links); no hook bypass or unrelated link repair was performed. No main/development merge or Production approval.
+
+
+## 20EK. R65-R2-C1 — traceability correction independently reviewed (2026-12-31)
+
+- Verified task branch `task/V3-RESEARCH-ARCH-001-R65-R2-C1-traceability-wording` at `81961b79855ffd8a5bbd18cda881f0a9438e29c2`, parent `071bfa50cf38d7fefc5f28ac79f8473cf34c21f7`. Compare from R65-R2 task tip `4f0f7a89a173c3d266b8fad698685037ec8b0727`: 2 commits ahead, 0 behind; C1 commit changes exactly three paths (two intended wording corrections and the new C1 report).
+- Independently inspected the commit patch. CONTRACT-3 change record and R65-R2 report now both state that F3 behavior/decision tree is unchanged while §12.5 wording was corrected. No §12/§13 behavior, DL-059/DL-063, decision record, signatures, result codes, SQLSTATE mapping or test case changed. R65-R1 historical record remains untouched.
+- R65-R2-IR-01 is CLOSED. R65-R2 remains **PASS WITH LIMITATIONS** for documentation-only scope; no implementation-ready acceptance is granted.
+- No SQL, tests, PostgreSQL, Lab, runtime, concurrency, real-data or Production verification occurred. O-2 remains BLOCKED; O-3–O-8 and F2/F3 `rss.op_result` field mapping remain Owner-pending. PL/pgSQL rollback behavior and related runtime effects remain NOT VERIFIED.
+- NEXT_ACTIONS item 135 remains stale due to the previously reported LINK001 hook block; no hook bypass or unrelated link repair. No main/development merge or Production approval.
