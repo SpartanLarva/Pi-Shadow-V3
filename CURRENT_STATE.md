@@ -1697,3 +1697,10 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The proposal uses accepted R18 and R20 decisions as authority and treats R43 strictly as reference-only. It does not accept R43 DDL or authorize implementation, DDL, database/Lab execution, real-data reads, loader configuration changes, guarded-data access or Production activity.
 - NEXT_ACTIONS item 133 is **WAITING FOR OWNER — CONTRACT DECISION**. No new decision has been recorded in DECISION_LOG.md; D2/D3 remain proposals until the Owner accepts or revises them.
 
+## 20EC. D2/D3 proposal refined for Owner decision (2026-12-31)
+
+- The R64 proposal is at `reviews/V3-RESEARCH-ARCH-001-R64-D2-D3-API-CONTRACT-PROPOSAL.md`, latest proposal commit `001c437b9722230eb9ae9557f7a88576bb5e3aa1`.
+- The R5 create-attempt signature is now fully typed rather than retaining R43's ellipsis. R1/R3/R4/R5 same-key/different-payload behavior is proposed as a hard class-23 conflict with no new record; same-key/same-bytes replays the original identity.
+- D3-P-A explicitly identifies the F2 no-idempotency-key gap and proposes exact replay by immutable artifact-attempt identity, with changed request rejected without mutation. This requires Owner acceptance; it is not claimed to be an existing R43 decision.
+- No project decision has been recorded for D2 or D3. The proposal remains Owner-pending and no implementation or Lab work is authorized by it.
+
