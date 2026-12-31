@@ -1751,3 +1751,11 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - The next bounded action is R65-R2 documentation-only correction: retain defensive F2/F5 rollback atomicity, reconcile F2-D-03 with DL-059/DL-063 by marking it fault-injected outside the compliant writer-drain protocol, and remove the unreachable equal-digest branch in §§11.1–11.2.
 - O-2 remains BLOCKED pending positive evidence of an existing trusted publication adapter/caller and authoritative kind-contract source. O-3–O-8 and F2/F3 result-field mapping remain Owner-pending. No F2/F3 implementation or SQL/DDL/DB/Lab/runtime/data/Production activity is authorized.
 - NEXT_ACTIONS.md item 135 remains unsynchronized because the previously reported LINK001 pre-commit hook blocks that file due to 14 pre-existing dead links. Do not bypass the hook or repair unrelated links as part of R65-R2.
+
+## 20EI. R65-R2 — successor contract revision 3 (2026-12-31)
+
+- The task branch carries an append-only successor, `reviews/V3-RESEARCH-ARCH-001-R65-R2-F2-F3-SUCCESSOR-CONTRACT-3.md`, started from execution-start HEAD `5a652c4f298319f71e54c538c8ef173973db53b2`. It has NOT been independently reviewed and is NOT implementation-ready. The R65 contract and the R65-R1 successor are unchanged (blob hashes re-checked at task time).
+- It applies DL-074: the conflict predicate is defined once (any other same-key generation, any state, with a different digest); the reference is the smallest `artifact_generation_id` among the differing-digest generations only. The unreachable equal-digest branch in §11.1 is removed.
+- The F2/F5 atomic rollback boundary and the exact `REJECTED_RESTORE_BARRIER` result are retained as a defensive fail-safe; the nested-F5 barrier refusal and case F2-D-03 are classified as fault injection outside the DL-059 drain protocol. DL-059 and DL-063 are unchanged.
+- O-2 remains BLOCKED; O-3 to O-8 and the F2/F3 result-field mapping remain Owner-pending. No SQL, database, Lab, test, runtime or data activity took place.
+- NEXT_ACTIONS.md was not edited: item 135 remains stale because the pre-commit hook still blocks that file (14 pre-existing dead links, LINK001); the hook was not bypassed and no unrelated link was changed.
