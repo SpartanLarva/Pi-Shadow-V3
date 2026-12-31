@@ -322,7 +322,7 @@ Each inserted `artifact_parent` row copies `parent_role`, `parent_artifact_key` 
 | `COMPOSED` | No | No | No |
 | `PARTIAL` | No | No | No |
 
-Any `scope_interval` violating this matrix is an invocation-only invalid parameter combination and raises SQLSTATE `22023` under DL-066, after P0 and before any lock or write (`P_SCOPE_INTERVAL_INVALID`). For `COMPOSED`, `p_seam_policy_version` must equal the locked slot kind's `artifact_kind_contract.incremental_contract_version`; mismatch returns `REJECTED_COMPLETENESS` with no write. The existing COMPOSED seam-field presence and seam-result checks remain in force. `INCREMENTAL_SEGMENT` does not acquire a seam-policy-version requirement from O-6.
+Any `scope_interval` violating this matrix is an invocation-only invalid parameter combination and raises SQLSTATE `22023` under DL-066, after P0 and before any lock or write (`P_SCOPE_INTERVAL_INVALID`). For `COMPOSED`, `p_seam_policy_version` must equal the locked slot kind's `artifact_kind_contract.incremental_contract_version`; mismatch returns `REJECTED_COMPLETENESS` with no write. The use of this existing completeness result is the contract's derived classification, not an additional Owner decision beyond the equality rule. The existing COMPOSED seam-field presence and seam-result checks remain in force. `INCREMENTAL_SEGMENT` does not acquire a seam-policy-version requirement from O-6.
 
 ### 7.2 O-2 evidence condition and outcome (R65-R1)
 
