@@ -66,4 +66,4 @@ Internal claims cite exact paths, line ranges and sections in the design documen
 - Actual-host no-replace publication and fsync behavior is not tested anywhere (R20 section 18.1 requirement).
 
 ## Recommended next step
-Independent review of the design document has occurred (R66-R1, R66-R1-C1, R66-R1-C2). The next step is Owner decisions D-1 to D-6 and the D-7 closing standard; after that one bounded documentation task to revise the F2 contract text and record the sole-caller boundary. No implementation before that.
+Independent review of the design document has occurred (R66-R1, R66-R1-C1). The next step is Owner decisions D-1 to D-6 and the D-7 closing standard; after that one bounded documentation task to revise the F2 contract text and record the sole-caller boundary. No implementation before that.
