@@ -628,7 +628,7 @@ Notation: S1/S2 = two sessions; "no-write" = no row inserted or updated in any t
 
 ---
 
-## 16. Owner items and their status (R65-R2)
+## 16. Owner items and their status (R65-R3)
 
 | ID | Question | Status |
 |---|---|---|
