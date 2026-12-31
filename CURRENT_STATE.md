@@ -1742,3 +1742,12 @@ A documentation update briefly included the exact Owner-provided local Windows a
 - Minor: §11.2 chooses R only among differing-digest generations, making §11.1's equal-digest branch unreachable; remove or reconcile it in the same successor correction.
 - O-2 remains BLOCKED: no existing trusted publication adapter/caller or authoritative per-kind format source was found. O-3–O-8 and F2/F3 field mapping remain Owner-pending. No F2/F3 implementation-ready acceptance, SQL/DDL, tests, PostgreSQL, Lab, runtime, real-data or Production authorization.
 - Next action: a bounded R65-R2 documentation correction for the DL-059 inconsistency and §11 wording, after Owner clarifies O-1 reference selection. `NEXT_ACTIONS.md` synchronization remains pending because of the reported LINK001 pre-commit block; do not bypass the hook or modify unrelated dead links.
+
+
+## 20EH. R65-R2 — Owner clarification of O-1 reference selection (2026-12-31)
+
+- Owner explicitly accepted Option A for the O-1 reference selector: among all other persisted generations of the same artifact_key, any differing digest triggers F5 conflict hold; the incident reference is the smallest artifact_generation_id **among the differing-digest generations only**. Same-digest generations are excluded from the reference minimum. Example: existing g1=A, g2=B, candidate A → hold, reference g2.
+- Recorded append-only as DL-074. This clarifies DL-073's deterministic reference selection; it does not change DL-073's all-state comparison or hold condition.
+- The next bounded action is R65-R2 documentation-only correction: retain defensive F2/F5 rollback atomicity, reconcile F2-D-03 with DL-059/DL-063 by marking it fault-injected outside the compliant writer-drain protocol, and remove the unreachable equal-digest branch in §§11.1–11.2.
+- O-2 remains BLOCKED pending positive evidence of an existing trusted publication adapter/caller and authoritative kind-contract source. O-3–O-8 and F2/F3 result-field mapping remain Owner-pending. No F2/F3 implementation or SQL/DDL/DB/Lab/runtime/data/Production activity is authorized.
+- NEXT_ACTIONS.md item 135 remains unsynchronized because the previously reported LINK001 pre-commit hook blocks that file due to 14 pre-existing dead links. Do not bypass the hook or repair unrelated links as part of R65-R2.
