@@ -1,0 +1,185 @@
+# R67 Lab harness stdout, transcribed from the canonical run (source commit e0a5f7b483073637efa378f5ed2e6783ec883c86, database pi_shadow_v3_r67_a6).
+# Harness: sql/r67_f1_f3_pg_lab_harness.py (SHA-256 446f8c9364754d445b8922f52e8b7e285b53939a500d92a31192fa10fe146e5b). Original stdout file SHA-256: 23a2cf31806c188b649a93f91ed342d87351fc9555bd944b6c4e1938b4f13873.
+# This is a transcription of the stdout (whitespace may differ from the original file, whose SHA-256 is given above); no private path occurred in it. Note names are cut to 78 characters by the harness print format; the full notes are in the harness results JSON (SHA-256 a49e7d99497503d2e40f028003f57bcdb104fed6ab5bfb530c190ed73db27850), which is kept on the Lab and not committed.
+server: PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+L2 digest from the committed file: d445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626
+== S-4 catalog and privilege checks ==
+S01_F2    owner rss_owner, SECURITY DEFINER, config: search_path=pg_catalog, rss;rss.wri PASS
+S02_F2    proacl: {rss_owner=X/rss_owner,rss_publication=X/rss_owner}                    PASS
+S03_F2    non-superuser EXECUTE holders (direct or transitive, rolinherit): rss_owner,rs PASS
+S01_F3    owner rss_owner, SECURITY DEFINER, config: search_path=pg_catalog, rss;rss.wri PASS
+S02_F3    proacl: {rss_owner=X/rss_owner,rss_publication=X/rss_owner}                    PASS
+S03_F3    non-superuser EXECUTE holders (direct or transitive, rolinherit): rss_owner,rs PASS
+S01_KW    owner rss_owner, SECURITY DEFINER, config: search_path=pg_catalog, rss;rss.wri PASS
+S02_KW    proacl: {rss_owner=X/rss_owner,rss_kind_registrar=X/rss_owner}                 PASS
+S03_KW    non-superuser EXECUTE holders (direct or transitive, rolinherit): rss_kind_reg PASS
+S04_rss_publication NOLOGIN, NOSUPERUSER, NOCREATEROLE, NOCREATEDB, NOREPLICATION, NOBYPASSRLS     PASS
+S04_rss_kind_registrar NOLOGIN, NOSUPERUSER, NOCREATEROLE, NOCREATEDB, NOREPLICATION, NOBYPASSRLS     PASS
+S05       no membership edge in either direction involving rss_owner, rss_publication or PASS
+S05b      no membership edge at all among the rss_* roles: none                          PASS
+S06a      no MEMBER/USAGE/SET path from rss_writer to rss_owner: falsefalsefalse         PASS
+S06b      no MEMBER/USAGE/SET path from rss_publication to rss_owner: falsefalsefalse    PASS
+S06c      no MEMBER/USAGE/SET path from rss_publication to rss_writer: falsefalsefalse   PASS
+S06d      no MEMBER/USAGE/SET path from rss_kind_registrar to rss_owner: falsefalsefalse PASS
+S06e      no MEMBER/USAGE/SET path from rss_writer to rss_publication: falsefalsefalse   PASS
+S07a      rss_writer cannot call F2 [42501]                                              PASS
+S07b      rss_writer cannot call F3 [42501]                                              PASS
+S07c      rss_publication cannot call the kind-contract writer [42501]                   PASS
+S08_rss_reader no EXECUTE on F2, F3 or the kind-contract writer                               PASS
+S08_rss_conflict_operator no EXECUTE on F2, F3 or the kind-contract writer                               PASS
+S08_rss_restore_operator no EXECUTE on F2, F3 or the kind-contract writer                               PASS
+S09       no table privilege over the rss tables for rss_publication, rss_kind_registrar PASS
+S10       the registrar has no direct table DML [42501]                                  PASS
+S11       pg_default_acl rows: 0                                                         PASS
+S12_F1    unchanged grant intent F1: {rss_owner=X/rss_owner,rss_writer=X/rss_owner}      PASS
+S12_F4    unchanged grant intent F4: {rss_owner=X/rss_owner,rss_writer=X/rss_owner}      PASS
+S12_F5    unchanged grant intent F5: {rss_owner=X/rss_owner,rss_writer=X/rss_owner}      PASS
+== kind-contract writer, immutability, L2 digest ==
+K01       persisted row carries the digest of the committed L2 digest file and the pair: PASS
+K02       new kind contract row: REGISTERED                                              PASS
+K03       identical repeat: REPLAYED, no write                                           PASS
+K04       same key, different content: refused, row unchanged                            PASS
+K05a      named invalid-argument case K05a [22023]                                       PASS
+K05b      named invalid-argument case K05b [22023]                                       PASS
+K05c      named invalid-argument case K05c [22023]                                       PASS
+K05d      named invalid-argument case K05d [22023]                                       PASS
+K06a      even the superuser cannot change the immutable row: UPDATE [23000]             PASS
+K06b      even the superuser cannot change the immutable row: DELETE [23000]             PASS
+K06c      even the superuser cannot change the immutable row: TRUNCATE [23000]           PASS
+K07a      partial format columns violate the all-or-none CHECK [23514]                   PASS
+K07b      a 16-octet definition digest violates the SHA-256 length CHECK [23514]         PASS
+K07c      an unknown canonicalization identifier violates the CHECK [23514]              PASS
+K08       open barrier: P0 result, nothing written                                       PASS
+K09       two sessions, one new key: one REGISTERED, one REPLAYED after waiting (Lock:ad PASS
+== F2 P0, arguments, refusals ==
+F2-P-01   barrier open: P0 result, result_code only                                      PASS
+F2-P-02   barrier open with a domain-invalid digest: the engine error precedes the body  PASS
+F2-P-03   barrier open, NULL required arguments and a nonexistent attempt: P0 precedes e PASS
+F2-A-01   P_REQUIRED_ARGUMENT_NULL: no write [22023]                                     PASS
+F2-A-02   P_BYTE_LENGTH_NEGATIVE: no write [22023]                                       PASS
+F2-A-03   P_DIGEST_LENGTH_MISMATCH: no write [22023]                                     PASS
+F2-A-04   P_COMPLETENESS_CLASS_UNKNOWN: no write [22023]                                 PASS
+F2-A-05   P_SEAM_RESULT_UNKNOWN: no write [22023]                                        PASS
+F2-A-06a  P_SEAM_FIELDS_INCONSISTENT: no write [22023]                                   PASS
+F2-A-06b  P_SEAM_FIELDS_INCONSISTENT: no write [22023]                                   PASS
+F2-A-07   P_PARENT_IDS_NULL: no write [22023]                                            PASS
+F2-A-08   P_PARENT_IDS_ELEMENT_NULL: no write [22023]                                    PASS
+F2-A-10a  P_SCOPE_INTERVAL_INVALID: no write [22023]                                     PASS
+F2-A-10b  P_SCOPE_INTERVAL_INVALID: no write [22023]                                     PASS
+F2-A-10c  P_SCOPE_INTERVAL_INVALID: no write [22023]                                     PASS
+F2-A-10d  P_SCOPE_INTERVAL_INVALID: no write [22023]                                     PASS
+F2-A-09   domain violation (bad opaque_ref): engine error, not a named case [23514]      PASS
+F2-A-11a  FULL accepts NULL / unbounded scope (O-5)                                      PASS
+F2-A-11b  FULL accepts NULL / unbounded scope (O-5)                                      PASS
+F2-R-01a  NULL attempt id -> REJECTED_NO_SUCH_ATTEMPT                                    PASS
+F2-R-01b  unknown attempt id -> REJECTED_NO_SUCH_ATTEMPT                                 PASS
+F2-R-02   wrong fence -> STALE_FENCE                                                     PASS
+F2-R-03   NULL fence -> STALE_FENCE                                                      PASS
+F2-R-04   attempt CREATED -> REJECTED_ATTEMPT_NOT_RUNNING                                PASS
+F2-R-05_FAILED attempt FAILED, no generation -> REJECTED_ATTEMPT_NOT_RUNNING                  PASS
+F2-R-05_ABORTED attempt ABORTED, no generation -> REJECTED_ATTEMPT_NOT_RUNNING                 PASS
+F2-R-05_SUCCEEDED attempt SUCCEEDED, no generation -> REJECTED_ATTEMPT_NOT_RUNNING               PASS
+F2-R-06   slot in CONFLICT_HOLD -> REJECTED_SLOT_NOT_OPEN                                PASS
+F2-R-07a  cardinality below parent_count -> REJECTED_PARENT_MISMATCH                     PASS
+F2-R-07b  cardinality above parent_count -> REJECTED_PARENT_MISMATCH                     PASS
+F2-R-08a  parent id identifies no row -> REJECTED_PARENT_MISMATCH                        PASS
+F2-R-08b  parent generation of another key/digest -> REJECTED_PARENT_MISMATCH            PASS
+F2-R-08c  parent generation not FINALIZED -> REJECTED_PARENT_MISMATCH                    PASS
+F2-R-08d  parent digest differs from the slot-parent digest -> REJECTED_PARENT_MISMATCH  PASS
+F2-R-09_INCREMENTAL_SEGMENT INCREMENTAL_SEGMENT on a non-incremental kind -> REJECTED_COMPLETENESS         PASS
+F2-R-09_COMPOSED COMPOSED on a non-incremental kind -> REJECTED_COMPLETENESS                    PASS
+F2-R-12   COMPOSED seam policy version differs from the kind incremental_contract_versio PASS
+F2-R-11   format id differs -> REJECTED_FORMAT_CONTRACT                                  PASS
+F2-R-11a  format version differs -> REJECTED_FORMAT_CONTRACT                             PASS
+F2-R-11b  both differ -> REJECTED_FORMAT_CONTRACT                                        PASS
+F2-R-11c  pair equal and every earlier check passed: F2-11 passes, REGISTERED            PASS
+F2-R-11e  kind row without the pair (legacy): fail closed -> REJECTED_FORMAT_CONTRACT    PASS
+== F2 recovery link ==
+F2-R-10a  unrecovered restore-origin quarantine exists and no link supplied (O-4a) -> RE PASS
+F2-R-10b  target absent -> REJECTED_RECOVERY_LINK                                        PASS
+F2-R-10c  target belongs to another slot -> REJECTED_RECOVERY_LINK                       PASS
+F2-R-10d  target not QUARANTINED -> REJECTED_RECOVERY_LINK                               PASS
+F2-R-10e  quarantine without a restore operation -> REJECTED_RECOVERY_LINK               PASS
+F2-S-05   recovery link with an equal digest: REGISTERED, recovers_generation_id set     PASS
+F2-R-10f  target already recovered by another generation (O-4c) -> REJECTED_RECOVERY_LIN PASS
+F2-D-01   recovery link with a different digest: CONFLICT_HOLD, incident observed=candid PASS
+== F2 success, replay, conflict path ==
+F2-S-01   valid FULL, zero parents: one DRAFT generation, transition 1 NULL>DRAFT, attem PASS
+F2-RP-01  exact repeat: REGISTERED with the same ids, no write                           PASS
+F2-RP-04_digest repeat with a different digest: REJECTED_GENERATION_ALREADY_REGISTERED, no wri PASS
+F2-RP-04_length repeat with a different length: REJECTED_GENERATION_ALREADY_REGISTERED, no wri PASS
+F2-RP-04_fid repeat with a different fid: REJECTED_GENERATION_ALREADY_REGISTERED, no write  PASS
+F2-RP-04_fver repeat with a different fver: REJECTED_GENERATION_ALREADY_REGISTERED, no write PASS
+F2-RP-04_loc repeat with a different loc: REJECTED_GENERATION_ALREADY_REGISTERED, no write  PASS
+F2-RP-04_sg repeat with a different sg: REJECTED_GENERATION_ALREADY_REGISTERED, no write   PASS
+F2-RP-04_class repeat with a different class: REJECTED_GENERATION_ALREADY_REGISTERED, no writ PASS
+F2-RP-04_scope repeat with a different scope: REJECTED_GENERATION_ALREADY_REGISTERED, no writ PASS
+F2-RP-04_verified repeat with a different verified: REJECTED_GENERATION_ALREADY_REGISTERED, no w PASS
+F2-RP-04_recovers repeat with a different recovers: REJECTED_GENERATION_ALREADY_REGISTERED, no w PASS
+F2-RP-04_parents repeat with a different parents: REJECTED_GENERATION_ALREADY_REGISTERED, no wr PASS
+F2-RP-05  repeat with a wrong fence: STALE_FENCE (fence precedes replay)                 PASS
+F2-R-11d  repeat with a differing format pair is decided at F2-6 (already registered), t PASS
+F3-S-01   first finalization: generation FINALIZED, attempt RUNNING>SUCCEEDED, is_curren PASS
+F2-RP-02  exact repeat after F3 finalized it: REGISTERED, no write                       PASS
+F3-S-02   exact finalized replay: FINALIZED, no write                                    PASS
+F2-S-02   two parents: two artifact_parent rows equal to the slot-parent rows 1 and 2    PASS
+F2-S-03   PARTIAL registered as DRAFT                                                    PASS
+F2-S-04_RECONCILED COMPOSED / RECONCILED on an incremental kind: REGISTERED                       PASS
+F2-S-04_MISMATCH COMPOSED / MISMATCH on an incremental kind: REGISTERED                       PASS
+F2-S-04_UNRESOLVED COMPOSED / UNRESOLVED on an incremental kind: REGISTERED                       PASS
+F2-D-02a  prior DRAFT with a different digest: CONFLICT_HOLD, reference = that DRAFT, ev PASS
+F2-D-02b  prior generation with the same digest only: REGISTERED, no incident            PASS
+F2-D-02f  DL-074 example: g1=A, g2=B, (g3=A), candidate A: CONFLICT_HOLD, reference = th PASS
+F2-D-02d_FINALIZED prior FINALIZED generation with a different digest: CONFLICT_HOLD (state is no PASS
+F2-D-02d_INVALIDATED prior INVALIDATED generation with a different digest: CONFLICT_HOLD (state is  PASS
+F2-D-02d_QUARANTINED prior QUARANTINED generation with a different digest: CONFLICT_HOLD (state is  PASS
+F2-D-02d_SUPERSEDED prior SUPERSEDED generation with a different digest: CONFLICT_HOLD (state is n PASS
+F2-RP-03  exact repeat after the hold: CONFLICT_HOLD with the same incident id, no write PASS
+F2-RP-06  repeat after a later attempt advanced the slot fence: REGISTERED with its own  PASS
+F2-RP-07  first F2 REGISTERED, F3 then opened an incident observed for that generation,  PASS
+== F2 fault injection and cross-slot payload owner ==
+F2-D-03   FAULT INJECTION (trigger opens a barrier after F2 P0, before the nested F5 P0) PASS
+F2-D-03c  same injection, outer transaction COMMITTED: no generation, transition, parent PASS
+F2-D-03a  same injected state, non-conflict path: F5 not called, barrier not consulted a PASS
+F2-D-03b  unrelated error inside the conflict sub-operation (payload-owner index) propag PASS
+F2-X-01   two slots, same payload locator and storage generation: second raises 23505, f PASS
+F2-I-01   missing slot / vanished attempt / key mismatch / attempt without history / slo NOT EXERCISED
+== F3 ==
+F3-P-01   barrier open: P0 result before anything else                                   PASS
+F3-R-01a  NULL generation id -> REJECTED_NO_SUCH_ATTEMPT (O-7)                           PASS
+F3-R-01b  unknown generation id -> REJECTED_NO_SUCH_ATTEMPT (O-7)                        PASS
+F3-R-02a  wrong fence -> STALE_FENCE                                                     PASS
+F3-R-02b  NULL fence -> STALE_FENCE                                                      PASS
+F3-R-03   attempt no longer RUNNING, generation not FINALIZED -> REJECTED_ATTEMPT_NOT_RU PASS
+F3-R-04   slot in hold -> REJECTED_SLOT_NOT_OPEN                                         PASS
+F3-R-05_INVALIDATED generation INVALIDATED with a RUNNING attempt (injected state) -> REJECTED_GEN PASS
+F3-R-05_QUARANTINED generation QUARANTINED with a RUNNING attempt (injected state) -> REJECTED_GEN PASS
+F3-R-05_SUPERSEDED generation SUPERSEDED with a RUNNING attempt (injected state) -> REJECTED_GENE PASS
+F3-R-05_FINALIZED FINALIZED generation with a non-SUCCEEDED attempt (injected) -> REJECTED_GENER PASS
+F3-R-06a  parent no longer FINALIZED -> REJECTED_PARENT_NOT_FINALIZED                    PASS
+F3-R-07_PARTIAL PARTIAL -> REJECTED_INCOMPLETE_ARTIFACT, the table CHECK never raises          PASS
+F3-R-07_MISMATCH MISMATCH -> REJECTED_INCOMPLETE_ARTIFACT, the table CHECK never raises         PASS
+F3-R-07_UNRESOLVED UNRESOLVED -> REJECTED_INCOMPLETE_ARTIFACT, the table CHECK never raises       PASS
+F3-S-03   COMPOSED / RECONCILED finalizes                                                PASS
+F3-D-01   injected state: an equal-digest FINALIZED generation exists -> REUSED_FINALIZE PASS
+F3-D-02   injected state: a different-digest FINALIZED generation exists -> CONFLICT_HOL PASS
+F3-D-03   the one-FINALIZED unique index race (23505) cannot be reached: F3 finds the ex NOT EXERCISED
+F3-D-03i  the one-FINALIZED partial unique index exists                                  PASS
+F3-I-01   parent-row set disagrees with declared_parent_count: class-23 integrity error, PASS
+== F2 / F3 concurrency (two sessions, lock wait observed) ==
+F2-X-02   identical F2 from two sessions: the second waited on the slot lock (Lock:trans PASS
+F2-X-03   F5 hold first, F2 waited on the slot lock and was refused REJECTED_SLOT_NOT_OP PASS
+F2-X-04   F4 abort first, F2 waited and was refused REJECTED_ATTEMPT_NOT_RUNNING; no hal PASS
+F3-X-01   two F3 on one generation: the second waited and replayed FINALIZED; one DRAFT> PASS
+F3-X-02   F3 first, F4 abort waited and was refused (attempt already SUCCEEDED): no half PASS
+F3-X-03   F5 hold first, F3 waited on the slot lock and was refused REJECTED_SLOT_NOT_OPEN PASS
+F3-X-04   parent invalidated by a concurrent session: F3 waited on the parent lock and r PASS
+== combined F1 -> F4 -> F2 -> F3 slice, F1 unchanged ==
+SL01      F1 reserves an attempt on an ohlcv.bars kind row written by the controlled wri PASS
+SL02      F4 CREATED -> RUNNING                                                          PASS
+SL03      F2 registers the generation                                                    PASS
+SL04      F3 finalizes the generation                                                    PASS
+SL05      F1 with the same request now returns REUSED_FINALIZED with the generation id:  PASS
+SL06      F1 replay of the first idempotency key returns the finalized generation id: RE PASS
+SL07      exactly one FINALIZED generation for the slot                                  PASS
+== summary: 170 entries, 168 passed, 0 failed, 2 not exercised ==

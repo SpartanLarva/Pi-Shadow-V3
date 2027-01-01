@@ -211,6 +211,17 @@ def test_grants_follow_s4():
     assert 'TO rss_publication' in GR and 'TO rss_kind_registrar' in GR and 'TO rss_writer' not in GR.replace('FROM PUBLIC, rss_writer', '')
     assert 'ALTER DEFAULT PRIVILEGES' not in GR and 'GRANT rss_' not in GR and 'WITH GRANT OPTION' not in GR and 'GRANT ALL' not in GR
     assert 'GRANT EXECUTE ON FUNCTION rss.finalize_generation(uuid, bigint) TO rss_publication' in GR
+    assert 'PUBLIC' not in GR.replace('FROM PUBLIC, rss_writer', ''), 'PUBLIC appears only in the three explicit REVOKE statements'
+    assert GR.count('REVOKE ALL ON FUNCTION') == 3 and GR.count('GRANT EXECUTE ON FUNCTION') == 3
+
+
+def test_f3_lock_modes_candidate_for_update_parents_for_share():
+    assert 'WHERE g.artifact_generation_id = r.gid FOR UPDATE' in F3 and 'WHERE g.artifact_generation_id = r.gid FOR SHARE' in F3
+    assert F3.index('= r.gid FOR UPDATE') < F3.index('= r.gid FOR SHARE')
+
+
+def test_kind_writer_serializes_same_key_writers_before_reading_the_row():
+    _in_order(KW, ['rss.barrier_open()', 'pg_advisory_xact_lock(', 'INSERT INTO rss.artifact_kind_contract'])
 
 
 # ---------------------------------------------------------------- L2 definition: independent recomputation

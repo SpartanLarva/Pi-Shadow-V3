@@ -1,0 +1,32 @@
+# R67 evidence: unchanged R63 F1 harness (sql/r63_f1_pg_lab_harness.py, SHA-256 8622d128ca18f36ab30133c071d6230324a7af3401931fd5430ada70c1492437) run against the canonical R67 database
+# (commit e0a5f7b483073637efa378f5ed2e6783ec883c86, database pi_shadow_v3_r67_a6), followed by the Y09 probe (sql/r67_f1_y09_concurrency_probe.py).
+# F1 source sql/rss_reserve_artifact_attempt.sql is byte-identical to the execution base (git diff of the F1, F4, F5, F6 sources and of the R63 harness against 01a1974d938223d75391a6a064154ca5ae5cc801 is empty).
+
+## Part 1. R63 harness, stdout lines that are not PASS (the 174 PASS lines are not transcribed; the original stdout file SHA-256 is a9e63e6ba25ba4a37414aa1d729c22845d4f56139c14b7603c03dc81f46c36d7)
+server: PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit
+IC09     stored canonical bytes differ while the key equals sha256(bytes)               NOT EXERCISED
+F06b     replay result code after finalization stays RESERVED (the recorded kind) and a OBSERVED
+X04      NULL idempotency key (outside DL-070): rc=3, no write=True                     OBSERVED
+X05      domain-invalid idempotency key text is rejected before the function body: rc=3 OBSERVED
+Y09      six simultaneous callers: one RESERVED, five ATTACHED_TO_ACTIVE, one attempt,  FAIL
+== summary: 179 entries, 174 passed, 1 failed, 1 not exercised, 3 observed ==
+FAILED: {"id": "Y09", "status": "FAIL", "note": "six simultaneous callers: one RESERVED, five ATTACHED_TO_ACTIVE, one attempt, fence 1"}
+
+All other R63 cases of the same run are PASS except the NOT EXERCISED and OBSERVED entries listed above (174 PASS in total).
+
+## Part 2. Y09 probe (same scenario as Y09, repeated; eight repetitions: five with a 0.3 s in-transaction hold as in Y09, three with 1.5 s). Original stdout SHA-256: 9bb7003cb6b284e1c29c38582b06d6dc696cb11ee9a62e3322c0d3f177f8d47f
+hold=0.3s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'PSQL_RC_3', 'RESERVED'] attempts_for_key=1
+   psql error: psql:<stdin>:3: ERROR:  23505: duplicate key value violates unique constraint "artifact_publication_slot_artifact_key_spec_binding_key"
+hold=0.3s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'RESERVED'] attempts_for_key=1
+hold=0.3s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'PSQL_RC_3', 'RESERVED'] attempts_for_key=1
+   psql error: psql:<stdin>:3: ERROR:  23505: duplicate key value violates unique constraint "artifact_publication_slot_artifact_key_spec_binding_key"
+hold=0.3s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'RESERVED'] attempts_for_key=1
+hold=0.3s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'PSQL_RC_3', 'PSQL_RC_3', 'RESERVED'] attempts_for_key=1
+   psql error: psql:<stdin>:3: ERROR:  23505: duplicate key value violates unique constraint "artifact_publication_slot_artifact_key_spec_binding_key"
+hold=1.5s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'RESERVED'] attempts_for_key=1
+hold=1.5s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'RESERVED'] attempts_for_key=1
+hold=1.5s codes=['ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'ATTACHED_TO_ACTIVE', 'PSQL_RC_3', 'RESERVED'] attempts_for_key=1
+   psql error: psql:<stdin>:3: ERROR:  23505: duplicate key value violates unique constraint "artifact_publication_slot_artifact_key_spec_binding_key"
+
+## Reading
+Y09 is timing dependent. In 4 of the 8 repetitions at least one of the six simultaneous first callers of one new request received the engine error 23505 from the slot insert instead of ATTACHED_TO_ACTIVE; in every repetition exactly one caller was RESERVED and exactly one attempt existed. The F1 source is unchanged by R67. Nothing in F2, F3, the kind writer or the new grants is on this path. The R63 harness passed Y09 in other runs of the same harness (of the five development runs of the sequence that reached Y09, two passed it and three did not), which is consistent with a race whose outcome depends on how the six psql sessions start. NOT PROVEN whether the same race also existed at the time of the R63 acceptance runs; no pre-R67 build was run for this comparison.

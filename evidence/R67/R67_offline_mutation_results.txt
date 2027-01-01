@@ -1,0 +1,32 @@
+# R67 offline mutation results. Output of an ephemeral, uncommitted script that applies one text mutation at a time to a temporary copy of sql/ and data_contract/ and runs sql/test_rss_register_finalize_generation.py against it.
+# Command per mutation: python3 -m pytest -q -p no:cacheprovider sql/test_rss_register_finalize_generation.py (temporary copy). CAUGHT = the suite failed on the mutant. These are SOURCE-LEVEL tests; runtime behavior is covered only by the Lab harness.
+# History: the first pass (28 tests) left 4 of the mutants alive (F3 parent lock mode, PUBLIC EXECUTE added, F3 REVOKE disabled, kind-writer advisory lock removed); two tests and extra assertions were added (PUBLIC/REVOKE/GRANT counts in the grants test; new tests for F3 lock modes and kind-writer lock order) and the second pass below is the result on the committed test file (30 tests). Mutation patterns that first touched comment text (F3 parent lock, F3 REVOKE, F2 parent lock) were re-aimed at code lines.
+BASELINE (unmutated): 30 passed in 0.03s
+CAUGHT    f2_barrier_check_disabled | 2 failed, 28 passed in 0.09s
+CAUGHT    f2_slot_fence_check_disabled | 1 failed, 29 passed in 0.08s
+CAUGHT    f2_others_handler | 2 failed, 28 passed in 0.09s
+CAUGHT    f2_sentinel_is_23505 | 2 failed, 28 passed in 0.08s
+CAUGHT    f2_parents_lock_for_update | 1 failed, 29 passed in 0.11s
+CAUGHT    f2_scope_case_renamed | 1 failed, 29 passed in 0.08s
+CAUGHT    f2_format_refusal_code_swapped | 2 failed, 28 passed in 0.09s
+CAUGHT    f2_replay_code_renamed | 2 failed, 28 passed in 0.09s
+CAUGHT    f2_recovery_code_renamed | 1 failed, 29 passed in 0.08s
+CAUGHT    f2_reference_order_reversed | 2 failed, 28 passed in 0.09s
+CAUGHT    f3_barrier_check_disabled | 1 failed, 29 passed in 0.08s
+CAUGHT    f3_slot_fence_check_disabled | 1 failed, 29 passed in 0.08s
+CAUGHT    f3_is_current_kept_true | 1 failed, 29 passed in 0.09s
+CAUGHT    f3_reused_code_renamed | 1 failed, 29 passed in 0.08s
+CAUGHT    f3_parent_lock_for_update | 2 failed, 28 passed in 0.09s
+CAUGHT    f3_incomplete_code_swapped | 1 failed, 29 passed in 0.08s
+CAUGHT    f3_parent_refusal_swapped | 1 failed, 29 passed in 0.08s
+CAUGHT    f3_exception_block_added | 1 failed, 29 passed in 0.16s
+CAUGHT    grants_public_execute_added | 1 failed, 29 passed in 0.08s
+CAUGHT    grants_writer_execute_added | 1 failed, 29 passed in 0.08s
+CAUGHT    grants_revoke_disabled | 1 failed, 29 passed in 0.09s
+CAUGHT    grants_revoke_statement_dropped | 1 failed, 29 passed in 0.08s
+CAUGHT    grants_default_privileges_added | 1 failed, 29 passed in 0.08s
+CAUGHT    schema_canonicalization_value_changed | 1 failed, 29 passed in 0.08s
+CAUGHT    schema_digest_length_changed | 1 failed, 29 passed in 0.08s
+CAUGHT    schema_all_or_none_changed | 1 failed, 29 passed in 0.08s
+CAUGHT    kw_replay_code_renamed | 1 failed, 29 passed in 0.15s
+CAUGHT    kw_advisory_lock_removed | 1 failed, 29 passed in 0.08s
