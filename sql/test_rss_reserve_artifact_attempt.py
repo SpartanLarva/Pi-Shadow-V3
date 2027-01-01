@@ -197,13 +197,34 @@ def test_parent_validation_only_for_a_new_slot_and_before_the_slot_insert():
 
 
 def test_slot_insert_do_nothing_parents_only_when_inserted_and_single_lock():
-    assert 'ON CONFLICT (artifact_key) DO NOTHING RETURNING true INTO v_inserted' in EXEC
+    assert 'ON CONFLICT DO NOTHING RETURNING true INTO v_inserted' in EXEC
     assert 'IF v_inserted IS TRUE THEN INSERT INTO rss.artifact_slot_parent' in EXEC
     assert EXEC.count('FOR UPDATE') == 1
     assert 'WHERE s.artifact_key = p_artifact_key FOR UPDATE' in EXEC
     assert "'sha256'" in EXEC
     # identity columns of the slot come from the kind contract row
     assert 'k.stage_bearing, k.supports_incremental, k.spec_binding' in EXEC
+
+
+def test_r68_slot_insert_has_no_conflict_target_and_every_slot_unique_index_is_led_by_the_artifact_key():
+    # R68 (F1 Y09): a conflict target restricted to the primary key lets a concurrent first insert fail with a native 23505 on a secondary unique index.
+    # The target is therefore absent; that is only equivalent to the old statement while every unique index of the slot table is led by artifact_key.
+    assert 'ON CONFLICT (' not in EXEC and 'ON CONSTRAINT' not in EXEC
+    assert EXEC.count('ON CONFLICT') == 1 and EXEC.count('DO NOTHING') == 1 and 'DO UPDATE' not in EXEC
+    ddl = _read(os.path.join(HERE, 'r56c2_f4_fixture_b_tables_functions.sql'))
+    m = re.search(r'CREATE TABLE rss\.artifact_publication_slot \((.*?)\n\);', ddl, re.S)
+    assert m, 'slot table DDL not found'
+    block = m.group(1)
+    assert re.search(r'^\s*artifact_key\s+rss\.digest_bytes\s+PRIMARY KEY', block, re.M)
+    uniques = re.findall(r'UNIQUE \(([^)]*)\)', block)
+    assert uniques == ['artifact_key, spec_binding', 'artifact_key, spec_id']
+    assert all(u.split(',')[0].strip() == 'artifact_key' for u in uniques)
+    assert 'UNIQUE' not in re.sub(r'UNIQUE \([^)]*\)', '', block)
+    for name in os.listdir(HERE):
+        if name.endswith('.sql') and not name.startswith(('r49_', 'r56_')):
+            text = _strip_comments(_read(os.path.join(HERE, name)))
+            assert not re.search(r'CREATE\s+UNIQUE\s+INDEX[^;]*artifact_publication_slot', text, re.I | re.S), name
+            assert not re.search(r'ALTER\s+TABLE\s+(ONLY\s+)?rss\.artifact_publication_slot[^;]*(UNIQUE|PRIMARY\s+KEY)', text, re.I | re.S), name
 
 
 def test_identity_comparison_covers_every_stored_value_and_the_parent_list():

@@ -181,6 +181,11 @@ BEGIN
   END IF;
 
   -- Step 6: create the slot if absent (identity columns copied from the kind contract), write its parent rows when it was inserted, then lock it.
+  -- R68: the statement deliberately has NO conflict target. rss.artifact_publication_slot has three unique indexes (the primary key on artifact_key and
+  -- the two secondary constraints on (artifact_key, spec_binding) and (artifact_key, spec_id)); every one of them has artifact_key as its leading column, so
+  -- a conflict on any of them is a conflict on the same artifact_key. With a target on the primary key only, a concurrent first insert of the same key could
+  -- pass the primary-key check and then fail with a native 23505 on a secondary index (R67 Y09). Without a target every unique index is an arbiter and the
+  -- losing inserter always takes the DO NOTHING path. Any other error still propagates.
   INSERT INTO rss.artifact_publication_slot
          (artifact_key, artifact_key_alg, canonicalization_profile_id, identity_contract_version, canonical_request,
           artifact_kind_id, kind_contract_version, stage_bearing, supports_incremental, spec_binding,
@@ -191,7 +196,7 @@ BEGIN
     FROM rss.artifact_kind_contract k
    WHERE k.artifact_kind_id = p_artifact_kind_id
      AND k.contract_version = p_kind_contract_version
-  ON CONFLICT (artifact_key) DO NOTHING
+  ON CONFLICT DO NOTHING
   RETURNING true INTO v_inserted;
 
   IF v_inserted IS TRUE THEN
