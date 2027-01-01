@@ -261,3 +261,22 @@ The exact original status wording, as it stood in `NEXT_ACTIONS.md` at the C1 ex
 The review-file path is retained in the reconciled item 135 cell, under point (c); the final sentence is retained there as "No implementation, DDL, SQL, tests, DB/Lab or real-data activity authorized." Item 135 itself is not edited by this addendum and its lineage is unchanged.
 
 **Historical deviation retained.** The C1 substantive correction commit was made after a pre-commit staged-diff display in which the long `NEXT_ACTIONS.md` rows were truncated; their full text was displayed only after that commit. The independent review of C1 recorded this as blocking finding R66-R3-C1-IR-01. A complete post-commit forensic review (C1-R1 Channel B report) does not repair that sequence and does not make C1 acceptance criterion 6 met before commit.
+
+---
+
+## 15. Addendum 2027-01-01 (R66-R3-C1-R1-C2) — precise row correspondence and criterion 6 interpretation
+
+Sections 1–14 above are unchanged. The description of the row mapping in §13.3 (and the corresponding sentence in the C1 `REPORT-2`) is **historical and loosely worded**. The precise correspondence between the rows proposed in §9 and the rows that exist in `NEXT_ACTIONS.md` is:
+
+| Proposed in §9 | Actual `NEXT_ACTIONS.md` row | Note |
+|---|---|---|
+| 136 — R66 series status | **136** | Same content (R66 series status). |
+| 137 — Owner decision package S-1…S-7 | **138** | Renumbered, because row 137 was used for C1 tracking. |
+| NEXT-1 — canonical form of the L2 semantic section | **139** | Same content. |
+| NEXT-2 — resolve the 14 LINK001 findings | **no separate row** | The link resolution was performed by C1 as part of the correction scope tracked in row 137. |
+| not proposed in §9 | **137** — R66-R3-C1 correction tracking | Additional row; it was not one of the four proposed rows. |
+| not proposed in §9 | **140** — Owner synchronization actions | Additional row (installed Project Instructions synchronization; optional WP wording confirmation); it was not one of the four proposed rows. |
+
+Note on the issuing task: the R66-R3-C1-R1-C2 task text lists "NEXT-2" as "Owner synchronization actions". The text of §9 defines NEXT-2 as the LINK001 resolution; the table above follows the §9 text, and the correspondence of row 140 is stated as an additional row.
+
+**Interpretation of the C1 `REPORT-2` criterion 6 statement (`REPORT-2` is not edited).** `REPORT-2` describes criterion 6 (complete staged-diff review before commit) as "met with a deviation". That phrase is **superseded as a current interpretation** by the independent review of C1 (FAIL — CORRECTION REQUIRED, finding C1-IR-01) and the C1-R1 follow-up (PASS WITH LIMITATIONS): the C1 full pre-commit review criterion was **not met before commit**. The post-commit review in C1-R1 is valid post-commit evidence and does not repair that sequence.
