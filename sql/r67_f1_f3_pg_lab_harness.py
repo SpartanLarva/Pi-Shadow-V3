@@ -254,7 +254,7 @@ def catalog():
               'owner rss_owner, SECURITY DEFINER, config: ' + cfg)
         check('S02_' + nm, acl == '{rss_owner=X/rss_owner,%s=X/rss_owner}' % grantee, 'proacl: ' + acl)
         holders = q("SELECT coalesce(string_agg(rolname, ',' ORDER BY rolname), 'none') FROM pg_roles WHERE NOT rolsuper AND has_function_privilege(oid, '%s', 'EXECUTE')" % sig)
-        check('S03_' + nm, holders == 'rss_owner,%s' % grantee and q("SELECT has_function_privilege('public', '%s', 'EXECUTE')" % sig) == 'f',
+        check('S03_' + nm, holders == ','.join(sorted(['rss_owner', grantee])) and q("SELECT has_function_privilege('public', '%s', 'EXECUTE')" % sig) == 'f',
               'non-superuser EXECUTE holders (direct or transitive, rolinherit): ' + holders + '; PUBLIC none')
     for r in ('rss_publication', 'rss_kind_registrar'):
         attrs = q("SELECT rolcanlogin::text||rolsuper::text||rolcreaterole::text||rolcreatedb::text||rolreplication::text||rolbypassrls::text FROM pg_roles WHERE rolname='%s'" % r)
@@ -267,8 +267,10 @@ def catalog():
     check('S05b', allrss == 'none', 'no membership edge at all among the rss_* roles: ' + allrss)
     for who, target, nm in (('rss_writer', 'rss_owner', 'S06a'), ('rss_publication', 'rss_owner', 'S06b'), ('rss_publication', 'rss_writer', 'S06c'),
                             ('rss_kind_registrar', 'rss_owner', 'S06d'), ('rss_writer', 'rss_publication', 'S06e')):
-        rc, out, err = psql('SET ROLE %s;\nSET ROLE %s;' % (who, target))
-        check(nm, rc != 0, 'SET ROLE %s from %s is refused' % (target, who), err, '42501')
+        # the harness session user is a superuser, for whom SET ROLE is always permitted, so the no-bypass check is made on the catalog:
+        # neither membership (MEMBER) nor the privilege to SET ROLE / inherit (USAGE, SET) exists from who to target
+        pm = q("SELECT pg_has_role('%s','%s','MEMBER')::text || pg_has_role('%s','%s','USAGE')::text || pg_has_role('%s','%s','SET')::text" % (who, target, who, target, who, target))
+        check(nm, pm == 'falsefalsefalse', 'no MEMBER/USAGE/SET path from %s to %s: %s' % (who, target, pm))
     rc, out, err = psql('SET ROLE rss_writer;\nSELECT 1 FROM rss.register_generation(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);')
     check('S07a', rc != 0, 'rss_writer cannot call F2', err, '42501')
     rc, out, err = psql('SET ROLE rss_writer;\nSELECT 1 FROM rss.finalize_generation(NULL,NULL);')
@@ -276,8 +278,8 @@ def catalog():
     rc, out, err = psql('SET ROLE rss_publication;\nSELECT 1 FROM rss.register_kind_contract(NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);')
     check('S07c', rc != 0, 'rss_publication cannot call the kind-contract writer', err, '42501')
     for who in ('rss_reader', 'rss_conflict_operator', 'rss_restore_operator'):
-        ex = q("SELECT has_function_privilege('%s','%s','EXECUTE')||has_function_privilege('%s','%s','EXECUTE')||has_function_privilege('%s','%s','EXECUTE')" % (who, F2SIG, who, F3SIG, who, KSIG))
-        check('S08_' + who, ex == 'fff', 'no EXECUTE on F2, F3 or the kind-contract writer')
+        ex = q("SELECT has_function_privilege('%s','%s','EXECUTE')::text||has_function_privilege('%s','%s','EXECUTE')::text||has_function_privilege('%s','%s','EXECUTE')::text" % (who, F2SIG, who, F3SIG, who, KSIG))
+        check('S08_' + who, ex == 'falsefalsefalse', 'no EXECUTE on F2, F3 or the kind-contract writer')
     bad = q("""SELECT coalesce(string_agg(r || ':' || c.relname, ','), 'none') FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace,
                unnest(ARRAY['rss_publication','rss_kind_registrar','rss_writer']) r,
                unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER']) pr
@@ -315,7 +317,7 @@ def kind_writer():
         check(nm, rc != 0 and snap() == b, 'named invalid-argument case %s' % nm, err, '22023')
     for nm, stmt, st in (('K06a', "UPDATE rss.artifact_kind_contract SET format_contract_id = 'x' WHERE artifact_kind_id='ohlcv.bars'", '23000'),
                          ('K06b', "DELETE FROM rss.artifact_kind_contract WHERE artifact_kind_id='ohlcv.bars'", '23000'),
-                         ('K06c', "TRUNCATE rss.artifact_kind_contract", '23000')):
+                         ('K06c', "TRUNCATE rss.artifact_kind_contract CASCADE", '23000')):
         rc, out, err = psql(stmt)
         check(nm, rc != 0 and snap() == b, 'even the superuser cannot change the immutable row: ' + stmt.split()[0], err, st)
     rc, out, err = psql("INSERT INTO rss.artifact_kind_contract (artifact_kind_id, contract_version, stage_bearing, supports_incremental, spec_binding, format_contract_id) "
@@ -409,6 +411,7 @@ def f2_refusals():
     rc, p, err = f2(att, 1, parents=(str(uuid.uuid4()),))
     noop('F2-R-08a', 'parent id identifies no row -> REJECTED_PARENT_MISMATCH', b, rc, p, 'REJECTED_PARENT_MISMATCH')
     other = new_parent(True)
+    b = snap()
     rc, p, err = f2(att, 1, parents=(other['gen'],))
     noop('F2-R-08b', 'parent generation of another key/digest -> REJECTED_PARENT_MISMATCH', b, rc, p, 'REJECTED_PARENT_MISMATCH')
     draft = new_parent(False)
@@ -464,6 +467,7 @@ def f2_recovery():
     noop('F2-R-10b', 'target absent -> REJECTED_RECOVERY_LINK', b, rc, p, 'REJECTED_RECOVERY_LINK')
     okey, oa = mk(att_state='ABORTED')
     foreign = gen(oa, digest_of('f'), 'QUARANTINED', restore=True)
+    b = snap()
     rc, p, err = f2(a1, 2, digest=dq, recovers=foreign)
     noop('F2-R-10c', 'target belongs to another slot -> REJECTED_RECOVERY_LINK', b, rc, p, 'REJECTED_RECOVERY_LINK')
     ikey, ia = mk(att_state='ABORTED')
@@ -485,6 +489,7 @@ def f2_recovery():
           and q("SELECT recovers_generation_id FROM rss.artifact_generation WHERE artifact_generation_id='%s'" % p['artifact_generation_id']) == q_restore,
           'recovery link with an equal digest: REGISTERED, recovers_generation_id set')
     # single successor (O-4c): a second attempt linking to the same target
+    q("SELECT 1 FROM rss.transition_artifact_attempt('%s'::uuid, 2, 'ABORTED', 'EXECUTION_ABORTED'::rss.reason_code)" % a1)
     a2 = next_attempt(key, 'RUNNING', 3)
     q("SELECT set_config('rss.writer_ctx','controlled',false); UPDATE rss.artifact_publication_slot SET current_fence = 3 WHERE artifact_key = '\\x%s'" % key)
     a1_state = att_state(a1)
@@ -788,7 +793,7 @@ def f3_cases():
     # F3-R-06: parent no longer FINALIZED (parent invalidated after F2)
     par = new_parent(True)
     key, att = mk(parents=[par]); rc, p, err = f2(att, 1, parents=(par['gen'],)); g = p['artifact_generation_id']
-    q("SELECT set_config('rss.writer_ctx','controlled',false);\nINSERT INTO rss.artifact_generation_transition (artifact_generation_id, artifact_key, transition_seq, from_state, to_state, reason_code) VALUES ('%s', '\\x%s', 3, 'FINALIZED', 'INVALIDATED', 'R67_INVALIDATED');\nUPDATE rss.artifact_generation SET generation_state = 'INVALIDATED' WHERE artifact_generation_id = '%s'" % (par['gen'], par['key'], par['gen']))
+    q("BEGIN;\nSELECT set_config('rss.writer_ctx','controlled',true);\nINSERT INTO rss.artifact_generation_transition (artifact_generation_id, artifact_key, transition_seq, from_state, to_state, reason_code) VALUES ('%s', '\\x%s', 3, 'FINALIZED', 'INVALIDATED', 'R67_INVALIDATED');\nUPDATE rss.artifact_generation SET generation_state = 'INVALIDATED' WHERE artifact_generation_id = '%s';\nCOMMIT;" % (par['gen'], par['key'], par['gen']))
     b = snap()
     rc, p, err = f3(g, 1)
     noop('F3-R-06a', 'parent no longer FINALIZED -> REJECTED_PARENT_NOT_FINALIZED', b, rc, p, 'REJECTED_PARENT_NOT_FINALIZED')
