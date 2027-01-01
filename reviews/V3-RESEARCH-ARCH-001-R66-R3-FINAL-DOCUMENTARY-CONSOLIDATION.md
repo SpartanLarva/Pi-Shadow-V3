@@ -280,3 +280,23 @@ Sections 1–14 above are unchanged. The description of the row mapping in §13.
 Note on the issuing task: the R66-R3-C1-R1-C2 task text lists "NEXT-2" as "Owner synchronization actions". The text of §9 defines NEXT-2 as the LINK001 resolution; the table above follows the §9 text, and the correspondence of row 140 is stated as an additional row.
 
 **Interpretation of the C1 `REPORT-2` criterion 6 statement (`REPORT-2` is not edited).** `REPORT-2` describes criterion 6 (complete staged-diff review before commit) as "met with a deviation". That phrase is **superseded as a current interpretation** by the independent review of C1 (FAIL — CORRECTION REQUIRED, finding C1-IR-01) and the C1-R1 follow-up (PASS WITH LIMITATIONS): the C1 full pre-commit review criterion was **not met before commit**. The post-commit review in C1-R1 is valid post-commit evidence and does not repair that sequence.
+
+---
+
+## 16. Addendum 2027-01-01 (R66-R3-C1-R1-C2-R1) — independent review outcome of C1-R1-C2
+
+Sections 1–15 above are unchanged, and all prior reports (including the C1-R1-C2 report) are unchanged.
+
+**Review.** The independent review of R66-R3-C1-R1-C2 (reviewed tip `59c94e296b9569be0ce72b43e01c2ce93ed1812d`; review commit `149ffa36379e462ac7f58bf3c5e26557fa7e12dc`, file `reviews/V3-RESEARCH-ARCH-001-R66-R3-C1-R1-C2-INDEPENDENT-REVIEW.md`) is **FAIL — CORRECTION REQUIRED**. C1-R1-C2 is **not accepted**.
+
+**Blocking finding C1-R1-C2-IR-01.** The C1-R1-C2 task required the complete staged diff to be reviewed, untruncated, before each commit. The C1-R1-C2 report documents that review for the substantive commit (10,755 bytes / 46 lines). For the separate report commit it lists the hook, privacy scan and whitespace check but does not record a complete staged-diff review before that commit; the complete pre-commit staged-diff review for the report commit is therefore **NOT VERIFIED**. This is not a statement that the review did not occur; the evidence does not show that it did.
+
+**Why a later reading does not repair it.** The control is a pre-commit control: it is defined by its position in the sequence (review, then commit). A reading of the committed report file, whether by the independent reviewer or by the implementer, takes place after the commit and can establish only what the committed content is. It cannot establish what was read before the commit, and it cannot change the order in which the events happened. The evidence gap is therefore retained as a historical fact and is not claimed to be repaired by this addendum or by any post-commit action.
+
+**Non-blocking findings.**
+- **C1-R1-C2-IR-02 (NEXT-2 mapping).** The task text and consolidation §9 disagree on the meaning of NEXT-2. Section 15 follows §9, records the discrepancy, and the review accepted this as a conservative resolution with a limitation. The discrepancy remains documented; §15 is not revised here.
+- **C1-R1-C2-IR-04 (reported checks).** The reported hook, privacy-scan and whitespace results were treated by the reviewer as reported evidence and were not independently re-run.
+
+**What the review found sound.** The two-commit sequence and ancestry, the changed-path scope (three files in the substantive commit plus one report-only file), the updates of `NEXT_ACTIONS.md` rows 136–137 with row 135 and rows 138–140 untouched, and the append-only §15 and `CURRENT_STATE.md` §20EP.
+
+**Statuses, unchanged by this addendum.** C1 remains FAIL — CORRECTION REQUIRED; C1-R1 remains ACCEPTED — PASS WITH LIMITATIONS within its bounded scope; C1-R1-C2 is FAIL — CORRECTION REQUIRED; R66-R3 remains PARTIAL — NOT ACCEPTED; R66-R2 PROPOSED; S-1…S-7 Owner-reserved and undecided; O-2 BLOCKED; `CONTRACT-5` PROPOSED. This addendum is a record of an outcome; it makes no decision and authorizes no implementation or Production activity.
