@@ -39,6 +39,8 @@ The working rule is:
 - A discovery outside the active task does not automatically change priorities. Record only material discoveries in the existing appropriate project record and continue the active task.
 - Keep one active architectural thread. Finish or explicitly block it before opening another.
 
+**Solution search and conceptual reuse ([DL-077](DECISION_LOG.md), working principles).** Before designing new infrastructure, look for mature existing solutions and proven patterns, and consider combinations of them. Conceptual reuse (a pattern, protocol, data model, validation method or operational technique) does not require full product compatibility and is different from adopting a dependency, deploying a service or importing a product architecture. Choose the smallest combination that satisfies the proven requirement. Record the selected direction, rationale, rejected alternatives and boundary conditions, and reopen a settled direction only for new evidence, a demonstrated defect, a materially better solution or a changed constraint, preserving the earlier decision and lineage. These are working principles: they change no safety invariant, policy, scope, risk acceptance or production control.
+
 Do not create new files, layers, abstractions, registries, ledgers or processes merely because a proposal suggests them. First use the existing capability and records. A new mechanism requires a demonstrated gap and Owner approval where it changes architecture, policy, persistence or source-of-truth ownership.
 
 ## 4. Decisions, evidence and conflicts
@@ -55,6 +57,7 @@ Never mark work complete because a document exists or an implementer says it is 
 
 - Follow the active task's scope, restrictions and acceptance criteria.
 - Routine work within an already approved scope may proceed under the standing authorization in DL-016.
+- **Who decides what (clarification of `PISHADOW_V3.md` §2–§5 and DL-016; no change of authority).** ChatGPT integrates architecture, investigates alternatives, defines and prioritizes technical tasks, and gives a best-supported technical recommendation within the approved scope. Claude implements the assigned task, makes ordinary implementation choices inside that task and its scope, and reports evidence, deviations and risks. Routine technical analysis and implementation choices within the approved architecture and task scope do not need a new Owner approval for each step. The Owner keeps final authority over architecture, policy, priorities, scope, risk acceptance and production approval; the Owner-reserved matters in `CLAUDE.md` §3 stay reserved. A recommendation is never an Owner decision, and nothing here implies production authorization. A recorded technical decision may be improved when evidence supports it, with its history, dependency impact and lineage preserved.
 - ChatGPT defines and prioritizes technical tasks, reviews results independently and records findings in the existing repository structure.
 - Claude executes an assigned task and returns its report, changed paths, commit, tests, evidence, defects and remaining risks through the existing Channel B.
 - Use the existing Channel A/Channel B naming and never-overwrite conventions. Do not create parallel handoff systems.
