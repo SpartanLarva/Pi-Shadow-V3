@@ -11,7 +11,7 @@
 
 ## 1. Scope and repository comparison
 
-The task branch was compared directly with its stated execution base. It is **5 commits ahead, 0 behind**. The comparison reports 20 changed paths: state/decision records, the L2 OHLCV definition and canonical bytes/digest, four evidence files, CONTRACT-7, the F2/F3 SQL and schema/writer/grant files, the Lab harness/probe and offline tests, plus the Channel B report. The task branch is not published to `main` or `development/v3-build`.
+The task branch was compared directly with its stated execution base. It is **5 commits ahead, 0 behind**. The comparison reports 22 changed paths: state/decision records, the L2 OHLCV definition and canonical bytes/digest, four evidence files, CONTRACT-7, the F2/F3 SQL and schema/writer/grant files, the Lab harness/probe and offline tests, plus the Channel B report. The task branch is not published to `main` or `development/v3-build`.
 
 The exact branch tip and all changed paths were read from GitHub. CONTRACT-7 is a full successor copy of CONTRACT-6 with the stated F2-R-11d correction; CONTRACT-6 itself is unchanged.
 
