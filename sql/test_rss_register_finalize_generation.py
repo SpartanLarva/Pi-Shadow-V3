@@ -228,24 +228,67 @@ def test_kind_writer_serializes_same_key_writers_before_reading_the_row():
 L2DIR = os.path.join(REPO, 'data_contract', 'l2')
 
 
-def _load_strict(text):
+class _Lex(str):
+    """A raw JSON number lexeme kept as text until the applicable validation stage (offline verification helper only; not a production parser)."""
+    kind = None
+
+
+class _IntLex(_Lex):
+    kind = 'int'
+
+
+class _FloatLex(_Lex):
+    kind = 'float'
+
+
+def _parse_raw(text):
+    """Parse well-formed JSON for the L2 envelope check. Duplicate member names are rejected at every depth and in both sections, and non-finite constants
+    are rejected. Number lexemes are NOT validated or converted here: they are returned as _IntLex/_FloatLex so that the L2-CANON-1 number restrictions can
+    be applied to the `semantic` subtree only (C1 E-5, L-4)."""
     def no_dup(pairs):
         keys = [k for k, _ in pairs]
         assert len(keys) == len(set(keys)), 'duplicate member name'
         return dict(pairs)
 
-    def no_float(s):
-        raise AssertionError('non-integer number lexeme ' + s)
+    def bad_constant(s):
+        raise AssertionError('non-finite constant ' + s)
+    return json.loads(text, object_pairs_hook=no_dup, parse_int=_IntLex, parse_float=_FloatLex, parse_constant=bad_constant)
 
-    def strict_int(s):
-        # json.loads hands over the ORIGINAL integer lexeme here, before any conversion (DL-084 D-2). Fractions and exponents never reach this
-        # callback: they go to parse_float above. This is an offline source/definition verification helper, not a production parser.
-        assert s != '-0', 'negative zero lexeme -0'
-        v = int(s)
-        assert abs(v) <= 2 ** 53 - 1, 'integer outside +-(2^53-1): ' + s
-        return v
-    return json.loads(text, object_pairs_hook=no_dup, parse_float=no_float, parse_int=strict_int,
-                      parse_constant=lambda s: (_ for _ in ()).throw(AssertionError(s)))
+
+def _check_int_lexeme(s):
+    """DL-084 D-2 on the ORIGINAL integer token, before any numeric conversion: `-0` and integers outside +-(2^53-1) are rejected. JSON forbids leading
+    zeros, so for equal digit counts the lexicographic comparison of the decimal digits is the numeric comparison."""
+    assert s != '-0', 'negative zero lexeme -0'
+    digits = s.lstrip('-')
+    assert digits.isdigit(), 'malformed integer lexeme ' + s
+    limit = str(2 ** 53 - 1)
+    assert len(digits) < len(limit) or (len(digits) == len(limit) and digits <= limit), 'integer outside +-(2^53-1): ' + s
+
+
+def _semantic_value(v):
+    """Walk a raw-parsed value that sits inside `semantic`: reject prohibited number lexemes (raw, before conversion) and return plain Python values."""
+    if isinstance(v, _FloatLex):
+        raise AssertionError('non-integer number lexeme ' + str(v))
+    if isinstance(v, _IntLex):
+        _check_int_lexeme(str(v))
+        return int(str(v))
+    if isinstance(v, dict):
+        return {k: _semantic_value(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_semantic_value(x) for x in v]
+    return v
+
+
+def _load_semantic_only(text):
+    """The whole text is a value that must satisfy the semantic number restrictions."""
+    return _semantic_value(_parse_raw(text))
+
+
+def _load_envelope(text):
+    """An L2 definition file: {semantic, non_semantic}. Number restrictions apply to `semantic` only; `non_semantic` keeps raw lexemes unvalidated."""
+    raw = _parse_raw(text)
+    assert isinstance(raw, dict) and sorted(raw) == ['non_semantic', 'semantic'] and isinstance(raw['non_semantic'], dict) and isinstance(raw['semantic'], dict)
+    return {'semantic': _semantic_value(raw['semantic']), 'non_semantic': raw['non_semantic']}
 
 
 def _validate_semantic(v, path='semantic'):
@@ -271,22 +314,29 @@ def _canonical(semantic):
     return json.dumps(semantic, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
 
 
-L2_VERSIONS = (  # (definition, canonical bytes, digest file, format version); 1.0.0 is immutable lineage and must stay byte-identical
-    ('ohlcv_bars.l2.json', 'ohlcv_bars.l2.canonical.json', 'ohlcv_bars.l2.sha256', '1.0.0'),
-    ('ohlcv_bars.1.0.1.l2.json', 'ohlcv_bars.1.0.1.l2.canonical.json', 'ohlcv_bars.1.0.1.l2.sha256', '1.0.1'),
+L2_VERSIONS = (  # (definition, canonical bytes, digest file, format version, format object inside the hashed semantic value?)
+    ('ohlcv_bars.l2.json', 'ohlcv_bars.l2.canonical.json', 'ohlcv_bars.l2.sha256', '1.0.0', True),      # immutable history (R67)
+    ('ohlcv_bars.1.0.1.l2.json', 'ohlcv_bars.1.0.1.l2.canonical.json', 'ohlcv_bars.1.0.1.l2.sha256', '1.0.1', True),  # immutable intermediate, superseded (R69)
+    ('ohlcv_bars.1.0.2.l2.json', 'ohlcv_bars.1.0.2.l2.canonical.json', 'ohlcv_bars.1.0.2.l2.sha256', '1.0.2', False),  # corrected (R70)
 )
-L2_100_DIGEST = 'd445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626'  # the digest persisted by R67; pinned so a silent edit of 1.0.0 fails
+L2_DIGESTS = {  # persisted or committed digests, pinned so a silent edit of an immutable version fails
+    '1.0.0': 'd445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626',
+    '1.0.1': '1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee',
+}
+L2_100_DIGEST = L2_DIGESTS['1.0.0']
 
 
 def test_l2_definition_conforms_and_digest_reproduces():
-    for jname, cname, sname, fver in L2_VERSIONS:
+    for jname, cname, sname, fver, fmt_in_semantic in L2_VERSIONS:
         raw = _read(os.path.join(L2DIR, jname))
         assert not raw.startswith('\ufeff')
-        doc = _load_strict(raw)
-        assert sorted(doc) == ['non_semantic', 'semantic'] and isinstance(doc['non_semantic'], dict)
+        doc = _load_envelope(raw)
         sem = doc['semantic']
         assert sem['canonicalization'] == 'L2-CANON-1'
-        assert sem['format'] == {'contract_id': 'ohlcv.bars.records', 'contract_version': fver}
+        if fmt_in_semantic:
+            assert sem['format'] == {'contract_id': 'ohlcv.bars.records', 'contract_version': fver}
+        else:  # the format pair is kind-contract row metadata, never part of the hashed value (DL-079 (i), (iii); C1 3.2-3.3)
+            assert 'format' not in sem and 'format_contract_id' not in sem and 'format_contract_version' not in sem
         _validate_semantic(sem)
         for name in ('decimal_columns', 'instant_columns'):
             assert sem['record'][name] == sorted(set(sem['record'][name])), name + ' must be a strictly ascending set'
@@ -297,25 +347,32 @@ def test_l2_definition_conforms_and_digest_reproduces():
         digest = hashlib.sha256(canon).hexdigest()
         assert _read(os.path.join(L2DIR, sname)).split()[0] == digest
         assert not canon.endswith(b'\n') and b'\n' not in canon
+        if fver in L2_DIGESTS:
+            assert digest == L2_DIGESTS[fver]
 
 
-def test_l2_100_is_preserved_and_101_declares_integer_instant_encoding():
-    d100 = _load_strict(_read(os.path.join(L2DIR, 'ohlcv_bars.l2.json')))['semantic']
-    d101 = _load_strict(_read(os.path.join(L2DIR, 'ohlcv_bars.1.0.1.l2.json')))['semantic']
-    assert hashlib.sha256(_canonical(d100)).hexdigest() == L2_100_DIGEST
+def _sem(name):
+    return _load_envelope(_read(os.path.join(L2DIR, name)))['semantic']
+
+
+def test_l2_100_and_101_are_preserved_and_102_is_the_format_free_correction():
+    d100, d101, d102 = _sem('ohlcv_bars.l2.json'), _sem('ohlcv_bars.1.0.1.l2.json'), _sem('ohlcv_bars.1.0.2.l2.json')
+    assert hashlib.sha256(_canonical(d100)).hexdigest() == L2_DIGESTS['1.0.0']
+    assert hashlib.sha256(_canonical(d101)).hexdigest() == L2_DIGESTS['1.0.1']
     assert 'instant_encoding' not in d100['time']
-    assert d101['time'] == {'timezone': 'UTC', 'instant_unit': 'EPOCH_MILLISECONDS', 'instant_encoding': 'INTEGER'}
-    assert d101['record']['instant_columns'] == ['open_time']
-    assert hashlib.sha256(_canonical(d101)).hexdigest() != L2_100_DIGEST
-    # the only semantic differences are the format version and the added encoding member
-    rest100 = json.loads(json.dumps(d100)); rest101 = json.loads(json.dumps(d101))
-    rest100['format']['contract_version'] = rest101['format']['contract_version'] = 'X'
-    del rest101['time']['instant_encoding']
-    assert rest100 == rest101
+    for d in (d101, d102):
+        assert d['time'] == {'timezone': 'UTC', 'instant_unit': 'EPOCH_MILLISECONDS', 'instant_encoding': 'INTEGER'}
+        assert d['record']['instant_columns'] == ['open_time']
+    # 1.0.2 is exactly 1.0.1 without the format object: every other semantic member (validator identity included) is unchanged
+    without_format = json.loads(json.dumps(d101))
+    del without_format['format']
+    assert d102 == without_format
+    assert hashlib.sha256(_canonical(d102)).hexdigest() not in L2_DIGESTS.values()
+    assert d102['validator'] == {'contract_id': 'ohlcv-bars-validator', 'semantic_version': '1.0.0'}
 
 
 def test_l2_non_semantic_change_does_not_change_digest_and_semantic_change_does():
-    doc = _load_strict(_read(os.path.join(L2DIR, 'ohlcv_bars.l2.json')))
+    doc = _load_envelope(_read(os.path.join(L2DIR, 'ohlcv_bars.1.0.2.l2.json')))
     base = hashlib.sha256(_canonical(doc['semantic'])).hexdigest()
     doc['non_semantic']['extra'] = None
     assert hashlib.sha256(_canonical(doc['semantic'])).hexdigest() == base
@@ -323,54 +380,92 @@ def test_l2_non_semantic_change_does_not_change_digest_and_semantic_change_does(
     assert hashlib.sha256(_canonical(doc['semantic'])).hexdigest() != base
 
 
-def test_l2_strict_loader_rejects_negative_zero_lexeme_before_conversion():
-    # the exact, unmodified raw token -0 (int('-0') == 0 would otherwise hide it); the rejection must come from the lexeme check itself
-    text = '{"a":-0}'
-    assert '-0' in text and '1.5' not in text
+def _rejects(fn, text, needle=None):
     try:
-        _load_strict(text)
+        fn(text)
     except AssertionError as e:
-        assert 'negative zero' in str(e)
-    else:
-        raise AssertionError('accepted: ' + text)
-    assert _load_strict('{"a":0}') == {'a': 0}
-    assert _load_strict('{"a":-1}') == {'a': -1}
+        assert needle is None or needle in str(e), str(e)
+        return
+    except ValueError:  # json.JSONDecodeError: not well-formed JSON
+        assert needle is None, 'expected a lexical rejection, got invalid JSON: ' + text
+        return
+    raise AssertionError('accepted: ' + text)
 
 
-def test_l2_strict_loader_safe_integer_boundaries():
+def test_l2_semantic_rejects_each_prohibited_number_lexeme_raw():
+    _rejects(_load_semantic_only, '{"a":-0}', 'negative zero')           # the exact unchanged token
+    for bad in ('{"a":1.5}', '{"a":1.0}', '{"a":-0.0}', '{"a":0.0}'):
+        _rejects(_load_semantic_only, bad, 'non-integer number lexeme')
+    for bad in ('{"a":1e2}', '{"a":1E2}', '{"a":1E+2}', '{"a":-0e0}', '{"a":5e-1}'):
+        _rejects(_load_semantic_only, bad, 'non-integer number lexeme')
+    assert _load_semantic_only('{"a":0}') == {'a': 0} and _load_semantic_only('{"a":-1}') == {'a': -1}
+    # nested inside arrays and objects, and through the envelope's `semantic` member
+    _rejects(_load_semantic_only, '{"a":[1,{"b":-0}]}', 'negative zero')
+    for tok in ('-0', '1.5', '1e2', '9007199254740992'):
+        _rejects(_load_envelope, '{"semantic":{"a":[%s]},"non_semantic":{}}' % tok)
+
+
+def test_l2_semantic_safe_integer_boundaries_checked_on_the_raw_lexeme():
     top, bottom = 2 ** 53 - 1, -(2 ** 53 - 1)
-    assert _load_strict('{"a":%d}' % top) == {'a': top}
-    assert _load_strict('{"a":%d}' % bottom) == {'a': bottom}
-    for n in (top + 1, bottom - 1, 10 ** 30):
-        try:
-            _load_strict('{"a":%d}' % n)
-        except AssertionError as e:
-            assert 'outside' in str(e)
-        else:
-            raise AssertionError('accepted: %d' % n)
+    assert _load_semantic_only('{"a":%d}' % top) == {'a': top}
+    assert _load_semantic_only('{"a":%d}' % bottom) == {'a': bottom}
+    for n in (top + 1, bottom - 1, 10 ** 30, 99999999999999999):
+        _rejects(_load_semantic_only, '{"a":%d}' % n, 'outside')
+    # the check is on the raw digits: it runs inside the parse_int stage, before any int() of the token
+    assert _check_int_lexeme(str(top)) is None and _check_int_lexeme(str(bottom)) is None
+    _rejects(_check_int_lexeme, str(top + 1), 'outside')
+    _rejects(_check_int_lexeme, '-0', 'negative zero')
+    seen = []
+    orig = _IntLex
+
+    def spy(s):
+        seen.append(type(s).__name__)
+        return orig(s)
+    raw = json.loads('{"a":9007199254740992}', parse_int=spy)
+    assert seen == ['str'] and raw == {'a': '9007199254740992'}   # the parser hands the text over, never a converted number
 
 
-def test_l2_strict_loader_fraction_and_exponent_use_the_float_path():
-    for bad in ('{"a":1.5}', '{"a":1e2}', '{"a":1E+2}', '{"a":-0.0}', '{"a":-0e0}', '{"a":0.0}'):
-        try:
-            _load_strict(bad)
-        except AssertionError as e:
-            assert 'non-integer number lexeme' in str(e)
-        else:
-            raise AssertionError('accepted: ' + bad)
+def test_l2_non_semantic_accepts_values_that_semantic_forbids_and_never_hashes_them():
+    base_text = _read(os.path.join(L2DIR, 'ohlcv_bars.1.0.2.l2.json'))
+    base = _load_envelope(base_text)
+    base_digest = hashlib.sha256(_canonical(base['semantic'])).hexdigest()
+    extras = ('null', '1.5', '1e400', '-0', '-0.0', '9007199254740992', '-9007199254740993', '123456789012345678901234567890', '[null,1e2,-0]', '{"x":{"y":2.5}}')
+    for extra in extras:
+        text = base_text.replace('"non_semantic": {', '"non_semantic": {"extra_probe": %s, ' % extra, 1)
+        assert text != base_text
+        doc = _load_envelope(text)
+        assert 'extra_probe' in doc['non_semantic']
+        assert doc['semantic'] == base['semantic']
+        assert _canonical(doc['semantic']) == _canonical(base['semantic'])
+        assert hashlib.sha256(_canonical(doc['semantic'])).hexdigest() == base_digest
+    # still well-formed JSON only: invalid JSON and non-finite constants are rejected in either section
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{"b":}}')
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{"b":NaN}}', 'non-finite')
+    _rejects(_load_envelope, '{"semantic":{"a":Infinity},"non_semantic":{}}', 'non-finite')
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{"b":-Infinity}}', 'non-finite')
 
 
-def test_l2_rejections():
-    for bad in ('{"a":1.0}', '{"a":1e2}', '{"a":1E2}', '{"a":1.5}', '{"a":-0}', '{"a":-0.0}', '{"a":-0e0}', '{"a":1,"a":2}', '{"a":NaN}', '{"a":Infinity}',
-                '{"a":9007199254740992}', '{"a":-9007199254740992}'):
-        try:
-            _load_strict(bad)
-        except (AssertionError, ValueError):
-            continue
-        raise AssertionError('accepted: ' + bad)
+def test_l2_duplicate_member_names_rejected_at_every_depth_in_both_sections():
+    _rejects(_load_envelope, '{"semantic":{"a":1,"a":2},"non_semantic":{}}', 'duplicate')
+    _rejects(_load_envelope, '{"semantic":{"a":{"b":1,"b":2}},"non_semantic":{}}', 'duplicate')
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{"n":1,"n":2}}', 'duplicate')
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{"n":[{"k":1,"k":null}]}}', 'duplicate')
+    _rejects(_load_envelope, '{"semantic":{"a":1},"non_semantic":{},"semantic":{"a":2}}', 'duplicate')
+    _rejects(_load_semantic_only, '{"a":1,"a":2}', 'duplicate')
+
+
+def test_l2_semantic_type_and_string_rules_still_apply():
     for bad in ({'A': 1}, {'a': None}, {'a': 2 ** 53}, {'a': 'e\u0301'}):
         try:
             _validate_semantic(bad)
         except AssertionError:
             continue
         raise AssertionError('accepted: %r' % (bad,))
+    sem = _load_envelope('{"semantic":{"a":"x"},"non_semantic":{"n":null}}')['semantic']
+    _validate_semantic(sem)
+    try:
+        _validate_semantic(_load_envelope('{"semantic":{"a":null},"non_semantic":{}}')['semantic'])
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('null accepted in semantic')

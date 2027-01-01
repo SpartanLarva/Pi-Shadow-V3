@@ -1,0 +1,47 @@
+{
+  "semantic": {
+    "canonicalization": "L2-CANON-1",
+    "validator": {
+      "contract_id": "ohlcv-bars-validator",
+      "semantic_version": "1.0.0"
+    },
+    "time": {
+      "timezone": "UTC",
+      "instant_unit": "EPOCH_MILLISECONDS",
+      "instant_encoding": "INTEGER"
+    },
+    "record": {
+      "columns": [
+        "open_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "instant_columns": [
+        "open_time"
+      ],
+      "decimal_columns": [
+        "close",
+        "high",
+        "low",
+        "open",
+        "volume"
+      ],
+      "decimal_encoding": "DECIMAL_TEXT_UNSIGNED",
+      "bar_interval_seconds": 300,
+      "open_time_alignment": "BAR_INTERVAL_MULTIPLE",
+      "row_order": "OPEN_TIME_STRICTLY_ASCENDING",
+      "price_invariant": "LOW_LE_OPEN_CLOSE_LE_HIGH"
+    }
+  },
+  "non_semantic": {
+    "title": "OHLCV bars, corrected L2 definition, format-definition version 1.0.2 (task V3-RESEARCH-ARCH-001-R70)",
+    "status": "Synthetic definition for the V3 Lab F2/F3 verification. It states the conformance definition of an OHLCV artifact kind only. It makes no claim about any producer, adapter, data source or real market data, and none of it has been validated against real data.",
+    "format_pair": "The format-contract pair (ohlcv.bars.records, 1.0.2) is carried by the immutable kind-contract row of (ohlcv.bars, 1.0.2), not by the hashed semantic value (DL-079 (i), (iii)). This label is explanatory and not authoritative.",
+    "lineage": "Versions 1.0.0 (task V3-RESEARCH-ARCH-001-R67) and 1.0.1 (task V3-RESEARCH-ARCH-001-R69) are immutable history and are unchanged. 1.0.1 is an intermediate version, superseded by this one: its hashed value still carried the format pair, so its digest changed for two reasons at once. 1.0.2 keeps the 1.0.1 semantic declarations (time.instant_encoding = INTEGER) and removes only the format object.",
+    "validator_note": "validator.semantic_version stays 1.0.0: no evidence shows that validator verdict semantics changed; the format-definition version and the validator semantic version are distinct.",
+    "note": "Only the semantic member is hashed (L2-CANON-1, DL-084). This member is not hashed and may carry comments and packaging."
+  }
+}
