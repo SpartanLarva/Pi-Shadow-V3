@@ -1,0 +1,44 @@
+V3-RESEARCH-ARCH-001-R69 — Lab run record (sanitized transcription; synthetic data only; V3-only non-production PostgreSQL 18.7 cluster, Unix socket only)
+===========================================================================================================================================================
+Raw outputs stay on the Lab host (not committed). The values below are transcribed from those raw files with host paths removed.
+One run of an ephemeral, uncommitted runner derived from the R68 runner (same step order; the R68 probes replaced by the R69 harness), in its OWN newly created
+database pi_shadow_v3_r69_a1 of the existing V3-only cluster, 2027-01-01 about 21:22Z (about 42 seconds of test steps).
+Source commit verified by the runner before any step: 1908f9da0e5de5a6ad44e74cd805e12e7f6e50ed (the substantive R69 commit).
+
+Steps: fetch and verify commit; start cluster (listen_addresses empty, socket only); record identity, counts and catalog digest of the pre-existing database
+pi_shadow_v3_f4_lab and the cluster roles/databases; create the new database; build fixtures A/B/C, F1, F4, F5, F6, helpers and the R67 layer (kind-contract
+columns, F2, F3, kind writer, roles and grants; the two S-4 roles already existed and their CREATE ROLE lines were skipped, as in R67/R68); ensure_base; the
+UNCHANGED R63 F1 harness; the UNCHANGED R67 harness (registers the 1.0.0 rows); the NEW R69 harness; record the pre-existing database again; stop the cluster.
+
+Isolation
+  pre-existing database pi_shadow_v3_f4_lab: catalog digest SHA-256 87b7d4458e50bc8fe375ca927fcbd6eb3471816a3d177514c6b572b67b951611 before and after (diff exit 0);
+  row-count list SHA-256 0f16aef20f24eae0b8b5b4bb73df3189bfdb3dcfe2fd6b03999211fedc54701e before and after (diff exit 0). Listeners on the cluster port before and after: 0.
+  postmaster gone and pid file absent after stop. No sudo, root access, package install or service registration. No DELETE/TRUNCATE/DROP or cleanup of any existing object.
+  The only cluster-level change is the new database name in the database list (role list and membership count identical before and after).
+  New object: database pi_shadow_v3_r69_a1 (kept as evidence; test-only schemas r56t, r59t, r67t inside it).
+
+Source hashes checked by the runner (git blob SHA-1 of the SQL sources; unchanged from the R68 tip)
+  sql/rss_reserve_artifact_attempt.sql 8e5cdc824f51570ccead68472326be1425006e7e   sql/rss_transition_artifact_attempt.sql 6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c
+  sql/rss_open_conflict.sql e9504348b5602dccd86d15c4b954a7a1c3a7fbba              sql/rss_release_conflict_hold.sql a1b8447d3af65cd144fc22b50e033841464232f4
+  sql/rss_register_generation.sql 5342516b3a723d149c7ce73718fb88ecd8a1236a        sql/rss_finalize_generation.sql 637ccf007f9ff78add3c6a6fc6e7c057b7760ec7
+  sql/rss_register_kind_contract.sql 4c8e59445e9423d63507639e0f80732ea5257213
+  `git diff --stat 7b8db4ae…HEAD -- sql/` restricted to everything except r69_l2_101_pg_lab_harness.py and test_rss_register_finalize_generation.py is empty.
+L2 files (SHA-256 of file bytes, from the runner)
+  ohlcv_bars.l2.json                   9b44aed79635a87331406b6e4fda3e764d7c9355d4bd6b8a5f741e0c73d18495   (1.0.0, unchanged)
+  ohlcv_bars.l2.canonical.json         d445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626   (1.0.0, unchanged; equals the 1.0.0 semantic digest)
+  ohlcv_bars.l2.sha256                 631459e757309c1d2c63a5c292aa28406c3bfdca5c239f0d9037ea256f226676   (1.0.0, unchanged)
+  ohlcv_bars.1.0.1.l2.json             2cdc493519602d6184e8a2b928849f2828d82a4ef37bbeced96d7d647f29b04c
+  ohlcv_bars.1.0.1.l2.canonical.json   1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee   (641 bytes; equals the 1.0.1 semantic digest)
+  ohlcv_bars.1.0.1.l2.sha256           8fac2dc4b2f1023cf21df385987cb1f51b089d4142a24d2579e24472ab246c2c
+
+Results
+  R63 F1 harness (unchanged)  : 179 entries, 175 PASS, 0 FAIL, 1 NOT EXERCISED (IC09), 3 OBSERVED. Raw stdout SHA-256 327901c86bb776b50a80756fc2434715816222e6030501dbdd23fa6d70dd35c6
+  R67 harness (unchanged)     : 170 entries, 168 PASS, 0 FAIL, 2 NOT EXERCISED (F2-I-01, F3-D-03). Raw stdout SHA-256 23a2cf31806c188b649a93f91ed342d87351fc9555bd944b6c4e1938b4f13873
+  R69 harness (new)           : 20 entries, 20 PASS, 0 FAIL, 0 NOT EXERCISED. Each of the 20 entries is listed in the harness stdout; raw results JSON stays on the Lab host (SHA-256 ca75047f2108996d436195d09d024450eaaab0e5c304928e1f6c37c49046eed4). Raw stdout SHA-256 c6ee07255ee2c6ad4dee1f3abea661dfbde4f55eef709232edf53801e0380d32; the 20 check ids/notes are transcribed in evidence/R69/R69_harness_stdout.txt.
+
+Kind-contract rows for ohlcv.bars (persisted text; last field is md5 of the row text)
+  BEFORE 1.0.0 : 1.0.0|d445d96e…8626|ohlcv.bars.records|1.0.0|L2-CANON-1|2027-01-01 21:22:24.487515+00|7f100a9bb92864264abc4053d5ada1d9
+  AFTER  1.0.0 : identical (check N05, N10)
+  AFTER  1.0.1 : 1.0.1|1eb874ba…2aee|ohlcv.bars.records|1.0.1|L2-CANON-1|2027-01-01 21:22:43.064135+00|e3a6ac196af0e7adaf47b5334daf9cfa
+  The persisted digests equal the committed digest files (checks N00, N03, P00). This is an evidence comparison; no database constraint recomputes a digest.
+NOT EXERCISED here: nothing in the R69 harness. The two R67 and one R63 NOT EXERCISED entries are those already recorded by R67/R68 and are not reported as passed.

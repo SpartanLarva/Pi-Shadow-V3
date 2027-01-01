@@ -1,0 +1,13 @@
+V3-RESEARCH-ARCH-001-R69 — offline results (commit 1908f9da0e5de5a6ad44e74cd805e12e7f6e50ed)
+pytest sql/test_rss_register_finalize_generation.py : 34 passed (was 30 in R67; +4: exact -0 literal, safe-integer boundaries, fraction/exponent float path, 1.0.0 pin and 1.0.1 checks; test_l2_definition_conforms loops both versions)
+pytest sql                                          : 146 passed
+Independent recomputation of the 1.0.1 canonical bytes / digest (641 bytes, no trailing newline), all equal 1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee:
+  Python  json.dumps(semantic, sort_keys=True, separators=(',',':'), ensure_ascii=False) then sha256
+  jq      jq -cS .semantic ohlcv_bars.1.0.1.l2.json | tr -d '\n' | sha256sum   (and cmp against the committed canonical file: equal)
+  Node    recursive key-sorted JSON.stringify over the parsed semantic value, then sha256
+  The restricted value (ASCII keys, strings, booleans, safe integers) makes these equal to RFC 8785 output; no float or non-ASCII value occurs.
+The 1.0.0 files are byte-identical to the R68 tip (git shows no change to ohlcv_bars.l2.json, .canonical.json, .sha256).
+Offline mutants (copy of the tree, one mutation, pytest must fail): 3 of 3 caught
+  M1 remove the '-0' lexeme assertion                       -> 2 failed
+  M2 remove the safe-integer range assertion               -> 2 failed
+  M3 change "instant_encoding": "INTEGER" to "STRING" in the 1.0.1 definition -> 2 failed

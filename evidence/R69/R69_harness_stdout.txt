@@ -1,0 +1,23 @@
+L2 1.0.0 digest (committed file): d445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626
+L2 1.0.1 digest (committed file): 1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee
+P00       committed 1.0.1 canonical bytes hash to the committed 1.0.1 digest file        PASS
+N00       before: the 1.0.0 row carries the 1.0.0 digest and pair                        PASS
+N01       before: no 1.0.1 row exists                                                    PASS
+N02       new logical version 1.0.1 with format pair 1.0.1: REGISTERED                   PASS
+N03       persisted 1.0.1 row carries the committed 1.0.1 digest, the pair and L2-CANON- PASS
+N04       the 1.0.1 digest differs from the 1.0.0 digest                                 PASS
+N05       the 1.0.0 row is byte-for-byte unchanged (every column text and recorded_at)   PASS
+N06       identical repeat: REPLAYED, no write                                           PASS
+N07       same key, different content: refused, 1.0.1 row unchanged                      PASS
+N08       writing 1.0.1 content under the 1.0.0 key: refused, 1.0.0 row unchanged        PASS
+N09a      even the superuser cannot change an immutable row: UPDATE [23000]              PASS
+N09b      even the superuser cannot change an immutable row: DELETE [23000]              PASS
+N09c      even the superuser cannot change an immutable row: UPDATE [23000]              PASS
+F2-101a   slot of kind 1.0.1, old pair 1.0.0 supplied -> REJECTED_FORMAT_CONTRACT        PASS
+F2-101b   slot of kind 1.0.1, pair 1.0.1 supplied: REGISTERED                            PASS
+F2-101c   slot of kind 1.0.0, new pair 1.0.1 supplied -> REJECTED_FORMAT_CONTRACT        PASS
+F2-101d   slot of kind 1.0.0, pair 1.0.0 supplied: REGISTERED (old lineage still usable) PASS
+N10       after F2 use: both rows unchanged                                              PASS
+N11       exactly two rows exist for the kind (1.0.0, 1.0.1)                             PASS
+S10r      the registrar still has no direct table DML [42501]                            PASS
+== summary: 20 entries, 20 passed, 0 failed ==
