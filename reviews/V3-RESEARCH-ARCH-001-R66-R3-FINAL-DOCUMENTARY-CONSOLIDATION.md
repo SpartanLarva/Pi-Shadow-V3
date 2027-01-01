@@ -247,3 +247,17 @@ Where this document, the R66-R3 Channel B report or `CURRENT_STATE.md` §20EM de
 ### 13.3 Record synchronization now applied (supersedes the "proposed, not applied" status of §9 for `NEXT_ACTIONS.md`)
 
 `NEXT_ACTIONS.md` item 135 was reconciled with DL-073…DL-076 and `CURRENT_STATE.md` §§20EE–20EL (O-2 remains BLOCKED; `CONTRACT-5` remains PROPOSED). Rows 136–140 were added; they replace the proposed rows 136, 137, NEXT-1 and NEXT-2 of §9 with the following mapping: 136 = R66 series status; 137 = R66-R3-C1; 138 = S-1…S-7 Owner decision package; 139 = L2 canonical form; 140 = Owner synchronization actions. R66-R3 remains PARTIAL — NOT ACCEPTED until independent re-review; R66-R2 remains PROPOSED; S-1…S-7 remain Owner-reserved.
+
+---
+
+## 14. Addendum 2027-01-01 (R66-R3-C1-R1) — clarification of the item 135 quotation
+
+Sections 1–13 above are unchanged. `NEXT_ACTIONS.md` item 135 (reconciled by commit `0f5e52973cd90c6e93e49661a7593b684920d952`) contains the words "Original status text, preserved:" followed by a quotation. That quotation is a **summary, not a verbatim quotation**: it replaces the review-file path with the words "R65 independent review" and omits the final sentence of the original cell.
+
+The exact original status wording, as it stood in `NEXT_ACTIONS.md` at the C1 execution-start tip `38d30e3e797751db04539e85b802d2dac5f1a004`, was:
+
+> **WAITING FOR OWNER — CONTRACT DECISIONS.** Independent review: `reviews/V3-RESEARCH-ARCH-001-R65-INDEPENDENT-REVIEW.md`. Recommended positions are summarized there. No implementation, DDL, SQL, tests, DB/Lab or real-data activity authorized.
+
+The review-file path is retained in the reconciled item 135 cell, under point (c); the final sentence is retained there as "No implementation, DDL, SQL, tests, DB/Lab or real-data activity authorized." Item 135 itself is not edited by this addendum and its lineage is unchanged.
+
+**Historical deviation retained.** The C1 substantive correction commit was made after a pre-commit staged-diff display in which the long `NEXT_ACTIONS.md` rows were truncated; their full text was displayed only after that commit. The independent review of C1 recorded this as blocking finding R66-R3-C1-IR-01. A complete post-commit forensic review (C1-R1 Channel B report) does not repair that sequence and does not make C1 acceptance criterion 6 met before commit.
