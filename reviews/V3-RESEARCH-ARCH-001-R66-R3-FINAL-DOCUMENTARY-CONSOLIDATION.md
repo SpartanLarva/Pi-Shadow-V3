@@ -217,3 +217,33 @@ The next bounded action after this task is the independent review of R66-R3, the
 ## 12. What this document does not do
 
 It creates no schema, relation, column, role, grant, service, registry, adapter, dependency or configuration; records no R66-R2 recommendation as accepted; closes no O-2 gate; changes no signature, result code, lock order, P0 barrier, territory invariant, DSL behavior, Factory role, scientific/economic/production separation, DL-044 behavior, `PISHADOW_V3.md` or DL-016; authorizes no production action; and leaves `main` and `development/v3-build` untouched. R66, R66-R2 and earlier history are preserved.
+
+---
+
+## 13. Addendum 2027-01-01 (R66-R3-C1) — append-only clarifications
+
+Sections 1–12 above are unchanged. This addendum responds to the independent review of R66-R3 (findings R66-R3-IR-01…05) and changes no technical recommendation.
+
+### 13.1 Provenance of WP-1…WP-7 (clarification of §3 and DL-077; no new decision)
+
+DL-077 is preserved as written. Its approval basis is the R66-R3 Channel A task, which is ChatGPT-authored; the Owner's own message is not stored in this repository, so the exact Owner wording remains **NOT VERIFIED here** and the task text is not treated as independent primary evidence for each phrase. The provenance of each principle is therefore classified as follows.
+
+| Principle | Class | Basis |
+|---|---|---|
+| WP-1 search for mature existing solutions first | Directly stated Owner direction (as relayed in the R66-R3 task, Context) | Not independently verifiable here beyond that relay; also consistent with `PISHADOW_V3.md` §1 "Minimal change over new architecture" |
+| WP-2 combine proven components and patterns | Directly stated Owner direction (as relayed) | As above |
+| WP-3 conceptual reuse without full product compatibility | Directly stated Owner direction (as relayed) | As above |
+| WP-6 preserve settled working decisions so they are not repeatedly debated | Direct in its purpose (as relayed in the C1 task); the listed record contents (rationale, rejected alternatives, boundary conditions) are an operational elaboration | Purpose as relayed; record contents consistent with the existing "record decisions" practice of `DECISION_LOG.md` |
+| WP-4 conceptual reuse is not adopting a dependency, service or product architecture | Elaboration restating existing governance | `CLAUDE.md` §3 (Owner-reserved: scope expansion; new persistence or source-of-truth mechanisms) and `PROJECT_INSTRUCTIONS.md` §3 (new mechanism needs a demonstrated gap and Owner approval where it changes architecture) as they stood before R66-R3 |
+| WP-5 smallest sufficient combination; no new registry, service or layer without a demonstrated gap | Elaboration restating existing governance | `PROJECT_INSTRUCTIONS.md` §3 and `PISHADOW_V3.md` §1, as they stood before R66-R3 |
+| WP-7 conditions for reopening a settled direction | Operational elaboration | Reopening already requires evidence under the project's working method; superseding an accepted decision stays an Owner-reserved matter (`CLAUDE.md` §3, "changes to accepted decisions") |
+
+Unresolved, exactly: whether the Owner separately approved the wording of WP-4, WP-5 and WP-7 and the record contents of WP-6. Their substance restates existing governance and adds no authority, but this is not verified. No new decision-log entry is made and no substance is changed. Item 140 of `NEXT_ACTIONS.md` offers the Owner an optional confirmation or amendment.
+
+### 13.2 Wording: "dead links" means branch-unresolved local links
+
+Where this document, the R66-R3 Channel B report or `CURRENT_STATE.md` §20EM describe the 14 findings of pre-commit rule LINK001 as "dead links", the accurate description is **branch-unresolved local links**: the hook shows that the target paths are not present in the staged tree of the branch, not that they are absent from GitHub. All 11 distinct target files (15 link occurrences on the 14 flagged lines) were verified, at the commit named in each replacement URL, to exist in the repository on a review or task branch of the same repository.
+
+### 13.3 Record synchronization now applied (supersedes the "proposed, not applied" status of §9 for `NEXT_ACTIONS.md`)
+
+`NEXT_ACTIONS.md` item 135 was reconciled with DL-073…DL-076 and `CURRENT_STATE.md` §§20EE–20EL (O-2 remains BLOCKED; `CONTRACT-5` remains PROPOSED). Rows 136–140 were added; they replace the proposed rows 136, 137, NEXT-1 and NEXT-2 of §9 with the following mapping: 136 = R66 series status; 137 = R66-R3-C1; 138 = S-1…S-7 Owner decision package; 139 = L2 canonical form; 140 = Owner synchronization actions. R66-R3 remains PARTIAL — NOT ACCEPTED until independent re-review; R66-R2 remains PROPOSED; S-1…S-7 remain Owner-reserved.
