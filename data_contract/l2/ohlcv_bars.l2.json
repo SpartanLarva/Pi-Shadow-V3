@@ -1,0 +1,32 @@
+{
+  "semantic": {
+    "canonicalization": "L2-CANON-1",
+    "validator": {
+      "contract_id": "ohlcv-bars-validator",
+      "semantic_version": "1.0.0"
+    },
+    "format": {
+      "contract_id": "ohlcv.bars.records",
+      "contract_version": "1.0.0"
+    },
+    "time": {
+      "timezone": "UTC",
+      "instant_unit": "EPOCH_MILLISECONDS"
+    },
+    "record": {
+      "columns": ["open_time", "open", "high", "low", "close", "volume"],
+      "instant_columns": ["open_time"],
+      "decimal_columns": ["close", "high", "low", "open", "volume"],
+      "decimal_encoding": "DECIMAL_TEXT_UNSIGNED",
+      "bar_interval_seconds": 300,
+      "open_time_alignment": "BAR_INTERVAL_MULTIPLE",
+      "row_order": "OPEN_TIME_STRICTLY_ASCENDING",
+      "price_invariant": "LOW_LE_OPEN_CLOSE_LE_HIGH"
+    }
+  },
+  "non_semantic": {
+    "title": "OHLCV bars, first concrete L2 definition (task V3-RESEARCH-ARCH-001-R67)",
+    "status": "Synthetic first definition for the V3 Lab F2/F3 verification. It states the conformance definition of an OHLCV artifact kind only. It makes no claim about any producer, adapter, data source or real market data, and none of it has been validated against real data.",
+    "note": "Only the semantic member is hashed (L2-CANON-1, DL-084). This member is not hashed and may carry comments and packaging."
+  }
+}
