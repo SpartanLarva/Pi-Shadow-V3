@@ -236,7 +236,16 @@ def _load_strict(text):
 
     def no_float(s):
         raise AssertionError('non-integer number lexeme ' + s)
-    return json.loads(text, object_pairs_hook=no_dup, parse_float=no_float, parse_constant=lambda s: (_ for _ in ()).throw(AssertionError(s)))
+
+    def strict_int(s):
+        # json.loads hands over the ORIGINAL integer lexeme here, before any conversion (DL-084 D-2). Fractions and exponents never reach this
+        # callback: they go to parse_float above. This is an offline source/definition verification helper, not a production parser.
+        assert s != '-0', 'negative zero lexeme -0'
+        v = int(s)
+        assert abs(v) <= 2 ** 53 - 1, 'integer outside +-(2^53-1): ' + s
+        return v
+    return json.loads(text, object_pairs_hook=no_dup, parse_float=no_float, parse_int=strict_int,
+                      parse_constant=lambda s: (_ for _ in ()).throw(AssertionError(s)))
 
 
 def _validate_semantic(v, path='semantic'):
@@ -262,23 +271,47 @@ def _canonical(semantic):
     return json.dumps(semantic, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
 
 
+L2_VERSIONS = (  # (definition, canonical bytes, digest file, format version); 1.0.0 is immutable lineage and must stay byte-identical
+    ('ohlcv_bars.l2.json', 'ohlcv_bars.l2.canonical.json', 'ohlcv_bars.l2.sha256', '1.0.0'),
+    ('ohlcv_bars.1.0.1.l2.json', 'ohlcv_bars.1.0.1.l2.canonical.json', 'ohlcv_bars.1.0.1.l2.sha256', '1.0.1'),
+)
+L2_100_DIGEST = 'd445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626'  # the digest persisted by R67; pinned so a silent edit of 1.0.0 fails
+
+
 def test_l2_definition_conforms_and_digest_reproduces():
-    raw = _read(os.path.join(L2DIR, 'ohlcv_bars.l2.json'))
-    assert not raw.startswith('\ufeff')
-    doc = _load_strict(raw)
-    assert sorted(doc) == ['non_semantic', 'semantic'] and isinstance(doc['non_semantic'], dict)
-    sem = doc['semantic']
-    assert sem['canonicalization'] == 'L2-CANON-1'
-    _validate_semantic(sem)
-    for name in ('decimal_columns', 'instant_columns'):
-        assert sem['record'][name] == sorted(set(sem['record'][name])), name + ' must be a strictly ascending set'
-    assert re.fullmatch(r'[a-z][a-z0-9_.-]{0,127}', sem['validator']['contract_id']) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', sem['validator']['semantic_version'])
-    canon = _canonical(sem)
-    with open(os.path.join(L2DIR, 'ohlcv_bars.l2.canonical.json'), 'rb') as f:
-        assert f.read() == canon
-    digest = hashlib.sha256(canon).hexdigest()
-    assert _read(os.path.join(L2DIR, 'ohlcv_bars.l2.sha256')).split()[0] == digest
-    assert not canon.endswith(b'\n') and b'\n' not in canon
+    for jname, cname, sname, fver in L2_VERSIONS:
+        raw = _read(os.path.join(L2DIR, jname))
+        assert not raw.startswith('\ufeff')
+        doc = _load_strict(raw)
+        assert sorted(doc) == ['non_semantic', 'semantic'] and isinstance(doc['non_semantic'], dict)
+        sem = doc['semantic']
+        assert sem['canonicalization'] == 'L2-CANON-1'
+        assert sem['format'] == {'contract_id': 'ohlcv.bars.records', 'contract_version': fver}
+        _validate_semantic(sem)
+        for name in ('decimal_columns', 'instant_columns'):
+            assert sem['record'][name] == sorted(set(sem['record'][name])), name + ' must be a strictly ascending set'
+        assert re.fullmatch(r'[a-z][a-z0-9_.-]{0,127}', sem['validator']['contract_id']) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', sem['validator']['semantic_version'])
+        canon = _canonical(sem)
+        with open(os.path.join(L2DIR, cname), 'rb') as f:
+            assert f.read() == canon
+        digest = hashlib.sha256(canon).hexdigest()
+        assert _read(os.path.join(L2DIR, sname)).split()[0] == digest
+        assert not canon.endswith(b'\n') and b'\n' not in canon
+
+
+def test_l2_100_is_preserved_and_101_declares_integer_instant_encoding():
+    d100 = _load_strict(_read(os.path.join(L2DIR, 'ohlcv_bars.l2.json')))['semantic']
+    d101 = _load_strict(_read(os.path.join(L2DIR, 'ohlcv_bars.1.0.1.l2.json')))['semantic']
+    assert hashlib.sha256(_canonical(d100)).hexdigest() == L2_100_DIGEST
+    assert 'instant_encoding' not in d100['time']
+    assert d101['time'] == {'timezone': 'UTC', 'instant_unit': 'EPOCH_MILLISECONDS', 'instant_encoding': 'INTEGER'}
+    assert d101['record']['instant_columns'] == ['open_time']
+    assert hashlib.sha256(_canonical(d101)).hexdigest() != L2_100_DIGEST
+    # the only semantic differences are the format version and the added encoding member
+    rest100 = json.loads(json.dumps(d100)); rest101 = json.loads(json.dumps(d101))
+    rest100['format']['contract_version'] = rest101['format']['contract_version'] = 'X'
+    del rest101['time']['instant_encoding']
+    assert rest100 == rest101
 
 
 def test_l2_non_semantic_change_does_not_change_digest_and_semantic_change_does():
@@ -290,8 +323,46 @@ def test_l2_non_semantic_change_does_not_change_digest_and_semantic_change_does(
     assert hashlib.sha256(_canonical(doc['semantic'])).hexdigest() != base
 
 
+def test_l2_strict_loader_rejects_negative_zero_lexeme_before_conversion():
+    # the exact, unmodified raw token -0 (int('-0') == 0 would otherwise hide it); the rejection must come from the lexeme check itself
+    text = '{"a":-0}'
+    assert '-0' in text and '1.5' not in text
+    try:
+        _load_strict(text)
+    except AssertionError as e:
+        assert 'negative zero' in str(e)
+    else:
+        raise AssertionError('accepted: ' + text)
+    assert _load_strict('{"a":0}') == {'a': 0}
+    assert _load_strict('{"a":-1}') == {'a': -1}
+
+
+def test_l2_strict_loader_safe_integer_boundaries():
+    top, bottom = 2 ** 53 - 1, -(2 ** 53 - 1)
+    assert _load_strict('{"a":%d}' % top) == {'a': top}
+    assert _load_strict('{"a":%d}' % bottom) == {'a': bottom}
+    for n in (top + 1, bottom - 1, 10 ** 30):
+        try:
+            _load_strict('{"a":%d}' % n)
+        except AssertionError as e:
+            assert 'outside' in str(e)
+        else:
+            raise AssertionError('accepted: %d' % n)
+
+
+def test_l2_strict_loader_fraction_and_exponent_use_the_float_path():
+    for bad in ('{"a":1.5}', '{"a":1e2}', '{"a":1E+2}', '{"a":-0.0}', '{"a":-0e0}', '{"a":0.0}'):
+        try:
+            _load_strict(bad)
+        except AssertionError as e:
+            assert 'non-integer number lexeme' in str(e)
+        else:
+            raise AssertionError('accepted: ' + bad)
+
+
 def test_l2_rejections():
-    for bad in ('{"a":1.0}', '{"a":1e2}', '{"a":-0}'.replace('-0', '1.5'), '{"a":1,"a":2}'):
+    for bad in ('{"a":1.0}', '{"a":1e2}', '{"a":1E2}', '{"a":1.5}', '{"a":-0}', '{"a":-0.0}', '{"a":-0e0}', '{"a":1,"a":2}', '{"a":NaN}', '{"a":Infinity}',
+                '{"a":9007199254740992}', '{"a":-9007199254740992}'):
         try:
             _load_strict(bad)
         except (AssertionError, ValueError):
