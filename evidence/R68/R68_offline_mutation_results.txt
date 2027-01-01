@@ -1,0 +1,12 @@
+V3-RESEARCH-ARCH-001-R68 offline mutation check (run locally after the F1 change; commit a82986a62f1b6c38bc91ac78b1157ed9ca624569 content)
+Command: python3 mut.py (an ephemeral script, not committed; each mutant is applied to a private copy of the repository and python3 -m pytest sql/test_rss_reserve_artifact_attempt.py must fail)
+Unmutated: python3 -m pytest sql -> 142 passed; sql/test_rss_reserve_artifact_attempt.py -> 35 passed
+R68 offline mutation check: each mutant is applied to a private copy of the repository; the F1 test file must FAIL (pytest rc != 0).
+M1 conflict target restored on the primary key column                  CAUGHT
+M2 conflict target on the primary key constraint name                  CAUGHT
+M3 DO UPDATE instead of DO NOTHING                                     CAUGHT
+M4 second ON CONFLICT added to the slot-parent insert                  CAUGHT
+M5 slot table gains a unique constraint not led by artifact_key        CAUGHT
+M6 a separate unique index on the slot table is created                CAUGHT
+M7 primary key of the slot table moved off artifact_key                CAUGHT
+all mutants caught

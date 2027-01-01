@@ -1,0 +1,80 @@
+V3-RESEARCH-ARCH-001-R68 — Lab run record (sanitized transcription; synthetic data only; V3-only non-production PostgreSQL 18.7 cluster, Unix socket only)
+===========================================================================================================================================================
+Raw outputs stay on the Lab host (not committed). The SHA-256 of each raw file is listed below; everything in this file is a transcription of those raw
+files with host paths removed. Two runs of the same ephemeral, uncommitted runner (script SHA-256 5c1796ef47aae5fb9978ae14236fa24c66e8a14f35a720db007447a15530beb7),
+each in its OWN newly created database of the existing V3-only cluster:
+  BASELINE  database suffix b1, source commit 2685eb96eaf92aab155f7d406b0116327c7b1a78 (F1 source unchanged from the R67 base), run 2027-01-01, about 18:19Z to 18:24Z
+  FIXED     database suffix f1, source commit a82986a62f1b6c38bc91ac78b1157ed9ca624569 (F1 slot insert without conflict target), run 2027-01-01, about 18:25Z to 18:30Z
+Each run: fetch and verify the commit; start the cluster (listen_addresses empty, socket only); record identity; record counts and catalog digest of the
+pre-existing database pi_shadow_v3_f4_lab and the cluster roles/databases; create the new database; build fixtures A/B/C, F1, F4, F5, F6, helpers and the R67
+layer (kind-contract columns, F2, F3, kind writer, roles and grants); ensure_base; the UNCHANGED R63 F1 harness; the R67 harness; the R68 stress probe; the R68
+mechanism probe; record the pre-existing database again; stop the cluster.
+
+Identity / isolation (both runs)
+  server: PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) x86_64; listeners on the cluster port before: 0, after: 0; postmaster gone and pid file absent after stop.
+  pre-existing database pi_shadow_v3_f4_lab: catalog digest (128 lines) SHA-256 87b7d4458e50bc8fe375ca927fcbd6eb3471816a3d177514c6b572b67b951611 before and after,
+    both runs; diff exit 0; row-count list SHA-256 0f16aef20f24eae0b8b5b4bb73df3189bfdb3dcfe2fd6b03999211fedc54701e before and after, both runs; diff exit 0.
+  No DELETE, TRUNCATE, DROP or other cleanup was run against any pre-existing object. The R67 iteration databases (r67 a1..a6) were not touched.
+  New objects created by R68: databases pi_shadow_v3_r68_b1 (baseline) and pi_shadow_v3_r68_f1 (fixed); inside each, the test-only schemas r56t, r59t, r67t and (mechanism probe) r68m.
+  They are kept as evidence. No cluster role was created or changed: the recorded role list and membership count of the cluster are identical before and after each run; the only difference is the
+  name of the new database in the database list (runner step 06 versus 45, diff of the raw files).
+
+Source blobs (git blob SHA-1, from the runner's source-hash file; identical in both runs unless marked)
+  sql/rss_reserve_artifact_attempt.sql   BASELINE 364c4c51768a1093b0d4489172a0c6277e64e022   FIXED 8e5cdc824f51570ccead68472326be1425006e7e   (the only source difference)
+  sql/rss_transition_artifact_attempt.sql 6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c     sql/rss_open_conflict.sql e9504348b5602dccd86d15c4b954a7a1c3a7fbba
+  sql/rss_release_conflict_hold.sql      a1b8447d3af65cd144fc22b50e033841464232f4     sql/rss_register_generation.sql 5342516b3a723d149c7ce73718fb88ecd8a1236a
+  sql/rss_finalize_generation.sql        637ccf007f9ff78add3c6a6fc6e7c057b7760ec7     sql/rss_register_kind_contract.sql 4c8e59445e9423d63507639e0f80732ea5257213
+  sql/r63_f1_pg_lab_harness.py           f56d288d1d3a9ac2a668658c96a3edc4b7e0063f (unchanged)
+  Catalog digest of the built databases (27_digest_built): the two differ on exactly one line, the fn: line of rss.reserve_artifact_attempt (its digest covers source text,
+  ACL, configuration, owner and security-definer flag); every other line (other functions, tables and ACLs, columns, constraints, triggers, indexes, kind rows, default ACLs) is identical.
+
+Unique indexes of rss.artifact_publication_slot, in the order PostgreSQL probes them (pg_index ascending OID; mechanism probe output, both runs)
+  artifact_publication_slot_pkey                           unique primary  (artifact_key)
+  artifact_publication_slot_artifact_key_spec_binding_key  unique          (artifact_key, spec_binding)
+  artifact_publication_slot_artifact_key_spec_id_key       unique          (artifact_key, spec_id)
+  artifact_slot_spec_ix                                    NON-unique partial (spec_id) WHERE spec_id IS NOT NULL
+
+Mechanism probe (raw file SHA-256: baseline run b380f5701c439524e8b0bb86fa5b287261eb84bf21300b627e5a34b5bccf7cd0, fixed run 416ceeca75b58131e2250a9f8c7cf967e33765cca0069303622871d164287183)
+  Six sessions released together by an advisory-lock gate, one fresh key per trial, 40 trials per variant, 240 sessions per variant. Test-only tables in schema r68m.
+  BASELINE run  V1 slot-like table (PK + two secondary uniques), ON CONFLICT (artifact_key) DO NOTHING : 35 of 40 trials had an error; 69 sessions failed, all SQLSTATE 23505 on the secondary constraint; exactly one row in every trial
+                V2 same table, ON CONFLICT DO NOTHING (no target)                                     :  0 of 40 trials had an error; exactly one row in every trial
+                V3 primary-key-only table, ON CONFLICT (artifact_key) DO NOTHING                      :  0 of 40 trials had an error; exactly one row in every trial
+  FIXED run     V1: 24 of 40 trials had an error; 33 sessions failed, all 23505 on the secondary constraint.   V2: 0 of 40.   V3: 0 of 40.   (exactly one row in every trial of every variant)
+  Reading: the native 23505 requires BOTH the conflict target restricted to the primary key AND a secondary unique index. It disappears if the target is removed (V2) and it does not
+  occur without the secondary index (V3). The error names the secondary constraint, not the conflict target. (V1 is a copy of the F1 statement shape on test tables, not the rss table.)
+
+Y09 stress probe (sql/r68_f1_y09_stress_probe.py; same success predicate as R63 Y09: rc 0 for all six, one RESERVED + five ATTACHED_TO_ACTIVE, one attempt id, one attempt row, fence 1)
+  'plain' = six threads started together (the Y09 start pattern); 'gated' = all six sessions blocked on a shared advisory lock and released together (deliberate contention). 25 + 25 repetitions per run.
+  raw file SHA-256: baseline f08a99a038c9432547d9ba55df54388cebe40851d1ef08846228475a614be8f0 ; fixed 797f93318f50c18c748ae8acdd90ed15236175c5bb8d9181b16d61f74eda9950
+  BASELINE: 50 repetitions, 31 FAIL, 19 PASS (plain 14 FAIL of 25, gated 17 FAIL of 25). Failed callers: 41 with SQLSTATE 23505 on artifact_publication_slot_artifact_key_spec_binding_key,
+            1 with SQLSTATE 40P01 (deadlock detected; gated rep 14). Every repetition still had exactly one slot, one attempt and fence 1 (the failed callers wrote nothing).
+  FIXED:    50 repetitions, 50 PASS, 0 FAIL. Every repetition: 1 RESERVED + 5 ATTACHED_TO_ACTIVE, one attempt, one slot, fence 1, six idempotency rows. No error of any SQLSTATE.
+  Per repetition (ATT = ATTACHED_TO_ACTIVE; idem = idempotency rows for the key; every line also shows RESERVED=1, attempts 1, slot 1, fence 1):
+  BASELINE plain : 1 PASS; 2 FAIL(23505x2,ATT3,idem4); 3 PASS; 4 FAIL(23505x2,ATT3,idem4); 5 FAIL(23505x2,ATT3,idem4); 6 FAIL(23505x1,ATT4,idem5); 7 PASS; 8 FAIL(23505x2,ATT3,idem4);
+                   9 FAIL(x1); 10 FAIL(x2); 11 PASS; 12 FAIL(x1); 13 FAIL(x1); 14 PASS; 15 FAIL(23505x3,ATT2,idem3); 16 PASS; 17 FAIL(x1); 18 PASS; 19 PASS; 20 FAIL(x1); 21 PASS; 22 PASS; 23 FAIL(x1); 24 FAIL(x1); 25 PASS
+  BASELINE gated : 1 PASS; 2 FAIL(x1); 3 PASS; 4 FAIL(x1); 5 FAIL(x2); 6 PASS; 7 FAIL(x1); 8 PASS; 9 FAIL(x1); 10 PASS; 11 FAIL(x2); 12 FAIL(x1); 13 FAIL(x1); 14 FAIL(40P01 x1, ATT4, idem5);
+                   15 FAIL(x1); 16 FAIL(x1); 17 FAIL(x1); 18 PASS; 19 FAIL(x2); 20 FAIL(x1); 21 FAIL(x2); 22 PASS; 23 PASS; 24 FAIL(x1); 25 FAIL(x1)
+  FIXED plain    : repetitions 1-25 all PASS (ATT5, RESERVED1, idem6)
+  FIXED gated    : repetitions 1-25 all PASS (ATT5, RESERVED1, idem6)
+
+Unchanged R63 F1 harness (raw stdout SHA-256: baseline a9e63e6ba25ba4a37414aa1d729c22845d4f56139c14b7603c03dc81f46c36d7 ; fixed fcce5d2729936cf14335e8a21043e41dabae5d870c2c936f70c302ca2efa3852)
+  BASELINE: == summary: 179 entries, 174 passed, 1 failed, 1 not exercised, 3 observed ==   FAILED: Y09     (runner step exit status 1)
+  FIXED   : == summary: 179 entries, 175 passed, 0 failed, 1 not exercised, 3 observed ==   (runner step exit status 0)
+  Non-PASS entries in the FIXED run: IC09 NOT EXERCISED; F06b, X04, X05 OBSERVED (outside-contract observations, unchanged). Y09: PASS (Y01-Y08b also PASS in both runs).
+  Required precondition: r56t.ensure_base() was run before the harness; the R63 harness ran before the R67 harness in each database (R67 closes restore_barrier rows).
+
+R67 harness (F1-F3 slice, unchanged file; raw stdout SHA-256 23a2cf31806c188b649a93f91ed342d87351fc9555bd944b6c4e1938b4f13873 in both runs; harness file SHA-256 446f8c9364754d445b8922f52e8b7e285b53939a500d92a31192fa10fe146e5b)
+  BASELINE: == summary: 170 entries, 168 passed, 0 failed, 2 not exercised ==     FIXED: == summary: 170 entries, 168 passed, 0 failed, 2 not exercised ==
+  (NOT EXERCISED in both: F2-I-01, F3-D-03, as in R67.) SL01-SL07 (F1 -> F4 -> F2 -> F3 slice, including F1 REUSED_FINALIZED after finalization) PASS in both.
+
+Other raw-file hashes recorded by the runner (SHA256SUMS of each run directory; selected)
+  baseline: 00_source_hashes 2b4fdcf0ceb1cdcdb83ee980fb8416e704c740ccbeb8cea46dcbe2b323f5f290 ; 27_digest_built 981dd384fa2b6e15aa9f67c94563efd7d81121d46cd6839598bf1816c43fb4fd ;
+            R63_regression_results.json 7c0fa1eb0ffee92020ed4ba1edf6d962405db940154fbb3cbf5765c9e43a13bf ; R67_harness_results.json 1db9991162e4fa650b3f09bb18745d070436b97676c0361671ed69e90c1aa491
+  fixed   : 00_source_hashes 35bc59833d3fd1a720655ae02c5b61b4aafc62baf35c822eab70a627466afc99 ; 27_digest_built c30d37b68b04ac5ca250bc099a0632332b588b47db9e3d83ab665a7dc940fb1f ;
+            R63_regression_results.json 70bc0aaad35a59ca17e167d298621bfe90e89130ef2fd3bb643a5d0f56d870f5 ; R67_harness_results.json e0b11c254a2f2d885e56923d647b4b40b2682f7d2d60816559157febc6200c1c
+
+Limits of this evidence
+  - Lab figures are Claude-reported; the raw outputs are host-only and not independently reproduced by the reviewer (same position as R67).
+  - The 40P01 deadlock was seen once (baseline, gated); its exact cause is NOT PROVEN. It was not seen in the 50 post-fix six-caller repetitions, the post-fix R63 and R67 harness runs, or the 480 sessions of mechanism variant V2, but that does not prove it cannot occur.
+  - The race is not shown for pre-R67 builds; introduction time is NOT PROVEN.
+  - Nothing here exercises more than six concurrent first callers or any host other than this Lab.
