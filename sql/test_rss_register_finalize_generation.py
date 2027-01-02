@@ -252,7 +252,27 @@ def _parse_raw(text):
 
     def bad_constant(s):
         raise AssertionError('non-finite constant ' + s)
-    return json.loads(text, object_pairs_hook=no_dup, parse_int=_IntLex, parse_float=_FloatLex, parse_constant=bad_constant)
+    value = json.loads(text, object_pairs_hook=no_dup, parse_int=_IntLex, parse_float=_FloatLex, parse_constant=bad_constant)
+    _check_unicode_scalars(value)
+    return value
+
+
+def _check_unicode_scalars(v, path='$'):
+    """C1 E-3 / S-1 for the COMPLETE L2 envelope (`semantic` and `non_semantic`): every decoded JSON string and every object member name must consist of Unicode
+    scalar values, i.e. contain no lone surrogate code point (U+D800-U+DFFF), whether it was written as an escape or not. A valid escaped surrogate pair is decoded
+    by json into one supplementary-plane scalar value and is therefore accepted. This check is deliberately limited to scalar validity: the semantic-only string
+    rules (NFC, controls, noncharacters) are applied by _validate_semantic to `semantic` only."""
+    if isinstance(v, _Lex):
+        return
+    if isinstance(v, str):
+        assert not any(0xD800 <= ord(c) <= 0xDFFF for c in v), 'lone surrogate code point in string at ' + path
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            assert not any(0xD800 <= ord(c) <= 0xDFFF for c in k), 'lone surrogate code point in member name at ' + path
+            _check_unicode_scalars(x, path + '.' + k)
+    elif isinstance(v, list):
+        for x in v:
+            _check_unicode_scalars(x, path + '[]')
 
 
 def _check_int_lexeme(s):
@@ -291,8 +311,13 @@ def _load_envelope(text):
     return {'semantic': _semantic_value(raw['semantic']), 'non_semantic': raw['non_semantic']}
 
 
+def _is_noncharacter(cp):
+    """Unicode noncharacters: U+FDD0-U+FDEF and the last two code points (xFFFE, xFFFF) of every plane 0-16."""
+    return 0xFDD0 <= cp <= 0xFDEF or ((cp & 0xFFFE) == 0xFFFE and cp <= 0x10FFFF)
+
+
 def _validate_semantic(v, path='semantic'):
-    """Stage M of L2-CANON-1 for this file: object/array/string/integer/boolean only, ASCII member names, NFC strings, no control characters, no null."""
+    """Stage M of L2-CANON-1 for this file: object/array/string/integer/boolean only, ASCII member names, NFC strings, no control characters, no noncharacters, no null."""
     if isinstance(v, dict):
         for k, x in v.items():
             assert re.fullmatch(r'[a-z][a-z0-9_]{0,63}', k), path + '.' + k
@@ -306,6 +331,7 @@ def _validate_semantic(v, path='semantic'):
         assert abs(v) <= 2 ** 53 - 1
     elif isinstance(v, str):
         assert unicodedata.normalize('NFC', v) == v and not re.search(r'[\x00-\x1f\x7f-\x9f]', v), path
+        assert not any(_is_noncharacter(ord(c)) for c in v), 'Unicode noncharacter in semantic string at ' + path
     else:
         raise AssertionError('type not allowed at ' + path)
 
@@ -469,3 +495,120 @@ def test_l2_semantic_type_and_string_rules_still_apply():
         pass
     else:
         raise AssertionError('null accepted in semantic')
+
+
+# ---------------------------------------------------------------- R71: envelope-wide Unicode scalar validation and semantic noncharacters
+def _semantic_strict(text):
+    """Load an envelope and apply the semantic string stage (NFC, controls, noncharacters) to its `semantic` member."""
+    _validate_semantic(_load_envelope(text)['semantic'])
+
+
+def _env(sem, non_sem):
+    return '{"semantic":%s,"non_semantic":%s}' % (sem, non_sem)
+
+
+def test_l2_lone_surrogates_rejected_at_every_depth_in_both_sections_and_in_member_names():
+    lone = ['\\ud800', '\\udbff', '\\udc00', '\\udfff',            # boundaries of U+D800-U+DFFF, high and low alone
+            'a\\ud800', '\\ud800b', '\\ud800\\ud800',               # high alone, high+high
+            '\\udc00\\ud800',                                       # reversed pair (low then high)
+            '\\ud83dx\\ude00']                                      # halves of a pair separated by another character
+    for esc in lone:
+        s = '"%s"' % esc
+        _rejects(_load_envelope, _env('{"a":%s}' % s, '{}'), 'lone surrogate')                       # semantic value
+        _rejects(_load_envelope, _env('{"a":[1,{"b":[%s]}]}' % s, '{}'), 'lone surrogate')           # semantic, nested
+        _rejects(_load_envelope, _env('{"a":1}', '{"n":%s}' % s), 'lone surrogate')                   # non_semantic value
+        _rejects(_load_envelope, _env('{"a":1}', '{"n":[{"m":{"k":[%s]}}]}' % s), 'lone surrogate')   # non_semantic, nested
+        _rejects(_load_envelope, _env('{"a":1}', '{"n":[%s]}' % s), 'lone surrogate')                 # non_semantic array element
+        _rejects(_load_envelope, _env('{%s:1}' % s, '{}'), 'lone surrogate')                          # semantic member name
+        _rejects(_load_envelope, _env('{"a":{%s:1}}' % s, '{}'), 'lone surrogate')                    # semantic nested member name
+        _rejects(_load_envelope, _env('{"a":1}', '{%s:1}' % s), 'lone surrogate')                     # non_semantic member name
+        _rejects(_load_envelope, _env('{"a":1}', '{"n":{"m":{%s:null}}}' % s), 'lone surrogate')      # non_semantic nested member name
+        _rejects(_load_semantic_only, '{"a":%s}' % s, 'lone surrogate')                                # the semantic-only loader shares the check
+    # a lone surrogate built as a Python string and serialised with escapes is rejected the same way
+    for cp in (0xD800, 0xDBFF, 0xDC00, 0xDFFF):
+        for sec in ('semantic', 'non_semantic'):
+            doc = {'semantic': {'a': 1}, 'non_semantic': {}}
+            doc[sec] = {'a' if sec == 'semantic' else 'n': 'x' + chr(cp) + 'y'}
+            _rejects(_load_envelope, json.dumps(doc), 'lone surrogate')
+    # neighbours of the range are ordinary scalar values
+    for cp in (0xD7FF, 0xE000):
+        assert _load_envelope(_env('{"a":"%s"}' % chr(cp), '{"n":"%s"}' % chr(cp)))['semantic'] == {'a': chr(cp)}
+
+
+def test_l2_valid_escaped_surrogate_pair_is_accepted_as_one_scalar_value():
+    pair = '\\ud83d\\ude00'                                         # U+1F600
+    doc = _load_envelope(_env('{"a":"%s"}' % pair, '{"n":"%s","m":{"k":["%s"]}}' % (pair, pair)))
+    assert doc['semantic'] == {'a': '\U0001F600'} and len(doc['semantic']['a']) == 1 and ord(doc['semantic']['a']) == 0x1F600
+    assert doc['non_semantic']['n'] == '\U0001F600' and doc['non_semantic']['m'] == {'k': ['\U0001F600']}
+    _validate_semantic(doc['semantic'])
+    assert _canonical(doc['semantic']) == b'{"a":"\xf0\x9f\x98\x80"}'                # one 4-byte UTF-8 scalar, not two 3-byte halves
+    # the pair is also accepted as a member name of non_semantic; in semantic the ASCII member-name rule still applies (unchanged)
+    assert _load_envelope(_env('{"a":1}', '{"%s":1}' % pair))['non_semantic'] == {'\U0001F600': '1'}   # non_semantic keeps the raw number lexeme
+    try:
+        _validate_semantic(_load_envelope(_env('{"%s":1}' % pair, '{}'))['semantic'])
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('non-ASCII semantic member name accepted')
+    # boundaries of the pair range: U+10000 and U+10FFFF
+    assert _load_envelope(_env('{"a":"\\ud800\\udc00"}', '{}'))['semantic'] == {'a': '\U00010000'}
+    assert _load_envelope(_env('{"a":1}', '{"n":"\\udbff\\udfff"}'))['non_semantic'] == {'n': '\U0010FFFF'}
+
+
+def test_l2_noncharacter_predicate_is_exactly_the_66_unicode_noncharacters():
+    nc = [cp for cp in range(0x110000) if _is_noncharacter(cp)]
+    assert len(nc) == 66
+    assert nc[:32] == list(range(0xFDD0, 0xFDF0))
+    assert nc[32:] == [p * 0x10000 + low for p in range(17) for low in (0xFFFE, 0xFFFF)]
+    for cp in (0xFDCF, 0xFDF0, 0xFFFD, 0x10000, 0x1FFFD, 0x20000, 0x10FFFD):                 # neighbours are not noncharacters
+        assert not _is_noncharacter(cp), hex(cp)
+
+
+def test_l2_semantic_strings_reject_noncharacters_at_bmp_and_supplementary_boundaries():
+    bad = [0xFDD0, 0xFDD1, 0xFDEE, 0xFDEF, 0xFFFE, 0xFFFF] + [p * 0x10000 + low for p in range(1, 17) for low in (0xFFFE, 0xFFFF)]
+    for cp in bad:
+        ch = chr(cp)
+        _rejects(_semantic_strict, _env('{"a":"%s"}' % ch, '{}'), 'noncharacter')                    # literal character
+        _rejects(_semantic_strict, _env('{"a":"x%sy"}' % ch, '{}'), 'noncharacter')                   # embedded
+        _rejects(_semantic_strict, _env('{"a":[{"b":["%s"]}]}' % ch, '{}'), 'noncharacter')           # nested
+        _rejects(_semantic_strict, json.dumps({'semantic': {'a': ch}, 'non_semantic': {}}), 'noncharacter')  # JSON escape form (pair for supplementary planes)
+    # the escaped forms really are escapes, including the surrogate pair for a supplementary noncharacter
+    assert '\\ud83f\\udfff' in json.dumps({'a': chr(0x1FFFF)}) and '\\ufdd0' in json.dumps({'a': chr(0xFDD0)})
+    ok = [0xFDCF, 0xFDF0, 0xFFFD, 0x10000, 0x1FFFD, 0x20000, 0x10FFFD, 0x1F600, ord('x')]
+    for cp in ok:
+        _semantic_strict(_env('{"a":"%s"}' % chr(cp), '{}'))
+    # existing semantic string rules are unchanged: NFC and C0/C1 controls are still rejected
+    _rejects(_semantic_strict, _env('{"a":"e\\u0301"}', '{}'))
+    for cp in (0x00, 0x1F, 0x7F, 0x9F):
+        _rejects(_semantic_strict, json.dumps({'semantic': {'a': 'x' + chr(cp)}, 'non_semantic': {}}))
+    _semantic_strict(_env('{"a":"\\u00e9"}', '{}'))                                                   # precomposed é is NFC and accepted
+
+
+def test_l2_noncharacters_in_non_semantic_are_not_rejected_and_never_reach_the_digest_while_surrogates_still_are():
+    base = _env('{"a":"x","b":[1,2]}', '{"n":"plain"}')
+    base_digest = hashlib.sha256(_canonical(_load_envelope(base)['semantic'])).hexdigest()
+    for cp in (0xFDD0, 0xFDEF, 0xFFFE, 0xFFFF, 0x1FFFE, 0x10FFFF):
+        ch = chr(cp)
+        doc = _load_envelope(_env('{"a":"x","b":[1,2]}', json.dumps({'n': ch, 'm': {'k': ['a' + ch]}, ch: 1}, ensure_ascii=False)))
+        assert doc['non_semantic']['n'] == ch and doc['non_semantic'][ch] == '1'
+        _semantic_strict(_env('{"a":"x"}', json.dumps({'n': ch}, ensure_ascii=False)))               # semantic stage passes: the restriction is semantic-only
+        assert hashlib.sha256(_canonical(doc['semantic'])).hexdigest() == base_digest               # non_semantic content never changes the digest
+    # the same non_semantic section still rejects a lone surrogate
+    _rejects(_load_envelope, _env('{"a":1}', '{"n":"\\ufdd0\\ud800"}'), 'lone surrogate')
+    _rejects(_load_envelope, _env('{"a":1}', '{"\\uffff\\udc00":1}'), 'lone surrogate')
+
+
+def test_l2_102_definition_and_digest_are_unchanged_by_the_unicode_checks():
+    jpath = os.path.join(L2DIR, 'ohlcv_bars.1.0.2.l2.json')
+    doc = _load_envelope(_read(jpath))                       # the committed 1.0.2 file passes the corrected envelope check
+    _validate_semantic(doc['semantic'])                      # and the corrected semantic string stage
+    canon = _canonical(doc['semantic'])
+    assert len(canon) == 568
+    assert hashlib.sha256(canon).hexdigest() == 'e94110371a20665f207956250584ec686c9705ed21a92018bd5003362ca7c0d9'
+    with open(os.path.join(L2DIR, 'ohlcv_bars.1.0.2.l2.canonical.json'), 'rb') as f:
+        assert f.read() == canon
+    for name, digest in (('1.0.0', L2_DIGESTS['1.0.0']), ('1.0.1', L2_DIGESTS['1.0.1'])):        # earlier versions: still load and still reproduce
+        row = [v for v in L2_VERSIONS if v[3] == name][0]
+        d = _load_envelope(_read(os.path.join(L2DIR, row[0])))['semantic']
+        _validate_semantic(d)
+        assert hashlib.sha256(_canonical(d)).hexdigest() == digest
