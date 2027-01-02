@@ -1,0 +1,20 @@
+V3-RESEARCH-ARCH-001-R70 — offline results (commit 7aba4ed521424060c5ccf11e3344d640b620857c)
+pytest sql/test_rss_register_finalize_generation.py : 35 passed
+pytest sql                                          : 147 passed
+Independent recomputation of the 1.0.2 canonical bytes / digest (568 bytes, no trailing newline), all equal e94110371a20665f207956250584ec686c9705ed21a92018bd5003362ca7c0d9:
+  Python  json.dumps(semantic, sort_keys=True, separators=(',',':'), ensure_ascii=False) then sha256
+  jq      jq -cS .semantic ohlcv_bars.1.0.2.l2.json | tr -d '\n' | sha256sum   (and cmp against the committed canonical file: equal)
+  Node    recursive key-sorted JSON.stringify over the parsed semantic value, then sha256
+  The restricted value (ASCII keys, strings, safe integers only; no boolean, float or non-ASCII value) makes these equal to RFC 8785 output.
+The hashed 1.0.2 semantic value contains no format object and no format_contract_id / format_contract_version member (test_l2_definition_conforms_and_digest_reproduces);
+it equals the 1.0.1 semantic value minus the format object (test_l2_100_and_101_are_preserved_and_102_is_the_format_free_correction); validator.semantic_version stays 1.0.0.
+The 1.0.0 and 1.0.1 definition, canonical and digest files are byte-identical to the base 46652089 (git diff stat empty); their digests are pinned in the test.
+Offline mutants (tree copy, one mutation, pytest of the focused file must fail): 8 of 8 caught
+  M1 remove the '-0' lexeme assertion                                  -> 2 failed
+  M2 remove the raw-digit range assertion                              -> 2 failed
+  M3 apply the number restrictions to non_semantic as well             -> 1 failed
+  M4 add the format object back into the 1.0.2 semantic value          -> 2 failed
+  M5 remove the duplicate-member-name check                            -> 1 failed
+  M6 convert integers to Python int at parse time (range checked after conversion) -> 2 failed
+  M7 accept non-finite constants                                       -> 1 failed
+  M8 accept fractions/exponents in semantic                            -> 1 failed

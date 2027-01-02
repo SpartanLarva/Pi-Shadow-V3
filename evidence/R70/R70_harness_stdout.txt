@@ -1,0 +1,23 @@
+L2 1.0.0 digest (committed file): d445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626
+L2 1.0.1 digest (committed file): 1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee
+L2 1.0.2 digest (committed file): e94110371a20665f207956250584ec686c9705ed21a92018bd5003362ca7c0d9
+PASS P00      the three committed digests are pairwise different
+PASS H01      historical 1.0.1 row (R69 content) registered in this fresh database through the writer
+PASS N00      before: the 1.0.0 row carries the 1.0.0 digest and pair
+PASS N01      before: the 1.0.1 row carries the 1.0.1 digest and pair
+PASS N02      before: no 1.0.2 row exists
+PASS N03      new logical version 1.0.2 with format pair 1.0.2 and the 1.0.2 digest: REGISTERED
+PASS N04      persisted 1.0.2 row carries the committed 1.0.2 digest, the pair and L2-CANON-1
+PASS N05      the 1.0.0 and 1.0.1 rows are byte-for-byte unchanged (every column text and recorded_at)
+PASS N06      identical repeat: REPLAYED, no write
+PASS N07a-d   same key, different content (keys 1.0.2/1.0.2/1.0.1/1.0.0 with other pair or digest): REJECTED_KIND_CONTRACT_EXISTS, all rows unchanged
+PASS N08a-c   the superuser cannot UPDATE the immutable 1.0.0, 1.0.1, 1.0.2 rows [SQLSTATE 23000]
+PASS N09a-c   the superuser cannot DELETE the immutable 1.0.0, 1.0.1, 1.0.2 rows [SQLSTATE 23000]
+PASS F2-<v>-x<other>  for each kind version v in 1.0.0, 1.0.1, 1.0.2: each of the two crossed pairs -> REJECTED_FORMAT_CONTRACT, no write (6 checks)
+PASS F2-<v>-xid       for each v: wrong format id -> REJECTED_FORMAT_CONTRACT (3 checks)
+PASS F2-<v>-ok        for each v: matching pair v -> REGISTERED (3 checks)
+PASS N10      after F2 use: all three rows unchanged
+PASS N11      exactly three rows exist for the kind (1.0.0, 1.0.1, 1.0.2)
+PASS S10r     the registrar still has no direct table DML [SQLSTATE 42501]
+== summary: 34 entries, 34 passed, 0 failed ==
+(transcription grouped by family; the raw stdout lists each of the 34 entries on its own line)

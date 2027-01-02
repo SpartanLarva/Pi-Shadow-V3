@@ -1,0 +1,48 @@
+V3-RESEARCH-ARCH-001-R70 — Lab run record (sanitized transcription; synthetic data only; V3-only non-production PostgreSQL 18.7 cluster, Unix socket only)
+===========================================================================================================================================================
+Raw outputs stay on the Lab host (not committed). Values below are transcribed from those raw files with host paths removed.
+One run of an ephemeral, uncommitted runner derived from the R69 runner (same step order; R70 harness; two added read-only steps that select the
+kind-contract rows of the retained R69 database before and after), in its OWN newly created database pi_shadow_v3_r70_a1 of the existing V3-only cluster,
+2027-01-01 about 21:33Z to 21:35Z. Source commit verified by the runner before any step: 7aba4ed521424060c5ccf11e3344d640b620857c.
+Steps as in R69: fetch/verify commit; start cluster (listen_addresses empty, socket only); identity; counts and catalog digest of the pre-existing database
+pi_shadow_v3_f4_lab; roles/databases; read-only row query of the R69 database; create database; build fixtures, F1, F4, F5, F6, helpers, R67 layer (S-4 roles
+already existed; CREATE ROLE lines skipped); ensure_base; UNCHANGED R63 harness; UNCHANGED R67 harness; NEW R70 harness; re-record; stop the cluster.
+
+Isolation
+  pre-existing database pi_shadow_v3_f4_lab: catalog digest SHA-256 87b7d4458e50bc8fe375ca927fcbd6eb3471816a3d177514c6b572b67b951611 before and after (diff exit 0);
+  row-count list SHA-256 0f16aef20f24eae0b8b5b4bb73df3189bfdb3dcfe2fd6b03999211fedc54701e before and after (diff exit 0). Listeners on the cluster port before and after: 0.
+  postmaster gone and pid file absent after stop. No sudo, root, package install, service registration, cleanup, DELETE, TRUNCATE or DROP of any existing object.
+  Retained R69 database pi_shadow_v3_r69_a1: only SELECT was run against it. Its two ohlcv.bars rows (1.0.0, 1.0.1) as text, including recorded_at and md5 of the row text,
+  were identical before and after (diff exit 0):
+    1.0.0|d445d96e962a2509ef3906e7f7dc799feb1599965b1b7543a8eb4d5eca508626|ohlcv.bars.records|1.0.0|L2-CANON-1|2027-01-01 21:22:24.487515+00|7f100a9bb92864264abc4053d5ada1d9
+    1.0.1|1eb874baf46114f7963512a1c9009efcdc814f20469e652d89fec0a0eb602aee|ohlcv.bars.records|1.0.1|L2-CANON-1|2027-01-01 21:22:43.064135+00|e3a6ac196af0e7adaf47b5334daf9cfa
+  The only cluster-level change is the new database name in the database list (role list and membership count identical before and after).
+  New object: database pi_shadow_v3_r70_a1 (kept as evidence).
+
+Sources (git blob SHA-1, from the runner's source-hash file; SQL sources unchanged from the R69 tip)
+  sql/rss_reserve_artifact_attempt.sql 8e5cdc824f51570ccead68472326be1425006e7e   sql/rss_transition_artifact_attempt.sql 6de7ef91fa9dda2f2f8af9b3fce01efdc8fcb68c
+  sql/rss_open_conflict.sql e9504348b5602dccd86d15c4b954a7a1c3a7fbba              sql/rss_release_conflict_hold.sql a1b8447d3af65cd144fc22b50e033841464232f4
+  sql/rss_register_generation.sql 5342516b3a723d149c7ce73718fb88ecd8a1236a        sql/rss_finalize_generation.sql 637ccf007f9ff78add3c6a6fc6e7c057b7760ec7
+  sql/rss_register_kind_contract.sql 4c8e59445e9423d63507639e0f80732ea5257213
+  sql/r70_l2_102_pg_lab_harness.py bb669336f67fe9ad88d4e807fac617e2d673397d
+  `git diff --stat 46652089…HEAD -- sql/` restricted to everything except r70_l2_102_pg_lab_harness.py and test_rss_register_finalize_generation.py is empty.
+L2 files (SHA-256 of file bytes). The runner's source-hash list did not include the 1.0.2 files (a list-edit miss in the ephemeral runner); their hashes were taken afterwards
+  from the Lab checkout of the same commit (HEAD 7aba4ed5…) and from the repository; both agree:
+  ohlcv_bars.l2.json 9b44aed79635a87331406b6e4fda3e764d7c9355d4bd6b8a5f741e0c73d18495 / .canonical.json d445d96e…8626 / .sha256 631459e757309c1d2c63a5c292aa28406c3bfdca5c239f0d9037ea256f226676  (1.0.0, unchanged)
+  ohlcv_bars.1.0.1.l2.json 2cdc493519602d6184e8a2b928849f2828d82a4ef37bbeced96d7d647f29b04c / .canonical.json 1eb874ba…2aee / .sha256 8fac2dc4b2f1023cf21df385987cb1f51b089d4142a24d2579e24472ab246c2c  (1.0.1, unchanged)
+  ohlcv_bars.1.0.2.l2.json 899e20c429a92a19e3c723143af66ae8f6cfd36daa4a81c0e8d88c28fea56855
+  ohlcv_bars.1.0.2.l2.canonical.json e94110371a20665f207956250584ec686c9705ed21a92018bd5003362ca7c0d9 (568 bytes; equals the 1.0.2 semantic digest)
+  ohlcv_bars.1.0.2.l2.sha256 8c9ffef5c3ddfa71a8c496542a6bda40fc68d12dfcffcef58dd569b45283568d
+
+Results
+  R63 F1 harness (unchanged)  : 179 entries, 175 PASS, 0 FAIL, 1 NOT EXERCISED (IC09), 3 OBSERVED.
+  R67 harness (unchanged)     : 170 entries, 168 PASS, 0 FAIL, 2 NOT EXERCISED (F2-I-01, F3-D-03). Raw stdout SHA-256 23a2cf31806c188b649a93f91ed342d87351fc9555bd944b6c4e1938b4f13873
+  R70 harness (new)           : 34 entries, 34 PASS, 0 FAIL, 0 NOT EXERCISED. Raw stdout SHA-256 694f8b9592c5f9a7f0d2d27893b09599beded708afe6870b6ef10b66c2fd8e24; raw results JSON SHA-256 5bd652b9d3425a398769d711d5cc0e7e505a4eb91d6c9cfcc4be2f17e6a94dab;
+                                the check ids and notes are transcribed in evidence/R70/R70_harness_stdout.txt. R63 raw stdout SHA-256 fcce5d2729936cf14335e8a21043e41dabae5d870c2c936f70c302ca2efa3852.
+
+Kind-contract rows for ohlcv.bars in the new database (persisted text; last field is md5 of the row text)
+  1.0.0 : 1.0.0|d445d96e…8626|ohlcv.bars.records|1.0.0|L2-CANON-1|2027-01-01 21:34:09.430968+00|13de507166583ff97269a96e56acc6a6   (unchanged by the 1.0.2 registration, F2 use or refused writes)
+  1.0.1 : 1.0.1|1eb874ba…2aee|ohlcv.bars.records|1.0.1|L2-CANON-1|2027-01-01 21:34:28.214173+00|0c677fcd6cd0e0d8ffb8632d184e419b   (registered in this database by the harness for the F2 matrix; unchanged)
+  1.0.2 : 1.0.2|e9411037…c0d9|ohlcv.bars.records|1.0.2|L2-CANON-1|2027-01-01 21:34:28.245462+00|da4262b90a1bd3b87e650f1955c9edc1
+  The persisted digests equal the committed digest files. This is an evidence comparison; no database constraint recomputes a digest.
+NOT EXERCISED in the R70 harness: none. The R63/R67 entries above are earlier ones and are not claimed as passed.
