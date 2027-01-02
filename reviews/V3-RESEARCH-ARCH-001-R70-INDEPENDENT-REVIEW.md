@@ -43,7 +43,7 @@ The offline pytest suite, mutation suite and PostgreSQL Lab run were **not indep
 
 **Evidence**
 
-C1 §4.1 E-3 requires strings in the entire L2 file to contain no lone surrogates. C1 §5.4 S-1 also defines semantic strings as Unicode scalar values. The R70 helper's `_parse_raw()` installs a duplicate-key hook and raw-number callbacks, but no string validation. Python's `json.loads()` accepts an escaped lone surrogate such as `"\\ud800"`. `_load_envelope()` returns the `non_semantic` subtree without any string walk, so a lone surrogate there is accepted. In the `semantic` subtree, `_validate_semantic()` checks NFC and control characters but does not explicitly reject surrogate code points; NFC normalization of a lone surrogate does not itself reject it.
+C1 §4.1 E-3 requires strings in the entire L2 file to contain no lone surrogates. C1 §5.4 S-1 also defines semantic strings as Unicode scalar values. The R70 helper's `_parse_raw()` installs a duplicate-key hook and raw-number callbacks, but no string validation. Python's `json.loads()` accepts an escaped lone surrogate such as `"\ud800"`. `_load_envelope()` returns the `non_semantic` subtree without any string walk, so a lone surrogate there is accepted. In the `semantic` subtree, `_validate_semantic()` checks NFC and control characters but does not explicitly reject surrogate code points; NFC normalization of a lone surrogate does not itself reject it.
 
 **Impact**
 
